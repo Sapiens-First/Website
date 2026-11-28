@@ -8,9 +8,10 @@ const DRAFT_NOTE = "Draft: city list and neighborhoods not final";
 export function DraftNote() {
   return (
     <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      {DRAFT_NOTE}. 92 fillable roles, 17 open and 75 on the roadmap, across 33
-      circles under California No Tech Kings. No holders in this draft.
-      Berkeley is optional and not included, which would make 96 fillable roles.
+      {DRAFT_NOTE}. This is a Q1 2027 draft, not a live commitment. 92
+      fillable roles: 24 open, 1 filled, and 67 on the roadmap, across 33
+      circles under California No Tech Kings. Berkeley is optional and not
+      included, which would make 96 fillable roles.
     </p>
   );
 }
@@ -41,8 +42,10 @@ export function OpenRoles({
       <DraftNote />
       <p className="mt-3 text-sm text-ink">
         {open.length} {open.length === 1 ? "role is" : "roles are"} open now.
-        A role opens when it is ready and unassigned, and its parent role is
-        already filled. Chapter leads and the state support roles open first.
+        Every role has a parent circle. We open roles from the top down. A role
+        is open when nobody holds it and the role above it is filled. When
+        someone takes a role, the roles beneath it open. Roles that are not
+        open yet are on the roadmap.
       </p>
       {open.length === 0 ? (
         <p className="mt-6 text-ink">No open roles match this search.</p>

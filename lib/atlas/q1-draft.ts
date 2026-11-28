@@ -1,8 +1,8 @@
 /**
  * DRAFT fixture for the Q1 2027 California build-out.
  * These circles and roles are not in atlas_governance.
- * Every role is Planned: the public Atlas loads Active rows only.
- * No holders, so nothing is recently_assumed.
+ * Roles are Planned, except the San Francisco Bay Area Chapter Lead, which is
+ * held. That flag carries no name. The public Atlas still loads Active rows only.
  * Berkeley is optional and off by default (96 fillable roles when included).
  * City list and neighborhood names are assumptions, not a decision.
  */
@@ -65,7 +65,7 @@ export type Q1Role = {
   region: string;
   purpose: string;
   accountabilities: string;
-  status: "Planned";
+  status: "Planned" | "Active";
   assigned: boolean;
   parent_role_id: string | null;
   entry: boolean;
@@ -79,30 +79,80 @@ function slug(value: string) {
     .replace(/(^-|-$)/g, "");
 }
 
-function duties(title: string, place: string) {
+const CHAPTER_ACCOUNTABILITIES = [
+  "Organizing chapter meetings and local actions",
+  "Welcoming new local activists and connecting them with the Community Director",
+  "Keeping chapter roles filled, starting with the roles that open once this role is filled",
+  "Reporting chapter activity to California Chapters",
+].join("\n");
+
+const COMMUNITY_ACCOUNTABILITIES = [
+  "Greeting new local activists and connecting each one to a first action",
+  "Keeping chapter channels welcoming and in line with the organization's Discord norms",
+  "Working with the Community Director on onboarding",
+  "Telling the Chapter Lead who is ready for a role",
+].join("\n");
+
+const EMPOWERMENT_ACCOUNTABILITIES = [
+  "Bringing trainings to the chapter, working with Trainings",
+  "Connecting activists with coaching, working with Coaching",
+  "Helping activists move into open roles",
+  "Tracking who has been trained and who is ready for more",
+].join("\n");
+
+const CAMPAIGNS_ACCOUNTABILITIES = [
+  "Turning campaign plans into local actions",
+  "Recruiting and coordinating volunteers for each action",
+  "Reporting turnout and results to the Chapter Lead and California Chapters",
+].join("\n");
+
+const NEIGHBORHOOD_LEAD_ACCOUNTABILITIES = [
+  "Running neighborhood meetings and actions",
+  "Welcoming neighbors who want to get involved",
+  "Keeping the Neighborhood Co-lead role filled",
+  "Reporting neighborhood activity to the Chapter Lead",
+].join("\n");
+
+const NEIGHBORHOOD_COLEAD_ACCOUNTABILITIES = [
+  "Co-running neighborhood meetings and actions",
+  "Stepping in when the Neighborhood Lead is away",
+  "Following up with new neighbors after their first action",
+].join("\n");
+
+const REGION_BY_CITY: Record<string, "NorCal" | "SoCal"> = {
+  "Los Angeles": "SoCal",
+  "San Diego": "SoCal",
+  "San Jose": "NorCal",
+  "San Francisco": "NorCal",
+  Fresno: "NorCal",
+  Sacramento: "NorCal",
+  "Long Beach": "SoCal",
+  Oakland: "NorCal",
+  Bakersfield: "SoCal",
+  Anaheim: "SoCal",
+  Stockton: "NorCal",
+  Riverside: "SoCal",
+  "Santa Ana": "SoCal",
+  Irvine: "SoCal",
+  "Chula Vista": "SoCal",
+};
+
+function supportCopy(region: "Northern California" | "Southern California") {
   return {
-    purpose: `${title} for ${place}. Draft wording until Governance confirms it.`,
+    purpose: `Support chapters across ${region} so each one can grow.`,
     accountabilities: [
-      `Recruit and support the people doing this work in ${place}.`,
-      "Report status to the parent role and ask for help when blocked.",
+      `Helping new chapter leads in ${region} get started`,
+      `Checking in regularly with each ${region} chapter`,
+      "Sharing good practices between chapters",
+      "Flagging chapters that need help to the CA State Committee",
     ].join("\n"),
   };
 }
 
 function role(
-  partial: Omit<
-    Q1Role,
-    "status" | "assigned" | "recently_assumed" | "accountabilities" | "purpose"
-  > & { place: string },
+  partial: Omit<Q1Role, "recently_assumed"> & { recently_assumed?: boolean },
 ): Q1Role {
-  const { place, ...rest } = partial;
-  return {
-    ...rest,
-    ...duties(partial.title, place),
-    status: "Planned",
-    assigned: false,
-    recently_assumed: false,
-  };
+  return { recently_assumed: false, ...partial };
 }
 
 export function q1Draft(options?: { berkeley?: boolean }): {
@@ -135,33 +185,45 @@ export function q1Draft(options?: { berkeley?: boolean }): {
   const roles: Q1Role[] = [
     role({
       id: "q1-norcal-support",
-      title: "NorCal support",
+      title: "NorCal Support",
       parent_circle_id: Q1_COMMITTEE_ID,
-      region: "Northern California",
+      region: "NorCal",
       parent_role_id: null,
       entry: true,
-      place: "Northern California",
+      status: "Planned",
+      assigned: false,
+      ...supportCopy("Northern California"),
     }),
     role({
       id: "q1-socal-support",
-      title: "SoCal support",
+      title: "SoCal Support",
       parent_circle_id: Q1_COMMITTEE_ID,
-      region: "Southern California",
+      region: "SoCal",
       parent_role_id: null,
       entry: true,
-      place: "Southern California",
+      status: "Planned",
+      assigned: false,
+      ...supportCopy("Southern California"),
     }),
   ];
 
   const cities = options?.berkeley ? [...CITIES, "Berkeley" as const] : [...CITIES];
   for (const city of cities) {
     const circleId = `q1-city-${slug(city)}`;
+    const region = REGION_BY_CITY[city] ?? "SoCal";
+    const heldLead = city === "San Francisco";
+    const chapterTitle =
+      city === "San Francisco"
+        ? "San Francisco Bay Area Chapter"
+        : city === "Sacramento"
+          ? "Sacramento Chapter"
+          : `${city} Chapter`;
     circles.push({
       id: circleId,
-      title: city,
+      title: chapterTitle,
       parent_circle_id: Q1_CHAPTERS_ID,
-      region: city,
-      purpose: `Chapter circle for ${city}.`,
+      region,
+      purpose: `Organize activists in ${city}.`,
       aliases: CITY_MATCH[city]?.aliases,
       liveId: CITY_MATCH[city]?.liveId,
     });
@@ -171,55 +233,71 @@ export function q1Draft(options?: { berkeley?: boolean }): {
         id: leadId,
         title: "Chapter Lead",
         parent_circle_id: circleId,
-        region: city,
+        region,
         parent_role_id: null,
         entry: true,
-        place: city,
+        status: heldLead ? "Active" : "Planned",
+        assigned: heldLead,
+        purpose: `Lead the ${city} chapter and keep local activists engaged.`,
+        accountabilities: CHAPTER_ACCOUNTABILITIES,
       }),
     );
-    for (const title of ["Community Lead", "Empowerment Lead", "Campaigns Lead"]) {
+    const childRoles = [
+      ["Community Lead", `Welcome new activists in ${city} and help each one find a place in the chapter.`, COMMUNITY_ACCOUNTABILITIES],
+      ["Empowerment Lead", `Help activists in ${city} build skills and take on roles.`, EMPOWERMENT_ACCOUNTABILITIES],
+      ["Campaigns Lead", `Run the chapter's part in the organization's campaigns in ${city}.`, CAMPAIGNS_ACCOUNTABILITIES],
+    ] as const;
+    for (const [title, purpose, accountabilities] of childRoles) {
       roles.push(
         role({
           id: `${circleId}-${slug(title)}`,
           title,
           parent_circle_id: circleId,
-          region: city,
+          region,
           parent_role_id: leadId,
           entry: false,
-          place: city,
+          status: "Planned",
+          assigned: false,
+          purpose,
+          accountabilities,
         }),
       );
     }
     if (!NEIGHBORHOOD_CITIES.has(city)) continue;
     for (let index = 1; index <= 5; index += 1) {
-      const neighborhood = `Neighborhood ${index}`;
       const neighborhoodId = `${circleId}-n${index}`;
       const neighborhoodLead = `${neighborhoodId}-lead`;
       circles.push({
         id: neighborhoodId,
-        title: neighborhood,
+        title: `${city} Neighborhood ${index}`,
         parent_circle_id: circleId,
-        region: city,
-        purpose: `Draft ${neighborhood.toLowerCase()} in ${city}. Names are not final.`,
+        region,
+        purpose: `Organize activists in one ${city} neighborhood (name to be set).`,
       });
       roles.push(
         role({
           id: neighborhoodLead,
           title: "Neighborhood Lead",
           parent_circle_id: neighborhoodId,
-          region: city,
+          region,
           parent_role_id: leadId,
           entry: false,
-          place: `${city} ${neighborhood}`,
+          status: "Planned",
+          assigned: false,
+          purpose: `Organize activists in one ${city} neighborhood.`,
+          accountabilities: NEIGHBORHOOD_LEAD_ACCOUNTABILITIES,
         }),
         role({
           id: `${neighborhoodId}-colead`,
-          title: "Co-lead",
+          title: "Neighborhood Co-lead",
           parent_circle_id: neighborhoodId,
-          region: city,
+          region,
           parent_role_id: neighborhoodLead,
           entry: false,
-          place: `${city} ${neighborhood}`,
+          status: "Planned",
+          assigned: false,
+          purpose: `Share leadership of one ${city} neighborhood with the Neighborhood Lead.`,
+          accountabilities: NEIGHBORHOOD_COLEAD_ACCOUNTABILITIES,
         }),
       );
     }

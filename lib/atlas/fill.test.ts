@@ -47,13 +47,23 @@ test("a child stays on the roadmap until its parent is filled", () => {
   assert.equal(deriveFillState(child, roles), "open");
 });
 
-test("fixture roles stay Planned, with no holders", () => {
+test("only the San Francisco chapter lead is held, and it has no name", () => {
   const draft = q1Draft();
-  assert.ok(draft.roles.every((item) => item.status === "Planned"));
-  assert.ok(draft.roles.every((item) => !item.assigned && !item.recently_assumed));
+  const held = draft.roles.filter((item) => item.assigned);
+  assert.equal(held.length, 1);
+  assert.equal(held[0]?.title, "Chapter Lead");
+  assert.equal(held[0]?.status, "Active");
+  assert.match(held[0]?.purpose ?? "", /San Francisco/);
+  assert.equal(held[0]?.recently_assumed, false);
+  assert.ok(!("holder" in held[0]!));
+  assert.ok(
+    draft.roles
+      .filter((item) => item !== held[0])
+      .every((item) => item.status === "Planned" && !item.assigned),
+  );
 });
 
-test("no holders: 92 fillable, 17 open, 75 roadmap, 33 circles", () => {
+test("Governance counts: 92 fillable, 24 open, 1 filled, 67 roadmap, 33 circles", () => {
   const rows = readBuildOut();
   const roles = rows.filter((row) => row.type === "Role");
   const circles = rows.filter((row) => row.type === "Circle");
@@ -70,11 +80,81 @@ test("no holders: 92 fillable, 17 open, 75 roadmap, 33 circles", () => {
   );
   assert.equal(rows.find((row) => row.id === "G-070")?.parent_circle_id, "G-083");
   assert.equal(rows.find((row) => row.id === "G-073")?.parent_circle_id, "G-083");
-  assert.equal(roles.filter((row) => row.fill_state === "open").length, 17);
-  assert.equal(roles.filter((row) => row.fill_state === "roadmap").length, 75);
-  assert.equal(roles.filter((row) => row.fill_state === "filled").length, 0);
+  assert.equal(roles.filter((row) => row.fill_state === "open").length, 24);
+  assert.equal(roles.filter((row) => row.fill_state === "roadmap").length, 67);
+  assert.equal(roles.filter((row) => row.fill_state === "filled").length, 1);
   assert.equal(saplingIds(rows).length, 0);
   assert.ok(circles.every((row) => row.fill_state === null));
+  const sfLead = roles.find((row) =>
+    row.purpose.startsWith("Lead the San Francisco chapter"),
+  );
+  assert.equal(sfLead?.fill_state, "filled");
+  const sacLead = roles.find((row) =>
+    row.purpose.startsWith("Lead the Sacramento chapter"),
+  );
+  assert.equal(sacLead?.fill_state, "open");
+  assert.equal(
+    roles.find(
+      (row) =>
+        row.title === "Community Lead" && row.purpose.includes("San Francisco"),
+    )?.fill_state,
+    "open",
+  );
+  assert.equal(
+    roles.find(
+      (row) =>
+        row.title === "Neighborhood Lead" &&
+        row.purpose.includes("San Francisco"),
+    )?.fill_state,
+    "open",
+  );
+  assert.equal(
+    roles.find(
+      (row) =>
+        row.title === "Neighborhood Co-lead" &&
+        row.purpose.includes("San Francisco"),
+    )?.fill_state,
+    "roadmap",
+  );
+  assert.equal(
+    roles.find(
+      (row) =>
+        row.title === "Community Lead" && row.purpose.includes("Los Angeles"),
+    )?.fill_state,
+    "roadmap",
+  );
+  assert.equal(
+    roles.some((row) => row.purpose.includes("Draft wording")),
+    false,
+  );
+  assert.equal(
+    roles.some((row) => row.title === "NorCal Support"),
+    true,
+  );
+});
+
+test("a public Redacted label does not fill Sacramento", () => {
+  const rows = readBuildOut([
+    {
+      ID: "G-076",
+      Name: "Sacramento Chapter",
+      Type: "Circle",
+      Status: "Active",
+      Purpose: "",
+      "Parent Circle ID": "G-073",
+    },
+    {
+      ID: "G-077",
+      Name: "Chapter Lead",
+      Type: "Role",
+      Status: "Active",
+      Purpose: "Lead Sacramento.",
+      Accountabilities: "",
+      "Parent Circle ID": "G-076",
+      Assignee: "Redacted",
+    },
+  ]);
+  assert.equal(rows.find((row) => row.id === "G-077")?.fill_state, "open");
 });
 
 test("Berkeley is optional and adds four fillable roles", () => {
@@ -138,10 +218,10 @@ test("draft roles merge onto a live circle and role by title", () => {
     },
   ]);
   const lead = rows.find(
-    (row) => row.title === "Chapter Lead" && row.region === "San Francisco",
+    (row) => row.id === "G-075",
   );
-  assert.equal(lead?.id, "G-075");
-  assert.equal(lead?.fill_state, "open");
+  assert.equal(lead?.title, "Chapter Lead");
+  assert.equal(lead?.fill_state, "filled");
   assert.equal(lead?.purpose, "Lead the bay.");
   assert.equal(lead?.recently_assumed, false);
   assert.equal(lead?.parent_circle_id, "G-074");
@@ -169,7 +249,7 @@ test("draft roles merge onto a live circle and role by title", () => {
   assert.equal(staff?.Name, "Policy Director");
   assert.equal(staff?.["Person name"], undefined);
   assert.equal(fillMarks(rows)["G-071"], undefined);
-  assert.equal(fillMarks(rows)["G-075"], "open");
+  assert.equal(fillMarks(rows)["G-075"], "filled");
   assert.equal(saplingIds(rows).includes("G-071"), false);
   const chartLead = chart.find((row) => row.ID === "G-075");
   assert.equal(chartLead?.Status, "Planned");

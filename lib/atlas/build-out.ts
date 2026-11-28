@@ -34,12 +34,15 @@ export function readBuildOut(
   const liveRoles = live.filter(
     (row) => row.Type === "Role" && row.Status === "Active",
   );
+  const circleById = new Map(liveCircles.map((row) => [row.ID, row]));
   const circleByName = new Map(
     liveCircles.map((row) => [row.Name.trim().toLowerCase(), row]),
   );
   const idMap = new Map<string, string>();
 
   function matchCircle(circle: Q1Circle) {
+    const byId = circleById.get(circle.liveId ?? circle.id);
+    if (byId) return byId;
     for (const name of [circle.title, ...(circle.aliases ?? [])]) {
       const found = circleByName.get(name.trim().toLowerCase());
       if (found) return found;
@@ -77,7 +80,7 @@ export function readBuildOut(
     fillInputs.set(id, {
       id,
       status: role.status,
-      assigned: role.assigned,
+      assigned: role.assigned, // Public "Redacted" is stamped on every row, so it is not a hold.
       parentRoleId: resolved(role.parent_role_id),
       entry: role.entry,
     });
@@ -101,9 +104,7 @@ function circleRow(
     id: live?.ID ?? circle.id,
     title: live?.Name || circle.title,
     type: "Circle",
-    parent_circle_id: live?.["Parent Circle ID"]
-      ? live["Parent Circle ID"]
-      : resolved(circle.parent_circle_id),
+    parent_circle_id: resolved(circle.parent_circle_id),
     region: circle.region,
     fill_state: null,
     purpose: live?.Purpose || circle.purpose,
@@ -167,20 +168,36 @@ export function chartGovernance(
         : "",
     Region: row.region ?? "",
   }));
-  for (const row of live) {
-    if (row.Status !== "Active" || row.Type !== "Role" || ids.has(row.ID))
-      continue;
-    if (!ids.has(row["Parent Circle ID"])) continue;
-    chart.push({
-      ID: row.ID,
-      Name: row.Name,
-      Type: row.Type,
-      Status: row.Status,
-      Purpose: row.Purpose,
-      Accountabilities: row.Accountabilities,
-      "Parent Circle ID": row["Parent Circle ID"],
-      Region: row.Region,
-    });
+  const pending = live.filter(
+    (row) =>
+      row.Status === "Active" &&
+      (row.Type === "Circle" || row.Type === "Role") &&
+      !ids.has(row.ID),
+  );
+  let rest = pending;
+  let added = true;
+  while (added) {
+    added = false;
+    const next: AtlasRow[] = [];
+    for (const row of rest) {
+      if (!ids.has(row["Parent Circle ID"])) {
+        next.push(row);
+        continue;
+      }
+      chart.push({
+        ID: row.ID,
+        Name: row.Name,
+        Type: row.Type,
+        Status: row.Status,
+        Purpose: row.Purpose,
+        Accountabilities: row.Accountabilities,
+        "Parent Circle ID": row["Parent Circle ID"],
+        Region: row.Region,
+      });
+      ids.add(row.ID);
+      added = true;
+    }
+    rest = next;
   }
   return chart;
 }

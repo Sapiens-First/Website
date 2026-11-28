@@ -7,6 +7,7 @@
  * City list and neighborhood names are assumptions, not a decision.
  */
 
+export const Q1_ROOT_ID = "G-083";
 export const Q1_COMMITTEE_ID = "G-070";
 export const Q1_CHAPTERS_ID = "G-073";
 
@@ -34,9 +35,15 @@ const NEIGHBORHOOD_CITIES = new Set([
   "Sacramento",
 ]);
 
-const CITY_ALIASES: Record<string, string[]> = {
-  "San Francisco": ["San Francisco Bay Area Chapter", "San Francisco Chapter"],
-  Sacramento: ["Sacramento Chapter"],
+const CITY_MATCH: Record<string, { aliases: string[]; liveId?: string }> = {
+  "San Francisco": {
+    aliases: ["San Francisco Bay Area Chapter", "San Francisco Chapter"],
+    liveId: "G-074",
+  },
+  Sacramento: {
+    aliases: ["Sacramento Chapter"],
+    liveId: "G-076",
+  },
 };
 
 export type Q1Circle = {
@@ -46,6 +53,8 @@ export type Q1Circle = {
   region: string;
   purpose: string;
   aliases?: string[];
+  /** Live circle id to prefer when the public row exists. */
+  liveId?: string;
 };
 
 /** Derivation inputs. The adapter stamps fill_state and drops these. */
@@ -102,16 +111,23 @@ export function q1Draft(options?: { berkeley?: boolean }): {
 } {
   const circles: Q1Circle[] = [
     {
+      id: Q1_ROOT_ID,
+      title: "California No Tech Kings",
+      parent_circle_id: null,
+      region: "California",
+      purpose: "California campaign build-out.",
+    },
+    {
       id: Q1_COMMITTEE_ID,
       title: "CA State Committee",
-      parent_circle_id: null,
+      parent_circle_id: Q1_ROOT_ID,
       region: "California",
       purpose: "California strategy and support for chapters.",
     },
     {
       id: Q1_CHAPTERS_ID,
       title: "California Chapters",
-      parent_circle_id: null,
+      parent_circle_id: Q1_ROOT_ID,
       region: "California",
       purpose: "Chapters across California.",
     },
@@ -146,7 +162,8 @@ export function q1Draft(options?: { berkeley?: boolean }): {
       parent_circle_id: Q1_CHAPTERS_ID,
       region: city,
       purpose: `Chapter circle for ${city}.`,
-      aliases: CITY_ALIASES[city],
+      aliases: CITY_MATCH[city]?.aliases,
+      liveId: CITY_MATCH[city]?.liveId,
     });
     const leadId = `${circleId}-chapter-lead`;
     roles.push(

@@ -101,9 +101,18 @@
     width: 100%;
     margin-bottom: 12px;
   }
+  .atlas-opt .opt-views {
+    flex-wrap: wrap;
+    width: auto;
+    max-width: calc(100% - 3.5rem);
+  }
   .atlas-opt .opt-views button,
   .atlas-opt .opt-display button {
     flex: 1;
+    min-height: 44px;
+  }
+  .atlas-opt .opt-views button {
+    flex: 0 1 auto;
   }
   .atlas-opt .opt-search {
     position: sticky;

@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import {
   useCallback,
   useEffect,
@@ -27,15 +28,16 @@ import RecordDetails, {
 import { consumeReturnFocus } from "@/components/atlas/GovernancePanel";
 import AtlasViews from "@/components/atlas/options/AtlasViews";
 import OptionSearch from "@/components/atlas/options/OptionSearch";
-import { BuildOut } from "@/components/atlas/BuildOut";
-import { OpenRoles } from "@/components/atlas/OpenRoles";
-import { readBuildOut } from "@/lib/atlas/build-out";
 import DomainOutline from "@/components/atlas/DomainOutline";
 import Alignment from "@/components/atlas/Alignment";
 import { AtlasLookupsProvider } from "@/components/atlas/AtlasLookupsContext";
 import { useHolders } from "@/components/atlas/Holders";
 import { AtlasTable, AtlasBadge } from "@/components/atlas/AtlasUi";
 import { cn } from "@/lib/cn";
+
+const AtlasPreviewTabs = dynamic(
+  () => import("@/components/atlas/AtlasPreviewTabs"),
+);
 
 const getHash = () => window.location.hash;
 const getToday = () => new Date().toISOString().slice(0, 10);
@@ -100,10 +102,6 @@ export default function AtlasExplorer({
       : !preview && previewView
         ? "chart"
         : parsed.format;
-  const buildOut = useMemo(
-    () => (preview ? readBuildOut(data.governance) : null),
-    [preview, data.governance],
-  );
   const { selected } = parsed;
   const group = view === "domains" ? "domains" : "governance";
   const normalizedQuery = query.trim().toLowerCase();
@@ -228,7 +226,7 @@ export default function AtlasExplorer({
           className="z-20 -mx-4 mb-6 flex min-h-0 flex-wrap items-center gap-3 px-4 sm:-mx-6 sm:px-6"
         >
           <div
-            className={`opt-views items-center gap-0.5 rounded-[10px] bg-ink/5 p-[3px] [&_button]:min-h-11 [&_button]:cursor-pointer [&_button]:rounded-[7px] [&_button]:border-0 [&_button]:bg-transparent [&_button]:px-3.5 [&_button]:py-0 [&_button]:text-sm [&_button]:font-semibold [&_button]:text-muted-foreground [&_button[aria-pressed="true"]]:bg-white [&_button[aria-pressed="true"]]:text-ink [&_button[aria-pressed="true"]]:shadow-[0_1px_2px_rgba(24,37,31,0.12)] ${preview ? "inline-flex max-w-full flex-wrap" : "inline-flex shrink-0"}`}
+            className="opt-views inline-flex max-w-full shrink-0 flex-wrap items-center gap-0.5 rounded-[10px] bg-ink/5 p-[3px] [&_button]:min-h-11 [&_button]:cursor-pointer [&_button]:rounded-[7px] [&_button]:border-0 [&_button]:bg-transparent [&_button]:px-3.5 [&_button]:py-0 [&_button]:text-sm [&_button]:font-semibold [&_button]:text-muted-foreground [&_button[aria-pressed='true']]:bg-white [&_button[aria-pressed='true']]:text-ink [&_button[aria-pressed='true']]:shadow-[0_1px_2px_rgba(24,37,31,0.12)]"
             role="group"
             aria-label="Atlas view"
           >
@@ -353,12 +351,10 @@ export default function AtlasExplorer({
         <p id="view-title" role="status" aria-live="polite" className="sr-only">
           {status}
         </p>
-        {preview && view === "open" && buildOut ? (
-          <OpenRoles rows={buildOut} query={query} />
-        ) : preview && view === "buildout" && buildOut ? (
-          <BuildOut
-            rows={buildOut}
-            live={data.governance}
+        {preview && (view === "open" || view === "buildout") ? (
+          <AtlasPreviewTabs
+            view={view}
+            governance={data.governance}
             selected={selected}
             format={format === "quiet" ? "quiet" : "chart"}
             query={query}

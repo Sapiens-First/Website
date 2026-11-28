@@ -53,12 +53,23 @@ test("fixture roles stay Planned, with no holders", () => {
   assert.ok(draft.roles.every((item) => !item.assigned && !item.recently_assumed));
 });
 
-test("no holders: 92 fillable, 17 open, 75 roadmap, 32 circles", () => {
+test("no holders: 92 fillable, 17 open, 75 roadmap, 33 circles", () => {
   const rows = readBuildOut();
   const roles = rows.filter((row) => row.type === "Role");
   const circles = rows.filter((row) => row.type === "Circle");
+  const root = rows.find((row) => row.id === "G-083");
   assert.equal(roles.length, 92);
-  assert.equal(circles.length, 32);
+  assert.equal(circles.length, 33);
+  assert.equal(root?.title, "California No Tech Kings");
+  assert.equal(root?.type, "Circle");
+  assert.equal(root?.parent_circle_id, null);
+  assert.equal(
+    rows.filter((row) => row.type === "Role" && row.parent_circle_id === "G-083")
+      .length,
+    0,
+  );
+  assert.equal(rows.find((row) => row.id === "G-070")?.parent_circle_id, "G-083");
+  assert.equal(rows.find((row) => row.id === "G-073")?.parent_circle_id, "G-083");
   assert.equal(roles.filter((row) => row.fill_state === "open").length, 17);
   assert.equal(roles.filter((row) => row.fill_state === "roadmap").length, 75);
   assert.equal(roles.filter((row) => row.fill_state === "filled").length, 0);
@@ -69,11 +80,19 @@ test("no holders: 92 fillable, 17 open, 75 roadmap, 32 circles", () => {
 test("Berkeley is optional and adds four fillable roles", () => {
   const rows = readBuildOut([], { berkeley: true });
   assert.equal(rows.filter((row) => row.type === "Role").length, 96);
-  assert.equal(rows.filter((row) => row.type === "Circle").length, 33);
+  assert.equal(rows.filter((row) => row.type === "Circle").length, 34);
 });
 
 test("draft roles merge onto a live circle and role by title", () => {
   const rows = readBuildOut([
+    {
+      ID: "G-083",
+      Name: "California No Tech Kings",
+      Type: "Circle",
+      Status: "Active",
+      Purpose: "The California campaign.",
+      "Parent Circle ID": "G-001",
+    },
     {
       ID: "G-070",
       Name: "CA State Committee",
@@ -91,7 +110,7 @@ test("draft roles merge onto a live circle and role by title", () => {
       "Parent Circle ID": "G-001",
     },
     {
-      ID: "G-SF",
+      ID: "G-074",
       Name: "San Francisco Bay Area Chapter",
       Type: "Circle",
       Status: "Active",
@@ -99,13 +118,14 @@ test("draft roles merge onto a live circle and role by title", () => {
       "Parent Circle ID": "G-073",
     },
     {
-      ID: "G-SFL",
+      ID: "G-075",
       Name: "Chapter Lead",
       Type: "Role",
       Status: "Active",
       Purpose: "Lead the bay.",
       Accountabilities: "Hold the chapter.",
-      "Parent Circle ID": "G-SF",
+      "Parent Circle ID": "G-074",
+      Assignee: "Redacted",
     },
     {
       ID: "G-071",
@@ -120,16 +140,20 @@ test("draft roles merge onto a live circle and role by title", () => {
   const lead = rows.find(
     (row) => row.title === "Chapter Lead" && row.region === "San Francisco",
   );
-  assert.equal(lead?.id, "G-SFL");
+  assert.equal(lead?.id, "G-075");
   assert.equal(lead?.fill_state, "open");
   assert.equal(lead?.purpose, "Lead the bay.");
   assert.equal(lead?.recently_assumed, false);
+  assert.equal(lead?.parent_circle_id, "G-074");
+  const root = rows.find((row) => row.id === "G-083");
+  assert.equal(root?.purpose, "The California campaign.");
+  assert.equal(root?.parent_circle_id, null);
   assert.equal(
     rows.some((row) => row.title === "Policy Director"),
     false,
   );
   const committee = rows.find((row) => row.id === "G-070");
-  assert.equal(committee?.parent_circle_id, "G-001");
+  assert.equal(committee?.parent_circle_id, "G-083");
   const chart = chartGovernance(rows, [
     {
       ID: "G-071",
@@ -145,13 +169,21 @@ test("draft roles merge onto a live circle and role by title", () => {
   assert.equal(staff?.Name, "Policy Director");
   assert.equal(staff?.["Person name"], undefined);
   assert.equal(fillMarks(rows)["G-071"], undefined);
-  assert.equal(fillMarks(rows)["G-SFL"], "open");
+  assert.equal(fillMarks(rows)["G-075"], "open");
   assert.equal(saplingIds(rows).includes("G-071"), false);
-  const chartLead = chart.find((row) => row.ID === "G-SFL");
+  const chartLead = chart.find((row) => row.ID === "G-075");
   assert.equal(chartLead?.Status, "Planned");
   assert.equal(
     chart.find((row) => row.ID === "G-070")?.["Parent Circle ID"],
+    "G-083",
+  );
+  assert.equal(
+    chart.find((row) => row.ID === "G-083")?.["Parent Circle ID"],
     "",
+  );
+  assert.equal(
+    chart.find((row) => row.ID === "G-074")?.["Parent Circle ID"],
+    "G-073",
   );
 });
 

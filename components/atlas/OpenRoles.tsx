@@ -8,9 +8,9 @@ const DRAFT_NOTE = "Draft: city list and neighborhoods not final";
 export function DraftNote() {
   return (
     <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      {DRAFT_NOTE}. 92 fillable roles, 17 open and 75 on the roadmap, across 32
-      circles. No holders in this draft. Berkeley is optional and not included,
-      which would make 96 fillable roles.
+      {DRAFT_NOTE}. 92 fillable roles, 17 open and 75 on the roadmap, across 33
+      circles under California No Tech Kings. No holders in this draft.
+      Berkeley is optional and not included, which would make 96 fillable roles.
     </p>
   );
 }

@@ -8,12 +8,12 @@ import {
   useSyncExternalStore,
 } from "react";
 import { circleLayout, roleCount, type PackedNode } from "@/lib/atlas/circles";
+import type { FillState } from "@/lib/atlas/fill";
 import SeeAllList from "@/components/atlas/options/SeeAllList";
 import { markerColor } from "@/components/atlas/options/markers";
 import { useHolders } from "@/components/atlas/Holders";
 import type { AtlasData } from "@/lib/atlas/model";
-
-const url = (id: string) => `#governance/quiet/${id}`;
+import { Sapling } from "./Sapling";
 
 function measure(
   text: string,
@@ -139,11 +139,18 @@ export default function Circles({
   data,
   selected,
   query,
+  hashBase = "#governance/quiet",
+  marks,
+  saplings,
 }: {
   data: AtlasData;
   selected: string;
   query: string;
+  hashBase?: string;
+  marks?: Readonly<Record<string, FillState>>;
+  saplings?: ReadonlySet<string>;
 }) {
+  const url = (id: string) => `${hashBase}/${id}`;
   const holders = useHolders();
   const model = useMemo(() => circleLayout(data.governance), [data.governance]);
   const { root } = model;
@@ -247,7 +254,7 @@ export default function Circles({
   })();
   const zoomOut = focus.parent
     ? focus.parent.kind === "outer"
-      ? "#governance/quiet"
+      ? hashBase
       : url(focus.parent.row.ID)
     : "";
 
@@ -322,9 +329,7 @@ export default function Circles({
                 </span>
               ) : (
                 <a
-                  href={
-                    node.depth === 0 ? "#governance/quiet" : url(node.row.ID)
-                  }
+                  href={node.depth === 0 ? hashBase : url(node.row.ID)}
                   className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline decoration-ink/22 underline-offset-[3px] hover:text-coral-dark"
                 >
                   {label}
@@ -480,6 +485,12 @@ export default function Circles({
                       onBlur={() => setTip(null)}
                     >
                       <circle
+                        cx={point.x}
+                        cy={point.y}
+                        r={Math.max(point.r, 22)}
+                        fill="transparent"
+                      />
+                      <circle
                         className="quiet-hit"
                         cx={point.x}
                         cy={point.y}
@@ -626,6 +637,16 @@ export default function Circles({
                   />
                 ) : null}
                 {child.row.Name}
+                {saplings?.has(child.row.ID) ? <Sapling /> : null}
+                {marks?.[child.row.ID] ? (
+                  <span className="fill" data-fill={marks[child.row.ID]}>
+                    {marks[child.row.ID] === "filled"
+                      ? "Filled"
+                      : marks[child.row.ID] === "open"
+                        ? "Open"
+                        : "Roadmap"}
+                  </span>
+                ) : null}
                 {child.row.Type === "Circle" ? (
                   <span className="n">
                     {roleCount(child)}{" "}

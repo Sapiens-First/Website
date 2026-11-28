@@ -3,6 +3,7 @@ import { cn } from "@/lib/cn";
 import { Kicker } from "@/components/ui/Text";
 import { pageMetadata } from "@/lib/site";
 import { loadPublicAtlas } from "@/lib/atlas/data";
+import { atlasPreviewExtras } from "@/lib/atlas/fill";
 import AtlasExplorer from "@/components/atlas/AtlasExplorer";
 import { AtlasRolesLink, HoldersProvider } from "@/components/atlas/Holders";
 
@@ -100,6 +101,7 @@ export default async function Page() {
           <AtlasExplorer
             data={data}
             today={new Date().toISOString().slice(0, 10)}
+            preview={atlasPreviewExtras()}
           />
         </HoldersProvider>
       </main>

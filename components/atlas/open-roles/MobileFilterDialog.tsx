@@ -79,7 +79,7 @@ export function MobileFilterDialog({
         if (event.target === dialogRef.current) dialogRef.current?.close();
       }}
     >
-      <div className="absolute right-0 bottom-0 left-0 max-h-[92dvh] overflow-auto rounded-t-xl border-t-2 border-ink bg-paper shadow-2xl">
+      <div className="absolute right-0 bottom-0 left-0 flex max-h-[92dvh] flex-col rounded-t-xl border-t-2 border-ink bg-paper shadow-2xl">
         <div
           className="mx-auto mt-3 h-1.5 w-12 rounded-full bg-line"
           aria-hidden="true"
@@ -101,7 +101,7 @@ export function MobileFilterDialog({
             <span aria-hidden="true">×</span>
           </button>
         </div>
-        <div className="px-4 pt-4 pb-28">
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-4">
           <p className="text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase">
             Region
           </p>
@@ -174,7 +174,7 @@ export function MobileFilterDialog({
             })}
           </div>
         </div>
-        <div className="sticky bottom-0 flex items-center gap-3 border-t border-rule bg-paper/95 p-4">
+        <div className="flex shrink-0 items-center gap-3 border-t border-rule bg-paper p-4">
           <button
             type="button"
             onClick={onClear}
@@ -225,7 +225,7 @@ function OptionSearch({
         value={query}
         onChange={(event) => onQuery(event.target.value)}
       />
-      <div className="mt-2 max-h-40 overflow-auto" role="group" aria-label={`${label} options`}>
+      <div className="mt-2 max-h-32 overflow-auto" role="group" aria-label={`${label} options`}>
         {options.map((option) => (
           <label
             key={option.value}

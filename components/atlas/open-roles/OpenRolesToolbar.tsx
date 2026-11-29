@@ -77,8 +77,8 @@ export function OpenRolesToolbar({
               onClick={() => onChange({ region })}
               className={
                 filters.region === region
-                  ? "min-h-10 rounded-full border border-line bg-white px-4 text-sm font-bold text-ink shadow-sm"
-                  : "min-h-10 rounded-full px-4 text-sm font-bold text-muted-foreground"
+                  ? "min-h-11 rounded-full border border-line bg-white px-4 text-sm font-bold text-ink shadow-sm"
+                  : "min-h-11 rounded-full px-4 text-sm font-bold text-muted-foreground"
               }
             >
               <span>{region}</span>
@@ -121,7 +121,7 @@ export function OpenRolesToolbar({
             <button
               type="button"
               onClick={onClear}
-              className="min-h-10 px-2 text-sm font-bold text-coral-dark"
+              className="min-h-11 px-2 text-sm font-bold text-coral-dark"
             >
               <span>Clear all</span>
             </button>

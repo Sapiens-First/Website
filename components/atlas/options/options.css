@@ -38,10 +38,12 @@
 .atlas-opt {
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
-.atlas-opt button {
-  font: inherit;
-  background: none;
-  border: 0;
+@layer base {
+  :where(.atlas-opt) button {
+    font: inherit;
+    background: none;
+    border: 0;
+  }
 }
 .atlas-opt #atlas-toolbar {
   position: sticky;
@@ -102,9 +104,10 @@
     margin-bottom: 12px;
   }
   .atlas-opt .opt-views {
-    flex-wrap: wrap;
-    width: auto;
-    max-width: calc(100% - 3.5rem);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    max-width: none;
   }
   .atlas-opt .opt-views button,
   .atlas-opt .opt-display button {
@@ -112,7 +115,7 @@
     min-height: 44px;
   }
   .atlas-opt .opt-views button {
-    flex: 0 1 auto;
+    flex: 0 0 auto;
   }
   .atlas-opt .opt-search {
     position: sticky;
@@ -1079,6 +1082,10 @@
 .role-row:hover,
 .role-row:focus-visible {
   box-shadow: inset 3px 0 0 var(--color-coral);
+}
+.role-row:focus-visible {
+  outline: 2px solid var(--color-coral-dark);
+  outline-offset: 2px;
 }
 .role-title { grid-area: title; }
 .role-summary { grid-area: summary; }

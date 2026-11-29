@@ -29,7 +29,7 @@ export function RoleRow({
       type="button"
       data-role={item.id}
       onClick={(event) => onOpen(item, event.currentTarget)}
-      className="role-row group mb-3 w-full gap-x-4 gap-y-0.5 rounded-lg border border-line bg-white p-3 text-left sm:mb-0 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-4 sm:py-2.5"
+      className="role-row group mb-3 w-full gap-x-4 gap-y-0.5 rounded-xl border border-line bg-white p-4 text-left shadow-none sm:mb-0 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-4 sm:py-2.5"
     >
       <span className="role-place block min-w-0 truncate text-xs font-bold tracking-[.08em] uppercase">
         {item.place}

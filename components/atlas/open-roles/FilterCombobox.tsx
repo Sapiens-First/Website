@@ -63,8 +63,8 @@ export function FilterCombobox({
         type="button"
         className={
           open || selected.length
-            ? "inline-flex min-h-10 items-center gap-2 rounded-full border-2 border-ink bg-white px-3 text-sm font-bold"
-            : "inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-bold"
+            ? "inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-white px-3 text-sm font-bold"
+            : "inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-bold"
         }
         aria-expanded={open}
         aria-haspopup="dialog"

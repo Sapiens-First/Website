@@ -1,17 +1,33 @@
 "use client";
 
+import { useEffect, useMemo, useState } from "react";
 import type { BuildOutRow } from "@/lib/atlas/build-out";
-import { Sapling } from "./Sapling";
+import {
+  laterRoleCount,
+  matchesOpenRole,
+  sortOpenRoles,
+  toOpenRoleItems,
+  type OpenRoleFilters,
+  type OpenRoleItem,
+} from "@/lib/atlas/open-roles";
+import { ActiveChips } from "./open-roles/ActiveChips";
+import { EmptyState } from "./open-roles/EmptyState";
+import { MobileFilterDialog } from "./open-roles/MobileFilterDialog";
+import { OpenRolesToolbar } from "./open-roles/OpenRolesToolbar";
+import { RoleDetailDialog } from "./open-roles/RoleDetailDialog";
+import { RoleRow } from "./open-roles/RoleRow";
 
-const DRAFT_NOTE = "Draft: city list and neighborhoods not final";
+const DEFAULT_FILTERS: OpenRoleFilters = {
+  cities: [],
+  circles: [],
+  levels: [],
+  region: "All",
+};
 
 export function DraftNote() {
   return (
-    <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-      {DRAFT_NOTE}. This is a Q1 2027 draft, not a live commitment. 92
-      fillable roles: 24 open, 1 filled, and 67 on the roadmap, across 33
-      circles under California No Tech Kings. Berkeley is optional and not
-      included, which would make 96 fillable roles.
+    <p className="mt-2 text-sm text-muted-foreground">
+      Q1 2027 draft · cities and neighborhoods not final
     </p>
   );
 }
@@ -20,83 +36,194 @@ export function OpenRoles({
   rows,
   query,
 }: {
-  rows: readonly BuildOutRow[];
+  rows: BuildOutRow[];
   query: string;
 }) {
-  const circles = new Map(
-    rows.filter((row) => row.type === "Circle").map((row) => [row.id, row]),
-  );
-  const needle = query.trim().toLowerCase();
-  const open = rows.filter((row) => {
-    if (row.type !== "Role" || row.fill_state !== "open") return false;
-    if (!needle) return true;
-    const circle = circles.get(row.parent_circle_id ?? "")?.title ?? "";
-    return [row.title, row.purpose, row.accountabilities, row.region, circle]
-      .join(" ")
-      .toLowerCase()
-      .includes(needle);
-  });
+  const items = useMemo(() => sortOpenRoles(toOpenRoleItems(rows)), [rows]);
+  const later = useMemo(() => laterRoleCount(rows), [rows]);
+  const [filters, setFilters] = useState<OpenRoleFilters>(DEFAULT_FILTERS);
+  const [selected, setSelected] = useState<OpenRoleItem | null>(null);
+  const [opener, setOpener] = useState<HTMLElement | null>(null);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [visibleLimit, setVisibleLimit] = useState(30);
+
+  const filtered = items.filter((item) => matchesOpenRole(item, filters, query));
+  const visible =
+    filtered.length > 100 ? filtered.slice(0, visibleLimit) : filtered;
+  const hasFilters =
+    filters.region !== "All" ||
+    filters.cities.length > 0 ||
+    filters.circles.length > 0 ||
+    filters.levels.length > 0;
+  const chips = [
+    ...(filters.region !== "All"
+      ? [{ id: `region:${filters.region}`, label: filters.region }]
+      : []),
+    ...filters.cities.map((city) => ({ id: `city:${city}`, label: city })),
+    ...filters.circles.map((circle) => ({ id: `circle:${circle}`, label: circle })),
+    ...filters.levels.map((level) => ({ id: `level:${level}`, label: level })),
+  ];
+
+  useEffect(() => {
+    if (!helpOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setHelpOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [helpOpen]);
+
+  function update(next: Partial<OpenRoleFilters>) {
+    setFilters((current) => ({ ...current, ...next }));
+    setVisibleLimit(30);
+  }
+
+  function clearFilters() {
+    setFilters(DEFAULT_FILTERS);
+    setVisibleLimit(30);
+  }
+
+  function removeChip(id: string) {
+    const [kind, value] = id.split(/:(.*)/s);
+    if (kind === "region") update({ region: "All" });
+    if (kind === "city")
+      update({ cities: filters.cities.filter((item) => item !== value) });
+    if (kind === "circle")
+      update({ circles: filters.circles.filter((item) => item !== value) });
+    if (kind === "level")
+      update({ levels: filters.levels.filter((item) => item !== value) });
+  }
 
   return (
-    <div className="min-w-0">
-      <DraftNote />
-      <p className="mt-3 text-sm text-ink">
-        {open.length} {open.length === 1 ? "role is" : "roles are"} open now.
-        Every role has a parent circle. We open roles from the top down. A role
-        is open when nobody holds it and the role above it is filled. When
-        someone takes a role, the roles beneath it open. Roles that are not
-        open yet are on the roadmap.
-      </p>
-      {open.length === 0 ? (
-        <p className="mt-6 text-ink">No open roles match this search.</p>
-      ) : (
-        <ol className="mt-4 list-none p-0">
-          {open.map((role) => {
-            const circle = circles.get(role.parent_circle_id ?? "");
-            return (
-              <li
-                key={role.id}
-                className="border-b border-rule py-3 last:border-b-0"
+    <section className="min-w-0" aria-labelledby="openRolesHeading">
+      <div className="mb-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <h2
+              id="openRolesHeading"
+              className="font-display text-[32px] leading-none font-extrabold normal-case"
+            >
+              Open roles
+            </h2>
+            <span className="shrink-0 rounded-full border border-line bg-white px-3 py-1 text-sm font-bold">
+              {items.length} open
+            </span>
+          </div>
+          <div className="relative">
+            <button
+              type="button"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full px-2 text-sm font-bold"
+              aria-expanded={helpOpen}
+              aria-controls="how-roles-open"
+              onClick={() => setHelpOpen((current) => !current)}
+            >
+              <span
+                className="grid h-7 w-7 place-items-center rounded-full border border-line text-xs"
+                aria-hidden="true"
               >
-                <h3 className="font-display text-xl font-bold tracking-normal normal-case">
-                  <a
-                    href={`#buildout/chart/${role.id}`}
-                    className="inline-flex min-h-11 items-center gap-2"
-                  >
-                    {role.title}
-                    {role.recently_assumed ? <Sapling /> : null}
-                  </a>
-                </h3>
-                <p className="text-sm text-ink">
-                  {circle ? (
-                    <a
-                      href={`#buildout/quiet/${circle.id}`}
-                      className="inline-flex min-h-11 items-center underline decoration-ink/25 underline-offset-2"
-                    >
-                      {circle.title}
-                    </a>
-                  ) : null}
-                  <span className="text-muted-foreground">
-                    {" "}
-                    · {role.region}
-                  </span>
+                i
+              </span>
+              <span className="sr-only sm:not-sr-only">How roles open</span>
+            </button>
+            {helpOpen ? (
+              <div
+                id="how-roles-open"
+                role="note"
+                className="absolute right-0 z-30 mt-2 w-[280px] rounded-lg border border-line bg-white p-4 text-sm leading-6 shadow-xl"
+              >
+                <p>
+                  Roles open top-down: a role opens once the role above it is
+                  filled.
                 </p>
-                <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink">
-                  {role.purpose}
+                <p className="mt-2 text-muted-foreground">
+                  {later} more open up later.
                 </p>
-                <ul className="mt-2 list-disc pl-5 text-sm leading-relaxed text-ink">
-                  {role.accountabilities
-                    .split("\n")
-                    .filter(Boolean)
-                    .map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                </ul>
-              </li>
-            );
-          })}
-        </ol>
+              </div>
+            ) : null}
+          </div>
+        </div>
+        <DraftNote />
+      </div>
+
+      <OpenRolesToolbar
+        items={items}
+        filteredCount={filtered.length}
+        totalCount={items.length}
+        filters={filters}
+        onChange={update}
+        onClear={clearFilters}
+      />
+
+      <div className="mb-4 sm:hidden">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-white px-4 text-sm font-bold"
+            onClick={() => setFiltersOpen(true)}
+          >
+            <span aria-hidden="true">☰</span>
+            <span>Filters</span>
+          </button>
+          {hasFilters ? (
+            <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-1">
+              <ActiveChips chips={chips} onRemove={removeChip} />
+            </div>
+          ) : null}
+        </div>
+      </div>
+
+      {items.length === 0 ? (
+        <EmptyState kind="none" onClear={clearFilters} />
+      ) : filtered.length === 0 ? (
+        <EmptyState kind="filtered" onClear={clearFilters} />
+      ) : (
+        <div className="overflow-visible sm:overflow-hidden sm:rounded-lg sm:border sm:border-line sm:bg-white">
+          <div className="hidden grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_84px_24px] gap-4 bg-soft px-4 py-3 text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase lg:grid">
+            <div>Role</div>
+            <div>Where</div>
+            <div>Level</div>
+            <div>Status</div>
+            <div />
+          </div>
+          <div className="sm:divide-y sm:divide-rule">
+            {visible.map((item) => (
+              <RoleRow
+                key={item.id}
+                item={item}
+                onOpen={(role, trigger) => {
+                  setOpener(trigger);
+                  setSelected(role);
+                }}
+              />
+            ))}
+          </div>
+        </div>
       )}
-    </div>
+      {filtered.length > 100 && visible.length < filtered.length ? (
+        <button
+          type="button"
+          className="mt-4 min-h-11 rounded-full border-2 border-ink bg-brand-yellow px-5 text-sm font-bold"
+          onClick={() => setVisibleLimit((current) => current + 30)}
+        >
+          <span>Show 30 more</span>
+        </button>
+      ) : null}
+
+      <RoleDetailDialog
+        item={selected}
+        opener={opener}
+        onClose={() => setSelected(null)}
+      />
+      <MobileFilterDialog
+        open={filtersOpen}
+        items={items}
+        filteredCount={filtered.length}
+        filters={filters}
+        onChange={update}
+        onClear={clearFilters}
+        onClose={() => setFiltersOpen(false)}
+      />
+    </section>
   );
 }

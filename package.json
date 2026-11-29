@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --import ./lib/atlas/test-register.mjs --test lib/atlas/fill.test.ts lib/atlas/atlas.test.ts",
+    "test": "node --experimental-strip-types --import ./lib/atlas/test-register.mjs --test lib/atlas/fill.test.ts lib/atlas/atlas.test.ts lib/atlas/open-roles.test.ts",
     "format": "prettier --write app components lib next.config.ts eslint.config.mjs"
   },
   "dependencies": {

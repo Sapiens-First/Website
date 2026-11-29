@@ -12,7 +12,6 @@ import type { FillState } from "@/lib/atlas/fill";
 import type { AtlasRow } from "@/lib/atlas/model";
 import Circles from "./Circles";
 import AtlasChart from "./options/AtlasChart";
-import { DraftNote } from "./OpenRoles";
 import { Sapling } from "./Sapling";
 
 const LABELS: Record<FillState, string> = {
@@ -59,7 +58,12 @@ export function BuildOut({
 
   return (
     <div className="min-w-0">
-      <DraftNote />
+      <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+        Draft: city list and neighborhoods not final. This is a Q1 2027 draft,
+        not a live commitment. 92 fillable roles: 24 open, 1 filled, and 67 on
+        the roadmap, across 33 circles under California No Tech Kings. Berkeley
+        is optional and not included, which would make 96 fillable roles.
+      </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
         <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0 text-sm font-semibold text-ink">
           {(Object.keys(LABELS) as FillState[]).map((state) => (

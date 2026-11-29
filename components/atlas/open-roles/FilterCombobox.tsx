@@ -134,7 +134,7 @@ export function FilterCombobox({
                 onToggle(false);
                 triggerRef.current?.focus();
               }}
-              className="min-h-9 rounded-full px-3 text-sm font-bold"
+              className="min-h-11 rounded-full px-3 text-sm font-bold"
             >
               Done
             </button>

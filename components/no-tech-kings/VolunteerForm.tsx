@@ -2,10 +2,7 @@
 
 import { useActionState, useId } from "react";
 import { submitVolunteer } from "@/app/(public)/no-tech-kings/volunteer/actions";
-import {
-  catchVolunteerSubmit,
-  volunteerFallbackLink,
-} from "@/lib/no-tech-kings/volunteer-fallback";
+import { volunteerFallbackLink } from "@/lib/no-tech-kings/volunteer-fallback";
 import {
   GENERAL_HELP_LABEL,
   ROLE_HELP_LEAD,
@@ -73,20 +70,7 @@ export function VolunteerForm({
   selected: readonly string[];
   opened: string;
 }) {
-  const [state, action, pending] = useActionState(
-    async (previous: typeof empty, formData: FormData): Promise<typeof empty> =>
-      catchVolunteerSubmit(async () => {
-        const result = await submitVolunteer(previous, formData);
-        return {
-          message: result.message,
-          saved: result.saved ?? false,
-          stored: result.stored ?? false,
-          roleIds: result.roleIds ?? [],
-          fallback: result.fallback ?? false,
-        };
-      }),
-    empty,
-  );
+  const [state, action, pending] = useActionState(submitVolunteer, empty);
   const elseId = useId();
   const picked = new Set(selected);
 

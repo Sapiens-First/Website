@@ -93,6 +93,18 @@ async function storeVolunteer(
 }
 
 export async function submitVolunteer(
+  state: State,
+  form: FormData,
+): Promise<State> {
+  try {
+    return await acceptVolunteerSubmission(state, form);
+  } catch {
+    console.error("submit_volunteer: unexpected failure");
+    return failed;
+  }
+}
+
+async function acceptVolunteerSubmission(
   _state: State,
   form: FormData,
 ): Promise<State> {

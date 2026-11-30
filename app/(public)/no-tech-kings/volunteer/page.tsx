@@ -3,11 +3,14 @@ import { redirect } from "next/navigation";
 import { VolunteerForm } from "@/components/no-tech-kings/VolunteerForm";
 import { NtkFooter, NtkHeader } from "@/components/no-tech-kings/NtkChrome";
 import { NtkStage } from "@/components/no-tech-kings/NtkStage";
-import { atlasPreviewExtras } from "@/lib/atlas/fill";
 import { ntkFontVars } from "@/lib/no-tech-kings/fonts";
 import { links } from "@/lib/no-tech-kings/links";
 import { currentOpenedToken } from "@/lib/no-tech-kings/volunteer-guard";
-import { selectedRoleIds, volunteerCopy } from "@/lib/no-tech-kings/volunteer";
+import {
+  selectedRoleIds,
+  volunteerCopy,
+  volunteerFormLive,
+} from "@/lib/no-tech-kings/volunteer";
 import { loadRoleInterestChoices } from "@/lib/no-tech-kings/volunteer-load";
 import { pageMetadata } from "@/lib/site";
 
@@ -25,7 +28,7 @@ export default async function Page({
 }: {
   searchParams: Promise<{ role?: string | string[] }>;
 }) {
-  if (!atlasPreviewExtras()) redirect(links.getInvolvedForm.href);
+  if (!volunteerFormLive()) redirect(links.getInvolvedForm.href);
   const { role } = await searchParams;
   const choices = await loadRoleInterestChoices();
   return (

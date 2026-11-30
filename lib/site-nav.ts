@@ -1,4 +1,3 @@
-import { campaignConfig } from "@/lib/no-tech-kings/config";
 import { site } from "@/lib/site";
 
 export type NavLink = { label: string; href: string; external?: boolean };
@@ -20,11 +19,7 @@ export const footerGroups: readonly {
   {
     title: "Get Involved",
     links: [
-      {
-        label: "Volunteer ↗",
-        href: campaignConfig.volunteerForm,
-        external: true,
-      },
+      { label: "Volunteer", href: "/no-tech-kings/volunteer" },
       // Membership is hidden for now; see also the header "Join" button.
       // { label: "Membership", href: "/join" },
       { label: "Calendar", href: "/calendar" },

@@ -55,7 +55,7 @@ async function humanEnough(): Promise<boolean> {
 
 /**
  * Inserts via submit_volunteer once that function exists.
- * Unreachable while volunteerWritesEnabled() is false.
+ * Runs only when volunteerWritesEnabled() is true (Production).
  * Live ids and fixture slugs are passed in separate arguments.
  * Slugs never go into role_interests.
  */

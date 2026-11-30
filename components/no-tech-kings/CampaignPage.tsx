@@ -9,7 +9,7 @@ import { NtkFaq } from "@/components/no-tech-kings/NtkFaq";
 import { NtkInvolved } from "@/components/no-tech-kings/NtkInvolved";
 import { VolunteerForm } from "@/components/no-tech-kings/VolunteerForm";
 import { currentOpenedToken } from "@/lib/no-tech-kings/volunteer-guard";
-import { atlasPreviewExtras } from "@/lib/atlas/fill";
+import { volunteerFormLive } from "@/lib/no-tech-kings/volunteer";
 import { loadRoleInterestChoices } from "@/lib/no-tech-kings/volunteer-load";
 import { NtkCountdown } from "@/components/no-tech-kings/NtkCountdown";
 import { NtkShare } from "@/components/no-tech-kings/NtkShare";
@@ -23,8 +23,8 @@ import styles from "./ntk.module.css";
 const crownAlt =
   "No Tech Kings: a three-point crown with circuit traces, crossed out";
 export async function CampaignPage() {
-  const preview = atlasPreviewExtras();
-  const choices = preview ? await loadRoleInterestChoices() : [];
+  const live = volunteerFormLive();
+  const choices = live ? await loadRoleInterestChoices() : [];
   return (
     <NtkStage className={ntkFontVars}>
       <NtkSky />
@@ -120,7 +120,7 @@ export async function CampaignPage() {
             <p className={styles.involvedLede}>{ntkCopy.involvedLede}</p>
             <NtkInvolved
               volunteer={
-                preview ? (
+                live ? (
                   <VolunteerForm
                     choices={choices}
                     selected={[]}

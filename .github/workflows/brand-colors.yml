@@ -1,0 +1,32 @@
+name: brand-colors
+
+# Warn-only. Off-palette hex colors print ::warning annotations and the job
+# still succeeds. This file is separate from ci.yml so it merges cleanly
+# beside the lint, typecheck, build, and test jobs.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: brand-colors-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  brand-colors:
+    name: brand-colors
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+      - name: Brand colors
+        run: npm run check:brand-colors

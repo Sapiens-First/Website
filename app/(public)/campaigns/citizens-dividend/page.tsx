@@ -224,12 +224,8 @@ export default function Page() {
             >
               {join.label} ↗
             </ActionLink>
-            <ActionLink
-              href={links.getInvolvedForm.href}
-              target="_blank"
-              rel="noopener"
-            >
-              Start a Local Group ↗
+            <ActionLink href={links.volunteerPage.href}>
+              Start a Local Group
             </ActionLink>
           </div>
         </Container>

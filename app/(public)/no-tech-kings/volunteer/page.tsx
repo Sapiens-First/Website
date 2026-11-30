@@ -21,9 +21,8 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Get involved",
     description: volunteerCopy.description,
-    path: "/no-tech-kings/volunteer",
+    path: links.volunteerPage.href,
   }),
-  robots: { index: false, follow: false },
 };
 
 export default async function Page({

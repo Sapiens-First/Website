@@ -2,7 +2,7 @@
 
 import { useActionState, useId } from "react";
 import { submitVolunteer } from "@/app/(public)/no-tech-kings/volunteer/actions";
-import { links } from "@/lib/no-tech-kings/links";
+import { volunteerFallbackLink } from "@/lib/no-tech-kings/volunteer-fallback";
 import {
   GENERAL_HELP_LABEL,
   ROLE_HELP_LEAD,
@@ -245,11 +245,11 @@ export function VolunteerForm({
           {state.message}{" "}
           {state.fallback ? (
             <a
-              href={links.getInvolvedForm.href}
+              href={volunteerFallbackLink.href}
               className="underline"
               data-volunteer-fallback
             >
-              Use the Google Form
+              {volunteerFallbackLink.label}
             </a>
           ) : null}
         </p>

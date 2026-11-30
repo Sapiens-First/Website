@@ -13,7 +13,8 @@ export const GENERAL_HELP = "general";
 export const GENERAL_HELP_LABEL = "Not sure / general help";
 
 export const ROLE_HELP_URL = "https://sapiensfirst.org/atlas#open";
-export const ROLE_HELP = `You can pick more than one. See open roles and what they involve: ${ROLE_HELP_URL}`;
+export const ROLE_HELP_LEAD = "You can pick more than one. ";
+export const ROLE_LINK_TEXT = "See open roles and what they involve";
 
 export const volunteerCopy = {
   title: "Get Involved with No Tech Kings 🫖",
@@ -22,7 +23,7 @@ export const volunteerCopy = {
   name: "What's your name?",
   phone: "What's the best number to reach you?",
   phoneHelp: "We'll only use it to keep you in the loop. No spam.",
-  email: "Email (if you'd like)",
+  email: "What's your email?",
   join: "How would you like to join in?",
   joinHelp: "Pick as many as you like!",
   role: "What role are you interested in?",
@@ -41,7 +42,10 @@ export const joinOptions = [
 ] as const;
 
 export type RoleChoice = {
+  /** Stored role id. For a collapsed title, the first id in Atlas order. */
   id: string;
+  /** Every role id this option stands for. `id` is `ids[0]`. */
+  ids: string[];
   label: string;
   group: "priority" | "open" | "general";
 };
@@ -60,46 +64,70 @@ export function openRoleItems(live: readonly AtlasRow[] = []) {
   return toOpenRoleItems(readBuildOut(live, { berkeley: true }));
 }
 
-/** Priority eight, then the rest in Atlas sort order, then general help. */
+/**
+ * Priority eight, then the rest in Atlas sort order, then general help.
+ * Identical titles become one option. The stored id is the first role in
+ * that order. Neighborhood circles are still "Neighborhood 1" and so on,
+ * so there is no neighborhood name to put on the label.
+ */
 export function roleInterestChoices(
   items: readonly OpenRoleItem[],
 ): RoleChoice[] {
   const priority = priorityOpenRoles(items);
   const skip = new Set(priority.map((item) => item.id));
   const rest = sortOpenRoles(items.filter((item) => !skip.has(item.id)));
-  return [
-    ...priority.map((item) => ({
+  const byLabel = new Map<string, RoleChoice>();
+  const choices: RoleChoice[] = [];
+  function add(item: OpenRoleItem, group: "priority" | "open") {
+    const existing = byLabel.get(item.title);
+    if (existing) {
+      existing.ids.push(item.id);
+      return;
+    }
+    const choice: RoleChoice = {
       id: item.id,
+      ids: [item.id],
       label: item.title,
-      group: "priority" as const,
-    })),
-    ...rest.map((item) => ({
-      id: item.id,
-      label: item.title,
-      group: "open" as const,
-    })),
-    { id: GENERAL_HELP, label: GENERAL_HELP_LABEL, group: "general" as const },
-  ];
+      group,
+    };
+    byLabel.set(item.title, choice);
+    choices.push(choice);
+  }
+  for (const item of priority) add(item, "priority");
+  for (const item of rest) add(item, "open");
+  choices.push({
+    id: GENERAL_HELP,
+    ids: [GENERAL_HELP],
+    label: GENERAL_HELP_LABEL,
+    group: "general",
+  });
+  return choices;
 }
 
 export function volunteerApplyPath(roleId: string) {
   return `/no-tech-kings/volunteer?role=${encodeURIComponent(roleId)}`;
 }
 
-/** `?role=` may be repeated or comma-separated. Unknown ids are dropped. */
+/**
+ * `?role=` may be repeated or comma-separated. Unknown ids are dropped.
+ * Any id in a collapsed option selects that option's stored id.
+ */
 export function selectedRoleIds(
   value: string | string[] | undefined,
-  choices: readonly Pick<RoleChoice, "id">[],
+  choices: readonly Pick<RoleChoice, "id" | "ids">[],
 ) {
-  const allowed = new Set(choices.map((choice) => choice.id));
+  const canonical = new Map<string, string>();
+  for (const choice of choices) {
+    for (const id of choice.ids) canonical.set(id, choice.id);
+  }
   const parts = (Array.isArray(value) ? value : value ? [value] : []).flatMap(
     (part) => part.split(","),
   );
   const ids: string[] = [];
   for (const part of parts) {
-    const id = part.trim();
-    if (!id || !allowed.has(id) || ids.includes(id)) continue;
-    ids.push(id);
+    const stored = canonical.get(part.trim());
+    if (!stored || ids.includes(stored)) continue;
+    ids.push(stored);
   }
   return ids;
 }

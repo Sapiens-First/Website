@@ -4,8 +4,9 @@ import { useActionState, useId } from "react";
 import { submitVolunteer } from "@/app/(public)/no-tech-kings/volunteer/actions";
 import {
   GENERAL_HELP_LABEL,
-  ROLE_HELP,
+  ROLE_HELP_LEAD,
   ROLE_HELP_URL,
+  ROLE_LINK_TEXT,
   joinOptions,
   volunteerCopy,
   type RoleChoice,
@@ -68,7 +69,6 @@ export function VolunteerForm({
   const [state, action, pending] = useActionState(submitVolunteer, empty);
   const elseId = useId();
   const picked = new Set(selected);
-  const helpAt = ROLE_HELP.indexOf(ROLE_HELP_URL);
 
   if (state.saved) {
     const roles = state.roleIds ?? [];
@@ -178,10 +178,11 @@ export function VolunteerForm({
           <span className="font-normal text-ink/70">(optional)</span>
         </legend>
         <p className="mt-1 text-sm leading-snug text-ink/80">
-          {ROLE_HELP.slice(0, helpAt)}
+          {ROLE_HELP_LEAD}
           <a href={ROLE_HELP_URL} className="underline">
-            {ROLE_HELP_URL}
+            {ROLE_LINK_TEXT}
           </a>
+          .
         </p>
         <details
           className="mt-2"
@@ -192,7 +193,7 @@ export function VolunteerForm({
             {picked.size > 0 ? `${picked.size} selected` : "Choose roles"}
           </summary>
           <ChoiceList
-            title="Priority"
+            title="Most needed now"
             choices={choices.filter((choice) => choice.group === "priority")}
             selected={picked}
           />

@@ -4,12 +4,15 @@ import { priorityOpenRoles, sortOpenRoles } from "../atlas/open-roles";
 import {
   GENERAL_HELP,
   GENERAL_HELP_LABEL,
-  ROLE_HELP,
+  ROLE_HELP_LEAD,
+  ROLE_HELP_URL,
+  ROLE_LINK_TEXT,
   acceptVolunteer,
   openRoleItems,
   roleInterestChoices,
   selectedRoleIds,
   volunteerApplyPath,
+  volunteerCopy,
   volunteerWritesEnabled,
 } from "./volunteer";
 
@@ -21,15 +24,20 @@ test("role choices follow Atlas order and end with general help", () => {
     items.filter((item) => !priority.some((role) => role.id === item.id)),
   );
   assert.equal(items.length, 28);
-  assert.equal(choices.length, 29);
+  assert.equal(
+    choices
+      .filter((choice) => choice.group !== "general")
+      .reduce((count, choice) => count + choice.ids.length, 0),
+    28,
+  );
   assert.deepEqual(
-    choices.slice(0, 8).map((choice) => [choice.id, choice.label]),
+    choices
+      .filter((choice) => choice.group === "priority")
+      .map((choice) => [choice.id, choice.label]),
     priority.map((role) => [role.id, role.title]),
   );
-  assert.deepEqual(
-    choices.slice(8, 28).map((choice) => [choice.id, choice.label]),
-    rest.map((role) => [role.id, role.title]),
-  );
+  const labels = choices.map((choice) => choice.label);
+  assert.equal(new Set(labels).size, labels.length);
   assert.equal(choices[0]?.label, "Berkeley Chapter Lead");
   assert.equal(choices.at(-1)?.id, GENERAL_HELP);
   assert.equal(choices.at(-1)?.label, GENERAL_HELP_LABEL);
@@ -38,9 +46,43 @@ test("role choices follow Atlas order and end with general help", () => {
     false,
   );
   assert.equal(
-    ROLE_HELP,
-    "You can pick more than one. See open roles and what they involve: https://sapiensfirst.org/atlas#open",
+    `${ROLE_HELP_LEAD}${ROLE_LINK_TEXT}.`,
+    "You can pick more than one. See open roles and what they involve.",
   );
+  assert.equal(ROLE_HELP_URL, "https://sapiensfirst.org/atlas#open");
+  assert.equal(volunteerCopy.email, "What's your email?");
+  assert.ok(rest.length > 0);
+});
+
+test("identical neighborhood titles collapse to the first role id", () => {
+  const items = openRoleItems();
+  const leads = sortOpenRoles(
+    items.filter((item) => item.title === "San Francisco Neighborhood Lead"),
+  );
+  assert.equal(leads.length, 5);
+  assert.deepEqual(
+    leads.map((item) => item.circleTitle),
+    [1, 2, 3, 4, 5].map((n) => `San Francisco Neighborhood ${n}`),
+  );
+  const choices = roleInterestChoices(items);
+  const matches = choices.filter(
+    (choice) => choice.label === "San Francisco Neighborhood Lead",
+  );
+  assert.equal(matches.length, 1);
+  const choice = matches[0];
+  assert.ok(choice);
+  assert.equal(choice.id, leads[0]?.id);
+  assert.deepEqual(
+    choice.ids,
+    leads.map((item) => item.id),
+  );
+  assert.equal(choice.label.includes("("), false);
+  for (const id of choice.ids) {
+    assert.deepEqual(selectedRoleIds(id, choices), [choice.id]);
+  }
+  assert.deepEqual(selectedRoleIds([choice.ids[2], choice.ids[4]], choices), [
+    choice.id,
+  ]);
 });
 
 test("role query accepts repeats, commas, and drops unknown ids", () => {

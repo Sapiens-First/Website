@@ -15,10 +15,13 @@ export function readEmail(value: unknown): string | null {
  * Optional free text, trimmed. Missing values become "". Returns null when
  * the value isn't a string or is longer than `max` characters.
  */
+/** NUL, zero-width characters, and bidi overrides. Stripped before the length check. */
+const hiddenChars = /[\u0000\u200B-\u200D\uFEFF\u202A-\u202E\u2066-\u2069]/g;
+
 export function readText(value: unknown, max: number): string | null {
   if (value === null || value === undefined) return "";
   if (typeof value !== "string") return null;
-  const text = value.trim();
+  const text = value.replace(hiddenChars, "").trim();
   return text.length <= max ? text : null;
 }
 

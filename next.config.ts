@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { site } from "./lib/site";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   // Learning resources now live on the docs site. Temporary (307) so the
   // old /learn guide page can be brought back without cached redirects.
   async redirects() {

@@ -7,6 +7,10 @@ import { discord } from "@/lib/community";
 import { NtkFooter, NtkHeader } from "@/components/no-tech-kings/NtkChrome";
 import { NtkFaq } from "@/components/no-tech-kings/NtkFaq";
 import { NtkInvolved } from "@/components/no-tech-kings/NtkInvolved";
+import { VolunteerForm } from "@/components/no-tech-kings/VolunteerForm";
+import { currentOpenedToken } from "@/lib/no-tech-kings/volunteer-guard";
+import { atlasPreviewExtras } from "@/lib/atlas/fill";
+import { loadRoleInterestChoices } from "@/lib/no-tech-kings/volunteer-load";
 import { NtkCountdown } from "@/components/no-tech-kings/NtkCountdown";
 import { NtkShare } from "@/components/no-tech-kings/NtkShare";
 import { NtkSignup } from "@/components/no-tech-kings/NtkSignup";
@@ -18,7 +22,9 @@ import styles from "./ntk.module.css";
 
 const crownAlt =
   "No Tech Kings: a three-point crown with circuit traces, crossed out";
-export function CampaignPage() {
+export async function CampaignPage() {
+  const preview = atlasPreviewExtras();
+  const choices = preview ? await loadRoleInterestChoices() : [];
   return (
     <NtkStage className={ntkFontVars}>
       <NtkSky />
@@ -112,7 +118,19 @@ export function CampaignPage() {
           <div className={styles.inner} data-inview>
             <h2 className={styles.sectionTitle}>{ntkCopy.involvedTitle}</h2>
             <p className={styles.involvedLede}>{ntkCopy.involvedLede}</p>
-            <NtkInvolved />
+            <NtkInvolved
+              volunteer={
+                preview ? (
+                  <VolunteerForm
+                    choices={choices}
+                    selected={[]}
+                    opened={currentOpenedToken(
+                      process.env.VOLUNTEER_FORM_SECRET,
+                    )}
+                  />
+                ) : undefined
+              }
+            />
           </div>
           <div className={`${styles.inner} ${styles.faq}`} id="faq" data-inview>
             <NtkFaq />

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { DiscordMark } from "@/components/DiscordMark";
 import { ExternalLink } from "@/components/redesign/ExternalLink";
 import { discord } from "@/lib/community";
@@ -21,7 +21,7 @@ type View = "map" | "calendar" | "volunteer";
  * the page. Once loaded, each embed stays mounted (hidden) so switching back
  * doesn't reload it, and a half-filled form keeps its answers.
  */
-export function NtkInvolved() {
+export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
   const [view, setView] = useState<View>("map");
   const [mapLoaded, setMapLoaded] = useState(false);
   const [seen, setSeen] = useState<ReadonlySet<View>>(() => new Set());
@@ -104,9 +104,19 @@ export function NtkInvolved() {
                 {copy.map.open} ↗
               </ExternalLink>
             ) : view === "volunteer" ? (
-              <ExternalLink href={campaignConfig.volunteerForm}>
-                {copy.volunteer.open} ↗
-              </ExternalLink>
+              volunteer ? (
+                <Link
+                  href="/no-tech-kings/volunteer"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {copy.volunteer.open} ↗
+                </Link>
+              ) : (
+                <ExternalLink href={campaignConfig.volunteerForm}>
+                  {copy.volunteer.open} ↗
+                </ExternalLink>
+              )
             ) : (
               <>
                 <span className={styles.windowNote}>{copy.calendar.note}</span>
@@ -147,10 +157,13 @@ export function NtkInvolved() {
         </div>
 
         <div
+          id="volunteer"
           className={`${styles.windowBody} ${styles.windowForm}`}
           hidden={view !== "volunteer"}
         >
-          {seen.has("volunteer") ? (
+          {volunteer ? (
+            <div className="p-3 sm:p-5">{volunteer}</div>
+          ) : seen.has("volunteer") ? (
             <iframe
               className={styles.formEmbed}
               src={`${campaignConfig.volunteerForm}?embedded=true`}

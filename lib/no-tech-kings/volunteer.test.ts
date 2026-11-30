@@ -9,8 +9,11 @@ import {
   toOpenRoleItems,
 } from "../atlas/open-roles";
 import {
+  addressKey,
   hashClientIp,
+  ipHashForWrite,
   issueOpenedToken,
+  MAX_FILL_MS,
   reviewSubmission,
   submissionSecrets,
 } from "./volunteer-guard";
@@ -217,6 +220,16 @@ test("field limits reject oversized or mistyped input", () => {
   assert.equal(volunteerPayload(unknownJoin, choices).ok, false);
 });
 
+test("a file upload in a text field is rejected", () => {
+  const choices = roleInterestChoices(openRoleItems());
+  const form = readyForm();
+  form.append("role", new Blob(["nope"]), "note.txt");
+  const parsed = volunteerPayload(form, choices);
+  assert.equal(parsed.ok, false);
+  if (parsed.ok) return;
+  assert.equal(parsed.message, "Check your answers.");
+});
+
 test("duplicate join choices are stored once", () => {
   const choices = roleInterestChoices(openRoleItems());
   const form = readyForm();
@@ -257,6 +270,12 @@ test("a honeypot is ignored and the signed fill time is checked", () => {
   ok.set("company", "  ");
   ok.set("opened", signed(now, 4000));
   assert.equal(reviewSubmission(ok, now, secret), "ok");
+  const stale = new FormData();
+  stale.set("opened", signed(now, MAX_FILL_MS + 1));
+  assert.equal(reviewSubmission(stale, now, secret), "expired");
+  const fresh = new FormData();
+  fresh.set("opened", issueOpenedToken(now, secret));
+  assert.notEqual(fresh.get("opened"), issueOpenedToken(now + 5, secret));
   const stamp = String(now - 4000);
   const mac = createHmac("sha256", secret).update(stamp).digest("hex");
   assert.equal(issueOpenedToken(now - 4000, secret), `${stamp}.${mac}`);
@@ -300,6 +319,38 @@ test("production fails closed when the ip hash secret is missing", () => {
   if (ready.ipHash !== "hash") return;
   assert.equal(ready.secret, "secret-value");
   assert.equal(hashClientIp(ready.secret, "203.0.113.8")?.length, 64);
+});
+
+test("ipv6 addresses hash by their 64-bit prefix", () => {
+  const left = hashClientIp(secret, "2001:db8:85a3:1::1");
+  const right = hashClientIp(secret, "2001:db8:85a3:1:ffff::9");
+  const other = hashClientIp(secret, "2001:db8:85a3:2::1");
+  assert.equal(left, right);
+  assert.notEqual(left, other);
+  assert.equal(addressKey("2001:db8:85a3:1::1"), "2001:db8:85a3:1");
+  assert.equal(addressKey("::ffff:203.0.113.8"), "203.0.113.8");
+  assert.equal(left?.includes(":"), false);
+});
+
+test("production refuses a null ip hash", () => {
+  const refused = ipHashForWrite({
+    env: "production",
+    secret,
+    forwardedFor: null,
+  });
+  assert.equal(refused.kind, "refused");
+  const omitted = ipHashForWrite({
+    env: "preview",
+    secret,
+    forwardedFor: null,
+  });
+  assert.equal(omitted.kind, "omit");
+  const hashed = ipHashForWrite({
+    env: "production",
+    secret,
+    forwardedFor: "203.0.113.8",
+  });
+  assert.equal(hashed.kind, "hash");
 });
 
 test("the ip hash uses the first hop and never returns the address", () => {

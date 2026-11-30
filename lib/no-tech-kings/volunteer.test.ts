@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import test from "node:test";
-import { priorityOpenRoles, sortOpenRoles } from "../atlas/open-roles";
+import { readBuildOut } from "../atlas/build-out";
+import type { AtlasRow } from "../atlas/model";
+import {
+  priorityOpenRoles,
+  sortOpenRoles,
+  toOpenRoleItems,
+} from "../atlas/open-roles";
 import {
   hashClientIp,
   issueOpenedToken,
@@ -22,6 +28,7 @@ import {
   selectedRoleIds,
   volunteerApplyPath,
   volunteerCopy,
+  volunteerFormLive,
   volunteerPayload,
   volunteerWritesEnabled,
 } from "./volunteer";
@@ -303,4 +310,80 @@ test("the ip hash uses the first hop and never returns the address", () => {
   assert.equal(hashClientIp(undefined, "203.0.113.8"), null);
   assert.equal(hashClientIp(secret, null), null);
   assert.equal(hashClientIp(secret, "203.0.113.8"), hash);
+});
+
+test("the form flag is off until VOLUNTEER_WRITES is on", () => {
+  assert.equal(volunteerFormLive(undefined), false);
+  assert.equal(volunteerFormLive("off"), false);
+  assert.equal(volunteerFormLive("on"), true);
+  assert.equal(volunteerWritesEnabled("production", "on"), true);
+  assert.equal(volunteerWritesEnabled("production", undefined), false);
+  assert.equal(volunteerWritesEnabled("preview", "on"), false);
+  assert.equal(volunteerWritesEnabled("development", "on"), false);
+  assert.equal(volunteerWritesEnabled(undefined, "on"), false);
+});
+
+function atlasRow(
+  row: Partial<AtlasRow> & Pick<AtlasRow, "ID" | "Name" | "Type">,
+): AtlasRow {
+  return {
+    Purpose: "",
+    Status: "Active",
+    Accountabilities: "",
+    "Parent Circle ID": "",
+    ...row,
+  };
+}
+
+test("fixture roles map onto the live G- ids Governance named", () => {
+  const circles = [
+    ["G-070", "CA State Committee"],
+    ["G-074", "San Francisco Bay Area Chapter"],
+    ["G-076", "Sacramento Chapter"],
+    ["G-200", "Los Angeles Chapter"],
+    ["G-201", "San Jose Chapter"],
+    ["G-202", "Long Beach Chapter"],
+    ["G-203", "Oakland Chapter"],
+  ] as const;
+  const roles = [
+    ["G-084", "NorCal Support", "G-070"],
+    ["G-085", "SoCal Support", "G-070"],
+    ["G-086", "Community Lead", "G-074"],
+    ["G-087", "Empowerment Lead", "G-074"],
+    ["G-088", "Campaigns Lead", "G-074"],
+    ["G-090", "Chapter Lead", "G-200"],
+    ["G-092", "Chapter Lead", "G-201"],
+    ["G-094", "Chapter Lead", "G-202"],
+    ["G-096", "Chapter Lead", "G-203"],
+    ["G-077", "Chapter Lead", "G-076"],
+  ] as const;
+  const live: AtlasRow[] = [
+    ...circles.map(([ID, Name]) => atlasRow({ ID, Name, Type: "Circle" })),
+    ...roles.map(([ID, Name, parent]) =>
+      atlasRow({ ID, Name, Type: "Role", "Parent Circle ID": parent }),
+    ),
+  ];
+  const byId = new Map(
+    toOpenRoleItems(readBuildOut(live, { berkeley: true })).map((item) => [
+      item.id,
+      item,
+    ]),
+  );
+  assert.equal(byId.get("G-077")?.title, "Sacramento Chapter Lead");
+  assert.equal(byId.get("G-084")?.title, "NorCal Support");
+  assert.equal(byId.get("G-085")?.title, "SoCal Support");
+  assert.equal(byId.get("G-086")?.title, "San Francisco Community Lead");
+  assert.equal(byId.get("G-087")?.title, "San Francisco Empowerment Lead");
+  assert.equal(byId.get("G-088")?.title, "San Francisco Campaigns Lead");
+  assert.equal(byId.get("G-090")?.title, "Los Angeles Chapter Lead");
+  assert.equal(byId.get("G-092")?.title, "San Jose Chapter Lead");
+  assert.equal(byId.get("G-094")?.title, "Long Beach Chapter Lead");
+  assert.equal(byId.get("G-096")?.title, "Oakland Chapter Lead");
+  assert.equal(byId.has("q1-city-berkeley-chapter-lead"), true);
+  assert.equal(
+    [...byId.keys()].some(
+      (id) => id.startsWith("G-") && id.includes("berkeley"),
+    ),
+    false,
+  );
 });

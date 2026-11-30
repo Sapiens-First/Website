@@ -57,11 +57,14 @@ export default function AtlasExplorer({
   today: initialToday,
   initialHash = "",
   preview = false,
+  apply = false,
 }: {
   data: AtlasData;
   today: string;
   initialHash?: string;
   preview?: boolean;
+  /** "I'm interested" links into the on-site volunteer form. */
+  apply?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState(
@@ -355,7 +358,7 @@ export default function AtlasExplorer({
             format={format === "quiet" ? "quiet" : "chart"}
             query={query}
             onFormat={(next) => navigate("buildout", next, selected)}
-            apply={preview}
+            apply={apply}
           />
         ) : view === "people" ? (
           <>

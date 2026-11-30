@@ -201,13 +201,25 @@ export function volunteerPayload(
 }
 
 /**
- * Stays false until Member Systems applies the proposed tables.
- * Preview accepts the form and does not write.
+ * Unset means off. Off is the old Google Form everywhere: the volunteer
+ * page redirects, the panel embeds the Google Form, and Atlas has no
+ * "I'm interested" link. On shows the on-site form in every environment.
  */
-const VOLUNTEER_WRITES: boolean = false;
+export function volunteerFormLive(
+  flag: string | undefined = process.env.VOLUNTEER_WRITES,
+): boolean {
+  return flag === "on";
+}
 
-export function volunteerWritesEnabled() {
-  return VOLUNTEER_WRITES;
+/**
+ * Writes require Production and the same flag. Preview can show the form
+ * when the flag is on, and it still does not write.
+ */
+export function volunteerWritesEnabled(
+  env: string | undefined = process.env.VERCEL_ENV,
+  flag: string | undefined = process.env.VOLUNTEER_WRITES,
+): boolean {
+  return env === "production" && flag === "on";
 }
 
 /** Live `atlas_governance.id`. Fixture slugs are not Atlas ids. */

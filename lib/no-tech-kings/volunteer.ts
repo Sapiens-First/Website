@@ -6,7 +6,7 @@ import {
 } from "../atlas/open-roles";
 import { readBuildOut } from "../atlas/build-out";
 import type { AtlasRow } from "../atlas/model";
-import { readEmail, readText } from "../validation";
+import { isStructuredField, readEmail, readText } from "../validation";
 
 /** Form value for "Not sure / general help". Stored as a null role id. */
 export const GENERAL_HELP = "general";
@@ -141,6 +141,12 @@ export const MIN_FILL_MS = 3000;
 
 export const SAVE_FAILED = "We couldn’t save that. Please try again.";
 
+function plainEntries(form: FormData, name: string): string[] | null {
+  const values = form.getAll(name);
+  if (values.some((value) => isStructuredField(value))) return null;
+  return values.filter((value): value is string => typeof value === "string");
+}
+
 export function volunteerPayload(
   form: FormData,
   choices: readonly RoleChoice[],
@@ -162,11 +168,9 @@ export function volunteerPayload(
     return { ok: false, message: "That other answer is too long." };
   }
 
-  const picked = new Set(
-    form
-      .getAll("join")
-      .filter((value): value is string => typeof value === "string"),
-  );
+  const joinValues = plainEntries(form, "join");
+  if (joinValues === null) return { ok: false, message: "Check your answers." };
+  const picked = new Set(joinValues);
   const joinIn = joinOptions
     .filter((option) => picked.has(option))
     .map((option) =>
@@ -177,12 +181,9 @@ export function volunteerPayload(
   }
 
   const byId = new Map(choices.map((choice) => [choice.id, choice]));
-  const roles = selectedRoleIds(
-    form
-      .getAll("role")
-      .filter((value): value is string => typeof value === "string"),
-    choices,
-  ).map((id) => ({
+  const roleValues = plainEntries(form, "role");
+  if (roleValues === null) return { ok: false, message: "Check your answers." };
+  const roles = selectedRoleIds(roleValues, choices).map((id) => ({
     id: id === GENERAL_HELP ? null : id,
     label: byId.get(id)?.label ?? GENERAL_HELP_LABEL,
   }));

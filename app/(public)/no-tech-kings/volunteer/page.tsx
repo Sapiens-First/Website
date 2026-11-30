@@ -14,6 +14,9 @@ import {
 import { loadRoleInterestChoices } from "@/lib/no-tech-kings/volunteer-load";
 import { pageMetadata } from "@/lib/site";
 
+/** The fill token is minted from the clock on each request. */
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Get involved",

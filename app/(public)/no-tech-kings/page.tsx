@@ -3,6 +3,9 @@ import { CampaignPage } from "@/components/no-tech-kings/CampaignPage";
 import { campaignMeta } from "@/lib/no-tech-kings/copy";
 import { pageMetadata } from "@/lib/site";
 
+/** The embedded form's fill token is minted on each request. */
+export const dynamic = "force-dynamic";
+
 const socialTitle = `${campaignMeta.title} — Sapiens First`;
 
 export const metadata: Metadata = {

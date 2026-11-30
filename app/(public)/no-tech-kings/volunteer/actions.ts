@@ -2,7 +2,7 @@
 
 import { headers } from "next/headers";
 import {
-  hashClientIp,
+  ipHashForWrite,
   reviewSubmission,
   submissionSecrets,
 } from "@/lib/no-tech-kings/volunteer-guard";
@@ -68,9 +68,18 @@ async function storeVolunteer(
     return false;
   }
   const picks = splitRolePicks(payload.roles.map((role) => role.id));
+  const headerList = await headers();
+  const address = ipHashForWrite({
+    env: process.env.VERCEL_ENV,
+    secret: secrets.ipHash === "hash" ? secrets.secret : undefined,
+    forwardedFor: headerList.get("x-forwarded-for"),
+  });
+  if (address.kind === "refused") {
+    console.error("submit_volunteer: client address missing");
+    return false;
+  }
   try {
     const supabase = createServiceSupabaseClient();
-    const headerList = await headers();
     const { error } = await supabase.rpc("submit_volunteer", {
       signer_name: payload.name,
       signer_phone: payload.phone,
@@ -79,10 +88,7 @@ async function storeVolunteer(
       note: payload.anythingElse,
       role_ids: picks.roleIds,
       unmatched_role_picks: picks.unmatchedRolePicks,
-      p_ip_hash:
-        secrets.ipHash === "hash"
-          ? hashClientIp(secrets.secret, headerList.get("x-forwarded-for"))
-          : null,
+      p_ip_hash: address.kind === "hash" ? address.value : null,
     });
     logDatabaseError("submit_volunteer", error);
     return !error;
@@ -109,7 +115,7 @@ export async function submitVolunteer(
   if (guard === "honeypot") {
     return { message: "", saved: true, stored: false, roleIds: [] };
   }
-  if (guard === "too-fast") return failed;
+  if (guard === "too-fast" || guard === "expired") return failed;
   const result = acceptVolunteer(form, await loadRoleInterestChoices());
   if (!result.ok || !result.payload) {
     return { ...failed, message: result.message, fallback: false };

@@ -186,24 +186,24 @@ export default function AtlasExplorer({
       : view === "buildout"
         ? "California campaign build-out."
         : view === "people"
-      ? `${matchingPeople.length} of ${people.length} people.`
-      : format === "circles"
-        ? normalizedQuery
-          ? `${matches.length} matching governance records.`
-          : "Explore the circles and their roles."
-        : format === "outline"
-          ? normalizedQuery
-            ? `${matches.length} matching domain records.`
-            : "Open a branch to explore our work."
-          : format === "alignment"
-            ? "See which goals each project or program supports."
-            : matches.length
-              ? `${matches.length} of ${records.length} ${
-                  group === "domains"
-                    ? "areas of work. Select a name to explore its connections."
-                    : "roles and circles. Select a name to see how it connects."
-                }`
-              : "No matches. Try another search.";
+          ? `${matchingPeople.length} of ${people.length} people.`
+          : format === "circles"
+            ? normalizedQuery
+              ? `${matches.length} matching governance records.`
+              : "Explore the circles and their roles."
+            : format === "outline"
+              ? normalizedQuery
+                ? `${matches.length} matching domain records.`
+                : "Open a branch to explore our work."
+              : format === "alignment"
+                ? "See which goals each project or program supports."
+                : matches.length
+                  ? `${matches.length} of ${records.length} ${
+                      group === "domains"
+                        ? "areas of work. Select a name to explore its connections."
+                        : "roles and circles. Select a name to see how it connects."
+                    }`
+                  : "No matches. Try another search.";
   const detail =
     selected && view !== "people" && view !== "open" && view !== "buildout" ? (
       <RecordDetails
@@ -355,6 +355,7 @@ export default function AtlasExplorer({
             format={format === "quiet" ? "quiet" : "chart"}
             query={query}
             onFormat={(next) => navigate("buildout", next, selected)}
+            apply={preview}
           />
         ) : view === "people" ? (
           <>

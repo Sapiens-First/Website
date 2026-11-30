@@ -1,4 +1,6 @@
+import Link from "next/link";
 import type { OpenRoleItem } from "@/lib/atlas/open-roles";
+import { volunteerApplyPath } from "@/lib/no-tech-kings/volunteer";
 
 export function OpenPill() {
   return (
@@ -30,20 +32,40 @@ export function StatusPill({ outgoing }: { outgoing: boolean }) {
   return outgoing ? <ReplacementPill /> : <OpenPill />;
 }
 
+export function RoleApplyLink({
+  id,
+  className = "role-apply",
+}: {
+  id: string;
+  className?: string;
+}) {
+  return (
+    <Link href={volunteerApplyPath(id)} className={className}>
+      I&apos;m interested
+    </Link>
+  );
+}
+
 export function RoleRow({
   item,
   onOpen,
+  apply = false,
 }: {
   item: OpenRoleItem;
   onOpen: (item: OpenRoleItem, trigger: HTMLButtonElement) => void;
+  apply?: boolean;
 }) {
   return (
-    <button
-      type="button"
+    <div
       data-role={item.id}
-      onClick={(event) => onOpen(item, event.currentTarget)}
-      className="role-row group mb-3 w-full gap-x-4 gap-y-0.5 rounded-xl border border-line bg-white p-4 text-left shadow-none sm:mb-0 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-4 sm:py-2.5"
+      className={`role-row group relative mb-3 w-full gap-x-4 gap-y-0.5 rounded-xl border border-line bg-white p-4 text-left shadow-none sm:mb-0 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-4 sm:py-2.5${apply ? "has-apply" : ""}`}
     >
+      <button
+        type="button"
+        onClick={(event) => onOpen(item, event.currentTarget)}
+        className="absolute inset-0 z-0"
+        aria-label={`View details for ${item.title}`}
+      />
       <span className="role-place block min-w-0 truncate text-xs font-bold tracking-[.08em] uppercase">
         {item.place}
       </span>
@@ -75,6 +97,7 @@ export function RoleRow({
           <path d="m7.5 4 6 6-6 6-1.2-1.4 4.6-4.6-4.6-4.6L7.5 4Z" />
         </svg>
       </span>
-    </button>
+      {apply ? <RoleApplyLink id={item.id} /> : null}
+    </div>
   );
 }

@@ -6,11 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "check:brand-colors": "node scripts/check-brand-colors.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --import ./lib/atlas/test-register.mjs --test lib/atlas/fill.test.ts lib/atlas/atlas.test.ts lib/atlas/open-roles.test.ts",
-    "format": "prettier --write app components lib next.config.ts eslint.config.mjs",
-    "check:brand-colors": "node scripts/check-brand-colors.mjs"
+    "format": "prettier --write app components lib next.config.ts eslint.config.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

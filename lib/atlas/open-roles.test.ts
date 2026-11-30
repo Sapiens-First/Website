@@ -244,34 +244,49 @@ test("an outgoing filled role is listed and carries no person name", () => {
   assert.equal(byName.length, 1);
 });
 
-test("priority roles are a short list and skip cities that are not open", () => {
-  const rows = readBuildOut([], { berkeley: true });
-  const items = priorityOpenRoles(toOpenRoleItems(rows));
+test("priority follows the role id list and renumbers when Berkeley is absent", () => {
+  const withBerkeley = readBuildOut([], { berkeley: true });
+  const listed = priorityOpenRoles(toOpenRoleItems(withBerkeley));
   assert.deepEqual(
-    items.map((item) => [item.priority, item.title]),
+    listed.map((item) => [item.priority, item.id, item.title]),
     [
-      [1, "Berkeley Chapter Lead"],
-      [2, "NorCal Support"],
-      [3, "SoCal Support"],
-      [4, "Oakland Chapter Lead"],
-      [5, "Los Angeles Chapter Lead"],
-      [6, "San Diego Chapter Lead"],
+      [1, "q1-city-berkeley-chapter-lead", "Berkeley Chapter Lead"],
+      [2, "q1-norcal-support", "NorCal Support"],
+      [3, "q1-socal-support", "SoCal Support"],
+      [4, "q1-city-los-angeles-chapter-lead", "Los Angeles Chapter Lead"],
+      [5, "q1-city-san-diego-chapter-lead", "San Diego Chapter Lead"],
+      [6, "q1-city-san-jose-chapter-lead", "San Jose Chapter Lead"],
+      [7, "q1-city-sacramento-chapter-lead", "Sacramento Chapter Lead"],
+      [8, "q1-city-fresno-chapter-lead", "Fresno Chapter Lead"],
     ],
   );
-  const sanFrancisco = rows.find(
-    (row) => row.id === "q1-city-san-francisco-chapter-lead",
+  assert.equal(
+    withBerkeley.filter((row) => row.priority != null).length,
+    listed.length,
   );
-  assert.equal(sanFrancisco?.fill_state, "filled");
-  assert.equal(sanFrancisco?.priority, undefined);
-  const withoutBerkeley = priorityOpenRoles(toOpenRoleItems(readBuildOut()));
+  assert.equal(
+    withBerkeley.find((row) => row.id === "q1-city-oakland-chapter-lead")
+      ?.priority,
+    undefined,
+  );
+  const withoutBerkeley = readBuildOut();
+  assert.equal(
+    withoutBerkeley.find((row) => row.id === "q1-city-berkeley-chapter-lead"),
+    undefined,
+  );
   assert.deepEqual(
-    withoutBerkeley.map((item) => item.title),
+    priorityOpenRoles(toOpenRoleItems(withoutBerkeley)).map((item) => [
+      item.priority,
+      item.id,
+    ]),
     [
-      "NorCal Support",
-      "SoCal Support",
-      "Oakland Chapter Lead",
-      "Los Angeles Chapter Lead",
-      "San Diego Chapter Lead",
+      [1, "q1-norcal-support"],
+      [2, "q1-socal-support"],
+      [3, "q1-city-los-angeles-chapter-lead"],
+      [4, "q1-city-san-diego-chapter-lead"],
+      [5, "q1-city-san-jose-chapter-lead"],
+      [6, "q1-city-sacramento-chapter-lead"],
+      [7, "q1-city-fresno-chapter-lead"],
     ],
   );
   const extra = Array.from({ length: 10 }, (_, index) => ({

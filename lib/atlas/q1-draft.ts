@@ -169,36 +169,27 @@ function role(
 }
 
 /**
- * Provisional Open roles priority. Edit this block only.
- * 1 is highest. A role that is missing, or not shown in Open roles, is skipped.
- * Open chapter leads in `chapterLeadCities` are numbered from 4, in that order.
+ * Open roles priority, highest first. Edit this list only.
+ * A role id that is not in the draft is skipped, and the rest are
+ * numbered from 1. San Diego and Fresno may later swap to Long Beach
+ * and Oakland.
  */
-export const OPEN_ROLE_PRIORITIES = {
-  named: [
-    { title: "Chapter Lead", city: "Berkeley", priority: 1 },
-    { title: "NorCal Support", city: null, priority: 2 },
-    { title: "SoCal Support", city: null, priority: 3 },
-  ],
-  chapterLeadCities: ["San Francisco", "Oakland", "Los Angeles", "San Diego"],
-} as const;
-
-function showsInOpenRoles(role: Q1Role) {
-  return role.outgoing || (!role.assigned && role.entry);
-}
+export const OPEN_ROLE_PRIORITY_IDS = [
+  "q1-city-berkeley-chapter-lead",
+  "q1-norcal-support",
+  "q1-socal-support",
+  "q1-city-los-angeles-chapter-lead",
+  "q1-city-san-diego-chapter-lead",
+  "q1-city-san-jose-chapter-lead",
+  "q1-city-sacramento-chapter-lead",
+  "q1-city-fresno-chapter-lead",
+] as const;
 
 function applyOpenRolePriorities(roles: Q1Role[]) {
-  for (const spec of OPEN_ROLE_PRIORITIES.named) {
-    const found = roles.find(
-      (item) => item.title === spec.title && item.city === spec.city,
-    );
-    if (found && showsInOpenRoles(found)) found.priority = spec.priority;
-  }
-  let next = 4;
-  for (const city of OPEN_ROLE_PRIORITIES.chapterLeadCities) {
-    const found = roles.find(
-      (item) => item.title === "Chapter Lead" && item.city === city,
-    );
-    if (!found || !showsInOpenRoles(found) || found.priority != null) continue;
+  let next = 1;
+  for (const id of OPEN_ROLE_PRIORITY_IDS) {
+    const found = roles.find((item) => item.id === id);
+    if (!found) continue;
     found.priority = next;
     next += 1;
   }

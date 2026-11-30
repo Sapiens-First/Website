@@ -6,6 +6,7 @@ import {
   hashClientIp,
   issueOpenedToken,
   reviewSubmission,
+  submissionSecrets,
 } from "./volunteer-guard";
 import {
   GENERAL_HELP,
@@ -252,6 +253,46 @@ test("a honeypot is ignored and the signed fill time is checked", () => {
   const stamp = String(now - 4000);
   const mac = createHmac("sha256", secret).update(stamp).digest("hex");
   assert.equal(issueOpenedToken(now - 4000, secret), `${stamp}.${mac}`);
+});
+
+test("production fails closed when the fill-time secret is missing", () => {
+  for (const secret of [undefined, "", "   "]) {
+    const plan = submissionSecrets("production", secret);
+    assert.equal(plan.fillTime, "closed");
+    if (plan.fillTime !== "closed") continue;
+    assert.equal(
+      plan.log,
+      "submit_volunteer: VOLUNTEER_FORM_SECRET is not set",
+    );
+    assert.equal(plan.log.includes("secret-value"), false);
+  }
+  assert.equal(submissionSecrets("preview", "").fillTime, "skip");
+  assert.equal(submissionSecrets("development", undefined).fillTime, "skip");
+  assert.equal(submissionSecrets(undefined, undefined).fillTime, "skip");
+  assert.equal(
+    submissionSecrets("production", "secret-value").fillTime,
+    "check",
+  );
+});
+
+test("production fails closed when the ip hash secret is missing", () => {
+  for (const secret of [undefined, "", "   "]) {
+    const plan = submissionSecrets("production", secret);
+    assert.equal(plan.ipHash, "closed");
+    if (plan.ipHash !== "closed") continue;
+    assert.equal(
+      plan.log,
+      "submit_volunteer: VOLUNTEER_FORM_SECRET is not set",
+    );
+  }
+  const skipped = submissionSecrets("preview", "");
+  assert.equal(skipped.ipHash, "skip");
+  assert.equal("secret" in skipped, false);
+  const ready = submissionSecrets("production", "secret-value");
+  assert.equal(ready.ipHash, "hash");
+  if (ready.ipHash !== "hash") return;
+  assert.equal(ready.secret, "secret-value");
+  assert.equal(hashClientIp(ready.secret, "203.0.113.8")?.length, 64);
 });
 
 test("the ip hash uses the first hop and never returns the address", () => {

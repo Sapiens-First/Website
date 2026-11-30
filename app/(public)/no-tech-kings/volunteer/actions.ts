@@ -4,7 +4,9 @@ import { headers } from "next/headers";
 import {
   hashClientIp,
   reviewSubmission,
+  submissionSecrets,
 } from "@/lib/no-tech-kings/volunteer-guard";
+import type { SubmissionSecrets } from "@/lib/no-tech-kings/volunteer-guard";
 import {
   SAVE_FAILED,
   acceptVolunteer,
@@ -57,7 +59,14 @@ async function humanEnough(): Promise<boolean> {
  * Live ids and fixture slugs are passed in separate arguments.
  * Slugs never go into role_interests.
  */
-async function storeVolunteer(payload: VolunteerPayload) {
+async function storeVolunteer(
+  payload: VolunteerPayload,
+  secrets: SubmissionSecrets,
+) {
+  if (secrets.ipHash === "closed") {
+    console.error(secrets.log);
+    return false;
+  }
   const picks = splitRolePicks(payload.roles.map((role) => role.id));
   try {
     const supabase = createServiceSupabaseClient();
@@ -70,10 +79,10 @@ async function storeVolunteer(payload: VolunteerPayload) {
       note: payload.anythingElse,
       role_ids: picks.roleIds,
       unmatched_role_picks: picks.unmatchedRolePicks,
-      p_ip_hash: hashClientIp(
-        process.env.VOLUNTEER_FORM_SECRET,
-        headerList.get("x-forwarded-for"),
-      ),
+      p_ip_hash:
+        secrets.ipHash === "hash"
+          ? hashClientIp(secrets.secret, headerList.get("x-forwarded-for"))
+          : null,
     });
     logDatabaseError("submit_volunteer", error);
     return !error;
@@ -88,11 +97,15 @@ export async function submitVolunteer(
   form: FormData,
 ): Promise<State> {
   if (!(form instanceof FormData)) return failed;
-  const guard = reviewSubmission(
-    form,
-    Date.now(),
+  const fillSecrets = submissionSecrets(
+    process.env.VERCEL_ENV,
     process.env.VOLUNTEER_FORM_SECRET,
   );
+  if (fillSecrets.fillTime === "closed") {
+    console.error(fillSecrets.log);
+    return failed;
+  }
+  const guard = reviewSubmission(form, Date.now(), fillSecrets.secret);
   if (guard === "honeypot") {
     return { message: "", saved: true, stored: false, roleIds: [] };
   }
@@ -109,8 +122,16 @@ export async function submitVolunteer(
       roleIds: result.roleIds,
     };
   }
+  const ipSecrets = submissionSecrets(
+    process.env.VERCEL_ENV,
+    process.env.VOLUNTEER_FORM_SECRET,
+  );
+  if (ipSecrets.ipHash === "closed") {
+    console.error(ipSecrets.log);
+    return failed;
+  }
   if (!(await humanEnough())) return failed;
-  const wrote = await storeVolunteer(result.payload);
+  const wrote = await storeVolunteer(result.payload, ipSecrets);
   return wrote
     ? { message: "", saved: true, stored: true, roleIds: result.roleIds }
     : failed;

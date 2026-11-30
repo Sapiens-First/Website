@@ -1,15 +1,51 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { HONEYPOT_FIELD, MIN_FILL_MS } from "./volunteer";
 
+/** Logged when production has no form secret. The value is never included. */
+export const MISSING_FORM_SECRET_LOG =
+  "submit_volunteer: VOLUNTEER_FORM_SECRET is not set";
+
+export type SubmissionSecrets =
+  | {
+      fillTime: "closed";
+      ipHash: "closed";
+      log: typeof MISSING_FORM_SECRET_LOG;
+    }
+  | { fillTime: "skip"; ipHash: "skip"; secret?: undefined }
+  | { fillTime: "check"; ipHash: "hash"; secret: string };
+
 /**
- * Signed open-time. Empty when VOLUNTEER_FORM_SECRET is unset: the action
- * then skips the fill-time check instead of refusing every submit.
+ * A blank secret is missing. Production must fail closed for the fill-time
+ * token and the IP hash. Other environments may skip both.
+ */
+export function submissionSecrets(
+  env: string | undefined,
+  secret: string | undefined,
+): SubmissionSecrets {
+  const usable =
+    typeof secret === "string" && secret.trim() !== "" ? secret : undefined;
+  if (!usable) {
+    if (env === "production") {
+      return {
+        fillTime: "closed",
+        ipHash: "closed",
+        log: MISSING_FORM_SECRET_LOG,
+      };
+    }
+    return { fillTime: "skip", ipHash: "skip" };
+  }
+  return { fillTime: "check", ipHash: "hash", secret: usable };
+}
+
+/**
+ * Signed open-time. Empty when the secret is missing. Production does not
+ * use that empty token: the action fails closed instead.
  */
 export function issueOpenedToken(
   now: number,
   secret: string | undefined,
 ): string {
-  if (!secret) return "";
+  if (typeof secret !== "string" || secret.trim() === "") return "";
   const stamp = String(now);
   const mac = createHmac("sha256", secret).update(stamp).digest("hex");
   return `${stamp}.${mac}`;
@@ -30,7 +66,8 @@ function macMatches(stamp: string, given: string, secret: string): boolean {
 /**
  * Honeypot hits are ignored. With a secret, `opened` must be a signed
  * timestamp at least MIN_FILL_MS old. Without a secret, the time check is
- * skipped. `now` and `secret` are injectable for tests.
+ * skipped. Production must not call this that way: submissionSecrets
+ * returns "closed" instead. `now` and `secret` are injectable for tests.
  */
 export function reviewSubmission(
   form: FormData,

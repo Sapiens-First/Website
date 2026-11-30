@@ -47,6 +47,7 @@ export const links = {
     },
   ],
 } as const satisfies {
+  volunteerPage: CampaignLink;
   getInvolvedForm: CampaignLink;
   sapiensFirst: CampaignLink;
   groupsMap: CampaignLink & { embedUrl: string };

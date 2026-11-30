@@ -76,6 +76,8 @@ export type Q1Role = {
   city: string | null;
   /** True when the holder is stepping down. Carries no name. */
   outgoing: boolean;
+  /** 1 is highest. Absent means the role is not on the short priority list. */
+  priority?: number;
 };
 
 function slug(value: string) {
@@ -157,12 +159,49 @@ function supportCopy(region: "Northern California" | "Southern California") {
 }
 
 function role(
-  partial: Omit<Q1Role, "recently_assumed" | "outgoing"> & {
+  partial: Omit<Q1Role, "recently_assumed" | "outgoing" | "priority"> & {
     recently_assumed?: boolean;
     outgoing?: boolean;
+    priority?: number;
   },
 ): Q1Role {
   return { recently_assumed: false, outgoing: false, ...partial };
+}
+
+/**
+ * Provisional Open roles priority. Edit this block only.
+ * 1 is highest. A role that is missing, or not shown in Open roles, is skipped.
+ * Open chapter leads in `chapterLeadCities` are numbered from 4, in that order.
+ */
+export const OPEN_ROLE_PRIORITIES = {
+  named: [
+    { title: "Chapter Lead", city: "Berkeley", priority: 1 },
+    { title: "NorCal Support", city: null, priority: 2 },
+    { title: "SoCal Support", city: null, priority: 3 },
+  ],
+  chapterLeadCities: ["San Francisco", "Oakland", "Los Angeles", "San Diego"],
+} as const;
+
+function showsInOpenRoles(role: Q1Role) {
+  return role.outgoing || (!role.assigned && role.entry);
+}
+
+function applyOpenRolePriorities(roles: Q1Role[]) {
+  for (const spec of OPEN_ROLE_PRIORITIES.named) {
+    const found = roles.find(
+      (item) => item.title === spec.title && item.city === spec.city,
+    );
+    if (found && showsInOpenRoles(found)) found.priority = spec.priority;
+  }
+  let next = 4;
+  for (const city of OPEN_ROLE_PRIORITIES.chapterLeadCities) {
+    const found = roles.find(
+      (item) => item.title === "Chapter Lead" && item.city === city,
+    );
+    if (!found || !showsInOpenRoles(found) || found.priority != null) continue;
+    found.priority = next;
+    next += 1;
+  }
 }
 
 export function q1Draft(options?: { berkeley?: boolean }): {
@@ -321,5 +360,6 @@ export function q1Draft(options?: { berkeley?: boolean }): {
     }
   }
 
+  applyOpenRolePriorities(roles);
   return { circles, roles };
 }

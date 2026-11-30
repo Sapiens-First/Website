@@ -5,6 +5,7 @@ import type { BuildOutRow } from "@/lib/atlas/build-out";
 import {
   laterRoleCount,
   matchesOpenRole,
+  priorityOpenRoles,
   sortOpenRoles,
   toOpenRoleItems,
   type OpenRoleFilters,
@@ -48,8 +49,15 @@ export function OpenRoles({
   const [helpOpen, setHelpOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [visibleLimit, setVisibleLimit] = useState(30);
+  const [showAll, setShowAll] = useState(false);
+  const [localQuery, setLocalQuery] = useState("");
 
-  const filtered = items.filter((item) => matchesOpenRole(item, filters, query));
+  const priority = useMemo(() => priorityOpenRoles(items), [items]);
+  const showingPriority = !showAll && priority.length > 0;
+  const activeQuery = showingPriority ? "" : localQuery || query;
+  const filtered = items.filter((item) =>
+    matchesOpenRole(item, showingPriority ? DEFAULT_FILTERS : filters, activeQuery),
+  );
   const visible =
     filtered.length > 100 ? filtered.slice(0, visibleLimit) : filtered;
   const hasFilters =
@@ -114,11 +122,13 @@ export function OpenRoles({
               id="openRolesHeading"
               className="font-display text-[32px] leading-none font-extrabold normal-case"
             >
-              Open roles
+              {showingPriority ? "Priority roles" : "Open roles"}
             </h2>
-            <span className="shrink-0 rounded-full border border-line bg-white px-3 py-1 text-sm font-bold">
-              {items.length} open
-            </span>
+            {showingPriority ? null : (
+              <span className="shrink-0 rounded-full border border-line bg-white px-3 py-1 text-sm font-bold">
+                {items.length} open
+              </span>
+            )}
           </div>
           <div className="relative">
             <button
@@ -154,8 +164,31 @@ export function OpenRoles({
           </div>
         </div>
         <DraftNote />
+        {showAll ? (
+          <button
+            type="button"
+            className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-ink underline decoration-coral underline-offset-4"
+            onClick={() => setShowAll(false)}
+          >
+            Priority roles
+          </button>
+        ) : null}
       </div>
 
+      {showingPriority ? null : (
+        <label className="mb-3 flex max-w-[340px] items-center">
+          <span className="sr-only">Search open roles</span>
+          <input
+            type="search"
+            value={localQuery}
+            onChange={(event) => setLocalQuery(event.target.value)}
+            placeholder="Search open roles…"
+            className="h-11 w-full rounded-[10px] border border-ink/22 bg-white px-3 text-sm text-ink outline-none placeholder:text-muted-foreground focus:border-coral-dark focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-coral)_22%,transparent)]"
+          />
+        </label>
+      )}
+
+      {showingPriority ? null : (
       <OpenRolesToolbar
         items={items}
         filteredCount={filtered.length}
@@ -164,7 +197,9 @@ export function OpenRoles({
         onChange={update}
         onClear={clearFilters}
       />
+      )}
 
+      {showingPriority ? null : (
       <div className="mb-4 sm:hidden">
         <div className="flex items-center gap-2">
           <button
@@ -182,6 +217,7 @@ export function OpenRoles({
           ) : null}
         </div>
       </div>
+      )}
 
       {items.length === 0 ? (
         <EmptyState kind="none" onClear={clearFilters} />
@@ -197,7 +233,7 @@ export function OpenRoles({
             <div />
           </div>
           <div className="sm:divide-y sm:divide-rule">
-            {visible.map((item) => (
+            {(showingPriority ? priority : visible).map((item) => (
               <RoleRow
                 key={item.id}
                 item={item}
@@ -210,7 +246,16 @@ export function OpenRoles({
           </div>
         </div>
       )}
-      {filtered.length > 100 && visible.length < filtered.length ? (
+      {showingPriority ? (
+        <button
+          type="button"
+          className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-ink underline decoration-coral underline-offset-4"
+          onClick={() => setShowAll(true)}
+        >
+          See all {items.length} open roles
+        </button>
+      ) : null}
+      {!showingPriority && filtered.length > 100 && visible.length < filtered.length ? (
         <button
           type="button"
           className="mt-4 min-h-11 rounded-full border-2 border-ink bg-brand-yellow px-5 text-sm font-bold"

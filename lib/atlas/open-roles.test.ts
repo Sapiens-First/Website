@@ -2,15 +2,18 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readBuildOut, roleDisplayTitle } from "./build-out";
 import {
+  PRIORITY_ROLE_LIMIT,
   SUMMARY_TEMPLATES,
   buildLevelOptions,
   laterRoleCount,
   matchesOpenRole,
+  priorityOpenRoles,
   sortOpenRoles,
   summaryFor,
   toOpenRoleItems,
   type BuildOutLikeRow,
   type OpenRoleFilters,
+  type OpenRoleItem,
 } from "./open-roles";
 
 const emptyFilters: OpenRoleFilters = {
@@ -239,6 +242,43 @@ test("an outgoing filled role is listed and carries no person name", () => {
     matchesOpenRole(item, emptyFilters, "replacement"),
   );
   assert.equal(byName.length, 1);
+});
+
+test("priority roles are a short list and skip cities that are not open", () => {
+  const rows = readBuildOut([], { berkeley: true });
+  const items = priorityOpenRoles(toOpenRoleItems(rows));
+  assert.deepEqual(
+    items.map((item) => [item.priority, item.title]),
+    [
+      [1, "Berkeley Chapter Lead"],
+      [2, "NorCal Support"],
+      [3, "SoCal Support"],
+      [4, "Oakland Chapter Lead"],
+      [5, "Los Angeles Chapter Lead"],
+      [6, "San Diego Chapter Lead"],
+    ],
+  );
+  const sanFrancisco = rows.find(
+    (row) => row.id === "q1-city-san-francisco-chapter-lead",
+  );
+  assert.equal(sanFrancisco?.fill_state, "filled");
+  assert.equal(sanFrancisco?.priority, undefined);
+  const withoutBerkeley = priorityOpenRoles(toOpenRoleItems(readBuildOut()));
+  assert.deepEqual(
+    withoutBerkeley.map((item) => item.title),
+    [
+      "NorCal Support",
+      "SoCal Support",
+      "Oakland Chapter Lead",
+      "Los Angeles Chapter Lead",
+      "San Diego Chapter Lead",
+    ],
+  );
+  const extra = Array.from({ length: 10 }, (_, index) => ({
+    priority: index + 1,
+    title: `Role ${index}`,
+  })) as OpenRoleItem[];
+  assert.equal(priorityOpenRoles(extra).length, PRIORITY_ROLE_LIMIT);
 });
 
 test("sort puts regional roles before chapters, then place and level", () => {

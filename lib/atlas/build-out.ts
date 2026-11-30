@@ -12,11 +12,13 @@ import { q1Draft, type Q1Circle, type Q1Role } from "./q1-draft";
  * `city` is adapter data for the display title, not a view column. It is
  * null when a role is not tied to one city. The stored `title` stays the
  * base title; screens use `roleDisplayTitle`.
+ * `priority` is an optional number. 1 is highest. Absent means the role is
+ * not on the short priority list.
  *
  * To use the view later, change `readBuildOut` to select these columns and
  * return them. Leave the tabs alone. The view columns are `id`, `title`,
  * `type`, `parent_circle_id`, `region`, `fill_state`, `purpose`,
- * `accountabilities`, `recently_assumed`, and `outgoing`.
+ * `accountabilities`, `recently_assumed`, `outgoing`, and optional `priority`.
  */
 export type BuildOutRow = {
   id: string;
@@ -30,6 +32,7 @@ export type BuildOutRow = {
   recently_assumed: boolean;
   outgoing: boolean;
   city: string | null;
+  priority?: number;
 };
 
 /** City-first label for a location role. Roles with no city keep their title. */
@@ -152,6 +155,7 @@ function roleRow(
     recently_assumed: role.recently_assumed,
     outgoing: role.outgoing,
     city: role.city,
+    priority: role.priority,
   };
 }
 

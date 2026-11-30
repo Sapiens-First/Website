@@ -273,7 +273,7 @@ export default function AtlasExplorer({
               query={query}
               setQuery={setQuery}
             />
-          ) : (
+          ) : view === "open" ? null : (
             <label className="opt-search relative flex h-11 max-w-[340px] min-w-0 flex-[1_1_200px] items-center [&_input]:h-11 [&_input]:w-full [&_input]:rounded-[10px] [&_input]:border [&_input]:border-ink/22 [&_input]:bg-white [&_input]:pr-3 [&_input]:pl-8 [&_input]:text-sm [&_input]:text-ink [&_input]:outline-none [&_input]:placeholder:text-muted-foreground [&_input:focus]:border-coral-dark [&_input:focus]:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-coral)_22%,transparent)]">
               <svg
                 className="pointer-events-none absolute left-2.75 text-muted-foreground"
@@ -309,11 +309,9 @@ export default function AtlasExplorer({
                     ? "Search people or roles…"
                     : view === "domains"
                       ? "Search our work…"
-                      : view === "open"
-                        ? "Search open roles…"
-                        : view === "buildout"
-                          ? "Search the California build-out…"
-                          : "Search roles and circles…"
+                      : view === "buildout"
+                        ? "Search the California build-out…"
+                        : "Search roles and circles…"
                 }
               />
             </label>

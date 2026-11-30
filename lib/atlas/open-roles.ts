@@ -14,6 +14,7 @@ export type BuildOutLikeRow = {
   recently_assumed: boolean;
   outgoing?: boolean;
   city?: string | null;
+  priority?: number;
 };
 
 export type RegionFilter = "All" | "NorCal" | "SoCal";
@@ -42,6 +43,7 @@ export type OpenRoleItem = {
   accountabilities: string[];
   recentlyAssumed: boolean;
   outgoing: boolean;
+  priority?: number;
 };
 
 export type OpenRoleFilters = {
@@ -67,6 +69,9 @@ export const LEVEL_ORDER: RoleLevel[] = [
 ];
 
 export const STATUS_ORDER: OpeningStatus[] = ["Open", "Replacement wanted"];
+
+/** Short list shown before the full table. */
+export const PRIORITY_ROLE_LIMIT = 8;
 
 export const SUMMARY_TEMPLATES: Record<string, string> = {
   "NorCal Support":
@@ -215,12 +220,23 @@ export function toOpenRoleItems(rows: readonly BuildOutLikeRow[]): OpenRoleItem[
           .filter(Boolean),
         recentlyAssumed: role.recently_assumed,
         outgoing: Boolean(role.outgoing),
+        priority: role.priority,
       };
     });
 }
 
 export function openingStatus(item: OpenRoleItem): OpeningStatus {
   return item.outgoing ? "Replacement wanted" : "Open";
+}
+
+export function priorityOpenRoles(items: readonly OpenRoleItem[]) {
+  return items
+    .filter((item) => item.priority != null)
+    .sort(
+      (a, b) =>
+        (a.priority ?? 0) - (b.priority ?? 0) || a.title.localeCompare(b.title),
+    )
+    .slice(0, PRIORITY_ROLE_LIMIT);
 }
 
 export function matchesOpenRole(

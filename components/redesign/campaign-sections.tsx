@@ -12,7 +12,7 @@ import {
   textLink,
   wrap,
 } from "@/components/redesign/styles";
-import { campaignConfig, hostCountLine } from "@/lib/no-tech-kings/config";
+import { hostCountLine } from "@/lib/no-tech-kings/config";
 import { pageCopy, redesignCopy } from "@/lib/no-tech-kings/copy";
 import { links } from "@/lib/no-tech-kings/links";
 import {
@@ -74,9 +74,9 @@ export function CampaignHero({
           <Countdown />
           <MassActionSignup />
           <div className="mt-4 flex flex-wrap items-center gap-x-[1.15rem] gap-y-3">
-            <ExternalLink href={campaignConfig.volunteerForm} className={btnOutline}>
-              {redesignCopy.hostTitle} ↗
-            </ExternalLink>
+            <Link href={links.volunteerPage.href} className={btnOutline}>
+              {redesignCopy.hostTitle}
+            </Link>
             <div className="flex flex-col gap-1.5">
               <p className="text-[0.9375rem] font-bold">
                 {redesignCopy.joinCommunity}
@@ -215,9 +215,9 @@ export function HostSection() {
           <p className="mt-4 max-w-[34rem] text-lg">{redesignCopy.hostBody}</p>
           <p className="mt-4 font-[650]">{hostCountLine()}</p>
           <div className="mt-5">
-            <ExternalLink href={campaignConfig.volunteerForm} className={btnCta}>
-              {redesignCopy.hostTitle} ↗
-            </ExternalLink>
+            <Link href={links.volunteerPage.href} className={btnCta}>
+              {redesignCopy.hostTitle}
+            </Link>
           </div>
         </div>
         <div className="min-w-0">

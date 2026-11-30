@@ -19,6 +19,11 @@ export type CommunityGroup = {
 };
 
 export const links = {
+  /** On-site form. When VOLUNTEER_WRITES is unset, that page redirects to getInvolvedForm. */
+  volunteerPage: {
+    href: "/no-tech-kings/volunteer",
+    external: false,
+  },
   getInvolvedForm: {
     href: "https://docs.google.com/forms/d/e/1FAIpQLSfQdMLDf8RlSK69MELH9Vq61YEHuzmzdovLWWkxDtjWyLiGWg/viewform",
     external: true,

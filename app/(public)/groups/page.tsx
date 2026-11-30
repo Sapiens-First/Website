@@ -58,13 +58,8 @@ export default function GroupsPage() {
                 your first gathering.
               </p>
             </div>
-            <ActionLink
-              href={links.getInvolvedForm.href}
-              target="_blank"
-              rel="noopener"
-              className="bg-paper"
-            >
-              Start a local group ↗
+            <ActionLink href={links.volunteerPage.href} className="bg-paper">
+              Start a local group
             </ActionLink>
           </div>
         </Container>

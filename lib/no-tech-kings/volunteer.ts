@@ -7,6 +7,7 @@ import {
 import { readBuildOut } from "../atlas/build-out";
 import type { AtlasRow } from "../atlas/model";
 import { isStructuredField, readEmail, readText } from "../validation";
+import { links } from "./links";
 
 /** Form value for "Not sure / general help". Stored as a null role id. */
 export const GENERAL_HELP = "general";
@@ -105,7 +106,7 @@ export function roleInterestChoices(
 }
 
 export function volunteerApplyPath(roleId: string) {
-  return `/no-tech-kings/volunteer?role=${encodeURIComponent(roleId)}`;
+  return `${links.volunteerPage.href}?role=${encodeURIComponent(roleId)}`;
 }
 
 /**

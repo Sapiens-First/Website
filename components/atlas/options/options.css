@@ -38,10 +38,12 @@
 .atlas-opt {
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
-.atlas-opt button {
-  font: inherit;
-  background: none;
-  border: 0;
+@layer base {
+  :where(.atlas-opt) button {
+    font: inherit;
+    background: none;
+    border: 0;
+  }
 }
 .atlas-opt #atlas-toolbar {
   position: sticky;
@@ -101,9 +103,19 @@
     width: 100%;
     margin-bottom: 12px;
   }
+  .atlas-opt .opt-views {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    max-width: none;
+  }
   .atlas-opt .opt-views button,
   .atlas-opt .opt-display button {
     flex: 1;
+    min-height: 44px;
+  }
+  .atlas-opt .opt-views button {
+    flex: 0 0 auto;
   }
   .atlas-opt .opt-search {
     position: sticky;
@@ -1057,4 +1069,158 @@
 }
 .atlas-opt a:hover .quiet-hit {
   stroke: rgb(24 37 31 / 0.6);
+}
+.role-row {
+  display: grid;
+  grid-template-areas:
+    "place status"
+    "title title"
+    "summary summary"
+    "level chev";
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.role-row:hover,
+.role-row:focus-visible {
+  box-shadow: inset 3px 0 0 var(--color-coral);
+}
+.role-row:focus-visible {
+  outline: 2px solid var(--color-coral-dark);
+  outline-offset: 2px;
+}
+.role-title { grid-area: title; }
+.role-summary { grid-area: summary; }
+.role-place { grid-area: place; }
+.role-where { grid-area: where; display: none; }
+.role-level { grid-area: level; }
+.role-status { grid-area: status; }
+.role-chev { grid-area: chev; }
+@media (min-width: 640px) {
+  .role-row {
+    grid-template-areas:
+      "title level status chev"
+      "where level status chev";
+    grid-template-columns: minmax(0, 1fr) 132px 172px 24px;
+    align-items: center;
+  }
+  .role-place,
+  .role-summary { display: none; }
+  .role-where {
+    display: flex;
+    gap: 0.5rem;
+    min-width: 0;
+    font-size: 13px;
+  }
+  .role-where > span:first-child { flex: none; font-weight: 700; }
+  .role-where > span:last-child::before { content: "\00b7\00a0"; }
+}
+@media (min-width: 1024px) {
+  .role-row {
+    grid-template-areas:
+      "title where level status chev"
+      "summary where level status chev";
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 132px 172px 24px;
+  }
+  .role-summary { display: block; }
+  .role-where { display: block; font-size: inherit; }
+  .role-where > span:last-child::before { content: none; }
+}
+.role-dialog,
+.filter-dialog {
+  margin: 0;
+  height: 100%;
+  max-height: none;
+  width: 100%;
+  max-width: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.role-dialog::backdrop,
+.filter-dialog::backdrop {
+  background: rgba(24, 37, 31, 0.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  .role-row,
+  .role-row * { transition: none; }
+}
+.atlas-opt .c-roles .fill,
+.atlas-opt .q-inside .fill {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+.atlas-opt .fill[data-fill="open"] {
+  color: var(--color-coral-dark);
+}
+.atlas-opt .fill[data-fill="filled"] {
+  color: var(--color-ink);
+}
+.atlas-opt .c-stack .c-root {
+  text-align: left;
+}
+.atlas-opt .c-stack .c-tree,
+.atlas-opt .c-stack .c-kids {
+  display: block;
+  width: auto;
+  padding-top: 0;
+}
+.atlas-opt .c-stack .c-tree {
+  margin-left: 6px;
+  padding-top: 8px;
+}
+.atlas-opt .c-stack .c-kids {
+  margin-left: 10px;
+}
+.atlas-opt .c-stack .c-tree > li,
+.atlas-opt .c-stack .c-kids > li {
+  display: block;
+  width: auto;
+  max-width: none;
+  padding: 10px 0 0 12px;
+}
+.atlas-opt .c-stack .c-tree > li::before,
+.atlas-opt .c-stack .c-kids > li::before {
+  top: 32px;
+  left: 0;
+  width: 10px;
+  height: 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  border-radius: 0;
+}
+.atlas-opt .c-stack .c-tree > li::after,
+.atlas-opt .c-stack .c-kids > li::after {
+  display: block;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: auto;
+  border: 0;
+  border-left: 1px solid var(--color-line);
+  border-radius: 0;
+  background: none;
+}
+.atlas-opt .c-stack .c-tree > li:last-child::after,
+.atlas-opt .c-stack .c-kids > li:last-child::after {
+  bottom: auto;
+  height: 34px;
+}
+.atlas-opt .c-stack .c-tree::before,
+.atlas-opt .c-stack .c-kids::before {
+  display: none;
+}
+.atlas-opt .c-stack .c-node,
+.atlas-opt .c-stack .c-node.hub {
+  max-width: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-opt .c-stack,
+  .atlas-opt .c-stack * {
+    scroll-behavior: auto;
+    transition: none;
+  }
 }

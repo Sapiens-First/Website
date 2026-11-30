@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import {
   useCallback,
   useEffect,
@@ -34,6 +35,10 @@ import { useHolders } from "@/components/atlas/Holders";
 import { AtlasTable, AtlasBadge } from "@/components/atlas/AtlasUi";
 import { cn } from "@/lib/cn";
 
+const AtlasPreviewTabs = dynamic(
+  () => import("@/components/atlas/AtlasPreviewTabs"),
+);
+
 const getHash = () => window.location.hash;
 const getToday = () => new Date().toISOString().slice(0, 10);
 const subscribeDate = (notify: () => void) => {
@@ -44,15 +49,19 @@ const titles = {
   governance: "Roles and circles",
   domains: "Our work",
   people: "People",
+  open: "Open roles",
+  buildout: "California build-out",
 };
 export default function AtlasExplorer({
   data,
   today: initialToday,
   initialHash = "",
+  preview = false,
 }: {
   data: AtlasData;
   today: string;
   initialHash?: string;
+  preview?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState(
@@ -82,10 +91,17 @@ export default function AtlasExplorer({
     () => initialToday,
   );
   const parsed = parseLocation(hash, data);
+  const previewView = parsed.view === "open" || parsed.view === "buildout";
   const view =
-    !canSeePeople && parsed.view === "people" ? "governance" : parsed.view;
+    (!preview && previewView) || (!canSeePeople && parsed.view === "people")
+      ? "governance"
+      : parsed.view;
   const format =
-    !canSeePeople && parsed.view === "people" ? "circles" : parsed.format;
+    !canSeePeople && parsed.view === "people"
+      ? "circles"
+      : !preview && previewView
+        ? "chart"
+        : parsed.format;
   const { selected } = parsed;
   const group = view === "domains" ? "domains" : "governance";
   const normalizedQuery = query.trim().toLowerCase();
@@ -138,7 +154,11 @@ export default function AtlasExplorer({
     const hash =
       nextView === "people"
         ? "#people"
-        : `#${nextView}/${nextFormat}${id ? `/${id}` : ""}`;
+        : nextView === "open"
+          ? "#open"
+          : nextView === "buildout"
+            ? `#buildout/${nextFormat === "quiet" ? "quiet" : "chart"}${id ? `/${id}` : ""}`
+            : `#${nextView}/${nextFormat}${id ? `/${id}` : ""}`;
     window.location.assign(hash);
   }
   useEffect(() => {
@@ -147,6 +167,7 @@ export default function AtlasExplorer({
       document.getElementById(`atlas-node-${returnId}`)?.focus();
       return;
     }
+    if (view === "open" || view === "buildout") return;
     if (
       view === "governance" &&
       (format === "chart" || format === "circles" || format === "quiet")
@@ -160,7 +181,11 @@ export default function AtlasExplorer({
       ? ["outline", "table", "alignment"]
       : ["chart", "quiet", "table"];
   const status =
-    view === "people"
+    view === "open"
+      ? "Open roles."
+      : view === "buildout"
+        ? "California campaign build-out."
+        : view === "people"
       ? `${matchingPeople.length} of ${people.length} people.`
       : format === "circles"
         ? normalizedQuery
@@ -180,7 +205,7 @@ export default function AtlasExplorer({
                 }`
               : "No matches. Try another search.";
   const detail =
-    selected && view !== "people" ? (
+    selected && view !== "people" && view !== "open" && view !== "buildout" ? (
       <RecordDetails
         id={selected}
         data={data}
@@ -201,7 +226,7 @@ export default function AtlasExplorer({
           className="z-20 -mx-4 mb-6 flex min-h-0 flex-wrap items-center gap-3 px-4 sm:-mx-6 sm:px-6"
         >
           <div
-            className='opt-views inline-flex shrink-0 items-center gap-0.5 rounded-[10px] bg-ink/5 p-[3px] [&_button]:min-h-11 [&_button]:cursor-pointer [&_button]:rounded-[7px] [&_button]:border-0 [&_button]:bg-transparent [&_button]:px-3.5 [&_button]:py-0 [&_button]:text-sm [&_button]:font-semibold [&_button]:text-muted-foreground [&_button[aria-pressed="true"]]:bg-white [&_button[aria-pressed="true"]]:text-ink [&_button[aria-pressed="true"]]:shadow-[0_1px_2px_rgba(24,37,31,0.12)]'
+            className="opt-views inline-flex max-w-full shrink-0 flex-wrap items-center gap-0.5 rounded-[10px] bg-ink/5 p-[3px] [&_button]:min-h-11 [&_button]:cursor-pointer [&_button]:rounded-[7px] [&_button]:border-0 [&_button]:bg-transparent [&_button]:px-3.5 [&_button]:py-0 [&_button]:text-sm [&_button]:font-semibold [&_button]:text-muted-foreground [&_button[aria-pressed='true']]:bg-white [&_button[aria-pressed='true']]:text-ink [&_button[aria-pressed='true']]:shadow-[0_1px_2px_rgba(24,37,31,0.12)]"
             role="group"
             aria-label="Atlas view"
           >
@@ -223,6 +248,24 @@ export default function AtlasExplorer({
                   </span>
                 </button>
               ))}
+            {preview ? (
+              <>
+                <button
+                  type="button"
+                  aria-pressed={view === "open"}
+                  onClick={() => navigate("open")}
+                >
+                  Open roles
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={view === "buildout"}
+                  onClick={() => navigate("buildout")}
+                >
+                  California
+                </button>
+              </>
+            ) : null}
           </div>
           {view === "governance" ? (
             <OptionSearch
@@ -230,7 +273,7 @@ export default function AtlasExplorer({
               query={query}
               setQuery={setQuery}
             />
-          ) : (
+          ) : view === "open" ? null : (
             <label className="opt-search relative flex h-11 max-w-[340px] min-w-0 flex-[1_1_200px] items-center [&_input]:h-11 [&_input]:w-full [&_input]:rounded-[10px] [&_input]:border [&_input]:border-ink/22 [&_input]:bg-white [&_input]:pr-3 [&_input]:pl-8 [&_input]:text-sm [&_input]:text-ink [&_input]:outline-none [&_input]:placeholder:text-muted-foreground [&_input:focus]:border-coral-dark [&_input:focus]:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-coral)_22%,transparent)]">
               <svg
                 className="pointer-events-none absolute left-2.75 text-muted-foreground"
@@ -266,12 +309,14 @@ export default function AtlasExplorer({
                     ? "Search people or roles…"
                     : view === "domains"
                       ? "Search our work…"
-                      : "Search roles and circles…"
+                      : view === "buildout"
+                        ? "Search the California build-out…"
+                        : "Search roles and circles…"
                 }
               />
             </label>
           )}
-          {view !== "people" && (
+          {view !== "people" && view !== "open" && view !== "buildout" && (
             <div
               className='opt-display ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-[10px] bg-ink/5 p-[3px] [&_button]:min-h-11 [&_button]:cursor-pointer [&_button]:rounded-[7px] [&_button]:border-0 [&_button]:bg-transparent [&_button]:px-3.5 [&_button]:py-0 [&_button]:text-sm [&_button]:font-semibold [&_button]:text-muted-foreground [&_button[aria-pressed="true"]]:bg-white [&_button[aria-pressed="true"]]:text-ink [&_button[aria-pressed="true"]]:shadow-[0_1px_2px_rgba(24,37,31,0.12)]'
               role="group"
@@ -304,7 +349,16 @@ export default function AtlasExplorer({
         <p id="view-title" role="status" aria-live="polite" className="sr-only">
           {status}
         </p>
-        {view === "people" ? (
+        {preview && (view === "open" || view === "buildout") ? (
+          <AtlasPreviewTabs
+            view={view}
+            governance={data.governance}
+            selected={selected}
+            format={format === "quiet" ? "quiet" : "chart"}
+            query={query}
+            onFormat={(next) => navigate("buildout", next, selected)}
+          />
+        ) : view === "people" ? (
           <>
             <div className="flex flex-col overflow-hidden rounded-lg border border-line bg-white">
               {!matchingPeople.length && (

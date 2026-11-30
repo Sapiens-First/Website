@@ -19,7 +19,6 @@
   border-bottom: 1px solid transparent;
   transition:
     min-height 0.5s var(--ease),
-    background-color 0.5s var(--ease),
     border-color 0.5s var(--ease);
 }
 .header[data-scrolled] .bar {

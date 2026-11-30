@@ -21,7 +21,7 @@ export type Relationship = Record<string, string> & {
   "Valid until": string;
 };
 type Group = "domains" | "governance";
-export type View = Group | "people";
+export type View = Group | "people" | "open" | "buildout";
 export type Format =
   "circles" | "outline" | "table" | "alignment" | "chart" | "quiet";
 export interface AtlasData {
@@ -41,6 +41,15 @@ export const parentField = (group: Group) =>
   group === "domains" ? "Parent ID" : "Parent Circle ID";
 export function parseLocation(hash: string, data: AtlasData): Location {
   const parts = hash.replace(/^#/, "").split("/");
+  if (parts[0] === "open")
+    return { view: "open", format: "chart", selected: "" };
+  if (parts[0] === "buildout") {
+    return {
+      view: "buildout",
+      format: parts[1] === "quiet" ? "quiet" : "chart",
+      selected: parts[2] || "",
+    };
+  }
   let view: View =
     parts[0] === "people"
       ? "people"

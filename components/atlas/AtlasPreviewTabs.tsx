@@ -14,6 +14,7 @@ export default function AtlasPreviewTabs({
   format,
   query,
   onFormat,
+  apply = false,
 }: {
   view: "open" | "buildout";
   governance: readonly AtlasRow[];
@@ -21,12 +22,14 @@ export default function AtlasPreviewTabs({
   format: "chart" | "quiet";
   query: string;
   onFormat: (format: "chart" | "quiet") => void;
+  apply?: boolean;
 }) {
   const rows = useMemo(
     () => readBuildOut(governance, { berkeley: true }),
     [governance],
   );
-  if (view === "open") return <OpenRoles rows={rows} query={query} />;
+  if (view === "open")
+    return <OpenRoles rows={rows} query={query} apply={apply} />;
   return (
     <BuildOut
       rows={rows}

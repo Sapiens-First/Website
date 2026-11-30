@@ -1087,13 +1087,66 @@
   outline: 2px solid var(--color-coral-dark);
   outline-offset: 2px;
 }
-.role-title { grid-area: title; }
-.role-summary { grid-area: summary; }
-.role-place { grid-area: place; }
-.role-where { grid-area: where; display: none; }
-.role-level { grid-area: level; }
-.role-status { grid-area: status; }
-.role-chev { grid-area: chev; }
+.role-title {
+  grid-area: title;
+}
+.role-summary {
+  grid-area: summary;
+}
+.role-place {
+  grid-area: place;
+}
+.role-where {
+  grid-area: where;
+  display: none;
+}
+.role-level {
+  grid-area: level;
+}
+.role-status {
+  grid-area: status;
+}
+.role-chev {
+  grid-area: chev;
+}
+.role-row > span {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+.role-row:focus-within {
+  box-shadow: inset 3px 0 0 var(--color-coral);
+  outline: 2px solid var(--color-coral-dark);
+  outline-offset: 2px;
+}
+.role-apply {
+  grid-area: apply;
+  position: relative;
+  z-index: 2;
+  justify-self: end;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-left: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.role-row.has-apply {
+  grid-template-areas:
+    "place status"
+    "title title"
+    "summary summary"
+    "level apply";
+}
+.role-row.has-apply .role-chev {
+  display: none;
+}
 @media (min-width: 640px) {
   .role-row {
     grid-template-areas:
@@ -1103,15 +1156,22 @@
     align-items: center;
   }
   .role-place,
-  .role-summary { display: none; }
+  .role-summary {
+    display: none;
+  }
   .role-where {
     display: flex;
     gap: 0.5rem;
     min-width: 0;
     font-size: 13px;
   }
-  .role-where > span:first-child { flex: none; font-weight: 700; }
-  .role-where > span:last-child::before { content: "\00b7\00a0"; }
+  .role-where > span:first-child {
+    flex: none;
+    font-weight: 700;
+  }
+  .role-where > span:last-child::before {
+    content: "\00b7\00a0";
+  }
 }
 @media (min-width: 1024px) {
   .role-row {
@@ -1120,9 +1180,32 @@
       "summary where level status chev";
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 132px 172px 24px;
   }
-  .role-summary { display: block; }
-  .role-where { display: block; font-size: inherit; }
-  .role-where > span:last-child::before { content: none; }
+  .role-summary {
+    display: block;
+  }
+  .role-where {
+    display: block;
+    font-size: inherit;
+  }
+  .role-where > span:last-child::before {
+    content: none;
+  }
+}
+@media (min-width: 640px) {
+  .role-row.has-apply {
+    grid-template-areas:
+      "title level status apply"
+      "where level status apply";
+    grid-template-columns: minmax(0, 1fr) 132px 172px auto;
+  }
+}
+@media (min-width: 1024px) {
+  .role-row.has-apply {
+    grid-template-areas:
+      "title where level status apply"
+      "summary where level status apply";
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 132px 172px auto;
+  }
 }
 .role-dialog,
 .filter-dialog {
@@ -1141,7 +1224,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .role-row,
-  .role-row * { transition: none; }
+  .role-row * {
+    transition: none;
+  }
 }
 .atlas-opt .c-roles .fill,
 .atlas-opt .q-inside .fill {

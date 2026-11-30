@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import type { BuildOutRow } from "@/lib/atlas/build-out";
 import {
   OPEN_ROLES_LIST_ID,
@@ -46,9 +52,12 @@ export function DraftNote() {
 export function OpenRoles({
   rows,
   query,
+  apply = false,
 }: {
   rows: BuildOutRow[];
   query: string;
+  /** Preview only. Links into the on-site volunteer form. */
+  apply?: boolean;
 }) {
   const items = useMemo(() => sortOpenRoles(toOpenRoleItems(rows)), [rows]);
   const later = useMemo(() => laterRoleCount(rows), [rows]);
@@ -67,7 +76,11 @@ export function OpenRoles({
   const showingPriority = !showAll && priority.length > 0;
   const activeQuery = showingPriority ? "" : localQuery || query;
   const filtered = items.filter((item) =>
-    matchesOpenRole(item, showingPriority ? DEFAULT_FILTERS : filters, activeQuery),
+    matchesOpenRole(
+      item,
+      showingPriority ? DEFAULT_FILTERS : filters,
+      activeQuery,
+    ),
   );
   const visible =
     filtered.length > 100 ? filtered.slice(0, visibleLimit) : filtered;
@@ -82,7 +95,10 @@ export function OpenRoles({
       ? [{ id: `region:${filters.region}`, label: filters.region }]
       : []),
     ...filters.cities.map((city) => ({ id: `city:${city}`, label: city })),
-    ...filters.circles.map((circle) => ({ id: `circle:${circle}`, label: circle })),
+    ...filters.circles.map((circle) => ({
+      id: `circle:${circle}`,
+      label: circle,
+    })),
     ...filters.levels.map((level) => ({ id: `level:${level}`, label: level })),
     ...filters.statuses.map((status) => ({
       id: `status:${status}`,
@@ -219,7 +235,13 @@ export function OpenRoles({
             fill="none"
             aria-hidden="true"
           >
-            <circle cx="7" cy="7" r="5.25" stroke="currentColor" strokeWidth="1.5" />
+            <circle
+              cx="7"
+              cy="7"
+              r="5.25"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
             <path
               d="M11 11L14.5 14.5"
               stroke="currentColor"
@@ -238,34 +260,34 @@ export function OpenRoles({
       )}
 
       {showingPriority ? null : (
-      <OpenRolesToolbar
-        items={items}
-        filteredCount={filtered.length}
-        totalCount={items.length}
-        filters={filters}
-        onChange={update}
-        onClear={clearFilters}
-      />
+        <OpenRolesToolbar
+          items={items}
+          filteredCount={filtered.length}
+          totalCount={items.length}
+          filters={filters}
+          onChange={update}
+          onClear={clearFilters}
+        />
       )}
 
       {showingPriority ? null : (
-      <div className="mb-4 sm:hidden">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-white px-4 text-sm font-bold"
-            onClick={() => setFiltersOpen(true)}
-          >
-            <span aria-hidden="true">☰</span>
-            <span>Filters</span>
-          </button>
-          {hasFilters ? (
-            <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-1">
-              <ActiveChips chips={chips} onRemove={removeChip} />
-            </div>
-          ) : null}
+        <div className="mb-4 sm:hidden">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-white px-4 text-sm font-bold"
+              onClick={() => setFiltersOpen(true)}
+            >
+              <span aria-hidden="true">☰</span>
+              <span>Filters</span>
+            </button>
+            {hasFilters ? (
+              <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-1">
+                <ActiveChips chips={chips} onRemove={removeChip} />
+              </div>
+            ) : null}
+          </div>
         </div>
-      </div>
       )}
 
       {items.length === 0 ? (
@@ -277,7 +299,9 @@ export function OpenRoles({
           id={OPEN_ROLES_LIST_ID}
           className="overflow-visible sm:overflow-hidden sm:rounded-lg sm:border sm:border-line sm:bg-white"
         >
-            <div className="hidden grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_172px_24px] gap-4 bg-soft px-4 py-3 text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase lg:grid">
+          <div
+            className={`hidden gap-4 bg-soft px-4 py-3 text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase lg:grid ${apply ? "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_172px_8.5rem]" : "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_172px_24px]"}`}
+          >
             <div>Role</div>
             <div>Where</div>
             <div>Level</div>
@@ -295,6 +319,7 @@ export function OpenRoles({
               <RoleRow
                 key={item.id}
                 item={item}
+                apply={apply}
                 onOpen={(role, trigger) => {
                   setOpener(trigger);
                   setSelected(role);
@@ -323,7 +348,9 @@ export function OpenRoles({
           ) : null}
         </div>
       )}
-      {!showingPriority && filtered.length > 100 && visible.length < filtered.length ? (
+      {!showingPriority &&
+      filtered.length > 100 &&
+      visible.length < filtered.length ? (
         <button
           type="button"
           className="mt-4 min-h-11 rounded-full border-2 border-ink bg-brand-yellow px-5 text-sm font-bold"
@@ -336,6 +363,7 @@ export function OpenRoles({
       <RoleDetailDialog
         item={selected}
         opener={opener}
+        apply={apply}
         onClose={() => setSelected(null)}
       />
       <MobileFilterDialog

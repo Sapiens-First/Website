@@ -2,7 +2,10 @@
 
 import { useActionState, useId } from "react";
 import { submitVolunteer } from "@/app/(public)/no-tech-kings/volunteer/actions";
-import { links } from "@/lib/no-tech-kings/links";
+import {
+  catchVolunteerSubmit,
+  volunteerFallbackLink,
+} from "@/lib/no-tech-kings/volunteer-fallback";
 import {
   GENERAL_HELP_LABEL,
   ROLE_HELP_LEAD,
@@ -70,7 +73,20 @@ export function VolunteerForm({
   selected: readonly string[];
   opened: string;
 }) {
-  const [state, action, pending] = useActionState(submitVolunteer, empty);
+  const [state, action, pending] = useActionState(
+    async (previous: typeof empty, formData: FormData): Promise<typeof empty> =>
+      catchVolunteerSubmit(async () => {
+        const result = await submitVolunteer(previous, formData);
+        return {
+          message: result.message,
+          saved: result.saved ?? false,
+          stored: result.stored ?? false,
+          roleIds: result.roleIds ?? [],
+          fallback: result.fallback ?? false,
+        };
+      }),
+    empty,
+  );
   const elseId = useId();
   const picked = new Set(selected);
 
@@ -245,11 +261,11 @@ export function VolunteerForm({
           {state.message}{" "}
           {state.fallback ? (
             <a
-              href={links.getInvolvedForm.href}
+              href={volunteerFallbackLink.href}
               className="underline"
               data-volunteer-fallback
             >
-              Use the Google Form
+              {volunteerFallbackLink.label}
             </a>
           ) : null}
         </p>

@@ -8,7 +8,9 @@ import {
   ROLE_HELP_URL,
   ROLE_LINK_TEXT,
   acceptVolunteer,
+  atlasRoleId,
   openRoleItems,
+  roleIdsForStorage,
   roleInterestChoices,
   selectedRoleIds,
   volunteerApplyPath,
@@ -124,4 +126,35 @@ test("a dry run keeps role ids and does not write", () => {
     { id: null, label: GENERAL_HELP_LABEL },
   ]);
   assert.deepEqual(result.payload?.joinIn, ["I want to host a gathering"]);
+  assert.deepEqual(
+    roleIdsForStorage(result.payload?.roles.map((role) => role.id) ?? []),
+    [null],
+  );
+});
+
+test("storage keeps live Atlas ids and drops fixture slugs", () => {
+  assert.equal(atlasRoleId("q1-norcal-support"), null);
+  assert.equal(atlasRoleId("G-010"), "G-010");
+  assert.equal(atlasRoleId("general"), null);
+  assert.deepEqual(
+    roleIdsForStorage([
+      "q1-norcal-support",
+      "G-010",
+      "general",
+      "G-010",
+      "  ",
+      "not-a-role",
+      "G-002",
+      null,
+    ]),
+    ["G-010", "G-002", null],
+  );
+  const many = Array.from({ length: 40 }, (_, index) => `G-${index + 1}`);
+  const stored = roleIdsForStorage(many);
+  assert.equal(stored.length, 30);
+  assert.deepEqual(stored[0], "G-1");
+  assert.deepEqual(stored[29], "G-30");
+  assert.ok(
+    stored.every((id) => typeof id === "string" && id.startsWith("G-")),
+  );
 });

@@ -1,9 +1,12 @@
 "use server";
 
-import { acceptVolunteer } from "@/lib/no-tech-kings/volunteer";
+import {
+  acceptVolunteer,
+  roleIdsForStorage,
+} from "@/lib/no-tech-kings/volunteer";
 import type { VolunteerPayload } from "@/lib/no-tech-kings/volunteer";
 import { loadRoleInterestChoices } from "@/lib/no-tech-kings/volunteer-load";
-import { createPublicSupabaseClient } from "@/lib/supabase/server";
+import { createServiceSupabaseClient } from "@/lib/supabase/server";
 import { logDatabaseError } from "@/lib/validation";
 
 type State = {
@@ -23,17 +26,18 @@ const failed = {
 /**
  * Inserts via submit_volunteer once that function exists.
  * Unreachable while volunteerWritesEnabled() is false.
+ * Fixture slugs are omitted here. The function rejects any that arrive.
  */
 async function storeVolunteer(payload: VolunteerPayload) {
   try {
-    const supabase = createPublicSupabaseClient();
+    const supabase = createServiceSupabaseClient();
     const { error } = await supabase.rpc("submit_volunteer", {
       signer_name: payload.name,
       signer_phone: payload.phone,
       signer_email: payload.email,
       join_in: payload.joinIn,
       note: payload.anythingElse,
-      role_ids: payload.roles.map((role) => role.id),
+      role_ids: roleIdsForStorage(payload.roles.map((role) => role.id)),
     });
     logDatabaseError("submit_volunteer", error);
     return !error;

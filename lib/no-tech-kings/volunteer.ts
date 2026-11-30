@@ -203,6 +203,43 @@ export function volunteerWritesEnabled() {
   return VOLUNTEER_WRITES;
 }
 
+/** Live `atlas_governance.id`. Fixture slugs are not Atlas ids. */
+const atlasRoleIdPattern = /^G-[0-9]+$/;
+
+export function atlasRoleId(id: string): string | null {
+  return atlasRoleIdPattern.test(id) ? id : null;
+}
+
+export const MAX_STORED_ROLES = 30;
+
+/**
+ * Role ids for `submit_volunteer`. A live `G-` id is kept. A fixture slug
+ * or any other string is left out, never stored. Blank and `general`
+ * become one null (general help). Duplicates are dropped. At most 30 ids.
+ */
+export function roleIdsForStorage(
+  ids: readonly (string | null | undefined)[],
+): (string | null)[] {
+  const stored: string[] = [];
+  let general = false;
+  for (const raw of ids) {
+    if (raw == null) {
+      general = true;
+      continue;
+    }
+    const id = raw.trim();
+    if (!id || id.toLowerCase() === GENERAL_HELP) {
+      general = true;
+      continue;
+    }
+    const atlasId = atlasRoleId(id);
+    if (!atlasId || stored.includes(atlasId)) continue;
+    if (stored.length >= MAX_STORED_ROLES) continue;
+    stored.push(atlasId);
+  }
+  return general ? [...stored, null] : stored;
+}
+
 export function acceptVolunteer(
   form: FormData,
   choices: readonly RoleChoice[],

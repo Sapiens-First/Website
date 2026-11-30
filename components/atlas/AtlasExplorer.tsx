@@ -91,15 +91,15 @@ export default function AtlasExplorer({
     () => initialToday,
   );
   const parsed = parseLocation(hash, data);
-  const previewView = parsed.view === "open" || parsed.view === "buildout";
   const view =
-    (!preview && previewView) || (!canSeePeople && parsed.view === "people")
+    (!preview && parsed.view === "buildout") ||
+    (!canSeePeople && parsed.view === "people")
       ? "governance"
       : parsed.view;
   const format =
     !canSeePeople && parsed.view === "people"
       ? "circles"
-      : !preview && previewView
+      : !preview && parsed.view === "buildout"
         ? "chart"
         : parsed.format;
   const { selected } = parsed;
@@ -248,23 +248,21 @@ export default function AtlasExplorer({
                   </span>
                 </button>
               ))}
+            <button
+              type="button"
+              aria-pressed={view === "open"}
+              onClick={() => navigate("open")}
+            >
+              Open roles
+            </button>
             {preview ? (
-              <>
-                <button
-                  type="button"
-                  aria-pressed={view === "open"}
-                  onClick={() => navigate("open")}
-                >
-                  Open roles
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={view === "buildout"}
-                  onClick={() => navigate("buildout")}
-                >
-                  California
-                </button>
-              </>
+              <button
+                type="button"
+                aria-pressed={view === "buildout"}
+                onClick={() => navigate("buildout")}
+              >
+                California
+              </button>
             ) : null}
           </div>
           {view === "governance" ? (
@@ -349,7 +347,7 @@ export default function AtlasExplorer({
         <p id="view-title" role="status" aria-live="polite" className="sr-only">
           {status}
         </p>
-        {preview && (view === "open" || view === "buildout") ? (
+        {view === "open" || (preview && view === "buildout") ? (
           <AtlasPreviewTabs
             view={view}
             governance={data.governance}

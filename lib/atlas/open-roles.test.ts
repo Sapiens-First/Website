@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { readBuildOut, roleDisplayTitle } from "./build-out";
 import {
   PRIORITY_ROLE_LIMIT,
@@ -306,6 +309,23 @@ test("the open roles hash records the expanded list", () => {
   assert.equal(openRolesExpanded("#open/all/extra"), true);
   assert.equal(openRolesExpanded("#buildout/chart"), false);
   assert.equal(openRolesExpanded(""), false);
+});
+
+test("production shows Open roles and keeps the build-out behind preview", () => {
+  const source = readFileSync(
+    join(
+      dirname(fileURLToPath(import.meta.url)),
+      "../../components/atlas/AtlasExplorer.tsx",
+    ),
+    "utf8",
+  );
+  assert.match(source, /!preview && parsed\.view === "buildout"/);
+  assert.match(source, /view === "open" \|\| \(preview && view === "buildout"\)/);
+  assert.doesNotMatch(
+    source,
+    /parsed\.view === "open" \|\| parsed\.view === "buildout"/,
+  );
+  assert.doesNotMatch(source, /preview && \(view === "open" \|\| view === "buildout"\)/);
 });
 
 test("sort puts regional roles before chapters, then place and level", () => {

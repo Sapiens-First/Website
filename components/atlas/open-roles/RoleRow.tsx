@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { OpenRoleItem } from "@/lib/atlas/open-roles";
+import { cn } from "@/lib/cn";
 import { volunteerApplyPath } from "@/lib/no-tech-kings/volunteer";
 
 export function OpenPill() {
@@ -58,7 +59,10 @@ export function RoleRow({
   return (
     <div
       data-role={item.id}
-      className={`role-row group relative mb-3 w-full gap-x-4 gap-y-0.5 rounded-xl border border-line bg-white p-4 text-left shadow-none sm:mb-0 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-4 sm:py-2.5${apply ? "has-apply" : ""}`}
+      className={cn(
+        "role-row group relative mb-3 w-full gap-x-4 gap-y-0.5 rounded-xl border border-line bg-white p-4 text-left shadow-none sm:mb-0 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-4 sm:py-2.5",
+        apply && "has-apply",
+      )}
     >
       <button
         type="button"

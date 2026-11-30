@@ -7,6 +7,8 @@ import {
   buildLevelOptions,
   laterRoleCount,
   matchesOpenRole,
+  openRolesExpanded,
+  openRolesHash,
   priorityOpenRoles,
   sortOpenRoles,
   summaryFor,
@@ -294,6 +296,16 @@ test("priority follows the role id list and renumbers when Berkeley is absent", 
     title: `Role ${index}`,
   })) as OpenRoleItem[];
   assert.equal(priorityOpenRoles(extra).length, PRIORITY_ROLE_LIMIT);
+});
+
+test("the open roles hash records the expanded list", () => {
+  assert.equal(openRolesHash(false), "#open");
+  assert.equal(openRolesHash(true), "#open/all");
+  assert.equal(openRolesExpanded("#open"), false);
+  assert.equal(openRolesExpanded("#open/all"), true);
+  assert.equal(openRolesExpanded("#open/all/extra"), true);
+  assert.equal(openRolesExpanded("#buildout/chart"), false);
+  assert.equal(openRolesExpanded(""), false);
 });
 
 test("sort puts regional roles before chapters, then place and level", () => {

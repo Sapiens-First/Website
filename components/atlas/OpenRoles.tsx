@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { BuildOutRow } from "@/lib/atlas/build-out";
 import {
+  OPEN_ROLES_LIST_ID,
   laterRoleCount,
   matchesOpenRole,
+  openRolesExpanded,
+  openRolesHash,
   priorityOpenRoles,
   sortOpenRoles,
   toOpenRoleItems,
@@ -17,6 +20,12 @@ import { MobileFilterDialog } from "./open-roles/MobileFilterDialog";
 import { OpenRolesToolbar } from "./open-roles/OpenRolesToolbar";
 import { RoleDetailDialog } from "./open-roles/RoleDetailDialog";
 import { RoleRow } from "./open-roles/RoleRow";
+
+const getHash = () => window.location.hash;
+const subscribeHash = (notify: () => void) => {
+  window.addEventListener("hashchange", notify);
+  return () => window.removeEventListener("hashchange", notify);
+};
 
 const DEFAULT_FILTERS: OpenRoleFilters = {
   cities: [],
@@ -49,8 +58,10 @@ export function OpenRoles({
   const [helpOpen, setHelpOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [visibleLimit, setVisibleLimit] = useState(30);
-  const [showAll, setShowAll] = useState(false);
   const [localQuery, setLocalQuery] = useState("");
+  const hash = useSyncExternalStore(subscribeHash, getHash, () => "");
+  const showAll = openRolesExpanded(hash);
+  const focusHeading = useRef(false);
 
   const priority = useMemo(() => priorityOpenRoles(items), [items]);
   const showingPriority = !showAll && priority.length > 0;
@@ -78,6 +89,25 @@ export function OpenRoles({
       label: status,
     })),
   ];
+
+  useEffect(() => {
+    if (!focusHeading.current) return;
+    focusHeading.current = false;
+    const heading = document.getElementById("openRolesHeading");
+    if (!(heading instanceof HTMLElement)) return;
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start" });
+    root.style.scrollBehavior = previous;
+  }, [showAll]);
+
+  function reveal(expanded: boolean) {
+    focusHeading.current = true;
+    const next = openRolesHash(expanded);
+    if (window.location.hash !== next) window.location.hash = next;
+  }
 
   useEffect(() => {
     if (!helpOpen) return;
@@ -120,7 +150,8 @@ export function OpenRoles({
           <div className="flex min-w-0 items-center gap-3">
             <h2
               id="openRolesHeading"
-              className="font-display text-[32px] leading-none font-extrabold normal-case"
+              tabIndex={-1}
+              className="scroll-mt-[7.5rem] font-display text-[32px] leading-none font-extrabold normal-case outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-dark"
             >
               {showingPriority ? "Priority roles" : "Open roles"}
             </h2>
@@ -167,23 +198,41 @@ export function OpenRoles({
         {showAll ? (
           <button
             type="button"
-            className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-ink underline decoration-coral underline-offset-4"
-            onClick={() => setShowAll(false)}
+            className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-ink underline decoration-coral underline-offset-4"
+            aria-expanded={true}
+            aria-controls={OPEN_ROLES_LIST_ID}
+            onClick={() => reveal(false)}
           >
-            Priority roles
+            Show priority roles only
           </button>
         ) : null}
       </div>
 
       {showingPriority ? null : (
-        <label className="mb-3 flex max-w-[340px] items-center">
+        <label className="relative mb-3 flex max-w-[340px] items-center">
           <span className="sr-only">Search open roles</span>
+          <svg
+            className="pointer-events-none absolute left-3 text-muted-foreground"
+            width="15"
+            height="15"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="7" cy="7" r="5.25" stroke="currentColor" strokeWidth="1.5" />
+            <path
+              d="M11 11L14.5 14.5"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+          </svg>
           <input
             type="search"
             value={localQuery}
             onChange={(event) => setLocalQuery(event.target.value)}
             placeholder="Search open roles…"
-            className="h-11 w-full rounded-[10px] border border-ink/22 bg-white px-3 text-sm text-ink outline-none placeholder:text-muted-foreground focus:border-coral-dark focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-coral)_22%,transparent)]"
+            className="h-11 w-full rounded-[10px] border border-ink/22 bg-white pr-3 pl-8 text-sm text-ink outline-none placeholder:text-muted-foreground focus:border-coral-dark focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-coral)_22%,transparent)]"
           />
         </label>
       )}
@@ -224,7 +273,10 @@ export function OpenRoles({
       ) : filtered.length === 0 ? (
         <EmptyState kind="filtered" onClear={clearFilters} />
       ) : (
-        <div className="overflow-visible sm:overflow-hidden sm:rounded-lg sm:border sm:border-line sm:bg-white">
+        <div
+          id={OPEN_ROLES_LIST_ID}
+          className="overflow-visible sm:overflow-hidden sm:rounded-lg sm:border sm:border-line sm:bg-white"
+        >
             <div className="hidden grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_172px_24px] gap-4 bg-soft px-4 py-3 text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase lg:grid">
             <div>Role</div>
             <div>Where</div>
@@ -232,7 +284,13 @@ export function OpenRoles({
             <div>Status</div>
             <div />
           </div>
-          <div className="sm:divide-y sm:divide-rule">
+          <div
+            className={
+              showingPriority
+                ? "sm:divide-y sm:divide-rule max-sm:[&_.role-row:last-child]:mb-0 max-sm:[&_.role-row:last-child]:rounded-b-none"
+                : "sm:divide-y sm:divide-rule"
+            }
+          >
             {(showingPriority ? priority : visible).map((item) => (
               <RoleRow
                 key={item.id}
@@ -244,17 +302,27 @@ export function OpenRoles({
               />
             ))}
           </div>
+          {showingPriority ? (
+            <button
+              type="button"
+              className="flex min-h-11 w-full items-center justify-between border-t border-rule bg-white px-4 text-left text-sm font-bold text-ink max-sm:rounded-b-xl max-sm:border max-sm:border-line"
+              aria-expanded={false}
+              aria-controls={OPEN_ROLES_LIST_ID}
+              onClick={() => reveal(true)}
+            >
+              <span>See all {items.length} open roles</span>
+              <svg
+                className="h-5 w-5 text-muted-foreground"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="m7.5 4 6 6-6 6-1.2-1.4 4.6-4.6-4.6-4.6L7.5 4Z" />
+              </svg>
+            </button>
+          ) : null}
         </div>
       )}
-      {showingPriority ? (
-        <button
-          type="button"
-          className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-ink underline decoration-coral underline-offset-4"
-          onClick={() => setShowAll(true)}
-        >
-          See all {items.length} open roles
-        </button>
-      ) : null}
       {!showingPriority && filtered.length > 100 && visible.length < filtered.length ? (
         <button
           type="button"

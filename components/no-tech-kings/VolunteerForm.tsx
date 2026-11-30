@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useId } from "react";
+import { useActionState, useId, useState } from "react";
 import { submitVolunteer } from "@/app/(public)/no-tech-kings/volunteer/actions";
 import {
   GENERAL_HELP_LABEL,
@@ -69,6 +69,7 @@ export function VolunteerForm({
   const [state, action, pending] = useActionState(submitVolunteer, empty);
   const elseId = useId();
   const picked = new Set(selected);
+  const [opened] = useState(() => String(Date.now()));
 
   if (state.saved) {
     const roles = state.roleIds ?? [];
@@ -99,6 +100,16 @@ export function VolunteerForm({
       aria-busy={pending}
       className="rounded-xl bg-white p-4 text-base text-ink sm:p-6"
     >
+      <input type="hidden" name="opened" value={opened} />
+      <input
+        type="text"
+        name="company"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        defaultValue=""
+        className="absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
+      />
       <h1 className="text-[1.75rem] leading-tight font-bold text-balance">
         {volunteerCopy.title}
       </h1>

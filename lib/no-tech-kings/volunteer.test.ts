@@ -13,8 +13,10 @@ import {
   splitRolePicks,
   roleInterestChoices,
   selectedRoleIds,
+  reviewSubmission,
   volunteerApplyPath,
   volunteerCopy,
+  volunteerPayload,
   volunteerWritesEnabled,
 } from "./volunteer";
 
@@ -167,4 +169,54 @@ test("storage keeps live Atlas ids and fixture slugs apart", () => {
   assert.deepEqual(atlas.unmatchedRolePicks, []);
   assert.equal(atlas.roleIds[0], "G-1");
   assert.equal(atlas.roleIds[29], "G-30");
+});
+
+function readyForm() {
+  const form = new FormData();
+  form.set("name", "Ada Lovelace");
+  form.set("phone", "415-555-0100");
+  form.set("email", "ada@example.com");
+  form.append("join", "I want to host a gathering");
+  form.set("opened", String(Date.now() - 5000));
+  return form;
+}
+
+test("field limits reject oversized or mistyped input", () => {
+  const choices = roleInterestChoices(openRoleItems());
+  const tooLong = readyForm();
+  tooLong.set("name", "A".repeat(121));
+  assert.equal(volunteerPayload(tooLong, choices).ok, false);
+  const badPhone = readyForm();
+  badPhone.set("phone", "call-me");
+  assert.equal(volunteerPayload(badPhone, choices).ok, false);
+  const badEmail = readyForm();
+  badEmail.set("email", "not-an-email");
+  assert.equal(volunteerPayload(badEmail, choices).ok, false);
+  const longNote = readyForm();
+  longNote.set("anything", "x".repeat(2001));
+  assert.equal(volunteerPayload(longNote, choices).ok, false);
+  const longOther = readyForm();
+  longOther.set("joinOther", "y".repeat(161));
+  assert.equal(volunteerPayload(longOther, choices).ok, false);
+  const unknownJoin = readyForm();
+  unknownJoin.delete("join");
+  unknownJoin.append("join", "<script>");
+  assert.equal(volunteerPayload(unknownJoin, choices).ok, false);
+});
+
+test("a honeypot is ignored and a fast submit is rejected", () => {
+  const now = 1_700_000_000_000;
+  const filled = new FormData();
+  filled.set("company", "Acme");
+  filled.set("opened", String(now - 10_000));
+  assert.equal(reviewSubmission(filled, now), "honeypot");
+  const fast = new FormData();
+  fast.set("opened", String(now - 500));
+  assert.equal(reviewSubmission(fast, now), "too-fast");
+  const missing = new FormData();
+  assert.equal(reviewSubmission(missing, now), "too-fast");
+  const ok = new FormData();
+  ok.set("company", "  ");
+  ok.set("opened", String(now - 4000));
+  assert.equal(reviewSubmission(ok, now), "ok");
 });

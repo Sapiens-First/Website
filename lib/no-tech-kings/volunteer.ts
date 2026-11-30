@@ -134,6 +134,36 @@ export function selectedRoleIds(
 
 const phonePattern = /^[0-9+().\-\s]{7,40}$/;
 
+/** Bots fill this. People never see it. */
+export const HONEYPOT_FIELD = "company";
+/** Milliseconds the form must stay open before a real submit. */
+export const MIN_FILL_MS = 3000;
+
+/**
+ * Honeypot hits are ignored. A missing or too-fast timestamp is rejected.
+ * `now` is injectable for tests.
+ */
+export function reviewSubmission(
+  form: FormData,
+  now = Date.now(),
+): "ok" | "honeypot" | "too-fast" {
+  const trap = form.get(HONEYPOT_FIELD);
+  if (typeof trap === "string" && trap.trim() !== "") return "honeypot";
+  const opened = form.get("opened");
+  if (typeof opened !== "string" || !/^\d{10,16}$/.test(opened)) {
+    return "too-fast";
+  }
+  const started = Number(opened);
+  if (
+    !Number.isFinite(started) ||
+    started > now ||
+    now - started < MIN_FILL_MS
+  ) {
+    return "too-fast";
+  }
+  return "ok";
+}
+
 export function volunteerPayload(
   form: FormData,
   choices: readonly RoleChoice[],

@@ -1,6 +1,10 @@
 "use server";
 
-import { acceptVolunteer, splitRolePicks } from "@/lib/no-tech-kings/volunteer";
+import {
+  acceptVolunteer,
+  reviewSubmission,
+  splitRolePicks,
+} from "@/lib/no-tech-kings/volunteer";
 import type { VolunteerPayload } from "@/lib/no-tech-kings/volunteer";
 import { loadRoleInterestChoices } from "@/lib/no-tech-kings/volunteer-load";
 import { createServiceSupabaseClient } from "@/lib/supabase/server";
@@ -52,6 +56,11 @@ export async function submitVolunteer(
   form: FormData,
 ): Promise<State> {
   if (!(form instanceof FormData)) return failed;
+  const guard = reviewSubmission(form);
+  if (guard === "honeypot") {
+    return { message: "", saved: true, stored: false, roleIds: [] };
+  }
+  if (guard === "too-fast") return failed;
   const result = acceptVolunteer(form, await loadRoleInterestChoices());
   if (!result.ok || !result.payload) {
     return { ...failed, message: result.message };

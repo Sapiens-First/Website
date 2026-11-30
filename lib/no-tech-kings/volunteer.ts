@@ -212,15 +212,25 @@ export function atlasRoleId(id: string): string | null {
 
 export const MAX_STORED_ROLES = 30;
 
+export type StoredRolePicks = {
+  /** Live `G-` ids, plus one null when general help was chosen. */
+  roleIds: (string | null)[];
+  /** Fixture slugs. Not role ids, and not general help. */
+  unmatchedRolePicks: string[];
+};
+
 /**
- * Role ids for `submit_volunteer`. A live `G-` id is kept. A fixture slug
- * or any other string is left out, never stored. Blank and `general`
- * become one null (general help). Duplicates are dropped. At most 30 ids.
+ * Split a selection for `submit_volunteer`. A live `G-` id goes to
+ * `roleIds`. Blank and `general` become one null. A fixture slug goes to
+ * `unmatchedRolePicks` and is not treated as general help. Each list is
+ * deduped and capped at 30. A slug longer than 80 characters, or one with
+ * a space, is left out.
  */
-export function roleIdsForStorage(
+export function splitRolePicks(
   ids: readonly (string | null | undefined)[],
-): (string | null)[] {
-  const stored: string[] = [];
+): StoredRolePicks {
+  const roleIds: string[] = [];
+  const unmatchedRolePicks: string[] = [];
   let general = false;
   for (const raw of ids) {
     if (raw == null) {
@@ -232,12 +242,25 @@ export function roleIdsForStorage(
       general = true;
       continue;
     }
-    const atlasId = atlasRoleId(id);
-    if (!atlasId || stored.includes(atlasId)) continue;
-    if (stored.length >= MAX_STORED_ROLES) continue;
-    stored.push(atlasId);
+    if (atlasRoleId(id)) {
+      if (!roleIds.includes(id) && roleIds.length < MAX_STORED_ROLES) {
+        roleIds.push(id);
+      }
+      continue;
+    }
+    if (
+      id.length <= 80 &&
+      !/\s/.test(id) &&
+      !unmatchedRolePicks.includes(id) &&
+      unmatchedRolePicks.length < MAX_STORED_ROLES
+    ) {
+      unmatchedRolePicks.push(id);
+    }
   }
-  return general ? [...stored, null] : stored;
+  return {
+    roleIds: general ? [...roleIds, null] : roleIds,
+    unmatchedRolePicks,
+  };
 }
 
 export function acceptVolunteer(

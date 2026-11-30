@@ -10,7 +10,7 @@ import {
   acceptVolunteer,
   atlasRoleId,
   openRoleItems,
-  roleIdsForStorage,
+  splitRolePicks,
   roleInterestChoices,
   selectedRoleIds,
   volunteerApplyPath,
@@ -127,34 +127,44 @@ test("a dry run keeps role ids and does not write", () => {
   ]);
   assert.deepEqual(result.payload?.joinIn, ["I want to host a gathering"]);
   assert.deepEqual(
-    roleIdsForStorage(result.payload?.roles.map((role) => role.id) ?? []),
-    [null],
+    splitRolePicks(result.payload?.roles.map((role) => role.id) ?? []),
+    { roleIds: [null], unmatchedRolePicks: ["q1-norcal-support"] },
   );
 });
 
-test("storage keeps live Atlas ids and drops fixture slugs", () => {
+test("storage keeps live Atlas ids and fixture slugs apart", () => {
   assert.equal(atlasRoleId("q1-norcal-support"), null);
   assert.equal(atlasRoleId("G-010"), "G-010");
   assert.equal(atlasRoleId("general"), null);
   assert.deepEqual(
-    roleIdsForStorage([
+    splitRolePicks([
       "q1-norcal-support",
       "G-010",
       "general",
       "G-010",
       "  ",
+      "q1-norcal-support",
       "not-a-role",
       "G-002",
       null,
+      "has space",
     ]),
-    ["G-010", "G-002", null],
+    {
+      roleIds: ["G-010", "G-002", null],
+      unmatchedRolePicks: ["q1-norcal-support", "not-a-role"],
+    },
   );
-  const many = Array.from({ length: 40 }, (_, index) => `G-${index + 1}`);
-  const stored = roleIdsForStorage(many);
-  assert.equal(stored.length, 30);
-  assert.deepEqual(stored[0], "G-1");
-  assert.deepEqual(stored[29], "G-30");
-  assert.ok(
-    stored.every((id) => typeof id === "string" && id.startsWith("G-")),
+  const many = Array.from({ length: 40 }, (_, index) => `q1-role-${index}`);
+  const stored = splitRolePicks(many);
+  assert.deepEqual(stored.roleIds, []);
+  assert.equal(stored.unmatchedRolePicks.length, 30);
+  assert.equal(stored.unmatchedRolePicks[0], "q1-role-0");
+  assert.equal(stored.unmatchedRolePicks[29], "q1-role-29");
+  const atlas = splitRolePicks(
+    Array.from({ length: 40 }, (_, index) => `G-${index + 1}`),
   );
+  assert.equal(atlas.roleIds.length, 30);
+  assert.deepEqual(atlas.unmatchedRolePicks, []);
+  assert.equal(atlas.roleIds[0], "G-1");
+  assert.equal(atlas.roleIds[29], "G-30");
 });

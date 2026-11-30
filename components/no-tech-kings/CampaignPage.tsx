@@ -8,6 +8,7 @@ import { NtkFooter, NtkHeader } from "@/components/no-tech-kings/NtkChrome";
 import { NtkFaq } from "@/components/no-tech-kings/NtkFaq";
 import { NtkInvolved } from "@/components/no-tech-kings/NtkInvolved";
 import { VolunteerForm } from "@/components/no-tech-kings/VolunteerForm";
+import { currentOpenedToken } from "@/lib/no-tech-kings/volunteer-guard";
 import { atlasPreviewExtras } from "@/lib/atlas/fill";
 import { loadRoleInterestChoices } from "@/lib/no-tech-kings/volunteer-load";
 import { NtkCountdown } from "@/components/no-tech-kings/NtkCountdown";
@@ -120,7 +121,13 @@ export async function CampaignPage() {
             <NtkInvolved
               volunteer={
                 preview ? (
-                  <VolunteerForm choices={choices} selected={[]} />
+                  <VolunteerForm
+                    choices={choices}
+                    selected={[]}
+                    opened={currentOpenedToken(
+                      process.env.VOLUNTEER_FORM_SECRET,
+                    )}
+                  />
                 ) : undefined
               }
             />

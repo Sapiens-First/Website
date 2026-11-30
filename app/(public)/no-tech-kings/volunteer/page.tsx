@@ -6,6 +6,7 @@ import { NtkStage } from "@/components/no-tech-kings/NtkStage";
 import { atlasPreviewExtras } from "@/lib/atlas/fill";
 import { ntkFontVars } from "@/lib/no-tech-kings/fonts";
 import { links } from "@/lib/no-tech-kings/links";
+import { currentOpenedToken } from "@/lib/no-tech-kings/volunteer-guard";
 import { selectedRoleIds, volunteerCopy } from "@/lib/no-tech-kings/volunteer";
 import { loadRoleInterestChoices } from "@/lib/no-tech-kings/volunteer-load";
 import { pageMetadata } from "@/lib/site";
@@ -45,6 +46,7 @@ export default async function Page({
         <VolunteerForm
           choices={choices}
           selected={selectedRoleIds(role, choices)}
+          opened={currentOpenedToken(process.env.VOLUNTEER_FORM_SECRET)}
         />
       </main>
       <NtkFooter logoHref="/no-tech-kings" />

@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useId, useState } from "react";
+import { useActionState, useId } from "react";
 import { submitVolunteer } from "@/app/(public)/no-tech-kings/volunteer/actions";
+import { links } from "@/lib/no-tech-kings/links";
 import {
   GENERAL_HELP_LABEL,
   ROLE_HELP_LEAD,
@@ -20,6 +21,7 @@ const empty = {
   saved: false,
   stored: false,
   roleIds: [] as (string | null)[],
+  fallback: false,
 };
 
 function ChoiceList({
@@ -62,14 +64,15 @@ function ChoiceList({
 export function VolunteerForm({
   choices,
   selected,
+  opened,
 }: {
   choices: RoleChoice[];
   selected: readonly string[];
+  opened: string;
 }) {
   const [state, action, pending] = useActionState(submitVolunteer, empty);
   const elseId = useId();
   const picked = new Set(selected);
-  const [opened] = useState(() => String(Date.now()));
 
   if (state.saved) {
     const roles = state.roleIds ?? [];
@@ -239,7 +242,16 @@ export function VolunteerForm({
 
       {state.message ? (
         <p role="alert" className="mt-3 text-sm font-bold">
-          {state.message}
+          {state.message}{" "}
+          {state.fallback ? (
+            <a
+              href={links.getInvolvedForm.href}
+              className="underline"
+              data-volunteer-fallback
+            >
+              Use the Google Form
+            </a>
+          ) : null}
         </p>
       ) : null}
       <button

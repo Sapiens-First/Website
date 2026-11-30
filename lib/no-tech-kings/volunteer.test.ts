@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
 import test from "node:test";
 import { priorityOpenRoles, sortOpenRoles } from "../atlas/open-roles";
+import {
+  hashClientIp,
+  issueOpenedToken,
+  reviewSubmission,
+} from "./volunteer-guard";
 import {
   GENERAL_HELP,
   GENERAL_HELP_LABEL,
@@ -13,7 +19,6 @@ import {
   splitRolePicks,
   roleInterestChoices,
   selectedRoleIds,
-  reviewSubmission,
   volunteerApplyPath,
   volunteerCopy,
   volunteerPayload,
@@ -204,19 +209,57 @@ test("field limits reject oversized or mistyped input", () => {
   assert.equal(volunteerPayload(unknownJoin, choices).ok, false);
 });
 
-test("a honeypot is ignored and a fast submit is rejected", () => {
+test("duplicate join choices are stored once", () => {
+  const choices = roleInterestChoices(openRoleItems());
+  const form = readyForm();
+  form.append("join", "I want to host a gathering");
+  form.append("join", "I want to join a working group");
+  const parsed = volunteerPayload(form, choices);
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok) return;
+  assert.deepEqual(parsed.payload.joinIn, [
+    "I want to host a gathering",
+    "I want to join a working group",
+  ]);
+});
+
+const secret = "test-secret";
+
+function signed(now: number, age: number) {
+  return issueOpenedToken(now - age, secret);
+}
+
+test("a honeypot is ignored and the signed fill time is checked", () => {
   const now = 1_700_000_000_000;
   const filled = new FormData();
   filled.set("company", "Acme");
-  filled.set("opened", String(now - 10_000));
-  assert.equal(reviewSubmission(filled, now), "honeypot");
+  filled.set("opened", signed(now, 10_000));
+  assert.equal(reviewSubmission(filled, now, secret), "honeypot");
   const fast = new FormData();
-  fast.set("opened", String(now - 500));
-  assert.equal(reviewSubmission(fast, now), "too-fast");
+  fast.set("opened", signed(now, 500));
+  assert.equal(reviewSubmission(fast, now, secret), "too-fast");
   const missing = new FormData();
-  assert.equal(reviewSubmission(missing, now), "too-fast");
+  assert.equal(reviewSubmission(missing, now, secret), "too-fast");
+  const forged = new FormData();
+  forged.set("opened", `${now - 10_000}.${"ab".repeat(32)}`);
+  assert.equal(reviewSubmission(forged, now, secret), "too-fast");
+  const unsigned = new FormData();
+  assert.equal(reviewSubmission(unsigned, now), "ok");
   const ok = new FormData();
   ok.set("company", "  ");
-  ok.set("opened", String(now - 4000));
-  assert.equal(reviewSubmission(ok, now), "ok");
+  ok.set("opened", signed(now, 4000));
+  assert.equal(reviewSubmission(ok, now, secret), "ok");
+  const stamp = String(now - 4000);
+  const mac = createHmac("sha256", secret).update(stamp).digest("hex");
+  assert.equal(issueOpenedToken(now - 4000, secret), `${stamp}.${mac}`);
+});
+
+test("the ip hash uses the first hop and never returns the address", () => {
+  const hash = hashClientIp(secret, "203.0.113.8, 10.0.0.1");
+  assert.equal(hash?.length, 64);
+  assert.match(hash ?? "", /^[0-9a-f]+$/);
+  assert.equal(hash?.includes("203.0.113.8"), false);
+  assert.equal(hashClientIp(undefined, "203.0.113.8"), null);
+  assert.equal(hashClientIp(secret, null), null);
+  assert.equal(hashClientIp(secret, "203.0.113.8"), hash);
 });

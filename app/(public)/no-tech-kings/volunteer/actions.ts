@@ -1,8 +1,13 @@
 "use server";
 
+import { headers } from "next/headers";
 import {
-  acceptVolunteer,
+  hashClientIp,
   reviewSubmission,
+} from "@/lib/no-tech-kings/volunteer-guard";
+import {
+  SAVE_FAILED,
+  acceptVolunteer,
   splitRolePicks,
 } from "@/lib/no-tech-kings/volunteer";
 import type { VolunteerPayload } from "@/lib/no-tech-kings/volunteer";
@@ -15,14 +20,36 @@ type State = {
   saved?: boolean;
   stored?: boolean;
   roleIds?: (string | null)[];
+  /** Save failed. The form shows the Google Form link. */
+  fallback?: boolean;
 };
 
-const failed = {
-  message: "We couldn’t save that. Please try again.",
+const failed: State = {
+  message: SAVE_FAILED,
   saved: false,
   stored: false,
-  roleIds: [] as (string | null)[],
+  roleIds: [],
+  fallback: true,
 };
+
+/**
+ * Production fails closed: a bot, or a check that throws, gets the generic
+ * error and the Google Form link. Other environments fail open and do not
+ * call BotID. The check level is basic. Deep Analysis is paid and is not used.
+ */
+async function humanEnough(): Promise<boolean> {
+  if (process.env.VERCEL_ENV !== "production") return true;
+  try {
+    const { checkBotId } = await import("botid/server");
+    const result = await checkBotId({
+      advancedOptions: { checkLevel: "basic" },
+    });
+    return !result.isBot;
+  } catch {
+    console.error("submit_volunteer: bot check failed");
+    return false;
+  }
+}
 
 /**
  * Inserts via submit_volunteer once that function exists.
@@ -34,6 +61,7 @@ async function storeVolunteer(payload: VolunteerPayload) {
   const picks = splitRolePicks(payload.roles.map((role) => role.id));
   try {
     const supabase = createServiceSupabaseClient();
+    const headerList = await headers();
     const { error } = await supabase.rpc("submit_volunteer", {
       signer_name: payload.name,
       signer_phone: payload.phone,
@@ -42,6 +70,10 @@ async function storeVolunteer(payload: VolunteerPayload) {
       note: payload.anythingElse,
       role_ids: picks.roleIds,
       unmatched_role_picks: picks.unmatchedRolePicks,
+      p_ip_hash: hashClientIp(
+        process.env.VOLUNTEER_FORM_SECRET,
+        headerList.get("x-forwarded-for"),
+      ),
     });
     logDatabaseError("submit_volunteer", error);
     return !error;
@@ -56,14 +88,18 @@ export async function submitVolunteer(
   form: FormData,
 ): Promise<State> {
   if (!(form instanceof FormData)) return failed;
-  const guard = reviewSubmission(form);
+  const guard = reviewSubmission(
+    form,
+    Date.now(),
+    process.env.VOLUNTEER_FORM_SECRET,
+  );
   if (guard === "honeypot") {
     return { message: "", saved: true, stored: false, roleIds: [] };
   }
   if (guard === "too-fast") return failed;
   const result = acceptVolunteer(form, await loadRoleInterestChoices());
   if (!result.ok || !result.payload) {
-    return { ...failed, message: result.message };
+    return { ...failed, message: result.message, fallback: false };
   }
   if (!result.stored) {
     return {
@@ -73,6 +109,7 @@ export async function submitVolunteer(
       roleIds: result.roleIds,
     };
   }
+  if (!(await humanEnough())) return failed;
   const wrote = await storeVolunteer(result.payload);
   return wrote
     ? { message: "", saved: true, stored: true, roleIds: result.roleIds }

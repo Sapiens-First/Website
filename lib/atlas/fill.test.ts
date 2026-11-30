@@ -161,6 +161,21 @@ test("Berkeley is optional and adds four fillable roles", () => {
   const rows = readBuildOut([], { berkeley: true });
   assert.equal(rows.filter((row) => row.type === "Role").length, 96);
   assert.equal(rows.filter((row) => row.type === "Circle").length, 34);
+  const lead = rows.find((row) => row.id === "q1-city-berkeley-chapter-lead");
+  assert.equal(lead?.outgoing, true);
+  assert.equal(lead?.fill_state, "filled");
+  assert.equal(lead?.city, "Berkeley");
+  assert.equal(lead?.region, "NorCal");
+  assert.equal(
+    rows.filter((row) => row.outgoing).map((row) => row.id).join(","),
+    "q1-city-berkeley-chapter-lead",
+  );
+  const plain = readBuildOut();
+  assert.ok(
+    plain
+      .filter((row) => row.type === "Role")
+      .every((row) => row.outgoing === false),
+  );
 });
 
 test("draft roles merge onto a live circle and role by title", () => {
@@ -253,6 +268,8 @@ test("draft roles merge onto a live circle and role by title", () => {
   assert.equal(saplingIds(rows).includes("G-071"), false);
   const chartLead = chart.find((row) => row.ID === "G-075");
   assert.equal(chartLead?.Status, "Planned");
+  assert.equal(chartLead?.Name, "San Francisco Chapter Lead");
+  assert.equal(chartLead?.["Person name"], undefined);
   assert.equal(
     chart.find((row) => row.ID === "G-070")?.["Parent Circle ID"],
     "G-083",

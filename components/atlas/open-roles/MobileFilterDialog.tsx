@@ -5,6 +5,8 @@ import {
   buildCircleOptions,
   buildCityOptions,
   buildLevelOptions,
+  buildStatusOptions,
+  type OpeningStatus,
   type OpenRoleFilters,
   type OpenRoleItem,
   type RoleLevel,
@@ -165,6 +167,38 @@ export function MobileFilterDialog({
                         levels: checked
                           ? filters.levels.filter((item) => item !== option.value)
                           : [...filters.levels, option.value as RoleLevel],
+                      })
+                    }
+                  />
+                  <span>{option.label}</span>
+                </label>
+              );
+            })}
+          </div>
+          <p className="mt-5 text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase">
+            Status
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {buildStatusOptions(items).map((option) => {
+              const checked = filters.statuses.includes(option.value);
+              return (
+                <label
+                  key={option.value}
+                  className={
+                    checked
+                      ? "inline-flex min-h-11 items-center rounded-full border border-ink bg-brand-yellow px-3 text-sm font-bold"
+                      : "inline-flex min-h-11 items-center rounded-full border border-line bg-white px-3 text-sm font-bold"
+                  }
+                >
+                  <input
+                    className="sr-only"
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() =>
+                      onChange({
+                        statuses: checked
+                          ? filters.statuses.filter((item) => item !== option.value)
+                          : [...filters.statuses, option.value as OpeningStatus],
                       })
                     }
                   />

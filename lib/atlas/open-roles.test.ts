@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readBuildOut } from "./build-out";
+import { readBuildOut, roleDisplayTitle } from "./build-out";
 import {
   SUMMARY_TEMPLATES,
   buildLevelOptions,
@@ -17,6 +17,7 @@ const emptyFilters: OpenRoleFilters = {
   cities: [],
   circles: [],
   levels: [],
+  statuses: [],
   region: "All",
 };
 
@@ -166,6 +167,78 @@ test("filters AND across groups and OR within a group", () => {
     matchesOpenRole(item, { ...emptyFilters, region: "SoCal" }, "neighborhood"),
   );
   assert.equal(searched.length, 0);
+});
+
+test("display titles put the city first and leave non-city roles alone", () => {
+  const items = toOpenRoleItems(readBuildOut());
+  assert.equal(
+    items.find((item) => item.place === "Oakland" && item.level === "Chapter lead")
+      ?.title,
+    "Oakland Chapter Lead",
+  );
+  const neighborhoods = items.filter(
+    (item) => item.title === "San Francisco Neighborhood Lead",
+  );
+  assert.equal(neighborhoods.length, 5);
+  assert.ok(
+    neighborhoods.every((item) => item.place === "San Francisco Bay Area"),
+  );
+  assert.equal(
+    items.find((item) => item.id === "q1-norcal-support")?.title,
+    "NorCal Support",
+  );
+  assert.equal(roleDisplayTitle("Chapter Lead", "Omega"), "Omega Chapter Lead");
+  assert.equal(roleDisplayTitle("NorCal Support", null), "NorCal Support");
+  assert.equal(
+    roleDisplayTitle("Omega Chapter Lead", "Omega"),
+    "Omega Chapter Lead",
+  );
+});
+
+test("an outgoing filled role is listed and carries no person name", () => {
+  const rows = readBuildOut([], { berkeley: true });
+  const lead = rows.find((row) => row.id === "q1-city-berkeley-chapter-lead");
+  assert.equal(lead?.title, "Chapter Lead");
+  assert.equal(lead?.city, "Berkeley");
+  assert.equal(lead?.fill_state, "filled");
+  assert.equal(lead?.outgoing, true);
+  assert.equal(JSON.stringify(lead).includes("name"), false);
+  const items = toOpenRoleItems(rows);
+  const shown = items.find((item) => item.id === lead?.id);
+  assert.equal(shown?.title, "Berkeley Chapter Lead");
+  assert.equal(shown?.outgoing, true);
+  assert.equal(shown?.place, "Berkeley");
+  assert.equal(shown?.level, "Chapter lead");
+  const hidden = rows.filter(
+    (row) => row.type === "Role" && row.fill_state === "filled" && !row.outgoing,
+  );
+  assert.ok(hidden.length > 0);
+  for (const row of hidden) {
+    assert.equal(
+      items.some((item) => item.id === row.id),
+      false,
+    );
+  }
+  const replacements = items.filter((item) =>
+    matchesOpenRole(
+      item,
+      { ...emptyFilters, statuses: ["Replacement wanted"] },
+      "",
+    ),
+  );
+  assert.deepEqual(
+    replacements.map((item) => item.title),
+    ["Berkeley Chapter Lead"],
+  );
+  const openOnly = items.filter((item) =>
+    matchesOpenRole(item, { ...emptyFilters, statuses: ["Open"] }, ""),
+  );
+  assert.equal(openOnly.length, items.length - 1);
+  assert.ok(openOnly.every((item) => !item.outgoing));
+  const byName = items.filter((item) =>
+    matchesOpenRole(item, emptyFilters, "replacement"),
+  );
+  assert.equal(byName.length, 1);
 });
 
 test("sort puts regional roles before chapters, then place and level", () => {

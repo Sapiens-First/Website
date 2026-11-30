@@ -1,3 +1,4 @@
+import { roleDisplayTitle } from "./build-out";
 import { Q1_CHAPTERS_ID, Q1_COMMITTEE_ID } from "./q1-draft";
 import summaries from "./open-role-summaries.json" with { type: "json" };
 
@@ -11,6 +12,8 @@ export type BuildOutLikeRow = {
   purpose: string;
   accountabilities: string;
   recently_assumed: boolean;
+  outgoing?: boolean;
+  city?: string | null;
 };
 
 export type RegionFilter = "All" | "NorCal" | "SoCal";
@@ -21,6 +24,8 @@ export type RoleLevel =
   | "Chapter lead"
   | "Chapter team"
   | "Neighborhood";
+
+export type OpeningStatus = "Open" | "Replacement wanted";
 
 export type OpenRoleItem = {
   id: string;
@@ -36,12 +41,14 @@ export type OpenRoleItem = {
   purpose: string;
   accountabilities: string[];
   recentlyAssumed: boolean;
+  outgoing: boolean;
 };
 
 export type OpenRoleFilters = {
   cities: string[];
   circles: string[];
   levels: RoleLevel[];
+  statuses: OpeningStatus[];
   region: RegionFilter;
 };
 
@@ -58,6 +65,8 @@ export const LEVEL_ORDER: RoleLevel[] = [
   "Chapter team",
   "Neighborhood",
 ];
+
+export const STATUS_ORDER: OpeningStatus[] = ["Open", "Replacement wanted"];
 
 export const SUMMARY_TEMPLATES: Record<string, string> = {
   "NorCal Support":
@@ -168,7 +177,10 @@ export function toOpenRoleItems(rows: readonly BuildOutLikeRow[]): OpenRoleItem[
   }
 
   return rows
-    .filter((row) => row.type === "Role" && row.fill_state === "open")
+    .filter(
+      (row) =>
+        row.type === "Role" && (row.fill_state === "open" || row.outgoing),
+    )
     .map((role) => {
       const circle = role.parent_circle_id
         ? (circles.get(role.parent_circle_id) ?? null)
@@ -187,7 +199,7 @@ export function toOpenRoleItems(rows: readonly BuildOutLikeRow[]): OpenRoleItem[
               : (role.region ?? "California");
       return {
         id: role.id,
-        title: role.title,
+        title: roleDisplayTitle(role.title, role.city),
         circleId: circle?.id ?? null,
         circleTitle: circle?.title ?? "California",
         chapterId: chapter?.id ?? null,
@@ -202,8 +214,13 @@ export function toOpenRoleItems(rows: readonly BuildOutLikeRow[]): OpenRoleItem[
           .map((line) => line.trim())
           .filter(Boolean),
         recentlyAssumed: role.recently_assumed,
+        outgoing: Boolean(role.outgoing),
       };
     });
+}
+
+export function openingStatus(item: OpenRoleItem): OpeningStatus {
+  return item.outgoing ? "Replacement wanted" : "Open";
 }
 
 export function matchesOpenRole(
@@ -221,6 +238,11 @@ export function matchesOpenRole(
     return false;
   if (filters.levels.length > 0 && !filters.levels.includes(item.level))
     return false;
+  if (
+    filters.statuses.length > 0 &&
+    !filters.statuses.includes(openingStatus(item))
+  )
+    return false;
   const q = norm(query);
   if (!q) return true;
   return [
@@ -232,6 +254,7 @@ export function matchesOpenRole(
     item.summary,
     item.purpose,
     item.accountabilities.join(" "),
+    openingStatus(item),
   ]
     .map(norm)
     .join(" ")
@@ -272,5 +295,20 @@ export function buildLevelOptions(
     value: level,
     label: level,
     count: counts.get(level) ?? 0,
+  }));
+}
+
+export function buildStatusOptions(
+  items: readonly OpenRoleItem[],
+): FilterOption<OpeningStatus>[] {
+  const counts = new Map<OpeningStatus, number>();
+  for (const item of items) {
+    const status = openingStatus(item);
+    counts.set(status, (counts.get(status) ?? 0) + 1);
+  }
+  return STATUS_ORDER.filter((status) => counts.has(status)).map((status) => ({
+    value: status,
+    label: status,
+    count: counts.get(status) ?? 0,
   }));
 }

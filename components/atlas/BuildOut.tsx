@@ -5,6 +5,7 @@ import { circleLayout } from "@/lib/atlas/circles";
 import {
   chartGovernance,
   fillMarks,
+  roleDisplayTitle,
   saplingIds,
   type BuildOutRow,
 } from "@/lib/atlas/build-out";
@@ -19,6 +20,14 @@ const LABELS: Record<FillState, string> = {
   open: "Open",
   roadmap: "Roadmap",
 };
+
+function draftCounts(rows: readonly BuildOutRow[]) {
+  const roles = rows.filter((row) => row.type === "Role");
+  const circles = rows.filter((row) => row.type === "Circle");
+  const tally = (state: FillState) =>
+    roles.filter((row) => row.fill_state === state).length;
+  return `${roles.length} fillable roles: ${tally("open")} open, ${tally("filled")} filled, and ${tally("roadmap")} on the roadmap, across ${circles.length} circles under California No Tech Kings.`;
+}
 
 const COLORS: Record<FillState, string> = {
   filled: "var(--color-ink)",
@@ -60,9 +69,7 @@ export function BuildOut({
     <div className="min-w-0">
       <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
         Draft: city list and neighborhoods not final. This is a Q1 2027 draft,
-        not a live commitment. 92 fillable roles: 24 open, 1 filled, and 67 on
-        the roadmap, across 33 circles under California No Tech Kings. Berkeley
-        is optional and not included, which would make 96 fillable roles.
+        not a live commitment. {draftCounts(rows)}
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
         <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0 text-sm font-semibold text-ink">
@@ -139,11 +146,12 @@ function RoleNote({ role, state }: { role: BuildOutRow; state: FillState }) {
       aria-label="Selected role"
     >
       <h3 className="flex items-center gap-2 font-display text-2xl font-bold tracking-normal normal-case">
-        {role.title}
+        {roleDisplayTitle(role.title, role.city)}
         {role.recently_assumed ? <Sapling /> : null}
       </h3>
       <p className="mt-1 text-sm text-ink">
-        {LABELS[state]} · {role.region}
+        {LABELS[state]}
+        {role.outgoing ? " · Replacement wanted" : ""} · {role.region}
       </p>
       <p className="mt-2 text-sm leading-relaxed text-ink">{role.purpose}</p>
     </section>

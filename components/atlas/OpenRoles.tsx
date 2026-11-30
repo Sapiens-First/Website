@@ -21,6 +21,7 @@ const DEFAULT_FILTERS: OpenRoleFilters = {
   cities: [],
   circles: [],
   levels: [],
+  statuses: [],
   region: "All",
 };
 
@@ -55,7 +56,8 @@ export function OpenRoles({
     filters.region !== "All" ||
     filters.cities.length > 0 ||
     filters.circles.length > 0 ||
-    filters.levels.length > 0;
+    filters.levels.length > 0 ||
+    filters.statuses.length > 0;
   const chips = [
     ...(filters.region !== "All"
       ? [{ id: `region:${filters.region}`, label: filters.region }]
@@ -63,6 +65,10 @@ export function OpenRoles({
     ...filters.cities.map((city) => ({ id: `city:${city}`, label: city })),
     ...filters.circles.map((circle) => ({ id: `circle:${circle}`, label: circle })),
     ...filters.levels.map((level) => ({ id: `level:${level}`, label: level })),
+    ...filters.statuses.map((status) => ({
+      id: `status:${status}`,
+      label: status,
+    })),
   ];
 
   useEffect(() => {
@@ -93,6 +99,10 @@ export function OpenRoles({
       update({ circles: filters.circles.filter((item) => item !== value) });
     if (kind === "level")
       update({ levels: filters.levels.filter((item) => item !== value) });
+    if (kind === "status")
+      update({
+        statuses: filters.statuses.filter((item) => item !== value),
+      });
   }
 
   return (
@@ -179,7 +189,7 @@ export function OpenRoles({
         <EmptyState kind="filtered" onClear={clearFilters} />
       ) : (
         <div className="overflow-visible sm:overflow-hidden sm:rounded-lg sm:border sm:border-line sm:bg-white">
-          <div className="hidden grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_84px_24px] gap-4 bg-soft px-4 py-3 text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase lg:grid">
+            <div className="hidden grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_172px_24px] gap-4 bg-soft px-4 py-3 text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase lg:grid">
             <div>Role</div>
             <div>Where</div>
             <div>Level</div>

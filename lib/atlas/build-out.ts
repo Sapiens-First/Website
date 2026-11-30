@@ -7,9 +7,16 @@ import { q1Draft, type Q1Circle, type Q1Role } from "./q1-draft";
  * (fed by `atlas_role_status()`). Not created here, and not in
  * supabase/migrations. `region` is the region name.
  * `recently_assumed` is the 14-day window. `fill_state` is null on circles.
+ * `outgoing` is boolean: true means the holder is stepping down and a
+ * replacement is wanted. It carries no name. Circles use false.
+ * `city` is adapter data for the display title, not a view column. It is
+ * null when a role is not tied to one city. The stored `title` stays the
+ * base title; screens use `roleDisplayTitle`.
  *
  * To use the view later, change `readBuildOut` to select these columns and
- * return them. Leave the tabs alone.
+ * return them. Leave the tabs alone. The view columns are `id`, `title`,
+ * `type`, `parent_circle_id`, `region`, `fill_state`, `purpose`,
+ * `accountabilities`, `recently_assumed`, and `outgoing`.
  */
 export type BuildOutRow = {
   id: string;
@@ -21,7 +28,17 @@ export type BuildOutRow = {
   purpose: string;
   accountabilities: string;
   recently_assumed: boolean;
+  outgoing: boolean;
+  city: string | null;
 };
+
+/** City-first label for a location role. Roles with no city keep their title. */
+export function roleDisplayTitle(title: string, city: string | null | undefined) {
+  if (!city) return title;
+  const prefix = `${city} `;
+  if (title.toLowerCase().startsWith(prefix.toLowerCase())) return title;
+  return `${city} ${title}`;
+}
 
 export function readBuildOut(
   live: readonly AtlasRow[] = [],
@@ -110,6 +127,8 @@ function circleRow(
     purpose: live?.Purpose || circle.purpose,
     accountabilities: "",
     recently_assumed: false,
+    outgoing: false,
+    city: null,
   };
 }
 
@@ -131,6 +150,8 @@ function roleRow(
     purpose: live?.Purpose || role.purpose,
     accountabilities: live?.Accountabilities || role.accountabilities,
     recently_assumed: role.recently_assumed,
+    outgoing: role.outgoing,
+    city: role.city,
   };
 }
 
@@ -157,7 +178,8 @@ export function chartGovernance(
   const ids = new Set(rows.map((row) => row.id));
   const chart: AtlasRow[] = rows.map((row) => ({
     ID: row.id,
-    Name: row.title,
+    Name:
+      row.type === "Role" ? roleDisplayTitle(row.title, row.city) : row.title,
     Type: row.type,
     Status: row.type === "Role" ? "Planned" : "Active",
     Purpose: row.purpose,

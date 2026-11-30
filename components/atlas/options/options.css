@@ -1099,7 +1099,7 @@
     grid-template-areas:
       "title level status chev"
       "where level status chev";
-    grid-template-columns: minmax(0, 1fr) 132px 84px 24px;
+    grid-template-columns: minmax(0, 1fr) 132px 172px 24px;
     align-items: center;
   }
   .role-place,
@@ -1118,7 +1118,7 @@
     grid-template-areas:
       "title where level status chev"
       "summary where level status chev";
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 132px 84px 24px;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 132px 172px 24px;
   }
   .role-summary { display: block; }
   .role-where { display: block; font-size: inherit; }

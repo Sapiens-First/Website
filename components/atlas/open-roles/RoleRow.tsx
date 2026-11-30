@@ -17,6 +17,18 @@ export function LevelChip({ level }: { level: OpenRoleItem["level"] }) {
   );
 }
 
+export function ReplacementPill() {
+  return (
+    <span className="inline-flex items-center rounded-full bg-coral-soft px-2.5 py-1 text-xs font-bold whitespace-nowrap text-coral-dark">
+      Replacement wanted
+    </span>
+  );
+}
+
+export function StatusPill({ outgoing }: { outgoing: boolean }) {
+  return outgoing ? <ReplacementPill /> : <OpenPill />;
+}
+
 export function RoleRow({
   item,
   onOpen,
@@ -50,7 +62,7 @@ export function RoleRow({
         <LevelChip level={item.level} />
       </span>
       <span className="role-status block self-start justify-self-end sm:self-center sm:justify-self-start">
-        <OpenPill />
+        <StatusPill outgoing={item.outgoing} />
       </span>
       <span className="role-chev block self-end justify-self-end sm:self-center">
         <svg

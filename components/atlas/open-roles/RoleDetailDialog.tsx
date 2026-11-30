@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { OpenRoleItem } from "@/lib/atlas/open-roles";
-import { LevelChip, OpenPill } from "./RoleRow";
+import { LevelChip, StatusPill } from "./RoleRow";
 
 export function RoleDetailDialog({
   item,
@@ -76,7 +76,7 @@ export function RoleDetailDialog({
             </h3>
             <div className="mt-4 flex flex-wrap gap-2">
               <LevelChip level={item.level} />
-              <OpenPill />
+              <StatusPill outgoing={item.outgoing} />
             </div>
           </div>
           <p className="mt-5 text-base leading-7">{item.purpose}</p>

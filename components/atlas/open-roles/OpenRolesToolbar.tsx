@@ -5,6 +5,8 @@ import {
   buildCircleOptions,
   buildCityOptions,
   buildLevelOptions,
+  buildStatusOptions,
+  type OpeningStatus,
   type OpenRoleFilters,
   type OpenRoleItem,
   type RoleLevel,
@@ -27,14 +29,15 @@ export function OpenRolesToolbar({
   onChange: (next: Partial<OpenRoleFilters>) => void;
   onClear: () => void;
 }) {
-  const [openMenu, setOpenMenu] = useState<"city" | "circle" | "level" | null>(
-    null,
-  );
+  const [openMenu, setOpenMenu] = useState<
+    "city" | "circle" | "level" | "status" | null
+  >(null);
   const hasFilters =
     filters.region !== "All" ||
     filters.cities.length > 0 ||
     filters.circles.length > 0 ||
-    filters.levels.length > 0;
+    filters.levels.length > 0 ||
+    filters.statuses.length > 0;
   const chips = [
     ...(filters.region !== "All"
       ? [{ id: `region:${filters.region}`, label: filters.region }]
@@ -45,6 +48,10 @@ export function OpenRolesToolbar({
       label: circle,
     })),
     ...filters.levels.map((level) => ({ id: `level:${level}`, label: level })),
+    ...filters.statuses.map((status) => ({
+      id: `status:${status}`,
+      label: status,
+    })),
   ];
 
   function removeChip(id: string) {
@@ -57,6 +64,10 @@ export function OpenRolesToolbar({
     if (kind === "level")
       onChange({
         levels: filters.levels.filter((item) => item !== value),
+      });
+    if (kind === "status")
+      onChange({
+        statuses: filters.statuses.filter((item) => item !== value),
       });
   }
 
@@ -111,6 +122,17 @@ export function OpenRolesToolbar({
           open={openMenu === "level"}
           onToggle={(next) => setOpenMenu(next ? "level" : null)}
           onChange={(levels) => onChange({ levels: levels as RoleLevel[] })}
+        />
+        <FilterCombobox
+          label="Status"
+          searchable={false}
+          options={buildStatusOptions(items)}
+          selected={filters.statuses}
+          open={openMenu === "status"}
+          onToggle={(next) => setOpenMenu(next ? "status" : null)}
+          onChange={(statuses) =>
+            onChange({ statuses: statuses as OpeningStatus[] })
+          }
         />
         <div className="min-w-4 flex-1" />
         <div className="ml-auto flex shrink-0 items-center gap-3">

@@ -2,7 +2,9 @@
  * DRAFT fixture for the Q1 2027 California build-out.
  * These circles and roles are not in atlas_governance.
  * Roles are Planned, except the San Francisco Bay Area Chapter Lead, which is
- * held. That flag carries no name. The public Atlas still loads Active rows only.
+ * held. When Berkeley is included, its Chapter Lead is also held and
+ * `outgoing`: the holder is stepping down and a replacement is wanted.
+ * Neither flag carries a name. The public Atlas still loads Active rows only.
  * Berkeley is optional and off by default (96 fillable roles when included).
  * City list and neighborhood names are assumptions, not a decision.
  */
@@ -70,6 +72,10 @@ export type Q1Role = {
   parent_role_id: string | null;
   entry: boolean;
   recently_assumed: boolean;
+  /** City for the display title. Null on roles that are not tied to one city. */
+  city: string | null;
+  /** True when the holder is stepping down. Carries no name. */
+  outgoing: boolean;
 };
 
 function slug(value: string) {
@@ -135,6 +141,7 @@ const REGION_BY_CITY: Record<string, "NorCal" | "SoCal"> = {
   "Santa Ana": "SoCal",
   Irvine: "SoCal",
   "Chula Vista": "SoCal",
+  Berkeley: "NorCal",
 };
 
 function supportCopy(region: "Northern California" | "Southern California") {
@@ -150,9 +157,12 @@ function supportCopy(region: "Northern California" | "Southern California") {
 }
 
 function role(
-  partial: Omit<Q1Role, "recently_assumed"> & { recently_assumed?: boolean },
+  partial: Omit<Q1Role, "recently_assumed" | "outgoing"> & {
+    recently_assumed?: boolean;
+    outgoing?: boolean;
+  },
 ): Q1Role {
-  return { recently_assumed: false, ...partial };
+  return { recently_assumed: false, outgoing: false, ...partial };
 }
 
 export function q1Draft(options?: { berkeley?: boolean }): {
@@ -192,6 +202,7 @@ export function q1Draft(options?: { berkeley?: boolean }): {
       entry: true,
       status: "Planned",
       assigned: false,
+      city: null,
       ...supportCopy("Northern California"),
     }),
     role({
@@ -203,6 +214,7 @@ export function q1Draft(options?: { berkeley?: boolean }): {
       entry: true,
       status: "Planned",
       assigned: false,
+      city: null,
       ...supportCopy("Southern California"),
     }),
   ];
@@ -211,7 +223,8 @@ export function q1Draft(options?: { berkeley?: boolean }): {
   for (const city of cities) {
     const circleId = `q1-city-${slug(city)}`;
     const region = REGION_BY_CITY[city] ?? "SoCal";
-    const heldLead = city === "San Francisco";
+    const steppingDown = city === "Berkeley";
+    const heldLead = city === "San Francisco" || steppingDown;
     const chapterTitle =
       city === "San Francisco"
         ? "San Francisco Bay Area Chapter"
@@ -238,6 +251,8 @@ export function q1Draft(options?: { berkeley?: boolean }): {
         entry: true,
         status: heldLead ? "Active" : "Planned",
         assigned: heldLead,
+        city,
+        outgoing: steppingDown,
         purpose: `Lead the ${city} chapter and keep local activists engaged.`,
         accountabilities: CHAPTER_ACCOUNTABILITIES,
       }),
@@ -258,6 +273,7 @@ export function q1Draft(options?: { berkeley?: boolean }): {
           entry: false,
           status: "Planned",
           assigned: false,
+          city,
           purpose,
           accountabilities,
         }),
@@ -284,6 +300,7 @@ export function q1Draft(options?: { berkeley?: boolean }): {
           entry: false,
           status: "Planned",
           assigned: false,
+          city,
           purpose: `Organize activists in one ${city} neighborhood.`,
           accountabilities: NEIGHBORHOOD_LEAD_ACCOUNTABILITIES,
         }),
@@ -296,6 +313,7 @@ export function q1Draft(options?: { berkeley?: boolean }): {
           entry: false,
           status: "Planned",
           assigned: false,
+          city,
           purpose: `Share leadership of one ${city} neighborhood with the Neighborhood Lead.`,
           accountabilities: NEIGHBORHOOD_COLEAD_ACCOUNTABILITIES,
         }),

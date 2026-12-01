@@ -9,7 +9,7 @@ import type { AtlasRow } from "../atlas/model";
 import { isStructuredField, readEmail, readText } from "../validation";
 import { links } from "./links";
 
-export const GENERAL_HELP = "general";
+const GENERAL_HELP = "general";
 export const GENERAL_HELP_LABEL = "Not sure / general help";
 
 export const ROLE_HELP_URL = "https://sapiensfirst.org/atlas#open";
@@ -132,7 +132,7 @@ function plainEntries(form: FormData, name: string): string[] | null {
   return values.filter((value): value is string => typeof value === "string");
 }
 
-export function volunteerPayload(
+function volunteerPayload(
   form: FormData,
   choices: readonly RoleChoice[],
 ): { ok: true; payload: VolunteerPayload } | { ok: false; message: string } {
@@ -192,7 +192,7 @@ export function volunteerFormLive(
   return flag === "on";
 }
 
-export function volunteerWritesEnabled(
+function volunteerWritesEnabled(
   env: string | undefined = process.env.VERCEL_ENV,
   flag: string | undefined = process.env.VOLUNTEER_WRITES,
 ): boolean {
@@ -201,13 +201,13 @@ export function volunteerWritesEnabled(
 
 const atlasRoleIdPattern = /^G-[0-9]+$/;
 
-export function atlasRoleId(id: string): string | null {
+function atlasRoleId(id: string): string | null {
   return atlasRoleIdPattern.test(id) ? id : null;
 }
 
-export const MAX_STORED_ROLES = 30;
+const MAX_STORED_ROLES = 30;
 
-export type StoredRolePicks = {
+type StoredRolePicks = {
   roleIds: (string | null)[];
   unmatchedRolePicks: string[];
 };

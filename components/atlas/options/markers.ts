@@ -16,11 +16,6 @@ export function rolesOf(node: PackedNode) {
   return node.children.filter((child) => child.row.Type === "Role");
 }
 
-export function containsId(node: PackedNode, id: string): boolean {
-  if (node.row.ID === id) return true;
-  return node.children.some((child) => containsId(child, id));
-}
-
 export function ancestors(node: PackedNode) {
   const chain: PackedNode[] = [];
   let parent = node.parent;

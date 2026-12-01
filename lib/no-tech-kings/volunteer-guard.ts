@@ -3,9 +3,9 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { HONEYPOT_FIELD, MIN_FILL_MS } from "./volunteer";
 
-export const MAX_FILL_MS = 2 * 60 * 60 * 1000;
+const MAX_FILL_MS = 2 * 60 * 60 * 1000;
 
-export const MISSING_FORM_SECRET_LOG =
+const MISSING_FORM_SECRET_LOG =
   "submit_volunteer: VOLUNTEER_FORM_SECRET is not set";
 
 export type SubmissionSecrets =
@@ -36,10 +36,7 @@ export function submissionSecrets(
   return { fillTime: "check", ipHash: "hash", secret: usable };
 }
 
-export function issueOpenedToken(
-  now: number,
-  secret: string | undefined,
-): string {
+function issueOpenedToken(now: number, secret: string | undefined): string {
   if (typeof secret !== "string" || secret.trim() === "") return "";
   const stamp = String(now);
   const mac = createHmac("sha256", secret).update(stamp).digest("hex");
@@ -87,7 +84,7 @@ export function reviewSubmission(
   return "ok";
 }
 
-export function addressKey(address: string): string | null {
+function addressKey(address: string): string | null {
   let value = address.trim();
   if (value.startsWith("[")) {
     const end = value.indexOf("]");
@@ -137,7 +134,7 @@ function ipv6Prefix(value: string): string | null {
   return normalized.slice(0, 4).join(":");
 }
 
-export function hashClientIp(
+function hashClientIp(
   secret: string | undefined,
   forwardedFor: string | null,
 ): string | null {
@@ -149,7 +146,7 @@ export function hashClientIp(
   return createHmac("sha256", secret).update(key).digest("hex");
 }
 
-export type IpHashForWrite =
+type IpHashForWrite =
   { kind: "hash"; value: string } | { kind: "omit" } | { kind: "refused" };
 
 export function ipHashForWrite(input: {

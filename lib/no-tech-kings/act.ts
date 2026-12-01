@@ -49,12 +49,12 @@ export const actCopy = {
     "Thank you for speaking up. Now bring someone with you: share this page or get involved with No Tech Kings.",
 } as const;
 
-export const storyExamples = [
+const storyExamples = [
   "e.g., I'm a father and I'm worried about my family.",
   "e.g., AI is advancing more rapidly than our ability to regulate or control it.",
 ] as const;
 
-export const subjects = [
+const subjects = [
   "AI",
   "AI special session",
   "Special session on AI",
@@ -151,7 +151,7 @@ export type EmailStyle = {
 
 const rand = (n: number) => Math.floor(Math.random() * n);
 
-export function shuffled<T>(list: readonly T[]): T[] {
+function shuffled<T>(list: readonly T[]): T[] {
   const a = list.slice();
   for (let i = a.length - 1; i > 0; i--) {
     const j = rand(i + 1);
@@ -217,7 +217,7 @@ export function assemble(
   return [greeting(style), ...parts, signature(style, sender)].join("\n\n");
 }
 
-export const writeHereMarker = "\u0000";
+const writeHereMarker = "\u0000";
 
 export function ownTemplate(style: EmailStyle, sender: Sender) {
   const full = assemble(writeHereMarker, style, sender);
@@ -302,7 +302,7 @@ export function isZip(zip: string) {
   return /^\d{5}$/.test(zip);
 }
 
-export function isCaliforniaZip(zip: string) {
+function isCaliforniaZip(zip: string) {
   if (!/^\d{5}$/.test(zip)) return false;
   const n = Number(zip);
   return n >= 90000 && n <= 96199;

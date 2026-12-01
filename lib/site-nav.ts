@@ -1,6 +1,6 @@
 import { site } from "@/lib/site";
 
-export type NavLink = { label: string; href: string; external?: boolean };
+type NavLink = { label: string; href: string; external?: boolean };
 
 export const footerGroups: readonly {
   title: string;

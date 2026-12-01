@@ -16,13 +16,3 @@ export function volunteerFailureState() {
     fallback: true,
   };
 }
-
-export async function catchVolunteerSubmit<T>(
-  submit: () => Promise<T>,
-): Promise<T | ReturnType<typeof volunteerFailureState>> {
-  try {
-    return await submit();
-  } catch {
-    return volunteerFailureState();
-  }
-}

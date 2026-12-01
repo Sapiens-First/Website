@@ -286,11 +286,3 @@ html[data-site-bg]
 [data-paused] *::after {
   animation-play-state: paused !important;
 }
-
-html[data-day-bg] footer.bg-soft {
-  background-color: color-mix(
-    in oklch,
-    var(--color-soft) calc((1 - var(--day-footer-clear, 0)) * 100%),
-    transparent
-  );
-}

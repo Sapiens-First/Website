@@ -1,4 +1,4 @@
-export const Q1_ROOT_ID = "G-083";
+const Q1_ROOT_ID = "G-083";
 export const Q1_COMMITTEE_ID = "G-070";
 export const Q1_CHAPTERS_ID = "G-073";
 
@@ -152,7 +152,7 @@ function role(
   return { recently_assumed: false, outgoing: false, ...partial };
 }
 
-export const OPEN_ROLE_PRIORITY_IDS = [
+const OPEN_ROLE_PRIORITY_IDS = [
   "q1-city-berkeley-chapter-lead",
   "q1-norcal-support",
   "q1-socal-support",

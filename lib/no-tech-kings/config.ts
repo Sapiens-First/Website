@@ -14,32 +14,3 @@ export const campaignConfig = {
   eventDateLabel: "December 14, 2026",
   eventTimeLabel: "11 AM PT",
 } as const;
-
-export function meterLabel(
-  done = campaignConfig.teaParties.done,
-  goal = campaignConfig.teaParties.goal,
-) {
-  return `${done} of ${goal} tea parties`;
-}
-
-export function meterHelp(
-  done = campaignConfig.teaParties.done,
-  goal = campaignConfig.teaParties.goal,
-) {
-  return `Help us get to ${goal} tea parties. ${done} hosted so far.`;
-}
-
-export function hostCountLine(
-  done = campaignConfig.teaParties.done,
-  goal = campaignConfig.teaParties.goal,
-) {
-  return `${done} tea parties have been hosted so far. Help us get to ${goal}.`;
-}
-
-export function meterPercent(
-  done = campaignConfig.teaParties.done,
-  goal = campaignConfig.teaParties.goal,
-) {
-  if (goal <= 0) return 0;
-  return Math.min(100, Math.round((done / goal) * 100));
-}

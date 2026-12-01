@@ -2,7 +2,7 @@ import { roleDisplayTitle } from "./build-out";
 import { Q1_CHAPTERS_ID, Q1_COMMITTEE_ID } from "./q1-draft";
 import summaries from "./open-role-summaries.json" with { type: "json" };
 
-export type BuildOutLikeRow = {
+type BuildOutLikeRow = {
   id: string;
   title: string;
   type: "Circle" | "Role";
@@ -17,7 +17,7 @@ export type BuildOutLikeRow = {
   priority?: number;
 };
 
-export type RegionFilter = "All" | "NorCal" | "SoCal";
+type RegionFilter = "All" | "NorCal" | "SoCal";
 
 export type RoleLevel =
   | "State"
@@ -60,7 +60,7 @@ export type FilterOption<T extends string = string> = {
   count: number;
 };
 
-export const LEVEL_ORDER: RoleLevel[] = [
+const LEVEL_ORDER: RoleLevel[] = [
   "State",
   "Regional",
   "Chapter lead",
@@ -68,9 +68,9 @@ export const LEVEL_ORDER: RoleLevel[] = [
   "Neighborhood",
 ];
 
-export const STATUS_ORDER: OpeningStatus[] = ["Open", "Replacement wanted"];
+const STATUS_ORDER: OpeningStatus[] = ["Open", "Replacement wanted"];
 
-export const PRIORITY_ROLE_LIMIT = 8;
+const PRIORITY_ROLE_LIMIT = 8;
 
 export const OPEN_ROLES_LIST_ID = "open-roles-list";
 
@@ -83,7 +83,7 @@ export function openRolesHash(expanded: boolean) {
   return expanded ? "#open/all" : "#open";
 }
 
-export const SUMMARY_TEMPLATES: Record<string, string> = {
+const SUMMARY_TEMPLATES: Record<string, string> = {
   "NorCal Support":
     "Help Northern California chapters grow and share what works",
   "SoCal Support":
@@ -115,7 +115,7 @@ function firstSentence(text: string) {
   return `${sentence.slice(0, 77).trim()}…`;
 }
 
-export function summaryFor(
+function summaryFor(
   id: string,
   title: string,
   place: string,
@@ -235,7 +235,7 @@ export function toOpenRoleItems(rows: readonly BuildOutLikeRow[]): OpenRoleItem[
     });
 }
 
-export function openingStatus(item: OpenRoleItem): OpeningStatus {
+function openingStatus(item: OpenRoleItem): OpeningStatus {
   return item.outgoing ? "Replacement wanted" : "Open";
 }
 

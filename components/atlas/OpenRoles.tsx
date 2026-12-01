@@ -41,7 +41,7 @@ const DEFAULT_FILTERS: OpenRoleFilters = {
   region: "All",
 };
 
-export function DraftNote() {
+function DraftNote() {
   return (
     <p className="mt-2 text-sm text-muted-foreground">
       Q1 2027 draft · cities and neighborhoods not final

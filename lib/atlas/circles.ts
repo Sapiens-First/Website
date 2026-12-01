@@ -1,13 +1,13 @@
 import { packEnclose, packSiblings } from "d3-hierarchy";
 import type { AtlasRow } from "./model";
 
-export const ATLAS_ORGANIZATION_ID = "sapiens-first";
+const ATLAS_ORGANIZATION_ID = "sapiens-first";
 export const ATLAS_ORGANIZATION_NAME = "Sapiens First Movement";
 const ANCHOR_NAME = "Sapiens First Global";
 
 const HUES = ["#ED3B91", "#1678EE", "#00A878", "#8B4DFF", "#FF7870", "#16344A"];
 
-export type CircleKind = "outer" | "anchor" | "branch" | "nested" | "role";
+type CircleKind = "outer" | "anchor" | "branch" | "nested" | "role";
 
 export type PackedNode = {
   row: AtlasRow;
@@ -22,7 +22,7 @@ export type PackedNode = {
   kind: CircleKind;
 };
 
-export type CircleModel = {
+type CircleModel = {
   nodes: Map<string, PackedNode>;
   root: PackedNode | null;
   branches: PackedNode[];

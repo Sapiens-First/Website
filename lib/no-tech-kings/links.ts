@@ -1,9 +1,9 @@
-export type CampaignLink = {
+type CampaignLink = {
   href: string;
   external: boolean;
 };
 
-export type CommunityGroup = {
+type CommunityGroup = {
   city: string;
   platform: string;
   href: string;

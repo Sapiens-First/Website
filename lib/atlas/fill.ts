@@ -27,18 +27,6 @@ function parentIsFilled(
   return parent.assigned && parent.status === "Active";
 }
 
-export function assumedWithin(
-  startedAt: string,
-  today: string,
-  days = 14,
-): boolean {
-  const start = Date.parse(`${startedAt.slice(0, 10)}T00:00:00Z`);
-  const now = Date.parse(`${today.slice(0, 10)}T00:00:00Z`);
-  if (Number.isNaN(start) || Number.isNaN(now)) return false;
-  const elapsed = (now - start) / 86_400_000;
-  return elapsed >= 0 && elapsed <= days;
-}
-
 export function atlasPreviewExtras(env = process.env.VERCEL_ENV) {
   return env !== "production";
 }

@@ -22,7 +22,7 @@ function subscribe(onChange: () => void) {
   return () => window.clearInterval(id);
 }
 
-export type CountdownState =
+type CountdownState =
   | { kind: "hidden" }
   | { kind: "date" }
   | { kind: "live"; days: string; hours: string; minutes: string };

@@ -1,6 +1,3 @@
-/* Seed cities: embers on the Donate page's California (SeedCities.tsx). */
-
-/* In a layer so the page's sizing and rotation utilities win. */
 @layer components {
   .map {
     position: relative;
@@ -20,8 +17,6 @@
   mask: url(/assets/usa-ca.svg) center / contain no-repeat;
 }
 
-/* Each city lights in turn down the state, glows, and dims, on one shared
- * 8 s loop, so the light runs north to south and starts again. */
 .city {
   position: absolute;
   width: 7px;

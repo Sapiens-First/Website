@@ -1,5 +1,3 @@
-/* Night sky for the homepage Crisis band (CrisisSky.tsx). */
-
 .sky {
   position: absolute;
   inset: 0;
@@ -11,7 +9,6 @@
   position: absolute;
 }
 
-/* A very faint blue and purple haze so the black has some depth. */
 .nebula {
   inset: 0;
   background:
@@ -27,8 +24,6 @@
     );
 }
 
-/* Atmosphere glow behind the earth outline (same box as the earth SVG in
- * app/(public)/page.tsx). Breathes slowly. */
 .earthGlow {
   top: 6.25rem;
   right: 5%;
@@ -52,7 +47,6 @@
   }
 }
 
-/* ---------- Starfield ---------- */
 .field {
   inset: 0;
 }
@@ -75,7 +69,6 @@
   }
 }
 
-/* The page's yellow stars: soft glow, and each one sparkles in turn. */
 .stars {
   filter: drop-shadow(0 0 5px var(--color-brand-yellow))
     drop-shadow(
@@ -112,7 +105,6 @@
   }
 }
 
-/* ---------- Moon ---------- */
 .moon {
   top: 3rem;
   right: max(40px, 8vw);
@@ -128,24 +120,25 @@
     ),
     radial-gradient(circle at 70% 70%, rgb(0 0 0 / 0.06) 0 6%, transparent 7%),
     radial-gradient(circle at 36% 32%, #fffdf3, #f6ecd2 55%, #ddcfae);
+}
+.moon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   box-shadow:
-    0 0 18px rgb(255 246 220 / 0.75),
-    0 0 60px rgb(255 232 180 / 0.45),
-    0 0 140px rgb(255 214 150 / 0.25);
+    0 0 22px rgb(255 246 220 / 0.85),
+    0 0 80px rgb(255 232 180 / 0.55),
+    0 0 180px rgb(255 214 150 / 0.3);
+  opacity: 0.85;
   animation: moonglow 6s ease-in-out infinite alternate;
 }
 @keyframes moonglow {
   to {
-    box-shadow:
-      0 0 22px rgb(255 246 220 / 0.85),
-      0 0 80px rgb(255 232 180 / 0.55),
-      0 0 180px rgb(255 214 150 / 0.3);
+    opacity: 1;
   }
 }
 
-/* ---------- Asteroids ----------
- * Small, dim and slow, as if far away: six rocks tumbling across the band
- * at different depths. Size, height, speed and delay come from CrisisSky. */
 .asteroid {
   left: 0;
   top: var(--y);
@@ -170,10 +163,6 @@
   }
 }
 
-/* ---------- Meteor showers ----------
- * Streaks falling from the upper left, in small bursts: a few close
- * together, then quiet. Position, angle, length and timing come from
- * CrisisSky. */
 .meteor {
   top: var(--y);
   left: var(--x);
@@ -206,7 +195,6 @@
   }
 }
 
-/* Coral glow on "humanity." */
 .glow {
   text-shadow:
     0 0 18px color-mix(in oklch, var(--color-coral) 70%, transparent),
@@ -229,6 +217,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sky *,
+  .moon::after,
   .stars > i {
     animation: none !important;
   }

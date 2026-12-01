@@ -6,7 +6,6 @@ import type { AtlasRow } from "@/lib/atlas/model";
 import { BuildOut } from "./BuildOut";
 import { OpenRoles } from "./OpenRoles";
 
-/** Preview-only tabs. Loaded with a dynamic import so production skips this chunk. */
 export default function AtlasPreviewTabs({
   view,
   governance,

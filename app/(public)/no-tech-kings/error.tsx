@@ -12,7 +12,6 @@ export default function NoTechKingsError({
   retry,
 }: {
   error: unknown;
-  /** Next 16.4.6 passes both. `retry` is the documented prop and calls `reset`. */
   reset: () => void;
   retry: () => void;
 }) {

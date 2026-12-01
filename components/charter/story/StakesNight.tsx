@@ -1,14 +1,10 @@
+import { InView } from "@/components/story/InView";
 import type { CSSProperties } from "react";
 import styles from "./stakes-night.module.css";
 
-/**
- * Night: behind the Charter's Stakes band. A dim, twinkling sky with one
- * star brighter than the rest low on the right, the North Star the charter
- * goes on to draw. Also exports the coral glow for "fought for."
- */
 export function StakesNight() {
   return (
-    <div className={styles.night} aria-hidden="true">
+    <InView className={styles.night} aria-hidden="true">
       {dots.map(([x, y, size, delay], i) => (
         <i
           key={i}
@@ -23,13 +19,12 @@ export function StakesNight() {
         />
       ))}
       <span className={styles.north} />
-    </div>
+    </InView>
   );
 }
 
 export const stakesNight = { glow: styles.glow };
 
-/** [left %, top %, size px, twinkle delay s]. */
 const dots = [
   [4, 10, 1.5, 0],
   [11, 34, 1, -1.3],

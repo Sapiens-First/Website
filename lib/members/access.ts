@@ -33,7 +33,6 @@ const getCurrentAccount = cache(async () => {
     : null;
 });
 
-// Public pages remain readable; protected pages keep the strict check above.
 export async function getPublicAccount() {
   try {
     return { account: await getCurrentAccount(), unavailable: false };

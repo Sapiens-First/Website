@@ -1,4 +1,3 @@
-/* Scoped to the redesign switcher and .atlas-opt. Tokens are the site's globals.css values. */
 .opt-switch {
   display: flex;
   flex-wrap: nowrap;
@@ -446,7 +445,6 @@
   }
 }
 
-/* Option A */
 .atlas-opt .a-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 400px;
@@ -606,7 +604,6 @@
   }
 }
 
-/* Option B */
 .atlas-opt .movement {
   margin: 0 0 14px;
 }
@@ -759,7 +756,6 @@
   }
 }
 
-/* Option C */
 .atlas-opt .c-root {
   margin: 8px 0 0;
   text-align: center;

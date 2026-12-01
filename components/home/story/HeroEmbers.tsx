@@ -1,21 +1,12 @@
 import type { CSSProperties } from "react";
 import styles from "./hero-embers.module.css";
 
-/**
- * Spark: small red-orange embers popping up on 33 cities across the hero's US map,
- * every other one sending up a spark, over a white wash that lightens the
- * hero panel. Sits in the same box as the map
- * (HeroCopy's ::before in app/(public)/page.tsx), so the positions are % of
- * /assets/us.svg.
- */
 export function HeroEmbers() {
   return (
     <>
       <div className={styles.wash} aria-hidden="true" />
       <div className={styles.map} aria-hidden="true">
         {shown.map(([x, y], i) => {
-          // Each city pops on its own 10–18 s cycle, out of step with its
-          // neighbours, so embers keep appearing all over the map.
           const t = 2 * (5 + ((i * 7) % 11) * 0.4);
           return (
             <span
@@ -39,10 +30,6 @@ export function HeroEmbers() {
   );
 }
 
-/**
- * [left %, top %] for 65 US cities, projected from latitude and
- * longitude onto /assets/us.svg and checked to sit inside the state shapes.
- */
 const cities = [
   [20.3, 10], // Seattle
   [26.7, 12.3], // Spokane
@@ -111,5 +98,4 @@ const cities = [
   [84.7, 61.9], // Charleston
 ] as const;
 
-/** Every other city, which keeps them spread across the whole country. */
 const shown = cities.filter((_, i) => i % 2 === 0);

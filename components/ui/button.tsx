@@ -4,10 +4,6 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 import { cn } from "@/lib/cn";
 
-/*
- * shadcn/ui Button, restyled for Sapiens First: square, ink-bordered,
- * uppercase. Variant names keep the site's existing vocabulary.
- */
 const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 font-body font-black uppercase no-underline transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:cursor-wait disabled:opacity-60 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
@@ -60,7 +56,6 @@ function Button({
 type ActionLinkProps = React.ComponentProps<typeof Link> &
   Pick<VariantProps<typeof buttonVariants>, "variant">;
 
-/** A Next.js link that looks like a button. */
 function ActionLink({ className, variant, ...props }: ActionLinkProps) {
   return (
     <Link
@@ -71,7 +66,6 @@ function ActionLink({ className, variant, ...props }: ActionLinkProps) {
   );
 }
 
-/** Small uppercase underlined link, for secondary navigation. */
 function TextLink({ className, ...props }: React.ComponentProps<typeof Link>) {
   return (
     <Link

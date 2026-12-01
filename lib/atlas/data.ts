@@ -71,10 +71,6 @@ async function readPages(
   return rows;
 }
 
-/**
- * Shared cache of the public Atlas. Person columns are not selected.
- * Callers must not pass a session into this function.
- */
 const loadCachedPublicAtlas = unstable_cache(
   async (today: string) => {
     const client = createPublicSupabaseClient();
@@ -152,7 +148,6 @@ const loadCachedPublicAtlas = unstable_cache(
   { revalidate: 60 },
 );
 
-/** Public Atlas. Person columns are not selected, and this result is shared. */
 export async function loadPublicAtlas() {
   const today = new Date().toISOString().slice(0, 10);
   return loadCachedPublicAtlas(today);

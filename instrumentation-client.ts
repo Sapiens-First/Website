@@ -1,6 +1,5 @@
 import { initBotId } from "botid/client/core";
 
-// Basic BotID only. Deep Analysis is a paid check and stays off.
 const basic = { advancedOptions: { checkLevel: "basic" as const } };
 
 initBotId({

@@ -1,11 +1,6 @@
 import { links } from "@/lib/no-tech-kings/links";
 
-/**
- * One source for the tea-party meter, the countdown window, and the popup.
- * `volunteerForm` is the live Google get-involved form (`links.getInvolvedForm`), not a second URL.
- */
 export const campaignConfig = {
-  /** Mass action starts Dec 14, 2026 at 11:00 AM Pacific (PST, UTC−8). */
   eventStart: "2026-12-14T19:00:00Z",
   hideCountdownAfter: "2026-12-16T08:00:00Z",
   teaParties: { done: 5, goal: 10 },

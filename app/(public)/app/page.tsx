@@ -12,7 +12,6 @@ type Release = {
   sha256: string;
 };
 
-/** Oldest first. Append a release; the last entry is the current version. */
 const releases: readonly [Release, ...Release[]] = [
   {
     date: "2026-11-30",

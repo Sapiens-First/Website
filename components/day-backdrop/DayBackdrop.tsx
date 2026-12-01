@@ -4,12 +4,6 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { startLevels, type DayLevels } from "./layers";
 import styles from "./day-backdrop.module.css";
 
-/**
- * "Day after dawn" backdrop. Scroll position is the time of day (--p, 0 at
- * the top of the page → 1 at the bottom). Each element is a separate layer
- * that can be turned down or removed through `levels` (see layers.ts).
- * `time` overrides scroll, for scrubbing in the preview.
- */
 export default function DayBackdrop({
   levels = startLevels,
   time,
@@ -29,7 +23,6 @@ export default function DayBackdrop({
     };
   }, []);
 
-  // The footer lives outside the backdrop, so its level goes on <html>.
   useEffect(() => {
     document.documentElement.style.setProperty(
       "--day-footer-clear",
@@ -137,7 +130,6 @@ function Cloud() {
   );
 }
 
-/** Bird offsets inside a flock: [x px, y px, scale, flap delay s]. */
 const flock = [
   [0, 28, 1, 0],
   [40, 9, 0.85, 0.18],
@@ -211,7 +203,6 @@ function Hills({ trees }: { trees: boolean }) {
   );
 }
 
-/** Trees on the near ridge: [x, ground y, size]. */
 const trees_ = [
   [160, 268, 13],
   [184, 266, 9],
@@ -221,7 +212,6 @@ const trees_ = [
   [1306, 277, 12],
 ] as const;
 
-/** Golden-hour motes: [left %, top %, size px, delay s]. */
 const motes = [
   [8, 62, 4, 0],
   [17, 78, 3, -4],

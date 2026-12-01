@@ -1,14 +1,10 @@
+import { InView } from "@/components/story/InView";
 import type { CSSProperties } from "react";
 import styles from "./crisis-sky.module.css";
 
-/**
- * Night sky behind the homepage Crisis band: a faint glow around the earth,
- * a twinkling starfield, a glowing moon, far-off tumbling asteroids and
- * meteor showers. Decorative only; all motion stops with reduced motion.
- */
 export function CrisisSky() {
   return (
-    <div className={styles.sky} aria-hidden="true">
+    <InView className={styles.sky} aria-hidden="true">
       <div className={styles.nebula} />
       <div className={styles.earthGlow} />
       <div className={styles.field}>
@@ -63,19 +59,15 @@ export function CrisisSky() {
         </svg>
       ))}
       <div className={styles.moon} />
-    </div>
+    </InView>
   );
 }
 
-/** Classes the page puts on its own elements. */
 export const crisisSky = {
-  /** Container of the yellow stars: glow, and each star twinkles. */
   stars: styles.stars,
-  /** Soft coral glow on the "humanity." highlight. */
   glow: styles.glow,
 };
 
-/** Background stars: [left %, top %, size px, twinkle delay s]. */
 const dots = [
   [3, 8, 1.5, 0],
   [9, 31, 1, -1.2],
@@ -109,31 +101,22 @@ const dots = [
   [12, 45, 1, -3.9],
 ] as const;
 
-/**
- * Meteors: [left %, top %, length px, angle deg, cycle s, delay s].
- * Grouped into showers: each group shares a cycle and fires close together.
- */
 const meteors = [
-  // shower 1
   [8, 6, 130, 22, 9, 1],
   [16, 2, 90, 24, 9, 1.35],
   [4, 18, 110, 21, 9, 1.7],
   [22, 10, 70, 23, 9, 2.1],
-  // shower 2
   [40, 4, 120, 26, 13, 5],
   [48, 14, 80, 27, 13, 5.3],
   [34, 20, 100, 25, 13, 5.75],
-  // shower 3
   [60, 3, 140, 30, 17, 9],
   [70, 12, 90, 31, 17, 9.4],
   [56, 24, 70, 29, 17, 9.7],
   [66, 30, 110, 30, 17, 10.2],
-  // strays
   [28, 30, 60, 20, 7, 3.2],
   [78, 6, 80, 33, 11, 7.4],
 ] as const;
 
-/** Far-off asteroids: [top %, width px, opacity, crossing s, delay s]. */
 const asteroids = [
   [14, 12, 0.55, 140, -30],
   [38, 8, 0.4, 170, -110],
@@ -143,7 +126,6 @@ const asteroids = [
   [62, 7, 0.35, 180, -90],
 ] as const;
 
-/** Lumpy asteroid outlines in a 40×40 box. */
 const rocks = [
   "M9 12L17 5L28 7L35 15L34 26L27 34L15 35L7 28L5 19Z",
   "M7 15L14 7L25 6L33 11L36 22L30 31L19 35L10 31L5 23Z",

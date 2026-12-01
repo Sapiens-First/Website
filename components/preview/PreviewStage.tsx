@@ -4,11 +4,6 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 const clamp = (t: number) => Math.min(1, Math.max(0, t));
 
-/**
- * Design-preview root. Publishes scroll progress as --p (0 → 1 over the
- * page) and reveals elements matching `reveal` as they scroll in, staggered
- * within their section. Without JS (or with reduced motion) nothing is hidden.
- */
 export function PreviewStage({
   className,
   reveal,

@@ -1,11 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/cn";
 
-/*
- * Native checkbox in the shadcn slot. Kept native (not the Radix button
- * version) so `required` validation and plain FormData posts keep working
- * with the server-action forms.
- */
 function Checkbox({
   className,
   ...props

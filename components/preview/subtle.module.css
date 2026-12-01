@@ -1,11 +1,3 @@
-/*
- * Homepage polish layers. They sit on top of the real homepage markup
- * (app/(public)/page.tsx) and change no colours, fonts or sizes.
- *   .motion  — entrances, scroll reveals, softer hovers
- *   .blend   — colour washes, glow in the ink band, softened ink rules
- *   .living  — page-wide background that shifts gently with scroll (--p)
- */
-
 .stage {
   --p: 0;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -16,11 +8,6 @@
   flex-direction: column;
 }
 
-/* =================================================================
- * 1. MOTION
- * ================================================================= */
-
-/* Hero copy rises in on load, one line after another. */
 .motion main > section:first-child > div:first-child > :is(h1, p, a) {
   animation: rise 1.1s var(--ease) both;
 }
@@ -44,7 +31,6 @@
   }
 }
 
-/* Hero photo settles in, then the confetti drifts very slightly. */
 .motion main > section:first-child img {
   animation: settle 2.8s var(--ease) both;
 }
@@ -67,7 +53,6 @@
   }
 }
 
-/* Crisis stars twinkle. */
 .motion main > section:nth-child(2) i {
   animation: twinkle 3.5s ease-in-out infinite alternate;
 }
@@ -83,8 +68,6 @@
   }
 }
 
-/* Scroll reveal (elements tagged by PreviewStage). Backwards fill only, so
-   hover transforms keep working after the reveal ends. */
 .stage[data-reveal] [data-inview]:not([data-in]) {
   opacity: 0;
 }
@@ -99,7 +82,6 @@
   }
 }
 
-/* Hand-drawn underlines draw themselves once their heading is in view. */
 .motion [data-in] :global(.ink-underline)::after {
   animation: draw 0.9s var(--ease) calc(var(--d, 0s) + 0.45s) backwards;
 }
@@ -109,7 +91,6 @@
   }
 }
 
-/* Softer, slower hovers on every link and button. */
 .motion main :is(a, button) {
   transition-property:
     color, background-color, border-color, box-shadow, translate, transform;
@@ -120,24 +101,16 @@
   box-shadow: 0 12px 28px -12px rgba(24, 37, 31, 0.45);
 }
 
-/* =================================================================
- * 2. BLEND
- * ================================================================= */
-
-/* Ink rules between sections become quiet hairlines (buttons and form
-   fields keep their ink borders). */
 .blend main :global(.border-ink):not(a, button, form, form *) {
   border-color: color-mix(in oklch, var(--color-ink) 12%, transparent);
 }
 
-/* The hero photo feathers into the paper instead of meeting it at a line. */
 @media (min-width: 1024px) {
   .blend main > section:first-child > div:nth-child(2) {
     mask-image: linear-gradient(to right, transparent 0, black 9rem);
   }
 }
 
-/* Slow colour washes on the paper sections. */
 .blend main > section:first-child > div:first-child,
 .blend #vision,
 .blend #strategy,
@@ -214,7 +187,6 @@
   }
 }
 
-/* A slow glow moves through the ink Crisis band. */
 .blend main > section:nth-child(2) > div {
   isolation: isolate;
 }
@@ -239,11 +211,6 @@
   animation: drift 20s ease-in-out infinite alternate;
 }
 
-/* =================================================================
- * 3. LIVING
- * ================================================================= */
-
-/* Paper and white sections let the shared background show through. */
 .living main :global(.bg-paper),
 .living main :global(.bg-white) {
   background-color: transparent;
@@ -266,7 +233,6 @@
   inset: -20%;
   filter: blur(60px);
 }
-/* warm cream in the middle of the page */
 .living .backdrop i:nth-child(1) {
   opacity: calc(sin(var(--p) * 180deg) * 0.85);
   background: radial-gradient(
@@ -275,7 +241,6 @@
     transparent 75%
   );
 }
-/* soft coral early, drifting down as you go */
 .living .backdrop i:nth-child(2) {
   opacity: calc(0.75 - var(--p) * 0.5);
   translate: 0 calc(var(--p) * 25vh);
@@ -286,7 +251,6 @@
   );
   animation: drift 26s ease-in-out infinite alternate;
 }
-/* soft blue arriving toward the end */
 .living .backdrop i:nth-child(3) {
   opacity: calc(var(--p) * 0.8);
   translate: 0 calc(var(--p) * -20vh);
@@ -298,10 +262,6 @@
   animation: drift 30s ease-in-out -10s infinite alternate-reverse;
 }
 
-/* =================================================================
- * 4a. CALM — about a fifth of .motion: a short hero entrance, section
- *     headings ease in, softer button hovers. Nothing else moves.
- * ================================================================= */
 .calm main > section:first-child > div:first-child > :is(h1, p, a) {
   animation: calmRise 0.8s var(--ease) both;
 }
@@ -327,15 +287,10 @@
   transition-timing-function: var(--ease);
 }
 
-/* =================================================================
- * 4b. VIVID — more colour in the living background: six washes in the
- *     brand hues, each peaking at a different point down the page.
- * ================================================================= */
 .vivid .backdrop i {
   inset: -25%;
   filter: blur(70px);
 }
-/* coral, strongest at the top */
 .vivid .backdrop i:nth-child(1) {
   opacity: calc(1 - var(--p) * 0.7);
   translate: calc(var(--p) * 12vw) calc(var(--p) * 30vh);
@@ -346,7 +301,6 @@
   );
   animation: drift 26s ease-in-out infinite alternate;
 }
-/* yellow, upper right, early */
 .vivid .backdrop i:nth-child(2) {
   opacity: calc(0.35 + sin(var(--p) * 180deg + 40deg) * 0.65);
   translate: calc(var(--p) * -10vw) calc(var(--p) * 18vh);
@@ -357,7 +311,6 @@
   );
   animation: drift 30s ease-in-out -6s infinite alternate-reverse;
 }
-/* peach through the middle */
 .vivid .backdrop i:nth-child(3) {
   opacity: sin(var(--p) * 180deg);
   translate: 0 calc(var(--p) * -10vh);
@@ -368,7 +321,6 @@
   );
   animation: drift 34s ease-in-out -12s infinite alternate;
 }
-/* blue, right side, later */
 .vivid .backdrop i:nth-child(4) {
   opacity: calc(var(--p) * 1.1);
   translate: calc(var(--p) * -8vw) calc(var(--p) * -24vh);
@@ -379,7 +331,6 @@
   );
   animation: drift 28s ease-in-out -4s infinite alternate-reverse;
 }
-/* purple, lower left, toward the end */
 .vivid .backdrop i:nth-child(5) {
   opacity: clamp(0, calc(var(--p) * 1.6 - 0.4), 1);
   translate: 0 calc(var(--p) * -18vh);
@@ -390,7 +341,6 @@
   );
   animation: drift 32s ease-in-out -16s infinite alternate;
 }
-/* a pink thread that wanders across */
 .vivid .backdrop i:nth-child(6) {
   opacity: 0.8;
   translate: calc(-20vw + var(--p) * 45vw) 0;
@@ -401,7 +351,6 @@
   );
   animation: drift 22s ease-in-out -8s infinite alternate;
 }
-/* richer glow in the ink Crisis band */
 .vivid main > section:nth-child(2) > div::before {
   background:
     radial-gradient(
@@ -420,7 +369,6 @@
       transparent 70%
     );
 }
-/* the bottom stat strip keeps its colours but lets light through */
 .vivid main > section:nth-child(2) [class*="grid-cols-3"] > div {
   background-image: linear-gradient(
     160deg,
@@ -437,9 +385,6 @@
   }
 }
 
-/* =================================================================
- * Option switcher (preview only)
- * ================================================================= */
 .switcher {
   position: fixed;
   left: 50%;

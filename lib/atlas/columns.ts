@@ -5,7 +5,6 @@ import {
   type Relationship,
 } from "./model";
 
-/** Governance columns the public Atlas page is allowed to read. */
 export const governanceColumns = {
   ID: "id",
   Name: "name",
@@ -43,7 +42,6 @@ export const relationshipColumns = {
   Notes: "notes",
 } as const;
 
-/** Person columns. Never part of the shared public select list. */
 export const personColumns = [
   "profile_id",
   "display_initials",
@@ -82,7 +80,6 @@ type RelationshipEndpoints = {
   valid_until: string | null;
 };
 
-/** True when both ends are active records and the date range includes today. */
 export function isCurrentActiveRelationship(
   row: RelationshipEndpoints,
   domainIds: ReadonlySet<string>,
@@ -103,10 +100,6 @@ export function isCurrentActiveRelationship(
   return true;
 }
 
-/**
- * PostgREST `or` filter: keep relationships whose endpoints are both in the
- * active id lists. Returns null when there is nothing active to connect.
- */
 export function activeRelationshipOrFilter(
   domainIds: readonly string[],
   governanceIds: readonly string[],
@@ -136,7 +129,6 @@ function keepId(id: string, ids: ReadonlySet<string>) {
   return id && ids.has(id) ? id : "";
 }
 
-/** Public payload: active rows only, person fields replaced with Redacted. */
 export function toPublicAtlas(
   domains: AtlasRow[],
   governance: AtlasRow[],

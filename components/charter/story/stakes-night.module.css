@@ -1,5 +1,3 @@
-/* Night behind the Charter's Stakes band (StakesNight.tsx). */
-
 .night {
   position: absolute;
   inset: 0;
@@ -27,7 +25,6 @@
   }
 }
 
-/* The one bright star: a small four-point glint that pulses. */
 .north {
   position: absolute;
   top: 22%;

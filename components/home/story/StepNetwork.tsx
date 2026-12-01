@@ -4,11 +4,6 @@ import styles from "./step-network.module.css";
 
 type Point = readonly [number, number];
 
-/**
- * Spreading: each strategy step draws a bigger network as it scrolls in, in
- * order. 01 one city lights up, 02 a cluster of cities connects, 03 a
- * network spans the country. Drawn in the step's own colour.
- */
 export function StepNetwork({ step }: { step: 0 | 1 | 2 }) {
   const { nodes, links, lit } = networks[step];
   return (
@@ -53,7 +48,6 @@ export function StepNetwork({ step }: { step: 0 | 1 | 2 }) {
 const networks: {
   nodes: Point[];
   links: [number, number][];
-  /** How many of the nodes (from the start) are lit. */
   lit: number;
 }[] = [
   {

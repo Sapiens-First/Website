@@ -11,11 +11,6 @@ import {
 } from "@/components/day-backdrop/layers";
 import styles from "./day-preview.module.css";
 
-/**
- * Preview of the "day after dawn" backdrop behind real pages, with a panel
- * for turning each element up or down. Levels live in the URL
- * (?sun=60&birds=0), so a setting can be shared as a link.
- */
 export function DayPreview({
   page,
   pages,

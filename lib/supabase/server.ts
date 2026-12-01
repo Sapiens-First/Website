@@ -21,7 +21,6 @@ export function createPublicSupabaseClient() {
   });
 }
 
-/** Server-only client for staff writes. Used only when volunteer writes are on. */
 export function createServiceSupabaseClient() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY;

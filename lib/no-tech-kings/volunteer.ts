@@ -9,7 +9,6 @@ import type { AtlasRow } from "../atlas/model";
 import { isStructuredField, readEmail, readText } from "../validation";
 import { links } from "./links";
 
-/** Form value for "Not sure / general help". Stored as a null role id. */
 export const GENERAL_HELP = "general";
 export const GENERAL_HELP_LABEL = "Not sure / general help";
 
@@ -43,9 +42,7 @@ export const joinOptions = [
 ] as const;
 
 export type RoleChoice = {
-  /** Stored role id. For a collapsed title, the first id in Atlas order. */
   id: string;
-  /** Every role id this option stands for. `id` is `ids[0]`. */
   ids: string[];
   label: string;
   group: "priority" | "open" | "general";
@@ -60,17 +57,10 @@ export type VolunteerPayload = {
   anythingElse: string;
 };
 
-/** Same rows as the Atlas Open roles tab, including Berkeley. */
 export function openRoleItems(live: readonly AtlasRow[] = []) {
   return toOpenRoleItems(readBuildOut(live, { berkeley: true }));
 }
 
-/**
- * Priority eight, then the rest in Atlas sort order, then general help.
- * Identical titles become one option. The stored id is the first role in
- * that order. Neighborhood circles are still "Neighborhood 1" and so on,
- * so there is no neighborhood name to put on the label.
- */
 export function roleInterestChoices(
   items: readonly OpenRoleItem[],
 ): RoleChoice[] {
@@ -109,10 +99,6 @@ export function volunteerApplyPath(roleId: string) {
   return `${links.volunteerPage.href}?role=${encodeURIComponent(roleId)}`;
 }
 
-/**
- * `?role=` may be repeated or comma-separated. Unknown ids are dropped.
- * Any id in a collapsed option selects that option's stored id.
- */
 export function selectedRoleIds(
   value: string | string[] | undefined,
   choices: readonly Pick<RoleChoice, "id" | "ids">[],
@@ -135,9 +121,7 @@ export function selectedRoleIds(
 
 const phonePattern = /^[0-9+().\-\s]{7,40}$/;
 
-/** Bots fill this. People never see it. */
 export const HONEYPOT_FIELD = "company";
-/** Milliseconds the form must stay open before a real submit. */
 export const MIN_FILL_MS = 3000;
 
 export const SAVE_FAILED = "We couldn’t save that. Please try again.";
@@ -202,21 +186,12 @@ export function volunteerPayload(
   };
 }
 
-/**
- * Unset means off. Off is the old Google Form everywhere: the volunteer
- * page redirects, the panel embeds the Google Form, and Atlas has no
- * "I'm interested" link. On shows the on-site form in every environment.
- */
 export function volunteerFormLive(
   flag: string | undefined = process.env.VOLUNTEER_WRITES,
 ): boolean {
   return flag === "on";
 }
 
-/**
- * Writes require Production and the same flag. Preview can show the form
- * when the flag is on, and it still does not write.
- */
 export function volunteerWritesEnabled(
   env: string | undefined = process.env.VERCEL_ENV,
   flag: string | undefined = process.env.VOLUNTEER_WRITES,
@@ -224,7 +199,6 @@ export function volunteerWritesEnabled(
   return env === "production" && flag === "on";
 }
 
-/** Live `atlas_governance.id`. Fixture slugs are not Atlas ids. */
 const atlasRoleIdPattern = /^G-[0-9]+$/;
 
 export function atlasRoleId(id: string): string | null {
@@ -234,19 +208,10 @@ export function atlasRoleId(id: string): string | null {
 export const MAX_STORED_ROLES = 30;
 
 export type StoredRolePicks = {
-  /** Live `G-` ids, plus one null when general help was chosen. */
   roleIds: (string | null)[];
-  /** Fixture slugs. Not role ids, and not general help. */
   unmatchedRolePicks: string[];
 };
 
-/**
- * Split a selection for `submit_volunteer`. A live `G-` id goes to
- * `roleIds`. Blank and `general` become one null. A fixture slug goes to
- * `unmatchedRolePicks` and is not treated as general help. Each list is
- * deduped and capped at 30. A slug longer than 80 characters, or one with
- * a space, is left out.
- */
 export function splitRolePicks(
   ids: readonly (string | null | undefined)[],
 ): StoredRolePicks {

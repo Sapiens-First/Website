@@ -1,10 +1,3 @@
-/**
- * Run every *.test.ts file that imports node:test.
- *
- * Node 24 strips TypeScript types. lib/atlas/test-register.mjs resolves
- * extensionless relative imports to .ts for this process only. next build
- * does not load that hook.
- */
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";

@@ -56,7 +56,6 @@ export function OpenRoles({
 }: {
   rows: BuildOutRow[];
   query: string;
-  /** Preview only. Links into the on-site volunteer form. */
   apply?: boolean;
 }) {
   const items = useMemo(() => sortOpenRoles(toOpenRoleItems(rows)), [rows]);

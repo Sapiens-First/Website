@@ -22,7 +22,6 @@ type State = {
   saved?: boolean;
   stored?: boolean;
   roleIds?: (string | null)[];
-  /** Save failed. The form shows the Google Form link. */
   fallback?: boolean;
 };
 
@@ -34,11 +33,6 @@ const failed: State = {
   fallback: true,
 };
 
-/**
- * Production fails closed: a bot, or a check that throws, gets the generic
- * error and the Google Form link. Other environments fail open and do not
- * call BotID. The check level is basic. Deep Analysis is paid and is not used.
- */
 async function humanEnough(): Promise<boolean> {
   if (process.env.VERCEL_ENV !== "production") return true;
   try {
@@ -53,12 +47,6 @@ async function humanEnough(): Promise<boolean> {
   }
 }
 
-/**
- * Inserts via submit_volunteer once that function exists.
- * Runs only when volunteerWritesEnabled() is true (Production).
- * Live ids and fixture slugs are passed in separate arguments.
- * Slugs never go into role_interests.
- */
 async function storeVolunteer(
   payload: VolunteerPayload,
   secrets: SubmissionSecrets,

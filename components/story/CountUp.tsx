@@ -2,11 +2,6 @@
 
 import { useEffect, useRef } from "react";
 
-/**
- * Text whose numbers count up from zero the first time it scrolls into view,
- * e.g. "300–400" or "50+". Renders the final text on the server, and keeps
- * it without JS or with reduced motion. Screen readers get the final text.
- */
 export function CountUp({
   value,
   duration = 1400,

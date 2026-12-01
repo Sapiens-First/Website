@@ -1,7 +1,6 @@
 import { discord } from "@/lib/community";
 import { reportUrl } from "@/lib/no-tech-kings/act";
 
-/** One-line explanations of what each action does. Edit these with the labels. */
 export const explanations = {
   volunteer: "Open a short form to tell us how you want to help.",
   joinCommunity: "Open a local group chat.",
@@ -36,7 +35,6 @@ export const pageCopy = {
     "We are the Human Revolution. We are fighting the tech oligarchy and bringing Big Tech under human control. Humans, not dinosaurs.",
 } as const;
 
-/** Verbatim first-draft copy. Do not rewrite. */
 export const redesignCopy = {
   homeTagline: "Defend humanity from the threats of artificial intelligence.",
   ntkTagline: "No Tech Kings is a campaign of Sapiens First.",
@@ -80,7 +78,6 @@ export const redesignCopy = {
     "The Destruction of Tea at Boston Harbor, an 1846 lithograph by Nathaniel Currier, showing colonists throwing tea chests from ships into the water.",
 } as const;
 
-/** Copy for the sunrise page (/no-tech-kings). */
 export const ntkCopy = {
   heroDate: "December 14 at 11 AM PT",
   lede: "We demand that Governor Newsom take a stand on Big Tech.",
@@ -151,10 +148,6 @@ export type Faq = {
   links?: readonly FaqLink[];
 };
 
-/**
- * No Tech Kings FAQ. Facts about the report and the special session match
- * lib/no-tech-kings/act.ts (the Email Newsom page); keep the two in step.
- */
 export const ntkFaq = {
   title: "Questions",
   lede: "The short version: we want the people of California, not a few tech companies, to decide how far AI goes.",

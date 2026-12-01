@@ -1,5 +1,3 @@
-// Bump the version whenever the commitments change. Members whose stored
-// version differs are asked to agree again before membership pages open.
 export const AGREEMENT_VERSION = "2026-11-22";
 
 export const VALUES_URL = "https://docs.sapiensfirst.org/dna/culture";

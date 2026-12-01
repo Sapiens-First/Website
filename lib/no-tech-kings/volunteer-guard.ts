@@ -3,10 +3,8 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { HONEYPOT_FIELD, MIN_FILL_MS } from "./volunteer";
 
-/** A fill token older than this is rejected. */
 export const MAX_FILL_MS = 2 * 60 * 60 * 1000;
 
-/** Logged when production has no form secret. The value is never included. */
 export const MISSING_FORM_SECRET_LOG =
   "submit_volunteer: VOLUNTEER_FORM_SECRET is not set";
 
@@ -19,10 +17,6 @@ export type SubmissionSecrets =
   | { fillTime: "skip"; ipHash: "skip"; secret?: undefined }
   | { fillTime: "check"; ipHash: "hash"; secret: string };
 
-/**
- * A blank secret is missing. Production must fail closed for the fill-time
- * token and the IP hash. Other environments may skip both.
- */
 export function submissionSecrets(
   env: string | undefined,
   secret: string | undefined,
@@ -42,10 +36,6 @@ export function submissionSecrets(
   return { fillTime: "check", ipHash: "hash", secret: usable };
 }
 
-/**
- * Signed open-time for this call. Empty when the secret is missing.
- * Pages must render this per request, not from a static build.
- */
 export function issueOpenedToken(
   now: number,
   secret: string | undefined,
@@ -56,7 +46,6 @@ export function issueOpenedToken(
   return `${stamp}.${mac}`;
 }
 
-/** Server pages call this so the render itself does not read the clock. */
 export function currentOpenedToken(secret: string | undefined): string {
   return issueOpenedToken(Date.now(), secret);
 }
@@ -68,12 +57,6 @@ function macMatches(stamp: string, given: string, secret: string): boolean {
   return left.length === right.length && timingSafeEqual(left, right);
 }
 
-/**
- * Honeypot hits are ignored. With a secret, `opened` must be a signed
- * timestamp at least MIN_FILL_MS old. Without a secret, the time check is
- * skipped. Production must not call this that way: submissionSecrets
- * returns "closed" instead. `now` and `secret` are injectable for tests.
- */
 export function reviewSubmission(
   form: FormData,
   now = Date.now(),
@@ -104,10 +87,6 @@ export function reviewSubmission(
   return "ok";
 }
 
-/**
- * Address used as HMAC input. IPv4 is the address. IPv6 is its /64 prefix,
- * so hosts in one network share a hash. The raw address is not returned.
- */
 export function addressKey(address: string): string | null {
   let value = address.trim();
   if (value.startsWith("[")) {
@@ -158,10 +137,6 @@ function ipv6Prefix(value: string): string | null {
   return normalized.slice(0, 4).join(":");
 }
 
-/**
- * HMAC-SHA256 of the first x-forwarded-for hop. Missing secret or address
- * returns null. Production must not store that null.
- */
 export function hashClientIp(
   secret: string | undefined,
   forwardedFor: string | null,
@@ -177,7 +152,6 @@ export function hashClientIp(
 export type IpHashForWrite =
   { kind: "hash"; value: string } | { kind: "omit" } | { kind: "refused" };
 
-/** Production never writes a null ip_hash. Other environments may omit it. */
 export function ipHashForWrite(input: {
   env: string | undefined;
   secret: string | undefined;

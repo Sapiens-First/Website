@@ -1,15 +1,3 @@
-/*
- * "Day after dawn" backdrop (see layers.ts for the story).
- *
- * --p is the time of day: 0 at the top of the page, 1 at the bottom.
- * Each element below is one block, scaled by its own --k-<id> (0–1), and
- * removed from the page entirely at 0. Phase curves:
- *   --morning  1 → 0 over the first third
- *   --noon     0 → 1 → 0, peaking halfway
- *   --evening  0 until halfway, then → 1 at the bottom
- *   --dusk     0 until three-quarters, then → 1
- */
-
 .backdrop {
   --p: 0;
   --k-warmth: 1;
@@ -31,22 +19,18 @@
   --evening: clamp(0, var(--p) * 2 - 1, 1);
   --dusk: clamp(0, var(--p) * 4 - 3, 1);
 
-  /* The sun's arc: low left, high centre, low right. */
   --sun-x: calc(8% + var(--p) * 84%);
   --sun-y: calc(82% - var(--noon) * 64%);
-  /* Yellow most of the day, coral by the end. */
   --sun-color: color-mix(
     in oklch,
     var(--color-coral) calc(var(--evening) * 100%),
     var(--color-brand-yellow)
   );
-  /* General warm tint: peach, deepening toward coral at dusk. */
   --tint: color-mix(
     in oklch,
     var(--color-coral) calc(var(--evening) * 55%),
     var(--color-brand-peach)
   );
-  /* Animation speed; durations divide by this. */
   --speed: max(var(--k-motion), 0.05);
 
   position: fixed;
@@ -65,9 +49,6 @@
   animation-play-state: paused !important;
 }
 
-/* ---------- Warm paper ----------
- * A cream-to-peach wash over the whole page that is faint in the morning
- * and strongest at the bottom of the page. */
 .warmth {
   inset: 0;
   background: linear-gradient(
@@ -81,9 +62,6 @@
   );
 }
 
-/* ---------- Sky tint ----------
- * A peach-gold dawn at the top of the screen early on (was pale blue,
- * warmed after review), then a pink-coral blush at the top at dusk. */
 .sky {
   inset: 0 0 auto;
   height: 70%;
@@ -116,9 +94,6 @@
   opacity: calc(var(--evening) * 0.9 * var(--k-sky));
 }
 
-/* ---------- Sun glow ----------
- * A very large soft glow and a small bright core, both following the arc.
- * It breathes slightly. */
 .sun,
 .sunCore,
 .rays {
@@ -157,9 +132,6 @@
   }
 }
 
-/* ---------- Light rays ----------
- * Uneven rays turning slowly around the sun, fading out with distance.
- * Strongest at morning and golden hour, weakest at noon. */
 .rays {
   width: 190vmax;
   --ray: color-mix(in oklch, var(--sun-color) 30%, transparent);
@@ -205,9 +177,6 @@
   }
 }
 
-/* ---------- Horizon haze ----------
- * Warm band along the bottom of the screen; a little at sunrise, faint at
- * noon, deep at golden hour. */
 .haze {
   inset: auto 0 0;
   height: 48vh;
@@ -222,9 +191,6 @@
   );
 }
 
-/* ---------- Clouds ----------
- * Four soft clouds drifting left to right at different heights and speeds,
- * moving up gently as you scroll (parallax). Morning blue → peach. */
 .clouds {
   inset: 0;
   translate: 0 calc(var(--p) * -22vh);
@@ -277,10 +243,6 @@
   }
 }
 
-/* ---------- Birds ----------
- * Three flocks of six, each in its own part of the day: morning (high,
- * left → right), midday (higher, faster), dusk (low, right → left, going
- * home). Wings flap; each flock bobs gently as it flies. */
 .birds {
   inset: 0;
   color: var(--color-ink);
@@ -354,10 +316,6 @@
   }
 }
 
-/* ---------- Hills ----------
- * Three layers of hills at the bottom of the screen. They sit low in the
- * morning and rise into view through the day, the near layer furthest
- * (parallax). Colours warm with the time of day. */
 .hills {
   inset: auto 0 0;
   height: 36vh;
@@ -382,16 +340,11 @@
   translate: 0 calc((1 - var(--p)) * 55%);
 }
 
-/* ---------- Trees ----------
- * Small rounded trees on the near hill, a shade darker than it. */
 .trees {
   fill: color-mix(in oklch, var(--tint) 75%, var(--color-coral-dark) 25%);
   opacity: calc(0.55 * var(--k-trees));
 }
 
-/* ---------- Golden-hour motes ----------
- * Glowing specks drifting slowly upward. They appear halfway down the
- * page and are thickest at the bottom. */
 .motes {
   inset: 0;
   opacity: calc(var(--evening) * var(--k-motes));
@@ -420,9 +373,6 @@
   }
 }
 
-/* ---------- Paper grain ----------
- * Fine noise over everything so the colour reads as paper. Doubled after
- * review (was 0.35) and tinted warm brown so it doesn't grey the page. */
 .grain {
   inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.22 0 0 0 0 0.12 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");

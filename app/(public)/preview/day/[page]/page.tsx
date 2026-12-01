@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Real pages shown behind the "day after dawn" backdrop. */
 const pages: { id: string; name: string; Page: ComponentType }[] = [
   { id: "home", name: "Home", Page: Home },
   { id: "about", name: "About", Page: About },

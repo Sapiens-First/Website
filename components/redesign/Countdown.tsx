@@ -27,7 +27,6 @@ export type CountdownState =
   | { kind: "date" }
   | { kind: "live"; days: string; hours: string; minutes: string };
 
-/** Countdown to the mass action. Renders the date on the server, then ticks every 30s. */
 export function useCountdown(): CountdownState {
   const value = useSyncExternalStore(subscribe, snapshot, () => "date");
   if (value === "hidden" || value === "date") return { kind: value };

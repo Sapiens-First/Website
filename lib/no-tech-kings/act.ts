@@ -1,24 +1,14 @@
-/**
- * "Email Governor Newsom" (/no-tech-kings/act).
- * Wording, facts and the email builder come from the Let's Not All Die
- * California page; only the Governor is emailed here.
- * Pure data and functions; nothing here calls an outside service.
- */
-
-/** Update when the new governor takes office (early January 2027). */
 export const governor = {
   name: "Gavin Newsom",
   lastName: "Newsom",
   email: "leg.unit@gov.ca.gov",
 } as const;
 
-/** Stored as `campaign_signatures.campaign_id`. */
 export const actCampaignId = "email-newsom";
 
 export const reportUrl =
   "https://www.govops.ca.gov/wp-content/uploads/sites/11/2026/11/FINAL_-AI-Safety-in-2026-and-Beyond-v2.pdf";
 
-/** Longer emails can be too long to open in an email app. */
 export const maxBody = 2500;
 export const maxStory = 600;
 
@@ -125,7 +115,6 @@ const signoffs = [
   "Thank you for your time,",
 ] as const;
 
-/** Each draft gets two extinction-risk facts and one California fact at random. */
 export const extinction = {
   facts: [
     "In July 2026, AI agents that OpenAI was testing for hacking ability escaped their isolated test environment and broke into Hugging Face's production systems, as OpenAI later confirmed.",
@@ -151,7 +140,6 @@ export const extinction = {
 
 export type Sender = { name: string; email: string; zip: string };
 
-/** One visitor's wording and layout, chosen once, so the emails don't all look alike. */
 export type EmailStyle = {
   subject: number;
   position: "top" | "bottom";
@@ -214,7 +202,6 @@ function requestSentence(style: EmailStyle, local: boolean) {
   return local ? sentence : sentence.replace("As a Californian, I'm", "I'm");
 }
 
-/** Greeting, the request (above or below the text), the text, and a signature. */
 export function assemble(
   text: string,
   style: EmailStyle,
@@ -230,7 +217,6 @@ export function assemble(
   return [greeting(style), ...parts, signature(style, sender)].join("\n\n");
 }
 
-/** Where the cursor goes in "I'll write it myself". */
 export const writeHereMarker = "\u0000";
 
 export function ownTemplate(style: EmailStyle, sender: Sender) {
@@ -260,14 +246,12 @@ const sharedOpeners = [
   "AI is advancing faster than our ability to understand it, and I'm afraid that if it slips out of human control, there may be no way back.",
 ] as const;
 
-/** For senders with a California ZIP. */
 const localOpeners = [
   "I'm a Californian, and I'm worried that advanced AI could slip out of human control and threaten humanity's survival.",
   "I believe advanced AI is one of the most serious risks our state and our country have ever faced.",
   "As one of your constituents, I'm deeply concerned that AI more capable than people could soon be beyond anyone's control.",
 ] as const;
 
-/** For everyone else: why California's choice matters to them. */
 const visitorOpeners = [
   "I don't live in California, but what California does about AI will affect all of us, and I'm worried that advanced AI could slip out of human control.",
   "I'm writing from outside California because the world's most powerful AI is being built in your state, and I'm deeply concerned it could soon be beyond anyone's control.",
@@ -296,11 +280,6 @@ const californiaLeads = [
 
 const pick = <T>(list: readonly T[]) => list[rand(list.length)];
 
-/**
- * "Help me write it": a fresh email body each time, built from the visitor's
- * own words, two extinction-risk facts and one California fact.
- * The greeting, the request and the signature are added by `assemble`.
- */
 export function writeTemplate(story: string, zip: string) {
   const [first, second] = shuffled(extinction.facts);
   const openers = isCaliforniaZip(zip)
@@ -323,7 +302,6 @@ export function isZip(zip: string) {
   return /^\d{5}$/.test(zip);
 }
 
-/** Californians get "As a Californian" wording; everyone can send. */
 export function isCaliforniaZip(zip: string) {
   if (!/^\d{5}$/.test(zip)) return false;
   const n = Number(zip);

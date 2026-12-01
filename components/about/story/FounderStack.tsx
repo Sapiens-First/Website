@@ -3,11 +3,6 @@ import { InView } from "@/components/story/InView";
 import { cn } from "@/lib/cn";
 import styles from "./founder-stack.module.css";
 
-/**
- * One person to start: the founder's photo is dealt onto a small stack of
- * coloured cards, which fan out behind it as it scrolls in, like the first
- * of many. Wraps the photo frame.
- */
 export function FounderStack({
   className,
   children,

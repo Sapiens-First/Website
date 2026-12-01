@@ -1,14 +1,10 @@
-/* Spreading: city networks on the homepage strategy steps (StepNetwork.tsx). */
-
 .network {
   position: absolute;
   top: 1.75rem;
   right: 1.75rem;
   width: min(44%, 210px);
   pointer-events: none;
-  /* Step colours match the steps' underlines. */
   --c: var(--color-coral);
-  /* On wide screens the three steps play one after another. */
   --start: calc(var(--step) * 0.9s);
 }
 .network[data-step="1"] {
@@ -68,7 +64,6 @@
   }
 }
 
-/* Entrance: lit nodes pop in, then the links draw between them. */
 .network[data-wait] .lit,
 .network[data-wait] .link {
   transition:

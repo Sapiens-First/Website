@@ -1,5 +1,3 @@
-/* Fire behind the homepage Get involved panel (InvolvedFire.tsx). */
-
 .fire {
   position: absolute;
   inset: 0;
@@ -8,7 +6,6 @@
   pointer-events: none;
 }
 
-/* A warm glow rising from the bottom, flickering slowly. */
 .glow {
   position: absolute;
   inset: auto -20% -20%;
@@ -38,7 +35,6 @@
   }
 }
 
-/* Embers rising from the bottom edge and fading out on the way up. */
 .fire i {
   position: absolute;
   bottom: -6px;
@@ -69,30 +65,43 @@
   }
 }
 
-/* The Join button glows like it has caught. */
 .button {
   position: relative;
   z-index: 2;
-  box-shadow:
-    0 0 0 0 transparent,
-    0 0 28px color-mix(in oklch, var(--color-coral) 55%, transparent);
+}
+.button::before,
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   animation: catch 3s ease-in-out infinite alternate;
 }
+.button::before {
+  box-shadow: 0 0 28px color-mix(in oklch, var(--color-coral) 55%, transparent);
+  animation-direction: alternate-reverse;
+}
+.button::after {
+  box-shadow: 0 0 44px
+    color-mix(in oklch, var(--color-brand-yellow) 60%, transparent);
+}
 @keyframes catch {
+  from {
+    opacity: 0;
+  }
   to {
-    box-shadow:
-      0 0 0 0 transparent,
-      0 0 44px color-mix(in oklch, var(--color-brand-yellow) 60%, transparent);
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .glow,
   .fire i,
-  .button {
+  .button::before {
     animation: none;
   }
-  .fire i {
+  .fire i,
+  .button::after {
     display: none;
   }
 }

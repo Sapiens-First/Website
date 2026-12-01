@@ -2,11 +2,6 @@
 
 import { getPublicAccount } from "@/lib/members/access";
 
-/**
- * Full holder names for signed-in role holders.
- * Calls role_holders() with the user's session. Until that function exists,
- * this returns null and the map stays Redacted. Never returns emails or ids.
- */
 export async function loadHolderNames(): Promise<{
   signedIn: boolean;
   names: Record<string, string[]> | null;

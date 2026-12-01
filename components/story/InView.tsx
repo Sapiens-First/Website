@@ -2,11 +2,6 @@
 
 import { useEffect, useRef, type ComponentProps } from "react";
 
-/**
- * A div that gets `data-in` the first time it scrolls into view, so CSS can
- * play an entrance. Without JS, or with reduced motion, it is marked in
- * straight away and shows its final state.
- */
 export function InView(props: ComponentProps<"div">) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -23,11 +18,11 @@ export function InView(props: ComponentProps<"div">) {
     el.setAttribute("data-wait", "");
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        el.setAttribute("data-in", "");
-        io.disconnect();
+        if (!entry) return;
+        el.toggleAttribute("data-paused", !entry.isIntersecting);
+        if (entry.intersectionRatio >= 0.25) el.setAttribute("data-in", "");
       },
-      { threshold: 0.25 },
+      { threshold: [0, 0.25] },
     );
     io.observe(el);
     return () => io.disconnect();

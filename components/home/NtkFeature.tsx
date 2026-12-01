@@ -3,7 +3,6 @@ import Link from "next/link";
 import crown from "@/public/no-tech-kings/three-point-crown.svg";
 import { cn } from "@/lib/cn";
 
-/** Homepage feature for the No Tech Kings campaign, in that page's night-to-dawn sky. */
 export default function NtkFeature({ className }: { className?: string }) {
   return (
     <Link
@@ -17,7 +16,6 @@ export default function NtkFeature({ className }: { className?: string }) {
           "linear-gradient(in oklch to bottom, #070707 0%, var(--color-navy) 34%, color-mix(in oklch, var(--color-brand-purple) 38%, var(--color-navy)) 58%, color-mix(in oklch, var(--color-brand-pink) 62%, var(--color-navy)) 80%, var(--color-coral) 100%)",
       }}
     >
-      {/* sun glow on the horizon */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-40 left-1/2 -z-1 size-96 -translate-x-1/2 rounded-full opacity-80 blur-2xl transition-transform duration-1000 ease-out group-hover:-translate-y-4 motion-reduce:transition-none"

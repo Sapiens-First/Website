@@ -1,10 +1,7 @@
-/* Connection: the Donate hero art (DonateCircle.tsx). */
-
 .art {
   overflow: visible;
 }
 
-/* The dashed lines between people flow, like something passing along them. */
 .links {
   animation: flow 1.4s linear infinite;
 }
@@ -14,7 +11,6 @@
   }
 }
 
-/* Each person bobs gently, out of step with the others. */
 .person {
   animation: bob 3.4s ease-in-out infinite alternate;
 }
@@ -30,8 +26,6 @@
   }
 }
 
-/* The bubble speaks up every few seconds: pops, and its line of words
- * writes out. */
 .bubble {
   transform-box: fill-box;
   transform-origin: 50% 100%;

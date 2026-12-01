@@ -184,7 +184,6 @@ export function circleLayout(records: AtlasRow[]): CircleModel {
         if (child.row.Type === "Circle") child.kind = "nested";
         child.children.forEach((nested) => {
           if (nested.row.Type === "Circle" && nested.kind === "nested") {
-            /* keep nested */
           }
         });
       });

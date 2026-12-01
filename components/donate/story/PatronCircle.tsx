@@ -14,12 +14,6 @@ const patronColors = [
   "var(--color-coral)",
 ];
 
-/**
- * The founding circle: beside the Donate page's Founding Patron copy. A small
- * ring of patrons gathers around the flame and keeps it lit, inside the wider
- * movement (the outer ring of dots, turning slowly). The patrons take their
- * seats one by one as it scrolls in.
- */
 export function PatronCircle({ className }: { className?: string }) {
   return (
     <InView className={cn(styles.art, className)} aria-hidden="true">

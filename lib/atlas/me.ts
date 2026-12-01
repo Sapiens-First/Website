@@ -38,11 +38,6 @@ function httpsUrl(value: string) {
   }
 }
 
-/**
- * Current roles for the signed-in account via my_roles().
- * A missing function means the assignment tables are not deployed yet, so the
- * page shows the empty state. Other failures throw. Emails are never returned.
- */
 export async function loadMyRoles(supabase: SupabaseClient): Promise<MyRole[]> {
   const { data, error } = await supabase.rpc("my_roles");
   if (error) {

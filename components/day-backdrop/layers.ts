@@ -1,14 +1,3 @@
-/**
- * The elements of the "day after dawn" backdrop. Each one is a separate
- * block in day-backdrop.module.css, scaled by its level (0 = removed,
- * 1 = full). `start` is the current pick from review (warm layers halved after the
- * second review); elements at 0 are
- * kept here only so they can be brought back in the preview.
- *
- * Story: No Tech Kings is the night and the sunrise. Every other page picks
- * up just after dawn and runs one day as you scroll: morning at the top,
- * plain daylight through the middle, golden hour at the bottom.
- */
 export const dayLayers = [
   {
     id: "warmth",

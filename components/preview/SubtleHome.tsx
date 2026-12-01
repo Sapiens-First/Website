@@ -3,13 +3,6 @@ import HomePage from "@/app/(public)/page";
 import { PreviewStage } from "./PreviewStage";
 import styles from "./subtle.module.css";
 
-/**
- * Homepage polish previews. Each option renders the real homepage unchanged
- * and layers subtle background and motion on top from subtle.module.css.
- * Throwaway: delete components/preview and app/(public)/preview.
- */
-
-/** Options 1–3: lots of things ease in on scroll (everything below the hero). */
 const revealMany = [
   "main > section:not(:first-child) :is(h2, blockquote, form)",
   "main > section:not(:first-child) h2 + p",
@@ -19,7 +12,6 @@ const revealMany = [
   "#strategy .grid > div > p",
 ].join(", ");
 
-/** Option 4: only the section headings. */
 const revealFew = [
   "main > section:not(:first-child) h2",
   "main > section:nth-child(2) .max-w-xl",

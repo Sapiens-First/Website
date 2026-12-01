@@ -15,18 +15,34 @@ import { useHolders } from "@/components/atlas/Holders";
 import type { AtlasData } from "@/lib/atlas/model";
 import { Sapling } from "./Sapling";
 
+let measurer: CanvasRenderingContext2D | null | undefined;
+const widths = new Map<string, number>();
+
+type FontVar = "--font-dm-sans" | "--font-barlow-condensed";
+
 function measure(
   text: string,
   size: number,
   weight: number,
-  family = '"DM Sans", sans-serif',
+  family: FontVar = "--font-dm-sans",
 ) {
   if (typeof document === "undefined") return text.length * size * 0.56;
-  const canvas = document.createElement("canvas");
-  const context = canvas.getContext("2d");
-  if (!context) return text.length * size * 0.56;
-  context.font = `${weight} ${size}px ${family}`;
-  return context.measureText(text).width;
+  if (measurer === undefined) {
+    measurer = document.createElement("canvas").getContext("2d");
+    document.fonts.addEventListener("loadingdone", () => widths.clear());
+  }
+  if (!measurer) return text.length * size * 0.56;
+  const key = `${family} ${weight} ${size}|${text}`;
+  let width = widths.get(key);
+  if (width === undefined) {
+    const stack = getComputedStyle(document.documentElement)
+      .getPropertyValue(family)
+      .trim();
+    measurer.font = `${weight} ${size}px ${stack || "sans-serif"}`;
+    width = measurer.measureText(text).width;
+    widths.set(key, width);
+  }
+  return width;
 }
 
 function wrap(
@@ -34,7 +50,7 @@ function wrap(
   size: number,
   maxWidth: number,
   weight = 600,
-  family?: string,
+  family?: FontVar,
 ) {
   const words = text.split(/\s+/);
   const lines: string[] = [];
@@ -153,15 +169,29 @@ export default function Circles({
   const url = (id: string) => `${hashBase}/${id}`;
   const holders = useHolders();
   const model = useMemo(() => circleLayout(data.governance), [data.governance]);
+  const nodes = useMemo(
+    () =>
+      [...model.nodes.values()].sort((a, b) => a.depth - b.depth || b.r - a.r),
+    [model],
+  );
   const { root } = model;
   const selectedNode = model.nodes.get(selected);
   const focus = focusOf(root, selectedNode);
   const chartRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState(720);
   const [view, setView] = useState<[number, number, number] | null>(null);
-  const [tip, setTip] = useState<{ x: number; y: number; text: string } | null>(
-    null,
-  );
+  const tipRef = useRef<HTMLDivElement>(null);
+  const showTip = (x: number, y: number, text: string) => {
+    const tip = tipRef.current;
+    if (!tip) return;
+    tip.textContent = text;
+    tip.style.left = `${x}px`;
+    tip.style.top = `${y}px`;
+    tip.hidden = false;
+  };
+  const hideTip = () => {
+    if (tipRef.current) tipRef.current.hidden = true;
+  };
   const narrow = useSyncExternalStore(
     (notify) => {
       const query = window.matchMedia("(max-width: 639px)");
@@ -266,9 +296,6 @@ export default function Circles({
     };
   }
 
-  const nodes = [...model.nodes.values()].sort(
-    (a, b) => a.depth - b.depth || b.r - a.r,
-  );
   const queryText = query.trim().toLowerCase();
   const searchHits = queryText
     ? nodes.filter(
@@ -412,14 +439,13 @@ export default function Circles({
               const circleText =
                 kind === "circle"
                   ? (() => {
-                      const family = '"Barlow Condensed", sans-serif';
                       for (const sizeOption of [18, 16, 14, 13, 12]) {
                         const wrapped = wrap(
                           node.row.Name.toUpperCase(),
                           sizeOption,
                           point.r * 1.7,
                           700,
-                          family,
+                          "--font-barlow-condensed",
                         );
                         if (
                           wrapped &&
@@ -467,22 +493,18 @@ export default function Circles({
                         const bounds =
                           chartRef.current?.getBoundingClientRect();
                         if (!bounds) return;
-                        setTip({
-                          x: event.clientX - bounds.left,
-                          y: event.clientY - bounds.top - point.r - 8,
-                          text: node.row.Name,
-                        });
+                        showTip(
+                          event.clientX - bounds.left,
+                          event.clientY - bounds.top - point.r - 8,
+                          node.row.Name,
+                        );
                       }}
-                      onMouseLeave={() => setTip(null)}
+                      onMouseLeave={hideTip}
                       onFocus={() => {
                         if (!labelHidden) return;
-                        setTip({
-                          x: point.x,
-                          y: point.y - point.r - 8,
-                          text: node.row.Name,
-                        });
+                        showTip(point.x, point.y - point.r - 8, node.row.Name);
                       }}
-                      onBlur={() => setTip(null)}
+                      onBlur={hideTip}
                     >
                       <circle
                         cx={point.x}
@@ -592,18 +614,11 @@ export default function Circles({
             })}
           </svg>
         )}
-        {tip && (
-          <div
-            className="pointer-events-none absolute rounded-md bg-ink px-2 py-1 text-xs font-semibold text-paper"
-            style={{
-              left: tip.x,
-              top: tip.y,
-              transform: "translate(-50%, -100%)",
-            }}
-          >
-            {tip.text}
-          </div>
-        )}
+        <div
+          ref={tipRef}
+          hidden
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-md bg-ink px-2 py-1 text-xs font-semibold text-paper"
+        />
       </div>
       {showing.length > 0 && (
         <div className="q-inside">

@@ -70,12 +70,10 @@ export const LEVEL_ORDER: RoleLevel[] = [
 
 export const STATUS_ORDER: OpeningStatus[] = ["Open", "Replacement wanted"];
 
-/** Short list shown before the full table. */
 export const PRIORITY_ROLE_LIMIT = 8;
 
 export const OPEN_ROLES_LIST_ID = "open-roles-list";
 
-/** `#open/all` is the expanded list. `#open` is the priority list. */
 export function openRolesExpanded(hash: string) {
   const [view, mode] = hash.replace(/^#/, "").split("/");
   return view === "open" && mode === "all";

@@ -8,7 +8,6 @@ export function isInterest(value: unknown): value is Interest {
   );
 }
 
-// An explicit allowlist prevents external redirects and auth loops.
 export function memberReturnPath(value: unknown) {
   return value === "/dashboard/profile" || value === "/atlas/me"
     ? value

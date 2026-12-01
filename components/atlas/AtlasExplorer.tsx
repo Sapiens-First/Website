@@ -63,7 +63,6 @@ export default function AtlasExplorer({
   today: string;
   initialHash?: string;
   preview?: boolean;
-  /** "I'm interested" links into the on-site volunteer form. */
   apply?: boolean;
 }) {
   const [query, setQuery] = useState("");

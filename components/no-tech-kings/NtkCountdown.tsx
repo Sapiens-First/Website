@@ -6,13 +6,11 @@ import styles from "./ntk.module.css";
 
 const when = `${campaignConfig.eventDateLabel.replace(/, \d{4}$/, "")} · ${campaignConfig.eventTimeLabel}`;
 
-/** Days / Hours / Minutes until the mass action; the date once it has begun. */
 export function NtkCountdown({
   className,
   caption = true,
 }: {
   className?: string;
-  /** Off when the date is already shown nearby (the hero). */
   caption?: boolean;
 }) {
   const state = useCountdown();

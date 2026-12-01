@@ -1,15 +1,11 @@
+import { InView } from "@/components/story/InView";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import styles from "./seed-cities.module.css";
 
-/**
- * Seed cities: the Donate page's California, with embers popping on its
- * cities one after another, the same embers as the homepage hero's map.
- * What a gift lights. Positions are % of /assets/usa-ca.svg.
- */
 export function SeedCities({ className }: { className?: string }) {
   return (
-    <div
+    <InView
       className={cn(styles.map, className)}
       role="img"
       aria-label="Map of California, where we're building our first local groups."
@@ -28,11 +24,10 @@ export function SeedCities({ className }: { className?: string }) {
           }
         />
       ))}
-    </div>
+    </InView>
   );
 }
 
-/** [left %, top %], north to south. */
 const cities = [
   [22, 16], // Redding
   [30, 36], // Sacramento

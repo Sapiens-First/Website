@@ -1,5 +1,3 @@
-/* Growing: About plan steps (PlanSteps.tsx). */
-
 .steps {
   margin-top: 3.5rem;
   display: grid;
@@ -17,7 +15,6 @@
 .step {
   position: relative;
   text-align: center;
-  /* Steps play one after another. */
   --start: calc(var(--i) * 0.7s);
 }
 
@@ -44,7 +41,6 @@
   margin: 0 auto 1.5rem;
 }
 
-/* Ripples: rings spreading out from the badge, one more per step. */
 .ripple {
   position: absolute;
   inset: 0;
@@ -65,7 +61,6 @@
   }
 }
 
-/* Entrance: badge pops, then the title rises, then the arrow to the next. */
 [data-wait] .badge,
 [data-wait] .step h3,
 [data-wait] .arrow {

@@ -1,15 +1,11 @@
+import { InView } from "@/components/story/InView";
 import type { CSSProperties } from "react";
 import { Bird } from "@/components/ui/Doodles";
 import styles from "./hero-flock.module.css";
 
-/**
- * Gathering: birds fly in from all sides of the About hero and fall into one
- * flock, then fly on together, flapping. "We are the human movement": many
- * people, one direction. Sits inside HeroCollage.
- */
 export function HeroFlock() {
   return (
-    <div className={styles.flock} aria-hidden="true">
+    <InView className={styles.flock} aria-hidden="true">
       {birds.map(([x, y, fromX, fromY, size], i) => (
         <span
           key={i}
@@ -28,14 +24,10 @@ export function HeroFlock() {
           <Bird />
         </span>
       ))}
-    </div>
+    </InView>
   );
 }
 
-/**
- * [left %, top %, flies in from x vw, from y vh, scale]. A V pointing up
- * and right, with the leader at the front.
- */
 const birds = [
   [58, 9, 30, -10, 1.1],
   [51, 5, -40, -20, 0.9],

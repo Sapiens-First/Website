@@ -1,26 +1,3 @@
-/**
- * Warn-only check for hex colors outside the brand palette.
- *
- * The palette is every hex value in docs/brand-colors.md. That is the
- * Palette C table plus the four colors in the paragraph under it.
- * Comparison ignores case. #fff and #ffffff are the same color, and the
- * same expansion applies to every 3-digit hex. A match that continues into
- * an identifier is ignored, so #declaration is not read as #dec.
- *
- * rgba() and color-mix() are not covered. A color written only with those
- * functions, and no hex literal, is invisible to this scan. A hex literal
- * nested inside color-mix() is still reported.
- *
- * scripts/brand-color-allowlist.json lists expected exceptions by file or
- * glob, each with a reason. knownIssues are still reported. They are labeled
- * KNOWN ISSUE and the source colors are left unchanged.
- *
- * The process exits 0 after a finished scan, including when it finds
- * off-palette colors. Findings are GitHub Actions ::warning annotations.
- * A missing palette file or a broken allowlist exits 1.
- *
- * Reproduce the fixture: node --test scripts/check-brand-colors.test.mjs
- */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";

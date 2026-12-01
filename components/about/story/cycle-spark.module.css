@@ -1,5 +1,3 @@
-/* The flywheel: a spark lapping the About strategy cycle (CycleSpark.tsx). */
-
 .spark {
   position: absolute;
   inset: 0;
@@ -11,8 +9,6 @@
   filter: drop-shadow(0 0 6px var(--color-brand-yellow));
 }
 
-/* Nodes flare as the spark arrives: Act at the start of the lap, Recruit a
- * third of the way round, Train two thirds. --lap matches lapSeconds. */
 .node {
   --lap: 6s;
 }
@@ -23,8 +19,9 @@
   border-radius: 50%;
   pointer-events: none;
   box-shadow:
-    0 0 0 0 color-mix(in oklch, var(--color-brand-yellow) 0%, transparent),
-    0 0 0 0 transparent;
+    0 0 0 2px color-mix(in oklch, var(--color-brand-yellow) 90%, transparent),
+    0 0 24px 4px color-mix(in oklch, var(--color-brand-yellow) 70%, transparent);
+  opacity: 0;
   animation: flare var(--lap) ease-out infinite;
 }
 .node:nth-of-type(2)::after {
@@ -35,16 +32,13 @@
 }
 @keyframes flare {
   0% {
-    box-shadow:
-      0 0 0 0 color-mix(in oklch, var(--color-brand-yellow) 90%, transparent),
-      0 0 24px 4px
-        color-mix(in oklch, var(--color-brand-yellow) 70%, transparent);
+    opacity: 1;
+    transform: scale(1);
   }
   22%,
   100% {
-    box-shadow:
-      0 0 0 18px color-mix(in oklch, var(--color-brand-yellow) 0%, transparent),
-      0 0 0 0 transparent;
+    opacity: 0;
+    transform: scale(1.2);
   }
 }
 

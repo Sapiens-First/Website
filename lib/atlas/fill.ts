@@ -1,15 +1,10 @@
 export type FillState = "filled" | "open" | "roadmap";
 
-/** A role in the top-down opening rule. Circles are not passed in. */
 export type FillRole = {
   id: string;
-  /** Atlas status. Filled roles are Active. */
   status: string;
-  /** True when a current role_assignments row exists. */
   assigned: boolean;
-  /** The role that must be filled before this one opens. Null for entry roles. */
   parentRoleId: string | null;
-  /** Chapter leads and other roles that open before any parent role is filled. */
   entry: boolean;
 };
 
@@ -32,7 +27,6 @@ function parentIsFilled(
   return parent.assigned && parent.status === "Active";
 }
 
-/** True when startedAt is within the past `days` days of today, inclusive. */
 export function assumedWithin(
   startedAt: string,
   today: string,

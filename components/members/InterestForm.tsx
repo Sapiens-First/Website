@@ -12,7 +12,6 @@ export default function InterestForm({
   submitLabel,
 }: {
   interest: Interest;
-  /** Button text; defaults to one that suits the interest. */
   submitLabel?: string;
 }) {
   const [state, action, pending] = useActionState(saveInterest, {

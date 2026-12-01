@@ -1,9 +1,3 @@
-/**
- * Swap illustrations and photos here, and drop the files in public/no-tech-kings/.
- * Overwriting public/no-tech-kings/dinosaur.svg (or pointing src at a new file)
- * is enough when a replacement dinosaur arrives.
- */
-
 export type GalleryImage = {
   src: string;
   alt: string;

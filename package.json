@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --import ./lib/atlas/test-register.mjs --test lib/no-tech-kings/bay-area-chapter-lead.test.ts",
     "format": "prettier --write app components lib next.config.ts eslint.config.mjs"
   },
   "dependencies": {

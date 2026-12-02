@@ -299,7 +299,7 @@ export function OpenRoles({
           className="overflow-visible sm:overflow-hidden sm:rounded-lg sm:border sm:border-line sm:bg-white"
         >
           <div
-            className={`hidden gap-4 bg-soft px-4 py-3 text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase lg:grid ${apply ? "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_172px_8.5rem]" : "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_172px_24px]"}`}
+            className={`hidden gap-4 bg-soft px-4 py-3 text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase lg:grid ${apply ? "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_248px_8.5rem]" : "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_248px_24px]"}`}
           >
             <div>Role</div>
             <div>Where</div>

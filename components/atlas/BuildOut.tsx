@@ -9,6 +9,7 @@ import {
   saplingIds,
   type BuildOutRow,
 } from "@/lib/atlas/build-out";
+import { INTERIM_LEAD_STATUS } from "@/lib/atlas/open-roles";
 import type { FillState } from "@/lib/atlas/fill";
 import type { AtlasRow } from "@/lib/atlas/model";
 import Circles from "./Circles";
@@ -151,7 +152,7 @@ function RoleNote({ role, state }: { role: BuildOutRow; state: FillState }) {
       </h3>
       <p className="mt-1 text-sm text-ink">
         {LABELS[state]}
-        {role.outgoing ? " · Replacement wanted" : ""} · {role.region}
+        {role.outgoing ? ` · ${INTERIM_LEAD_STATUS}` : ""} · {role.region}
       </p>
       <p className="mt-2 text-sm leading-relaxed text-ink">{role.purpose}</p>
     </section>

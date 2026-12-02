@@ -17,7 +17,12 @@ export type BuildOutRow = {
   priority?: number;
 };
 
-export function roleDisplayTitle(title: string, city: string | null | undefined) {
+export function roleDisplayTitle(
+  title: string,
+  city: string | null | undefined,
+) {
+  if (title === "Chapter Lead" && city === "Berkeley")
+    return "Bay Area Chapter Lead";
   if (!city) return title;
   const prefix = `${city} `;
   if (title.toLowerCase().startsWith(prefix.toLowerCase())) return title;

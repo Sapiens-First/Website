@@ -11,9 +11,10 @@ import {
 } from "./volunteer";
 
 const LEAD_ID = "q1-city-berkeley-chapter-lead";
-const PUBLIC_LINE = "Bay Area Chapter Lead: open (interim lead in place)";
+const PUBLIC_LINE =
+  "San Francisco Bay Area Chapter Lead: open (interim lead in place)";
 
-test("the first public opening is Bay Area Chapter Lead and keeps its id", () => {
+test("the first public opening is San Francisco Bay Area Chapter Lead and keeps its id", () => {
   const items = openRoleItems();
   const listed = priorityOpenRoles(items);
   const lead = items.find((item) => item.id === LEAD_ID);
@@ -23,7 +24,7 @@ test("the first public opening is Bay Area Chapter Lead and keeps its id", () =>
   const draft = q1Draft({ berkeley: true });
 
   assert.equal(listed[0]?.id, LEAD_ID);
-  assert.equal(listed[0]?.title, "Bay Area Chapter Lead");
+  assert.equal(listed[0]?.title, "San Francisco Bay Area Chapter Lead");
   assert.equal(lead?.outgoing, true);
   assert.equal(lead?.level, "Chapter lead");
   assert.equal(row?.title, "Chapter Lead");
@@ -32,7 +33,7 @@ test("the first public opening is Bay Area Chapter Lead and keeps its id", () =>
   assert.equal(row?.outgoing, true);
   assert.equal(
     roleDisplayTitle("Chapter Lead", "Berkeley"),
-    "Bay Area Chapter Lead",
+    "San Francisco Bay Area Chapter Lead",
   );
   assert.equal(
     roleDisplayTitle("Community Lead", "Berkeley"),

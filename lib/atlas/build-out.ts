@@ -22,7 +22,7 @@ export function roleDisplayTitle(
   city: string | null | undefined,
 ) {
   if (title === "Chapter Lead" && city === "Berkeley")
-    return "Bay Area Chapter Lead";
+    return "San Francisco Bay Area Chapter Lead";
   if (!city) return title;
   const prefix = `${city} `;
   if (title.toLowerCase().startsWith(prefix.toLowerCase())) return title;

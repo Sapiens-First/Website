@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Barlow_Condensed, DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import SiteHeader from "@/components/SiteHeader";
@@ -29,36 +29,18 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#fffdf5" };
 
-const barlow = localFont({
-  src: [
-    { path: "../public/fonts/barlow-400.woff2", weight: "400" },
-    { path: "../public/fonts/barlow-600.woff2", weight: "600" },
-    { path: "../public/fonts/barlow-700.woff2", weight: "700" },
-    { path: "../public/fonts/barlow-800.woff2", weight: "800" },
-  ],
+const barlow = Barlow_Condensed({
+  weight: ["400", "600", "700", "800"],
+  subsets: ["latin"],
   variable: "--font-barlow-condensed",
   fallback: ["Impact", "sans-serif"],
 });
-const dmSans = localFont({
-  src: [
-    { path: "../public/fonts/dmsans-variable.woff2", weight: "100 1000" },
-    {
-      path: "../public/fonts/dmsans-italic.woff2",
-      weight: "400",
-      style: "italic",
-    },
-  ],
+const dmSans = DM_Sans({
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  subsets: ["latin"],
   variable: "--font-dm-sans",
   fallback: ["system-ui", "sans-serif"],
-});
-const fraunces = localFont({
-  src: "../public/fonts/fraunces-italic.woff2",
-  weight: "500 700",
-  style: "italic",
-  variable: "--font-fraunces",
-  preload: false,
-  adjustFontFallback: "Times New Roman",
-  fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
 export default function RootLayout({
@@ -68,7 +50,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${barlow.variable} ${dmSans.variable} ${fraunces.variable}`}
+      className={`${barlow.variable} ${dmSans.variable}`}
     >
       <body>
         <SkipLink />

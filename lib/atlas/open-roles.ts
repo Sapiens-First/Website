@@ -26,7 +26,9 @@ export type RoleLevel =
   | "Chapter team"
   | "Neighborhood";
 
-export type OpeningStatus = "Open" | "Replacement wanted";
+export const INTERIM_LEAD_STATUS = "open (interim lead in place)";
+
+export type OpeningStatus = "Open" | typeof INTERIM_LEAD_STATUS;
 
 export type OpenRoleItem = {
   id: string;
@@ -68,7 +70,7 @@ const LEVEL_ORDER: RoleLevel[] = [
   "Neighborhood",
 ];
 
-const STATUS_ORDER: OpeningStatus[] = ["Open", "Replacement wanted"];
+const STATUS_ORDER: OpeningStatus[] = ["Open", INTERIM_LEAD_STATUS];
 
 const PRIORITY_ROLE_LIMIT = 8;
 
@@ -236,7 +238,7 @@ export function toOpenRoleItems(rows: readonly BuildOutLikeRow[]): OpenRoleItem[
 }
 
 function openingStatus(item: OpenRoleItem): OpeningStatus {
-  return item.outgoing ? "Replacement wanted" : "Open";
+  return item.outgoing ? INTERIM_LEAD_STATUS : "Open";
 }
 
 export function priorityOpenRoles(items: readonly OpenRoleItem[]) {

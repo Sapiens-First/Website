@@ -1148,7 +1148,7 @@
     grid-template-areas:
       "title level status chev"
       "where level status chev";
-    grid-template-columns: minmax(0, 1fr) 132px 172px 24px;
+    grid-template-columns: minmax(0, 1fr) 132px 248px 24px;
     align-items: center;
   }
   .role-place,
@@ -1174,7 +1174,7 @@
     grid-template-areas:
       "title where level status chev"
       "summary where level status chev";
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 132px 172px 24px;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 132px 248px 24px;
   }
   .role-summary {
     display: block;
@@ -1192,7 +1192,7 @@
     grid-template-areas:
       "title level status apply"
       "where level status apply";
-    grid-template-columns: minmax(0, 1fr) 132px 172px auto;
+    grid-template-columns: minmax(0, 1fr) 132px 248px auto;
   }
 }
 @media (min-width: 1024px) {
@@ -1200,7 +1200,7 @@
     grid-template-areas:
       "title where level status apply"
       "summary where level status apply";
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 132px 172px auto;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 132px 248px auto;
   }
 }
 .role-dialog,

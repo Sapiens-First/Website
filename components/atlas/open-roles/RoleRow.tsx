@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { OpenRoleItem } from "@/lib/atlas/open-roles";
+import { INTERIM_LEAD_STATUS, type OpenRoleItem } from "@/lib/atlas/open-roles";
 import { cn } from "@/lib/cn";
 import { volunteerApplyPath } from "@/lib/no-tech-kings/volunteer";
 
@@ -22,9 +22,12 @@ export function LevelChip({ level }: { level: OpenRoleItem["level"] }) {
 
 function ReplacementPill() {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-coral-soft px-2.5 py-1 text-xs font-bold whitespace-nowrap text-coral-dark">
-      <span className="h-2 w-2 rounded-full bg-coral-dark" aria-hidden="true" />
-      Replacement wanted
+    <span className="inline-flex max-w-[12.5rem] items-center gap-1.5 rounded-full bg-coral-soft px-2.5 py-1 text-left text-xs font-bold whitespace-normal text-coral-dark sm:max-w-none sm:whitespace-nowrap">
+      <span
+        className="h-2 w-2 shrink-0 rounded-full bg-coral-dark"
+        aria-hidden="true"
+      />
+      {INTERIM_LEAD_STATUS}
     </span>
   );
 }

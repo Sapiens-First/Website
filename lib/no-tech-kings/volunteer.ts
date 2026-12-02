@@ -1,4 +1,5 @@
 import {
+  INTERIM_LEAD_STATUS,
   priorityOpenRoles,
   sortOpenRoles,
   toOpenRoleItems,
@@ -78,7 +79,9 @@ export function roleInterestChoices(
     const choice: RoleChoice = {
       id: item.id,
       ids: [item.id],
-      label: item.title,
+      label: item.outgoing
+        ? `${item.title}: ${INTERIM_LEAD_STATUS}`
+        : item.title,
       group,
     };
     byLabel.set(item.title, choice);

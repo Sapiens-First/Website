@@ -1,11 +1,8 @@
-/* One person to start: About founder photo (FounderStack.tsx). */
-
 .stack {
   position: relative;
   isolation: isolate;
 }
 
-/* Cards behind the photo, fanned out to either side. */
 .card {
   position: absolute;
   inset: 0;
@@ -27,7 +24,6 @@
   height: 100%;
 }
 
-/* Entrance: the cards fan out, then the photo lands on top. */
 .stack[data-wait] .card,
 .stack[data-wait] .photo {
   transition:

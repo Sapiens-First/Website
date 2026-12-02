@@ -9,7 +9,6 @@ import styles from "./ntk.module.css";
 
 const supporterList = "membership" satisfies Interest;
 
-/** Mass-action signup: writes to member_interests like the rest of the site. */
 export function NtkSignup({
   stacked = false,
   className,

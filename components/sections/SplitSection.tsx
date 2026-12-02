@@ -67,7 +67,6 @@ export function HeroCollage({
   children,
 }: {
   posters?: [React.ReactNode, React.ReactNode];
-  /** Extra decorative layers, drawn on top of the scene. */
   children?: React.ReactNode;
 }) {
   const poster =

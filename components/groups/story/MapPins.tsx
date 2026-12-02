@@ -1,15 +1,11 @@
+import { InView } from "@/components/story/InView";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import styles from "./map-pins.module.css";
 
-/**
- * Pins landing: beside the Groups title, the homepage hero's dotted US map,
- * with pins dropping onto cities one after another and a ripple where each
- * lands: groups forming near you. Positions are % of /assets/us.svg.
- */
 export function MapPins({ className }: { className?: string }) {
   return (
-    <div className={cn(styles.map, className)} aria-hidden="true">
+    <InView className={cn(styles.map, className)} aria-hidden="true">
       {pins.map(([x, y], i) => (
         <span
           key={i}
@@ -20,11 +16,10 @@ export function MapPins({ className }: { className?: string }) {
           <b />
         </span>
       ))}
-    </div>
+    </InView>
   );
 }
 
-/** [left %, top %]: SF, Seattle, Denver, Austin, Chicago, Atlanta, DC, NYC, Boston. */
 const pins = [
   [17, 41.8],
   [20.3, 10],

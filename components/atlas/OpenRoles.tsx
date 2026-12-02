@@ -41,7 +41,7 @@ const DEFAULT_FILTERS: OpenRoleFilters = {
   region: "All",
 };
 
-export function DraftNote() {
+function DraftNote() {
   return (
     <p className="mt-2 text-sm text-muted-foreground">
       Q1 2027 draft · cities and neighborhoods not final
@@ -56,7 +56,6 @@ export function OpenRoles({
 }: {
   rows: BuildOutRow[];
   query: string;
-  /** Preview only. Links into the on-site volunteer form. */
   apply?: boolean;
 }) {
   const items = useMemo(() => sortOpenRoles(toOpenRoleItems(rows)), [rows]);

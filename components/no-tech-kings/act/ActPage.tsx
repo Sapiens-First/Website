@@ -12,7 +12,6 @@ import styles from "./act.module.css";
 
 const d = (s: string) => ({ "--d": s }) as React.CSSProperties;
 
-/** /no-tech-kings/act: email Governor Newsom, on the No Tech Kings sunrise. */
 export function ActPage() {
   return (
     <NtkStage className={ntkFontVars} firstLightId="why" sunUpId="write">

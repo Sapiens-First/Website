@@ -5,10 +5,6 @@ import styles from "./ntk.module.css";
 
 type BarLink = { label: string; href: string };
 
-/**
- * Hamburger for narrow screens: the page links drop down under the bar.
- * Hidden at 1000px and up, where the links fit inline.
- */
 export function NtkMenu({ nav }: { nav: readonly BarLink[] }) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);

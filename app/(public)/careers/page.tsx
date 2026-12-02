@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-// import { cn } from "@/lib/cn"; // restore with the builder listing below
 import { pageMetadata } from "@/lib/site";
-// import Link from "next/link"; // restore with the builder listing below
 
 export const metadata: Metadata = pageMetadata({
   title: "Careers",
@@ -35,27 +33,6 @@ export default function Page() {
           <p className="border-t border-solid border-t-rule py-7 text-lg leading-relaxed text-ink/70">
             No open roles right now.
           </p>
-          {/* AI-Native Builder listing, hidden for now.
-          <Link
-            className={cn(
-              "group",
-              "flex items-center justify-between gap-6 border-t border-b border-solid border-t-rule border-b-rule px-0 py-7",
-            )}
-            href="/careers/builder"
-          >
-            <div>
-              <h3 className="mb-2.5 text-xl leading-snug group-hover:underline group-hover:underline-offset-4">
-                AI-Native Builder (Contract)
-              </h3>
-              <p className="text-lg leading-relaxed text-ink/70">
-                Remote · India preferred · 20 or 40 hours/week · 3 months
-              </p>
-            </div>
-            <span className="text-3xl" aria-hidden="true">
-              →
-            </span>
-          </Link>
-          */}
         </section>
       </main>
     </>

@@ -30,12 +30,6 @@ const steps = [
   },
 ];
 
-/**
- * Growing: the About plan, local groups → state campaigns → federal action. Each step pops in after
- * the one before, the arrow carries on to the next, and each sends out more
- * ripples than the last (one, two, three): the same reach widening as the
- * homepage's strategy networks.
- */
 export function PlanSteps() {
   return (
     <InView>

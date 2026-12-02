@@ -1,4 +1,3 @@
-/** Discord's logo mark, drawn in the current text colour. Decorative. */
 export function DiscordMark({ className }: { className?: string }) {
   return (
     <svg

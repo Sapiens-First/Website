@@ -1,7 +1,3 @@
-/**
- * The Human Charter: three pillars, eight principles. Numbered 01–08 in this
- * order. `icon` names a lucide icon, mapped in PrincipleGrid.
- */
 export const pillars = [
   {
     numeral: "I",

@@ -4,18 +4,12 @@ import { actCampaignId, isZip } from "@/lib/no-tech-kings/act";
 import { createPublicSupabaseClient } from "@/lib/supabase/server";
 import { logDatabaseError, readEmail, readText } from "@/lib/validation";
 
-/**
- * Records that someone emailed the Governor (campaign_signatures, with their
- * updates choice), and adds them to the same mailing list as the No Tech
- * Kings signup (member_interests) if they opted in.
- */
 export async function recordGovernorEmail(input: {
   name: string;
   email: string;
   zip: string;
   updates: boolean;
 }): Promise<{ ok: boolean }> {
-  // Server Actions are public endpoints: the argument can be anything.
   if (typeof input !== "object" || input === null) return { ok: false };
   const email = readEmail(input.email);
   const name = readText(input.name, 120);

@@ -1,8 +1,7 @@
 import { site } from "@/lib/site";
 
-export type NavLink = { label: string; href: string; external?: boolean };
+type NavLink = { label: string; href: string; external?: boolean };
 
-/** Footer link groups, shared by the site footer and the No Tech Kings footer. */
 export const footerGroups: readonly {
   title: string;
   links: readonly NavLink[];
@@ -20,8 +19,6 @@ export const footerGroups: readonly {
     title: "Get Involved",
     links: [
       { label: "Volunteer", href: "/no-tech-kings/volunteer" },
-      // Membership is hidden for now; see also the header "Join" button.
-      // { label: "Membership", href: "/join" },
       { label: "Calendar", href: "/calendar" },
       { label: "Local Groups", href: "/groups" },
       { label: "Donate", href: "/donate" },

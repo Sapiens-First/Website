@@ -1,17 +1,9 @@
-/**
- * Campaign URLs. Add a city by appending to communityGroups.
- * Links with external: true open in a new tab.
- *
- * The mass-action signup is not a URL. It uses the homepage supporter form
- * (saveInterest with topic "membership"), which writes public.member_interests.
- */
-
-export type CampaignLink = {
+type CampaignLink = {
   href: string;
   external: boolean;
 };
 
-export type CommunityGroup = {
+type CommunityGroup = {
   city: string;
   platform: string;
   href: string;
@@ -19,7 +11,6 @@ export type CommunityGroup = {
 };
 
 export const links = {
-  /** On-site form. When VOLUNTEER_WRITES is unset, that page redirects to getInvolvedForm. */
   volunteerPage: {
     href: "/no-tech-kings/volunteer",
     external: false,
@@ -32,7 +23,6 @@ export const links = {
     href: "https://sapiensfirst.org",
     external: true,
   },
-  /** Padlet map of local AI safety groups. embedUrl is padlet.com/embed/<board id>. */
   groupsMap: {
     href: "https://padlet.com/benaisafety/ai-safety-groups-s025maulwsvpdofp4are",
     embedUrl: "https://padlet.com/embed/s025maulwsvpdofp4are",

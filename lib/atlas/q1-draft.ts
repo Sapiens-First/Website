@@ -1,15 +1,4 @@
-/**
- * DRAFT fixture for the Q1 2027 California build-out.
- * These circles and roles are not in atlas_governance.
- * Roles are Planned, except the San Francisco Bay Area Chapter Lead, which is
- * held. When Berkeley is included, its Chapter Lead is also held and
- * `outgoing`: the holder is stepping down and a replacement is wanted.
- * Neither flag carries a name. The public Atlas still loads Active rows only.
- * Berkeley is optional and off by default (96 fillable roles when included).
- * City list and neighborhood names are assumptions, not a decision.
- */
-
-export const Q1_ROOT_ID = "G-083";
+const Q1_ROOT_ID = "G-083";
 export const Q1_COMMITTEE_ID = "G-070";
 export const Q1_CHAPTERS_ID = "G-073";
 
@@ -55,11 +44,9 @@ export type Q1Circle = {
   region: string;
   purpose: string;
   aliases?: string[];
-  /** Live circle id to prefer when the public row exists. */
   liveId?: string;
 };
 
-/** Derivation inputs. The adapter stamps fill_state and drops these. */
 export type Q1Role = {
   id: string;
   title: string;
@@ -72,11 +59,8 @@ export type Q1Role = {
   parent_role_id: string | null;
   entry: boolean;
   recently_assumed: boolean;
-  /** City for the display title. Null on roles that are not tied to one city. */
   city: string | null;
-  /** True when the holder is stepping down. Carries no name. */
   outgoing: boolean;
-  /** 1 is highest. Absent means the role is not on the short priority list. */
   priority?: number;
 };
 
@@ -168,13 +152,7 @@ function role(
   return { recently_assumed: false, outgoing: false, ...partial };
 }
 
-/**
- * Open roles priority, highest first. Edit this list only.
- * A role id that is not in the draft is skipped, and the rest are
- * numbered from 1. San Diego and Fresno may later swap to Long Beach
- * and Oakland.
- */
-export const OPEN_ROLE_PRIORITY_IDS = [
+const OPEN_ROLE_PRIORITY_IDS = [
   "q1-city-berkeley-chapter-lead",
   "q1-norcal-support",
   "q1-socal-support",

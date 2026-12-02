@@ -1,5 +1,3 @@
-/* Three into one: About Vision art (FocusConverge.tsx). */
-
 .art {
   position: relative;
   min-height: 25rem;
@@ -13,7 +11,6 @@
   }
 }
 
-/* A dashed orbit the three travel in on, turning slowly. */
 .orbit {
   position: absolute;
   top: 50%;
@@ -32,8 +29,6 @@
   }
 }
 
-/* The sun: three discs stacked with an offset, like the old coral disc with
- * its two coloured shadows. Coral in front. */
 .sun {
   position: absolute;
   top: 50%;
@@ -47,7 +42,6 @@
   inset: 0;
   border-radius: 50%;
   background: var(--c);
-  /* resting offset, and where it flies in from */
   --x: 0px;
   --y: 0px;
   --from-x: -9rem;
@@ -78,7 +72,6 @@
   }
 }
 
-/* Tags: pinned notes with a dot in their area's colour. */
 .tag {
   position: absolute;
   z-index: 3;
@@ -101,8 +94,6 @@
   background: var(--c);
 }
 
-/* Entrance: tags drop on in turn; each colour then flies from its corner
- * into the stack. */
 .art[data-wait] .tag {
   transition:
     opacity 0.4s ease-out,

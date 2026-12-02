@@ -1,6 +1,5 @@
 import styles from "./ntk.module.css";
 
-/** [angle°, half-width, breathe duration s, delay s] for each light shaft. */
 const shafts = [
   [-74, 22, 11, 0],
   [-60, 30, 8, -3],
@@ -18,7 +17,7 @@ const shafts = [
 
 export function NtkSky() {
   return (
-    <div className={styles.sky} aria-hidden="true">
+    <div className={styles.sky} aria-hidden="true" data-rise>
       <div className={styles.skyBase} />
       <div className={styles.zenith} />
       <div className={styles.horizon} />

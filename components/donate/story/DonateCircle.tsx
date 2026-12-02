@@ -6,12 +6,6 @@ const people = [
   { x: 135, y: 206, fill: "var(--color-coral)" },
 ];
 
-/**
- * Connection: the Donate hero art. Three people, each bobbing on their own
- * breath, with the dashed lines between them always flowing, and the speech
- * bubble at the centre speaking up now and then: a gift keeps people talking
- * and organising together.
- */
 export function DonateCircle({ className }: { className?: string }) {
   return (
     <svg

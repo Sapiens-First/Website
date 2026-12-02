@@ -5,7 +5,6 @@ export const site = {
   docsUrl: "https://docs.sapiensfirst.org",
   donationUrl:
     "https://www.zeffy.com/en-US/donation-form/support-sapiens-first",
-  guideDocId: "1dG4DL_Bak93Sah1LK5oSxtXQ3yQvWp15UMWFv-z9Nvs",
 } as const;
 
 export function pageMetadata({

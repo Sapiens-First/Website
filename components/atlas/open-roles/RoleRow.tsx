@@ -3,7 +3,7 @@ import type { OpenRoleItem } from "@/lib/atlas/open-roles";
 import { cn } from "@/lib/cn";
 import { volunteerApplyPath } from "@/lib/no-tech-kings/volunteer";
 
-export function OpenPill() {
+function OpenPill() {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-sage-soft px-2.5 py-1 text-xs font-bold text-success-dark">
       <span className="h-2 w-2 rounded-full bg-success-dark" />
@@ -20,7 +20,7 @@ export function LevelChip({ level }: { level: OpenRoleItem["level"] }) {
   );
 }
 
-export function ReplacementPill() {
+function ReplacementPill() {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-coral-soft px-2.5 py-1 text-xs font-bold whitespace-nowrap text-coral-dark">
       <span className="h-2 w-2 rounded-full bg-coral-dark" aria-hidden="true" />

@@ -8,11 +8,6 @@ const pillarColors = [
   "var(--color-brand-purple)",
 ];
 
-/**
- * The people's house: beside the Policy hero, twelve blocks (one per policy)
- * drop in and stack into three columns in their pillars' colours, then a
- * roof settles across them. 3 pillars · 12 policies, built into one agenda.
- */
 export function AgendaHouse({ className }: { className?: string }) {
   return (
     <div className={cn(styles.house, className)} aria-hidden="true">

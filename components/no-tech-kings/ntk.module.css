@@ -1,17 +1,4 @@
-/*
- * No Tech Kings: night-to-dawn page.
- * --rise goes 0 → 1 as you scroll (set by NtkStage): black on the opening
- * screen, first light by Demand, sun up at the closing section. Hues are
- * Sapiens First tokens.
- * Type: Archivo Black for headlines, Inter for everything else.
- * Type scale, desktop → phone (keep to these eight steps):
- *   headline 96 → 56 · section 64 → 40 · subtitle 32 → 24 · card 24 → 20
- *   lede 21 → 18 · body 17 → 16 · small 14 · label 12.5 (caps, never < 12)
- *   All buttons: 15px caps.
- */
-
 .page {
-  --rise: 0;
   --bg: #070707;
   --ink: #fffdf5;
   --ink-dark: #18251f;
@@ -24,10 +11,6 @@
   --label-size: 0.78rem;
   --label-track: 0.14em;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-
-  --sun-size: calc(6rem + var(--rise) * 7rem);
-  --sun-y: calc(-8rem + var(--rise) * 8rem);
-  --sky-top: color-mix(in oklch, #16344a calc(var(--rise) * 100%), #070707);
 
   position: relative;
   isolation: isolate;
@@ -43,8 +26,10 @@
   outline-offset: 3px;
 }
 
-/* ---------- sky ---------- */
 .sky {
+  --rise: 0;
+  --sun-lift: calc((1 - var(--rise)) * 8rem);
+  --sun-scale: calc((6 + 7 * var(--rise)) / 13);
   position: fixed;
   inset: 0;
   z-index: 0;
@@ -52,60 +37,50 @@
   overflow: hidden;
   background: #070707;
 }
+.sky > * {
+  will-change: opacity, transform;
+}
 .skyBase {
   position: absolute;
   inset: 0;
+  opacity: var(--rise);
   background: linear-gradient(
     in oklch to bottom,
-    var(--sky-top) 0%,
-    color-mix(
-        in oklch,
-        color-mix(in oklch, #8b4dff 38%, #16344a) calc(var(--rise) * 100%),
-        #070707
-      )
-      42%,
-    color-mix(
-        in oklch,
-        color-mix(in oklch, #ed3b91 62%, #16344a) calc(var(--rise) * 100%),
-        #070707
-      )
-      68%,
-    color-mix(
-        in oklch,
-        color-mix(in oklch, #ff7870 85%, #ed3b91) calc(var(--rise) * 100%),
-        #070707
-      )
-      86%,
-    color-mix(in oklch, #f5a12a calc(var(--rise) * 100%), #0b0806) 100%
+    #16344a 0%,
+    color-mix(in oklch, #8b4dff 38%, #16344a) 42%,
+    color-mix(in oklch, #ed3b91 62%, #16344a) 68%,
+    color-mix(in oklch, #ff7870 85%, #ed3b91) 86%,
+    #f5a12a 100%
   );
 }
 .zenith {
   position: absolute;
   inset: -10%;
   filter: blur(40px);
+  opacity: var(--rise);
   background:
     radial-gradient(
       in oklch,
       ellipse 50% 44% at 0% 20%,
-      color-mix(in oklch, #1678ee calc(var(--rise) * 26%), transparent) 0%,
+      color-mix(in oklch, #1678ee 26%, transparent) 0%,
       transparent 72%
     ),
     radial-gradient(
       in oklch,
       ellipse 50% 44% at 100% 20%,
-      color-mix(in oklch, #79b7ff calc(var(--rise) * 20%), transparent) 0%,
+      color-mix(in oklch, #79b7ff 20%, transparent) 0%,
       transparent 72%
     ),
     radial-gradient(
       in oklch,
       ellipse 40% 34% at 8% 82%,
-      color-mix(in oklch, #00a878 calc(var(--rise) * 14%), transparent) 0%,
+      color-mix(in oklch, #00a878 14%, transparent) 0%,
       transparent 70%
     ),
     radial-gradient(
       in oklch,
       ellipse 40% 34% at 92% 82%,
-      color-mix(in oklch, #8b4dff calc(var(--rise) * 22%), transparent) 0%,
+      color-mix(in oklch, #8b4dff 22%, transparent) 0%,
       transparent 70%
     );
 }
@@ -114,24 +89,28 @@
   left: -8%;
   right: -8%;
   bottom: -8%;
-  height: calc(22% + var(--rise) * 50%);
+  height: 72%;
+  transform: scaleY(calc((22 + var(--rise) * 50) / 72));
+  transform-origin: 50% 100%;
   filter: blur(32px);
+  opacity: var(--rise);
   background: linear-gradient(
     in oklch to top,
-    color-mix(in oklch, #ffa62b calc(var(--rise) * 60%), transparent) 0%,
-    color-mix(in oklch, #ffbf80 calc(var(--rise) * 42%), transparent) 18%,
-    color-mix(in oklch, #ff7870 calc(var(--rise) * 45%), transparent) 36%,
-    color-mix(in oklch, #ed3b91 calc(var(--rise) * 33%), transparent) 56%,
+    color-mix(in oklch, #ffa62b 60%, transparent) 0%,
+    color-mix(in oklch, #ffbf80 42%, transparent) 18%,
+    color-mix(in oklch, #ff7870 45%, transparent) 36%,
+    color-mix(in oklch, #ed3b91 33%, transparent) 56%,
     transparent 100%
   );
 }
 .bloom {
   position: absolute;
   left: 50%;
-  bottom: calc(var(--sun-y) - var(--sun-size) * 1.6);
-  width: calc(var(--sun-size) * 3.2);
-  height: calc(var(--sun-size) * 3.2);
-  transform: translateX(-50%);
+  bottom: -20.8rem;
+  width: 41.6rem;
+  height: 41.6rem;
+  translate: -50% var(--sun-lift);
+  transform: scale(var(--sun-scale));
   border-radius: 50%;
   filter: blur(28px);
   opacity: calc(var(--rise) * 0.85);
@@ -148,13 +127,13 @@
 .sun {
   position: absolute;
   left: 50%;
-  bottom: calc(var(--sun-y) - var(--sun-size) / 2);
-  width: var(--sun-size);
-  height: var(--sun-size);
-  transform: translateX(-50%);
+  bottom: -6.5rem;
+  width: 13rem;
+  height: 13rem;
+  translate: -50% var(--sun-lift);
+  transform: scale(var(--sun-scale));
   border-radius: 50%;
   filter: blur(1.5px);
-  /* Hidden through night and first light; comes up over the last stretch. */
   opacity: clamp(0, calc((var(--rise) - 0.25) * 1.3), 0.9);
   background: radial-gradient(
     in oklch at 50% 46%,
@@ -165,17 +144,16 @@
     color-mix(in oklch, #f2704f 40%, transparent) 84%,
     transparent 91%
   );
-  box-shadow: 0 0 4rem
-    color-mix(in oklch, #ff9f2e calc(var(--rise) * 38%), transparent);
+  box-shadow: 0 0 4rem color-mix(in oklch, #ff9f2e 38%, transparent);
 }
-/* Still fan of light shafts; each one breathes on its own clock. */
 .rays {
   position: absolute;
   left: 50%;
-  bottom: var(--sun-y);
+  bottom: 0;
   width: min(240vw, 130rem);
   aspect-ratio: 2 / 1;
-  transform: translateX(-50%) scale(calc(0.5 + var(--rise) * 0.5));
+  translate: -50% var(--sun-lift);
+  transform: scale(calc(0.5 + var(--rise) * 0.5));
   transform-origin: 50% 100%;
   opacity: calc(var(--rise) * var(--rise) * 0.5);
   filter: blur(7px);
@@ -192,39 +170,33 @@
 .vignette {
   position: absolute;
   inset: 0;
+  opacity: calc(1 - var(--rise) * 0.5);
   background:
     radial-gradient(
       in oklch,
       ellipse 68% 62% at 50% 40%,
       transparent 18%,
-      rgba(7, 7, 7, calc(0.6 - var(--rise) * 0.3)) 100%
+      rgba(7, 7, 7, 0.6) 100%
     ),
-    linear-gradient(
-      in oklch to bottom,
-      rgba(7, 7, 7, calc(0.55 - var(--rise) * 0.25)) 0%,
-      transparent 26%
-    );
+    linear-gradient(in oklch to bottom, rgba(7, 7, 7, 0.55) 0%, transparent 26%);
 }
 
-/* ---------- header ---------- */
 .bar {
+  --rise: 0;
+  --sky-top: color-mix(in oklch, #16344a calc(var(--rise) * 100%), #070707);
   position: sticky;
   top: 0;
   z-index: 30;
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  /* sizes match the site header (components/site-header.module.css) */
   min-height: 4.5rem;
   padding: 0.6rem var(--gutter);
-  /* Frosted, not faded: a fade let content show through beside the logo. */
   border-bottom: 1px solid rgba(255, 253, 245, 0.08);
   background: color-mix(in oklch, var(--sky-top) 78%, transparent);
   backdrop-filter: blur(14px) saturate(1.3);
   -webkit-backdrop-filter: blur(14px) saturate(1.3);
 }
-/* Clear over the hero; the frost and hairline fade in over the first 120px
-   of scroll. Browsers without scroll timelines keep the frosted bar. */
 @supports (animation-timeline: scroll()) {
   .bar {
     animation: bar-frost linear both;
@@ -306,7 +278,6 @@
     display: inline;
   }
 }
-/* Hamburger + dropdown: only below 1000px, where the page links don't fit. */
 .burger {
   position: relative;
   display: none;
@@ -422,7 +393,6 @@
   }
 }
 
-/* ---------- scenes ---------- */
 .scene {
   position: relative;
   z-index: 1;
@@ -446,12 +416,10 @@
 .sceneLeft .inner {
   width: min(var(--wrap), 100%);
 }
-/* Demand is short; let it size to its content so no dead band follows it. */
 .demand {
   min-height: auto;
   padding-bottom: clamp(6rem, 16vh, 10rem);
 }
-/* Get Involved and the signup share the closing section, stacked. */
 .involved {
   flex-direction: column;
   align-items: center;
@@ -462,7 +430,6 @@
   text-align: center;
 }
 
-/* one label style for every eyebrow, link, and meta line */
 .label,
 .kicker,
 .date,
@@ -537,7 +504,6 @@
   text-shadow: 0 2px 28px rgba(7, 7, 7, 0.45);
 }
 
-/* countdown */
 .countdown {
   display: flex;
   justify-content: center;
@@ -566,8 +532,6 @@
   color: var(--muted);
 }
 
-/* hero: the countdown is the centrepiece */
-/* Hero colour: yellow is kept for the crown, the headline, and the one button. */
 .heroDate {
   color: var(--ink);
   margin-bottom: 0.9rem;
@@ -639,7 +603,6 @@
   }
 }
 
-/* demand */
 .split {
   margin-top: 2.4rem;
   display: grid;
@@ -650,7 +613,6 @@
     grid-template-columns: 1fr 1fr;
   }
 }
-/* The lead-in is smaller than the demands: the demands are the point. */
 .demandLead {
   margin: 0;
   font-family: var(--ntk-display), "Arial Black", sans-serif;
@@ -674,7 +636,6 @@
   line-height: 1.4;
 }
 
-/* signup */
 .signup {
   margin: 2.15rem auto 0;
   max-width: 38rem;
@@ -766,7 +727,6 @@
   text-wrap: balance;
 }
 
-/* quote */
 .quote {
   margin: 1.6rem auto 0;
   max-width: 36rem;
@@ -798,14 +758,12 @@
   text-decoration: underline;
 }
 
-/* used by the Email Newsom page */
 .cardTitle {
   font-size: clamp(1.5rem, 2.6vw, 2rem);
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
 
-/* ---------- get involved: map · calendar · volunteer ---------- */
 .involvedLede {
   margin: 1rem 0 0;
   max-width: 34rem;
@@ -901,7 +859,6 @@
   }
 }
 
-/* the framed window that holds the map or the calendar */
 .window {
   margin-top: 1rem;
   overflow: hidden;
@@ -958,7 +915,6 @@
 .windowLight {
   background: #fff;
 }
-/* Matches the Google Form's own page grey so the form reads as part of the frame. */
 .windowForm {
   background: #f6f6f6;
 }
@@ -979,7 +935,6 @@
   height: clamp(36rem, 82vh, 56rem);
 }
 
-/* map stand-in until the Padlet loads */
 .mapPoster {
   position: relative;
   display: grid;
@@ -1034,12 +989,10 @@
   }
 }
 
-/* demand: the action sits right under the ask */
 .demandAction {
   margin-top: 2.4rem;
 }
 
-/* closing: one block, quote then signup */
 .stayTitle {
   margin: 3.5rem 0 0;
   font-family: var(--ntk-display), "Arial Black", sans-serif;
@@ -1056,7 +1009,6 @@
   font-size: clamp(1rem, 1.2vw, 1.0625rem);
 }
 
-/* Start here: the Discord, above the three ways in. */
 .startHere {
   display: flex;
   flex-wrap: wrap;
@@ -1127,12 +1079,10 @@
   }
 }
 
-/* ---------- FAQ ---------- */
 .faq {
   margin-top: clamp(6rem, 16vh, 10rem);
   scroll-margin-top: 5.5rem;
 }
-/* Dark glass, like the cards above, so answers stay readable over the sunrise. */
 .faqList {
   max-width: 52rem;
   margin-top: 2.2rem;
@@ -1146,8 +1096,6 @@
 .faqItem + .faqItem {
   border-top: 1.5px solid var(--rule);
 }
-/* Answers glide open and shut where the browser can animate to auto height;
-   elsewhere they open instantly. */
 @supports (interpolate-size: allow-keywords) {
   .faqItem {
     interpolate-size: allow-keywords;
@@ -1275,7 +1223,6 @@
   }
 }
 
-/* ---------- footer ---------- */
 .footer {
   position: relative;
   z-index: 1;
@@ -1345,7 +1292,6 @@
   font-weight: 600;
 }
 
-/* ---------- motion ---------- */
 .rise {
   animation: rise 0.95s var(--ease-out) both;
   animation-delay: var(--d, 0s);

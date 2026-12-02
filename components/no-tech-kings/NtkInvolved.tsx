@@ -14,13 +14,6 @@ import styles from "./ntk.module.css";
 const copy = ntkCopy.involved;
 type View = "map" | "calendar" | "volunteer";
 
-/**
- * Get Involved: Map, Calendar, Volunteer.
- * Each card opens its embed in one framed window below the cards. The Padlet
- * map loads only on request, so it never traps scrolling on phones or slows
- * the page. Once loaded, each embed stays mounted (hidden) so switching back
- * doesn't reload it, and a half-filled form keeps its answers.
- */
 export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
   const [view, setView] = useState<View>("map");
   const [mapLoaded, setMapLoaded] = useState(false);
@@ -31,7 +24,6 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
   function show(next: View) {
     setView(next);
     setSeen((prev) => new Set(prev).add(next));
-    // On phones the window sits below all three cards; bring it into view.
     const el = windowRef.current;
     if (el && el.getBoundingClientRect().top > window.innerHeight * 0.75) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -176,7 +168,6 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
   );
 }
 
-/** Pins scattered on a faint grid: a stand-in for the map until it loads. */
 const pins = [
   [12, 34],
   [17, 52],

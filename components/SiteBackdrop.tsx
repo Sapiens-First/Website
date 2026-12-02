@@ -4,17 +4,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import styles from "./site-backdrop.module.css";
 
-/**
- * Site-wide background: soft brand-colour washes behind every page that
- * drift slowly and shift with scroll (--p, 0 → 1 down the page). Skipped on
- * pages that bring their own background.
- */
 export default function SiteBackdrop() {
   const path = usePathname();
-  const skip =
-    path === "/no-tech-kings" ||
-    path.startsWith("/no-tech-kings/") ||
-    path.startsWith("/preview");
+  const skip = path === "/no-tech-kings" || path.startsWith("/no-tech-kings/");
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -22,6 +14,8 @@ export default function SiteBackdrop() {
     if (skip || !el) return;
     const html = document.documentElement;
     html.setAttribute("data-site-bg", "");
+    const clear = () => html.removeAttribute("data-site-bg");
+    if (CSS.supports("animation-timeline: scroll()")) return clear;
 
     let frame = 0;
     const update = () => {
@@ -40,9 +34,9 @@ export default function SiteBackdrop() {
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      html.removeAttribute("data-site-bg");
+      clear();
     };
-  }, [skip, path]);
+  }, [skip]);
 
   if (skip) return null;
   return (

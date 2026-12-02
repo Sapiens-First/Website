@@ -78,13 +78,6 @@ function getExample() {
   return exampleCache;
 }
 
-/**
- * The email flow: your details → your email → send it.
- * Sending opens the visitor's own email app with the message filled in, and
- * records the send (plus their updates choice) in Supabase.
- * Progress is kept in localStorage so a phone that reloads the page after
- * the email app opens doesn't lose the draft.
- */
 export function EmailGovernor() {
   const id = useId();
   const [step, setStep] = useState<Step>(1);
@@ -119,7 +112,6 @@ export function EmailGovernor() {
   const cursorRef = useRef<number | null>(null);
   const recordedRef = useRef<string>("");
 
-  // Restore saved progress (or pick this visitor's wording) once mounted.
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       let saved: Saved | null = null;
@@ -170,9 +162,7 @@ export function EmailGovernor() {
         sent,
       };
       localStorage.setItem(saveKey, JSON.stringify(data));
-    } catch {
-      // Private browsing can refuse storage; the page still works.
-    }
+    } catch {}
   }, [
     restored,
     step,
@@ -188,7 +178,6 @@ export function EmailGovernor() {
     sent,
   ]);
 
-  // Put the cursor where "I'll write it myself" leaves space to write.
   useEffect(() => {
     const at = cursorRef.current;
     if (at === null || !bodyRef.current) return;
@@ -231,7 +220,6 @@ export function EmailGovernor() {
       });
     setError(null);
     const next = { name: n, email: e, zip: z };
-    // Keep anything already written; only the signature follows new details.
     if (sender && style) {
       const before = signature(style, sender);
       const after = signature(style, next);
@@ -330,9 +318,7 @@ export function EmailGovernor() {
   function startOver() {
     try {
       localStorage.removeItem(saveKey);
-    } catch {
-      // ignore
-    }
+    } catch {}
     setSent(false);
     setBody("");
     setGenerated("");
@@ -354,7 +340,6 @@ export function EmailGovernor() {
 
   return (
     <div className={styles.flow}>
-      {/* ---------- 1. details ---------- */}
       <StepPanel
         n={1}
         title="Your details"
@@ -434,7 +419,6 @@ export function EmailGovernor() {
         </form>
       </StepPanel>
 
-      {/* ---------- 2. the email ---------- */}
       <StepPanel
         n={2}
         title="Your email"
@@ -545,7 +529,6 @@ export function EmailGovernor() {
         ) : null}
       </StepPanel>
 
-      {/* ---------- 3. send ---------- */}
       <StepPanel
         n={3}
         title="Send it"
@@ -623,7 +606,6 @@ export function EmailGovernor() {
         </details>
       </StepPanel>
 
-      {/* ---------- done ---------- */}
       {sent ? (
         <section className={styles.done} aria-live="polite">
           <h3 className={ntk.cardTitle}>{actCopy.doneTitle}</h3>

@@ -29,19 +29,12 @@ const icons = {
   sprout: Sprout,
 } as const;
 
-/** Front-of-card colours for each pillar's tone. */
 const tileColors = {
   yellow: "bg-brand-yellow text-ink",
   blue: "bg-brand-blue-dark text-white",
   purple: "bg-brand-purple text-white",
 } as const;
 
-/**
- * The Human Charter as a grid of flip cards, SDG-style: one row per pillar,
- * labelled on the left, with the North Star in the spare first seat of the
- * two-principle row. Each card turns over to show its principle.
- */
-/** Where each pillar's numbering starts: 01, 03, 06. */
 const starts = pillars.map((_, p) =>
   pillars.slice(0, p).reduce((sum, x) => sum + x.principles.length, 1),
 );

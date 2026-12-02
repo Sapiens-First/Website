@@ -11,7 +11,6 @@ import styles from "./ntk.module.css";
 type BarLink = { label: string; href: string };
 type BarCta = BarLink & { external?: boolean };
 
-/** Sticky No Tech Kings bar: crown logo, page links, one yellow button. */
 export function NtkHeader({
   logoHref,
   nav,
@@ -22,7 +21,7 @@ export function NtkHeader({
   cta: BarCta;
 }) {
   return (
-    <header className={styles.bar}>
+    <header className={styles.bar} data-rise>
       <a href={logoHref} className={styles.logo}>
         <Image src={crown} alt="" className={styles.logoMark} />
         No Tech Kings

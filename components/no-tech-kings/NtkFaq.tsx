@@ -3,7 +3,6 @@ import { ExternalLink } from "@/components/redesign/ExternalLink";
 import { ntkFaq } from "@/lib/no-tech-kings/copy";
 import styles from "./ntk.module.css";
 
-/** FAQ: native <details>, one open at a time (shared `name`). */
 export function NtkFaq() {
   return (
     <>

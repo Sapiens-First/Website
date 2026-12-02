@@ -3,22 +3,13 @@ import { InView } from "@/components/story/InView";
 import { cn } from "@/lib/cn";
 import styles from "./north-star.module.css";
 
-/** Ray colour for each pillar: Life, Liberty, the pursuit of Happiness. */
 const pillarColors = [
   "var(--color-brand-yellow)",
   "var(--color-brand-blue)",
   "var(--color-brand-purple)",
 ];
-/** Which pillar each of the eight principles (rays) belongs to. */
 const rayPillar = [0, 0, 1, 1, 1, 2, 2, 2];
 
-/**
- * The North Star: an eight-pointed star, one ray per principle of the Human
- * Charter, numbered clockwise from the top and coloured by pillar.
- *
- * - `hero` draws all eight rays in order on load.
- * - `beacon` is the finished star, shining, for the dark panels.
- */
 export function NorthStar({
   variant,
   className,

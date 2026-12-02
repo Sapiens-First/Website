@@ -21,12 +21,6 @@ const areas = [
   },
 ];
 
-/**
- * Three into one: the About Vision art. Each focus area's tag pins on, and
- * its colour flies in from that corner to stack into one sun (yellow in front,
- * blue and purple behind), which then breathes. Same colours as the focus
- * area borders below it.
- */
 export function FocusConverge({ className }: { className?: string }) {
   return (
     <InView className={cn(styles.art, className)}>

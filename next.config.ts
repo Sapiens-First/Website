@@ -3,14 +3,10 @@ import { site } from "./lib/site";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // Learning resources now live on the docs site. Temporary (307) so the
-  // old /learn guide page can be brought back without cached redirects.
   async redirects() {
     return [{ source: "/learn", destination: site.docsUrl, permanent: false }];
   },
   async headers() {
-    // Every page: no MIME sniffing, no framing by other sites, origin-only
-    // referrers, and no access to device APIs the site never uses.
     const site = {
       source: "/:path*",
       headers: [
@@ -24,7 +20,6 @@ const nextConfig: NextConfig = {
         },
       ],
     };
-    // Member pages can't be framed at all. Listed after `site`, so these win.
     const members = [
       "/join",
       "/auth/:path*",

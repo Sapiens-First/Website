@@ -1,5 +1,3 @@
-/* Gathering: the flock on the About hero (HeroFlock.tsx). */
-
 .flock {
   position: absolute;
   inset: 0;
@@ -7,8 +5,6 @@
   pointer-events: none;
 }
 
-/* Each bird flies in from its own side (--fx, --fy) and settles into the V,
- * one after another, then the whole flock bobs along together. */
 .bird {
   position: absolute;
   color: var(--color-ink);
@@ -40,7 +36,6 @@
   }
 }
 
-/* Wings beat, each bird a little out of step. */
 .bird svg {
   transform-origin: 50% 70%;
   animation: flap 0.9s ease-in-out calc(var(--i) * -0.13s) infinite alternate;

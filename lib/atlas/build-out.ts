@@ -2,24 +2,6 @@ import type { AtlasRow } from "./model";
 import { deriveFillState, type FillRole, type FillState } from "./fill";
 import { q1Draft, type Q1Circle, type Q1Role } from "./q1-draft";
 
-/**
- * Rows shaped like Member Systems' future public view `atlas_build_out`
- * (fed by `atlas_role_status()`). Not created here, and not in
- * supabase/migrations. `region` is the region name.
- * `recently_assumed` is the 14-day window. `fill_state` is null on circles.
- * `outgoing` is boolean: true means the holder is stepping down and a
- * replacement is wanted. It carries no name. Circles use false.
- * `city` is adapter data for the display title, not a view column. It is
- * null when a role is not tied to one city. The stored `title` stays the
- * base title; screens use `roleDisplayTitle`.
- * `priority` is an optional number. 1 is highest. Absent means the role is
- * not on the short priority list.
- *
- * To use the view later, change `readBuildOut` to select these columns and
- * return them. Leave the tabs alone. The view columns are `id`, `title`,
- * `type`, `parent_circle_id`, `region`, `fill_state`, `purpose`,
- * `accountabilities`, `recently_assumed`, `outgoing`, and optional `priority`.
- */
 export type BuildOutRow = {
   id: string;
   title: string;
@@ -35,7 +17,6 @@ export type BuildOutRow = {
   priority?: number;
 };
 
-/** City-first label for a location role. Roles with no city keep their title. */
 export function roleDisplayTitle(title: string, city: string | null | undefined) {
   if (!city) return title;
   const prefix = `${city} `;
@@ -159,7 +140,6 @@ function roleRow(
   };
 }
 
-/** Volunteer roles only. Existing staff are not build-out rows. */
 export function saplingIds(rows: readonly BuildOutRow[]) {
   return rows
     .filter((row) => row.type === "Role" && row.recently_assumed)
@@ -174,7 +154,6 @@ export function fillMarks(rows: readonly BuildOutRow[]) {
   return marks;
 }
 
-/** Chart rows for the build-out, plus live Active staff already in these circles. */
 export function chartGovernance(
   rows: readonly BuildOutRow[],
   live: readonly AtlasRow[] = [],

@@ -4,7 +4,6 @@ import { cn } from "@/lib/cn";
 import { fieldClasses } from "./input";
 
 type NativeSelectProps = React.ComponentProps<"select"> & {
-  /** Classes for the wrapping element (width, margins). */
   wrapperClassName?: string;
 };
 

@@ -5,7 +5,6 @@ import {
   type Relationship,
 } from "./model";
 
-/** Governance columns the public Atlas page is allowed to read. */
 export const governanceColumns = {
   ID: "id",
   Name: "name",
@@ -43,8 +42,7 @@ export const relationshipColumns = {
   Notes: "notes",
 } as const;
 
-/** Person columns. Never part of the shared public select list. */
-export const personColumns = [
+const personColumns = [
   "profile_id",
   "display_initials",
   "engagement_level",
@@ -64,15 +62,6 @@ export function selectionOf(columns: ColumnMap): string {
   return names.join(",");
 }
 
-export type MemberAssignment = {
-  governance_id: string;
-  profile_id: string;
-  full_name: string | null;
-  display_initials: string | null;
-  engagement_level: string | null;
-  assignment_basis: string | null;
-};
-
 type RelationshipEndpoints = {
   from_domain_id: string | null;
   from_governance_id: string | null;
@@ -82,7 +71,6 @@ type RelationshipEndpoints = {
   valid_until: string | null;
 };
 
-/** True when both ends are active records and the date range includes today. */
 export function isCurrentActiveRelationship(
   row: RelationshipEndpoints,
   domainIds: ReadonlySet<string>,
@@ -103,10 +91,6 @@ export function isCurrentActiveRelationship(
   return true;
 }
 
-/**
- * PostgREST `or` filter: keep relationships whose endpoints are both in the
- * active id lists. Returns null when there is nothing active to connect.
- */
 export function activeRelationshipOrFilter(
   domainIds: readonly string[],
   governanceIds: readonly string[],
@@ -136,7 +120,6 @@ function keepId(id: string, ids: ReadonlySet<string>) {
   return id && ids.has(id) ? id : "";
 }
 
-/** Public payload: active rows only, person fields replaced with Redacted. */
 export function toPublicAtlas(
   domains: AtlasRow[],
   governance: AtlasRow[],
@@ -157,79 +140,5 @@ export function toPublicAtlas(
     })),
     relationships,
     people: [],
-  };
-}
-
-export function applyMemberAssignments(
-  data: AtlasData,
-  assignments: readonly MemberAssignment[],
-): AtlasData {
-  const byGovernance = new Map(
-    assignments
-      .filter((row) => row.governance_id && row.profile_id)
-      .map((row) => [row.governance_id, row]),
-  );
-  const governance = data.governance.map((row) => {
-    const assignment = byGovernance.get(row.ID);
-    const next = { ...row };
-    delete next.Assignee;
-    delete next["Display initials"];
-    if (!assignment) {
-      return {
-        ...next,
-        "Engagement level": "",
-        "Assignment basis": "",
-        "Person name": "",
-      };
-    }
-    return {
-      ...next,
-      "Engagement level": assignment.engagement_level ?? "",
-      "Assignment basis": assignment.assignment_basis ?? "",
-      "Person name": assignment.full_name?.trim() || "",
-    };
-  });
-
-  const rolesByProfile = new Map<
-    string,
-    { name: string; level: string; roles: AtlasRow[] }
-  >();
-  for (const row of governance) {
-    const assignment = byGovernance.get(row.ID);
-    const name = row["Person name"];
-    if (!assignment || !name) continue;
-    const group = rolesByProfile.get(assignment.profile_id);
-    if (group) group.roles.push(row);
-    else
-      rolesByProfile.set(assignment.profile_id, {
-        name,
-        level: row["Engagement level"],
-        roles: [row],
-      });
-  }
-
-  const people = [...rolesByProfile.values()].map((person) => {
-    const roles = [...person.roles].sort(
-      (a, b) => a.Name.localeCompare(b.Name) || a.ID.localeCompare(b.ID),
-    );
-    return {
-      id: roles[0].ID,
-      name: person.name,
-      level: person.level,
-      roles,
-    };
-  });
-  people.sort(
-    (a, b) =>
-      Number(b.level === "Staff") - Number(a.level === "Staff") ||
-      a.name.localeCompare(b.name) ||
-      a.id.localeCompare(b.id),
-  );
-
-  return {
-    domains: data.domains.map((row) => ({ ...row })),
-    governance,
-    relationships: data.relationships.map((row) => ({ ...row })),
-    people,
   };
 }

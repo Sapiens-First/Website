@@ -16,7 +16,6 @@ export async function acceptAgreement(
     redirect(`/onboarding?next=${encodeURIComponent(next)}`);
   if (form.get("agree") !== "yes")
     return { error: "Tick the box to agree before continuing." };
-  // A stale tab may post an older version; ask again with the current text.
   if (form.get("version") !== AGREEMENT_VERSION)
     return {
       error:

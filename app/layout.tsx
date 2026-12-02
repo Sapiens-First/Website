@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Barlow_Condensed, DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import SiteHeader from "@/components/SiteHeader";
@@ -28,11 +29,29 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#fffdf5" };
 
+const barlow = Barlow_Condensed({
+  weight: ["400", "600", "700", "800"],
+  subsets: ["latin"],
+  variable: "--font-barlow-condensed",
+  fallback: ["Impact", "sans-serif"],
+});
+const dmSans = DM_Sans({
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  fallback: ["system-ui", "sans-serif"],
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${barlow.variable} ${dmSans.variable}`}
+    >
       <body>
         <SkipLink />
         <SiteBackdrop />

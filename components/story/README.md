@@ -9,7 +9,8 @@ page.
 
 Shared here:
 
-- `InView` adds `data-in` the first time an element scrolls into view, so
+- `InView` adds `data-in` the first time an element scrolls into view (and
+  pauses its looping animations while it is off screen), so
   CSS can play an entrance.
 - `Rise` fades its direct children up in turn as it scrolls in.
 - `CountUp` counts the numbers in a string up from zero as it scrolls in.

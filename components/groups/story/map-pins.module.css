@@ -1,5 +1,3 @@
-/* Pins landing: the Groups hero (MapPins.tsx). */
-
 @layer components {
   .map {
     position: relative;
@@ -24,8 +22,6 @@
   mask: url(/assets/us.svg) center / contain no-repeat;
 }
 
-/* Each pin sits on its city point. Pins drop in turn on a shared loop,
- * stay, then lift away together before they all land again. */
 .pin {
   position: absolute;
   width: 0;
@@ -33,7 +29,6 @@
   --delay: calc(0.3s + var(--k) * 0.4s);
 }
 
-/* The head: coral, ink outline, its point on the city. */
 .pin b {
   position: absolute;
   left: -7px;
@@ -64,7 +59,6 @@
   }
 }
 
-/* A ripple on the ground where it lands. */
 .pin i {
   position: absolute;
   left: -8px;

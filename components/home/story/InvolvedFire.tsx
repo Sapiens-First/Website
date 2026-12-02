@@ -1,13 +1,10 @@
+import { InView } from "@/components/story/InView";
 import type { CSSProperties } from "react";
 import styles from "./involved-fire.module.css";
 
-/**
- * Fire: the sparks from the hero have grown. A warm glow rises from the
- * bottom of the Get involved panel with embers drifting up through it.
- */
 export function InvolvedFire() {
   return (
-    <div className={styles.fire} aria-hidden="true">
+    <InView className={styles.fire} aria-hidden="true">
       <div className={styles.glow} />
       {embers.map(([x, size, duration, delay], i) => (
         <i
@@ -23,14 +20,12 @@ export function InvolvedFire() {
           }
         />
       ))}
-    </div>
+    </InView>
   );
 }
 
-/** Glow for the Join button. */
 export const involvedFire = { button: styles.button };
 
-/** Embers: [left %, size px, rise s, delay s]. */
 const embers = [
   [4, 3, 7, 0],
   [9, 4, 9, -3],

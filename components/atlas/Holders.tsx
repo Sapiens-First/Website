@@ -37,7 +37,7 @@ export function HoldersProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function useHolderSession() {
+function useHolderSession() {
   return useContext(HoldersContext);
 }
 

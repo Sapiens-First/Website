@@ -3,20 +3,16 @@ import type { ComponentProps, ReactNode } from "react";
 import ProfileForm from "@/app/(members)/onboarding/ProfileForm";
 import { Container } from "@/components/layout/Container";
 import { Kicker } from "@/components/ui/Text";
-import { JoinSteps } from "./JoinSteps";
 
 export function OnboardingView({
-  email,
   signOut,
   ...form
 }: {
-  email: string | undefined;
   signOut: ReactNode;
 } & Omit<ComponentProps<typeof ProfileForm>, "children">) {
   return (
     <main className="py-12 sm:py-20">
       <Container width="content" className="max-w-3xl">
-        <JoinSteps current={2} className="mb-10" />
         <Kicker>About you</Kicker>
         <h1 className="font-display text-5xl leading-none font-extrabold uppercase sm:text-7xl">
           Let’s get to know you.
@@ -28,9 +24,6 @@ export function OnboardingView({
             How we use them
           </Link>
           .
-        </p>
-        <p className="mt-5 text-sm break-all text-muted-foreground">
-          Signed in as <strong className="text-ink">{email}</strong>
         </p>
         <ProfileForm {...form} submitLabel="Continue →">
           {signOut}

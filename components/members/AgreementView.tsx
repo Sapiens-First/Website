@@ -2,7 +2,6 @@ import type { ComponentProps } from "react";
 import { Container } from "@/components/layout/Container";
 import { Kicker } from "@/components/ui/Text";
 import { AgreementForm } from "./AgreementForm";
-import { JoinSteps } from "./JoinSteps";
 
 export function AgreementView({
   next,
@@ -14,7 +13,6 @@ export function AgreementView({
   return (
     <main className="py-12 sm:py-20">
       <Container width="content">
-        <JoinSteps current={3} className="mb-10 max-w-2xl" />
         <Kicker>Member agreement</Kicker>
         <h1 className="font-display text-5xl leading-none font-extrabold uppercase sm:text-7xl">
           Our shared{" "}

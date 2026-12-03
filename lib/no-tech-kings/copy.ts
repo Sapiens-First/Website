@@ -1,4 +1,3 @@
-import { discord } from "@/lib/community";
 import { reportUrl } from "@/lib/no-tech-kings/act";
 
 export const explanations = {
@@ -104,12 +103,12 @@ export const ntkCopy = {
       open: "Open in a new tab",
     },
   },
-  stayTitle: "Not on Discord?",
-  stayBody: "Get updates by email instead.",
+  stayTitle: "Stay in the loop",
+  stayBody: "Get campaign updates by email.",
   startHere: {
     label: "Start here · Free",
-    title: "Join the No Tech Kings Discord",
-    body: "Meet the people behind the campaign, find your city, and pick up a first task. It takes a minute.",
+    title: "Volunteer with No Tech Kings",
+    body: "Tell us where you are and how you’d like to help the campaign.",
   },
   quote: "It always seems impossible until it is done.",
   quoteBy: "Nelson Mandela",
@@ -139,10 +138,9 @@ export const ntkFaq = {
       question: "What’s happening on December 14?",
       answer: [
         "Our launch: a tea party outside Anthropic in San Francisco, starting at 11 AM PT. Come drink tea, meet people who share your worries about AI, and declare that the future belongs to people, not tech kings.",
-        "The latest details go out in the Discord and on the calendar.",
+        "Check the calendar for the latest details.",
       ],
       links: [
-        { label: "Join the Discord", href: discord.href, external: true },
         { label: "See the calendar", href: "/calendar" },
       ],
     },
@@ -197,10 +195,10 @@ export const ntkFaq = {
     {
       question: "I don’t live in California. Can I still help?",
       answer: [
-        "Yes. What happens in California sets the pace for everyone, and anyone can write to Governor Newsom. Join the Discord, find or start a group near you on the map, or tell us how you’d like to help.",
+        "Yes. What happens in California sets the pace for everyone, and anyone can write to Governor Newsom. Find or start a group near you on the map, or tell us how you’d like to help.",
       ],
       links: [
-        { label: "Join the Discord", href: discord.href, external: true },
+        { label: "Volunteer", href: "/no-tech-kings/volunteer" },
         { label: "Find a local group", href: "#involved" },
       ],
     },

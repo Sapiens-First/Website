@@ -72,26 +72,6 @@
   background: var(--color-brand-blue-dark);
   translate: 0 -1px;
 }
-.joinMark {
-  flex: none;
-  font-size: 1.1em;
-}
-.joinShort {
-  display: none;
-}
-@media (max-width: 639px) {
-  .joinLong {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-  }
-  .joinShort {
-    display: inline;
-  }
-}
 @media (max-width: 479px) {
   .bar {
     gap: 0.45rem;

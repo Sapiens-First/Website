@@ -24,8 +24,6 @@ export function InvolvedFire() {
   );
 }
 
-export const involvedFire = { button: styles.button };
-
 const embers = [
   [4, 3, 7, 0],
   [9, 4, 9, -3],

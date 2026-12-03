@@ -1,8 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
-import { ActionLink } from "@/components/ui/button";
-import { Kicker } from "@/components/ui/Text";
 import { cn } from "@/lib/cn";
 
 const nextSteps = [
@@ -39,7 +37,6 @@ export function MemberWelcome({
   return (
     <main className="py-12 sm:py-20">
       <Container width="content">
-        <Kicker>You’re a member</Kicker>
         <h1 className="font-display text-5xl leading-none font-extrabold uppercase sm:text-7xl">
           {name ? `Welcome, ${name}.` : "Welcome to Sapiens First."}
         </h1>
@@ -84,23 +81,6 @@ export function MemberWelcome({
             </span>
             Our member community on Discord is coming soon.
           </p>
-        </section>
-
-        <section
-          aria-labelledby="account"
-          className="mt-12 border-t-2 border-ink pt-8"
-        >
-          <h2
-            id="account"
-            className="font-display text-3xl font-extrabold uppercase"
-          >
-            Your account
-          </h2>
-          <div className="mt-5 flex flex-wrap gap-4">
-            <ActionLink href="/dashboard/profile" variant="outline">
-              Edit your profile
-            </ActionLink>
-          </div>
         </section>
       </Container>
     </main>

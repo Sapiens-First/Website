@@ -2,9 +2,7 @@
 
 import Link from "next/link";
 import { useId, useRef, useState, type ReactNode } from "react";
-import { DiscordMark } from "@/components/DiscordMark";
 import { ExternalLink } from "@/components/redesign/ExternalLink";
-import { discord } from "@/lib/community";
 import { publicCalendar } from "@/lib/calendar";
 import { campaignConfig } from "@/lib/no-tech-kings/config";
 import { ntkCopy } from "@/lib/no-tech-kings/copy";
@@ -39,17 +37,16 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
 
   return (
     <div className={styles.involvedBody}>
-      <ExternalLink href={discord.href} className={styles.startHere}>
-        <DiscordMark className={styles.startMark} />
+      <Link href="/no-tech-kings/volunteer" className={styles.startHere}>
         <span className={styles.startCopy}>
           <span className={styles.wayLabel}>{ntkCopy.startHere.label}</span>
           <span className={styles.startTitle}>{ntkCopy.startHere.title}</span>
           <span className={styles.wayBody}>{ntkCopy.startHere.body}</span>
         </span>
         <span className={styles.startGo} aria-hidden="true">
-          {discord.label} ↗
+          Volunteer →
         </span>
-      </ExternalLink>
+      </Link>
       <div className={styles.ways}>
         {cards.map((card) => (
           <button

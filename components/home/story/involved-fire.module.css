@@ -65,43 +65,12 @@
   }
 }
 
-.button {
-  position: relative;
-  z-index: 2;
-}
-.button::before,
-.button::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  animation: catch 3s ease-in-out infinite alternate;
-}
-.button::before {
-  box-shadow: 0 0 28px color-mix(in oklch, var(--color-coral) 55%, transparent);
-  animation-direction: alternate-reverse;
-}
-.button::after {
-  box-shadow: 0 0 44px
-    color-mix(in oklch, var(--color-brand-yellow) 60%, transparent);
-}
-@keyframes catch {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .glow,
-  .fire i,
-  .button::before {
+  .fire i {
     animation: none;
   }
-  .fire i,
-  .button::after {
+  .fire i {
     display: none;
   }
 }

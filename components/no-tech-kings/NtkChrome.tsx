@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import crown from "@/public/no-tech-kings/three-point-crown.svg";
-import { DiscordMark } from "@/components/DiscordMark";
 import { ExternalLink } from "@/components/redesign/ExternalLink";
 import { NtkMenu } from "@/components/no-tech-kings/NtkMenu";
 import { redesignCopy } from "@/lib/no-tech-kings/copy";
@@ -9,7 +8,6 @@ import { footerGroups, socialLinks } from "@/lib/site-nav";
 import styles from "./ntk.module.css";
 
 type BarLink = { label: string; href: string };
-type BarCta = BarLink & { external?: boolean };
 
 export function NtkHeader({
   logoHref,
@@ -18,7 +16,7 @@ export function NtkHeader({
 }: {
   logoHref: string;
   nav: readonly BarLink[];
-  cta: BarCta;
+  cta: BarLink;
 }) {
   return (
     <header className={styles.bar} data-rise>
@@ -33,19 +31,9 @@ export function NtkHeader({
           </a>
         ))}
       </nav>
-      {cta.external ? (
-        <ExternalLink href={cta.href} className={styles.barCta}>
-          <DiscordMark className={styles.barCtaMark} />
-          <span className={styles.barCtaLong}>{cta.label}</span>
-          <span className={styles.barCtaShort} aria-hidden="true">
-            Join
-          </span>
-        </ExternalLink>
-      ) : (
-        <a href={cta.href} className={styles.barCta}>
-          {cta.label}
-        </a>
-      )}
+      <Link href={cta.href} className={styles.barCta}>
+        {cta.label}
+      </Link>
       <NtkMenu nav={nav} />
     </header>
   );

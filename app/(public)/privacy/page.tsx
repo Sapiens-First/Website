@@ -28,14 +28,13 @@ export default function Page() {
                 Member accounts
               </h2>
               <p>
-                You can sign in with Google or with a link we email you. If you
-                use Google, it shares your name and email with us. Signing in
-                doesn&apos;t sign you up for marketing emails or make your
-                details public.
+                You sign in with Google, which shares your name and email with
+                us. Signing in doesn&apos;t sign you up for marketing emails or
+                make your details public.
               </p>
               <p>
-                Your profile requires your name, country, city, postal code and
-                phone number so we can connect you with people nearby. Your
+                Your profile requires your name, country, postal code and phone
+                number so we can connect you with people nearby. Your city,
                 state or region and street address are optional. Giving us your
                 phone number doesn&apos;t mean we&apos;ll call or text you.
               </p>

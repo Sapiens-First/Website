@@ -6,8 +6,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import flameLogo from "@/public/favicons/android-chrome-192x192.png";
 import { ExternalLink } from "@/components/redesign/ExternalLink";
-import { DiscordMark } from "@/components/DiscordMark";
-import { join } from "@/lib/community";
 import { footerGroups } from "@/lib/site-nav";
 import styles from "./site-header.module.css";
 
@@ -72,13 +70,13 @@ export default function SiteHeader() {
             <Image src={flameLogo} alt="" width={32} height={32} priority />
             Sapiens First
           </Link>
-          <ExternalLink href={join.href} className={styles.joinBar}>
-            <DiscordMark className={styles.joinMark} />
-            <span className={styles.joinLong}>{join.label}</span>
-            <span className={styles.joinShort} aria-hidden="true">
-              Join
-            </span>
-          </ExternalLink>
+          <Link
+            href="/join"
+            className={styles.joinBar}
+            aria-current={path === "/join" ? "page" : undefined}
+          >
+            Join
+          </Link>
           <Link
             href="/donate"
             className={styles.donate}
@@ -135,14 +133,14 @@ export default function SiteHeader() {
                 </div>
               ))}
             </nav>
-            <ExternalLink
-              href={join.href}
+            <Link
+              href="/join"
               className={styles.join}
               onClick={close}
+              aria-current={path === "/join" ? "page" : undefined}
             >
-              <DiscordMark />
-              {join.label} ↗
-            </ExternalLink>
+              Join →
+            </Link>
           </div>
         </div>
         <button

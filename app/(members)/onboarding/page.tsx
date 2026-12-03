@@ -34,7 +34,6 @@ export default async function OnboardingPage({
   const countries = getProfileCountries();
   return (
     <OnboardingView
-      email={user.email}
       next={next}
       initialValues={initialProfileValues(
         profile,

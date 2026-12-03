@@ -140,9 +140,7 @@ export const ntkFaq = {
         "Our launch: a tea party outside Anthropic in San Francisco, starting at 11 AM PT. Come drink tea, meet people who share your worries about AI, and declare that the future belongs to people, not tech kings.",
         "Check the calendar for the latest details.",
       ],
-      links: [
-        { label: "See the calendar", href: "/calendar" },
-      ],
+      links: [{ label: "See the calendar", href: "/calendar" }],
     },
     {
       question: "Why outside Anthropic?",

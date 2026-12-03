@@ -13,7 +13,7 @@ Open `http://localhost:3000`. Run `npm run build` for a production build, `npm r
 
 Copy `.env.example` to `.env.local` and set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `APP_URL` (the website origin, such as `http://localhost:3000`). Use the deployed origin for `APP_URL` in Vercel and allow its `/auth/callback` URL in Supabase Auth.
 
-Membership is currently free: sign in with Google, complete your profile, accept the member agreement, then open the dashboard. Name, country, postal code and phone are required. Account pages verify identity on the server and use the member's Supabase session and profile permissions. `/membership` redirects to `/dashboard`.G
+Membership is currently free: sign in with Google, complete your profile, accept the member agreement, then open the dashboard. Name, country, postal code and phone are required. Account pages verify identity on the server and use the member's Supabase session and profile permissions. `/membership` redirects to `/dashboard`.
 
 ## Brand colors
 

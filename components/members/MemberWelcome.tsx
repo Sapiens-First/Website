@@ -30,18 +30,22 @@ const nextSteps = [
 export function MemberWelcome({
   name,
   notice,
+  community,
 }: {
   name: string | null;
   notice?: ReactNode;
+  community?: ReactNode;
 }) {
   return (
     <main className="py-12 sm:py-20">
       <Container width="content">
         <h1 className="font-display text-5xl leading-none font-extrabold uppercase sm:text-7xl">
-          {name ? `Welcome, ${name}.` : "Welcome to Sapiens First."}
+          {name
+            ? `Welcome, ${name.trim().split(/\s+/)[0]}.`
+            : "Welcome to Sapiens First."}
         </h1>
-        <p className="mt-6 text-lg">Your membership is free. Welcome in.</p>
         {notice}
+        {community}
 
         <section aria-labelledby="next-steps" className="mt-12">
           <h2
@@ -75,12 +79,6 @@ export function MemberWelcome({
               </li>
             ))}
           </ol>
-          <p className="mt-4 flex items-center gap-3 border-2 border-dashed border-line p-4 text-sm">
-            <span className="bg-ink px-2 py-1 text-[0.65rem] font-black tracking-widest text-white uppercase">
-              Soon
-            </span>
-            Our member community on Discord is coming soon.
-          </p>
         </section>
       </Container>
     </main>

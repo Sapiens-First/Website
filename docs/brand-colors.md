@@ -2,7 +2,7 @@
 
 Selected by Rohan on October 15, 2026 for local implementation and review. Publication requires his approval of the combined localhost preview. Develop in small local commits and publish the approved batch together.
 
-The shared colors live in `app/globals.css`. Use these tokens instead of adding independent brand hex values to components.
+The shared colors live in `app/globals.css`. Use these tokens instead of adding independent brand hex values to components. Type, spacing, and radius tokens live in that same `@theme` block; see `docs/design-tokens.md`.
 
 | Role                                     | Token           | Color   |
 | ---------------------------------------- | --------------- | ------- |

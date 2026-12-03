@@ -4,12 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { signOut } from "@/app/auth/actions";
 import flameLogo from "@/public/favicons/android-chrome-192x192.png";
 import { ExternalLink } from "@/components/redesign/ExternalLink";
-import { DiscordMark } from "@/components/DiscordMark";
-import { join } from "@/lib/community";
+import { ActionLink, Button } from "@/components/ui/button";
 import { footerGroups } from "@/lib/site-nav";
 import styles from "./site-header.module.css";
+
+type HeaderAccount = { avatar: string | null; initial: string };
 
 function isCurrent(path: string, href: string) {
   return path === href || path.startsWith(`${href}/`);
@@ -17,9 +19,11 @@ function isCurrent(path: string, href: string) {
 
 export default function SiteHeader() {
   const path = usePathname();
+  const isJoinPage = path === "/join";
   const [open, setOpen] = useState(false);
   const [seenPath, setSeenPath] = useState(path);
   const [scrolled, setScrolled] = useState(false);
+  const [account, setAccount] = useState<HeaderAccount | null>(null);
   const burger = useRef<HTMLButtonElement>(null);
   const top = useRef<HTMLSpanElement>(null);
 
@@ -27,6 +31,22 @@ export default function SiteHeader() {
     setSeenPath(path);
     setOpen(false);
   }
+
+  useEffect(() => {
+    let ignore = false;
+    const signedIn = /(?:^|; )sb-[^=]*-auth-token/.test(document.cookie);
+    (signedIn
+      ? fetch("/auth/header", { cache: "no-store" })
+          .then((response) => (response.ok ? response.json() : null))
+          .catch(() => null)
+      : Promise.resolve(null)
+    ).then((result: HeaderAccount | null) => {
+      if (!ignore) setAccount(result);
+    });
+    return () => {
+      ignore = true;
+    };
+  }, [isJoinPage]);
 
   useEffect(() => {
     const marker = top.current;
@@ -72,13 +92,15 @@ export default function SiteHeader() {
             <Image src={flameLogo} alt="" width={32} height={32} priority />
             Sapiens First
           </Link>
-          <ExternalLink href={join.href} className={styles.joinBar}>
-            <DiscordMark className={styles.joinMark} />
-            <span className={styles.joinLong}>{join.label}</span>
-            <span className={styles.joinShort} aria-hidden="true">
+          {!account && (
+            <Link
+              href="/join"
+              className={styles.joinBar}
+              aria-current={isJoinPage ? "page" : undefined}
+            >
               Join
-            </span>
-          </ExternalLink>
+            </Link>
+          )}
           <Link
             href="/donate"
             className={styles.donate}
@@ -86,6 +108,28 @@ export default function SiteHeader() {
           >
             Donate
           </Link>
+          {account && (
+            <Link
+              href="/dashboard/profile"
+              className={styles.avatar}
+              aria-label="Edit your profile"
+              aria-current={path === "/dashboard/profile" ? "page" : undefined}
+              onClick={close}
+            >
+              {account.avatar ? (
+                <Image
+                  src={account.avatar}
+                  alt=""
+                  width={44}
+                  height={44}
+                  unoptimized
+                  referrerPolicy="no-referrer"
+                />
+              ) : (
+                <span aria-hidden="true">{account.initial}</span>
+              )}
+            </Link>
+          )}
           <button
             ref={burger}
             type="button"
@@ -135,14 +179,29 @@ export default function SiteHeader() {
                 </div>
               ))}
             </nav>
-            <ExternalLink
-              href={join.href}
-              className={styles.join}
-              onClick={close}
-            >
-              <DiscordMark />
-              {join.label} ↗
-            </ExternalLink>
+            {account ? (
+              <div className={styles.accountActions}>
+                <ActionLink
+                  href="/dashboard"
+                  aria-current={path === "/dashboard" ? "page" : undefined}
+                  onClick={close}
+                >
+                  Account overview
+                </ActionLink>
+                <form action={signOut} onSubmit={close}>
+                  <Button type="submit">Sign out</Button>
+                </form>
+              </div>
+            ) : (
+              <Link
+                href="/join"
+                className={styles.join}
+                onClick={close}
+                aria-current={isJoinPage ? "page" : undefined}
+              >
+                Join →
+              </Link>
+            )}
           </div>
         </div>
         <button

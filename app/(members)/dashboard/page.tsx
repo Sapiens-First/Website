@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { DiscordCard } from "@/components/members/DiscordCard";
 import { MemberWelcome } from "@/components/members/MemberWelcome";
 import { getMembershipAccess } from "@/lib/members/access";
 
@@ -14,13 +16,21 @@ export default async function DashboardPage({
   searchParams: Promise<{
     error?: string;
     updated?: string;
+    discord?: string;
   }>;
 }) {
   const { profile } = await getMembershipAccess();
-  const { error, updated } = await searchParams;
+  const { error, updated, discord } = await searchParams;
   return (
     <MemberWelcome
       name={profile.full_name}
+      community={
+        <Suspense
+          fallback={<p className="mt-8 text-sm">Loading Discord access…</p>}
+        >
+          <DiscordCard notice={discord} />
+        </Suspense>
+      }
       notice={
         <>
           {updated === "profile" && (

@@ -258,26 +258,6 @@
 .barCta:hover {
   filter: brightness(1.06);
 }
-.barCtaMark {
-  flex: none;
-  font-size: 1.2em;
-}
-.barCtaShort {
-  display: none;
-}
-@media (max-width: 479px) {
-  .barCtaLong {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-  }
-  .barCtaShort {
-    display: inline;
-  }
-}
 .burger {
   position: relative;
   display: none;
@@ -589,13 +569,6 @@
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.2em;
-}
-.ctaDiscord {
-  gap: 0.6rem;
-}
-.ctaMark {
-  flex: none;
-  font-size: 1.35em;
 }
 @media (max-width: 699px) {
   .cta {
@@ -1028,12 +1001,6 @@
 .startHere:hover {
   transform: translateY(-2px);
 }
-.startMark {
-  flex: none;
-  width: 3rem;
-  height: 3rem;
-  color: var(--gold);
-}
 .startCopy {
   display: flex;
   flex: 1 1 18rem;
@@ -1061,10 +1028,6 @@
   white-space: nowrap;
 }
 @media (max-width: 699px) {
-  .startMark {
-    width: 2.25rem;
-    height: 2.25rem;
-  }
   .startGo {
     justify-content: center;
     width: 100%;

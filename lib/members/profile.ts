@@ -1,6 +1,8 @@
 export const profileFields = {
   full_name: { label: "Full name", limit: 200, autoComplete: "name" },
   country_code: { label: "Country", limit: 2, autoComplete: "country" },
+  postal_code: { label: "Postal code", limit: 32, autoComplete: "postal-code" },
+  phone: { label: "Phone number", limit: 32, autoComplete: "tel" },
   city: {
     label: "City or town",
     limit: 120,
@@ -11,8 +13,6 @@ export const profileFields = {
     limit: 120,
     autoComplete: "address-level1",
   },
-  postal_code: { label: "Postal code", limit: 32, autoComplete: "postal-code" },
-  phone: { label: "Phone number", limit: 32, autoComplete: "tel" },
   address: {
     label: "Address",
     limit: 500,
@@ -32,7 +32,6 @@ export type ProfileFormState = {
 export const requiredProfileFields: readonly ProfileField[] = [
   "full_name",
   "country_code",
-  "city",
   "postal_code",
   "phone",
 ];

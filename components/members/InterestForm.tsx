@@ -38,8 +38,8 @@ export default function InterestForm({
           className="max-w-xl space-y-3"
         >
           <input type="hidden" name="interest" value={interest} />
-          <div className="flex items-end gap-2 sm:gap-3">
-            <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-end gap-2 sm:gap-3">
+            <div className="min-w-0 flex-[1_1_12rem]">
               <Label htmlFor={emailId}>Email address</Label>
               <Input
                 id={emailId}

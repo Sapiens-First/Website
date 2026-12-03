@@ -1,9 +1,6 @@
 import Image from "next/image";
 import crown from "@/public/no-tech-kings/three-point-crown.svg";
 import Link from "next/link";
-import { DiscordMark } from "@/components/DiscordMark";
-import { ExternalLink } from "@/components/redesign/ExternalLink";
-import { discord } from "@/lib/community";
 import { NtkFooter, NtkHeader } from "@/components/no-tech-kings/NtkChrome";
 import { NtkFaq } from "@/components/no-tech-kings/NtkFaq";
 import { NtkInvolved } from "@/components/no-tech-kings/NtkInvolved";
@@ -36,7 +33,7 @@ export async function CampaignPage() {
           { label: "Email Newsom", href: "/no-tech-kings/act" },
           { label: "FAQ", href: "#faq" },
         ]}
-        cta={{ label: discord.label, href: discord.href, external: true }}
+        cta={{ label: "Volunteer", href: "/no-tech-kings/volunteer" }}
       />
 
       <main>
@@ -75,13 +72,9 @@ export async function CampaignPage() {
               style={{ "--d": ".4s" } as React.CSSProperties}
             >
               <NtkCountdown className={styles.heroCountdown} caption={false} />
-              <ExternalLink
-                href={discord.href}
-                className={`${styles.cta} ${styles.ctaDiscord}`}
-              >
-                <DiscordMark className={styles.ctaMark} />
-                {discord.label} ↗
-              </ExternalLink>
+              <Link href="/no-tech-kings/volunteer" className={styles.cta}>
+                Volunteer →
+              </Link>
               <p className={styles.heroNote}>
                 {ntkCopy.heroNote} <a href="#involved">{ntkCopy.heroMore} ↓</a>
               </p>

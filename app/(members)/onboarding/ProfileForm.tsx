@@ -130,7 +130,7 @@ export default function ProfileForm({
                     id="phone-help"
                     className="mt-2 text-sm text-muted-foreground"
                   >
-                    Include your country code, for example +1 555 123 4567.
+                    Include country code. Example: +1 555 123 4567.
                   </p>
                 )}
                 {error && (

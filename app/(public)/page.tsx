@@ -12,16 +12,11 @@ import { CrisisSky, crisisSky } from "@/components/home/story/CrisisSky";
 import { HeroEmbers } from "@/components/home/story/HeroEmbers";
 import { VisionDaybreak } from "@/components/home/story/VisionDaybreak";
 import { StepNetwork } from "@/components/home/story/StepNetwork";
-import {
-  InvolvedFire,
-  involvedFire,
-} from "@/components/home/story/InvolvedFire";
+import { InvolvedFire } from "@/components/home/story/InvolvedFire";
 import Image from "next/image";
 import StatGrid from "@/components/home/StatGrid";
 import NtkFeature from "@/components/home/NtkFeature";
 import { ActionLink } from "@/components/ui/button";
-import { DiscordMark } from "@/components/DiscordMark";
-import { join, joinLinkProps } from "@/lib/community";
 import InterestForm from "@/components/members/InterestForm";
 import { cn } from "@/lib/cn";
 
@@ -65,16 +60,37 @@ export default function Page() {
             className="isolate before:pointer-events-none before:absolute before:top-[16%] before:right-[-20%] before:z-0 before:aspect-1000/589 before:w-[112%] before:-rotate-9 before:content-[''] before:[background:radial-gradient(circle,color-mix(in_srgb,var(--color-coral)_25%,transparent)_1px,transparent_1.3px)_0_0/5px_5px,color-mix(in_srgb,var(--color-coral)_5.5%,transparent)] before:[mask:url(/assets/us.svg)_center/contain_no-repeat] max-sm:before:top-[13%] max-sm:before:right-[-26%] max-sm:before:w-[120%]"
           >
             <HeroEmbers />
-            <h1 className="relative z-2 font-display text-7xl font-extrabold tracking-tight uppercase max-sm:text-6xl max-sm:tracking-tighter lg:text-7xl 2xl:text-8xl">
+            <h1 className="relative z-2 font-display text-7xl font-extrabold tracking-tight uppercase max-sm:text-6xl max-sm:tracking-tighter lg:text-[clamp(4.5rem,calc((50vw-10rem)*0.2),9rem)] lg:leading-[0.92]">
               Revolt for{" "}
               <span className="inline-block -rotate-2 bg-brand-yellow px-[0.08em] leading-none text-ink">
                 our future.
               </span>
             </h1>
-            <p className="relative z-2 mx-0 mt-8 mb-7 max-w-md font-body text-xl leading-snug font-bold max-sm:my-6 max-sm:leading-normal lg:text-2xl xl:text-3xl">
+            <p className="relative z-2 mx-0 mt-8 mb-7 max-w-md font-body text-xl leading-snug font-bold max-sm:my-6 max-sm:leading-normal lg:mt-10 lg:mb-10 lg:max-w-xl lg:text-2xl xl:text-3xl 2xl:text-4xl">
               Stand up to Big Tech and fight for democracy.
             </p>
-            <InterestForm interest="membership" />
+            <div className="relative z-2 flex flex-wrap gap-3 lg:gap-4">
+              <ActionLink
+                href="/join"
+                variant="primary"
+                className="lg:px-7 lg:py-4 lg:text-base 2xl:text-lg"
+              >
+                Join as member →
+              </ActionLink>
+              <ActionLink
+                href="/donate"
+                variant="donation"
+                className="lg:px-7 lg:py-4 lg:text-base 2xl:text-lg"
+              >
+                Donate →
+              </ActionLink>
+            </div>
+            <a
+              href="#involved"
+              className="relative z-2 mt-3 inline-block w-max text-sm underline underline-offset-4 hover:text-coral-dark lg:mt-5 lg:text-base"
+            >
+              Or register to get email updates ↓
+            </a>
           </HeroCopy>
           <HeroArt className="bg-coral after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(180deg,rgba(255,255,255,0.18),transparent_38%),linear-gradient(0deg,color-mix(in_srgb,var(--color-coral)_18%,transparent),transparent_48%)] after:mix-blend-screen after:content-[''] max-lg:min-h-130 max-sm:min-h-97.5 sm:max-md:min-h-115">
             <Image
@@ -249,7 +265,7 @@ export default function Page() {
         </section>
 
         <section
-          className="grid grid-cols-2 border-b-2 border-ink bg-paper max-lg:grid-cols-1 max-sm:scroll-mt-20"
+          className="grid scroll-mt-20 grid-cols-2 border-b-2 border-ink bg-paper max-lg:grid-cols-1"
           id="involved"
         >
           <div className="relative overflow-hidden bg-[url(/assets/homepage-involved-arcs.svg)] bg-size-[900px_900px] bg-position-[right_-460px_bottom_-470px] bg-no-repeat px-7 py-20 max-sm:bg-position-[right_-520px_bottom_-510px] max-sm:pt-14 max-sm:pr-5 max-sm:pb-11 max-sm:pl-5 sm:px-12 lg:px-20 lg:py-24">
@@ -267,18 +283,7 @@ export default function Page() {
             <Deck className="relative z-2 mx-0 mt-2 mb-5 leading-normal lg:text-xl xl:text-2xl">
               <strong>Connect to your local group today.</strong>
             </Deck>
-            <ActionLink
-              href={join.href}
-              {...joinLinkProps}
-              variant="primary"
-              className={cn("w-max gap-2.5", involvedFire.button)}
-            >
-              <DiscordMark />
-              {join.label} ↗
-            </ActionLink>
-            <p className="relative z-2 mt-3 max-w-sm text-sm text-ink/75">
-              {join.note}
-            </p>
+            <InterestForm interest="membership" />
           </div>
           <div className="relative flex min-h-128 flex-col justify-end overflow-hidden border-ink bg-[linear-gradient(180deg,rgba(24,37,31,0.08)_15%,rgba(24,37,31,0.9)_100%),url(/assets/homepage-quote-texture.png)] bg-cover bg-position-[48%_center] bg-no-repeat px-14 py-16 text-white before:absolute before:-top-24 before:left-6 before:font-quote before:text-9xl before:leading-none before:text-[color-mix(in_srgb,var(--color-coral)_92%,transparent)] before:content-['\201C'] before:text-shadow-[0_2px_0_var(--color-ink)] after:absolute after:right-8 after:bottom-9 after:h-2.5 after:w-24 after:-rotate-3 after:rounded-full after:bg-brand-yellow after:content-[''] max-lg:border-t-2 max-sm:min-h-72 max-sm:bg-position-[51%_center] max-sm:px-5 max-sm:py-10 max-sm:before:-top-12 max-sm:before:left-3 max-sm:after:right-5 max-sm:after:bottom-6 max-sm:after:h-1.5 max-sm:after:w-16 sm:max-md:min-h-120 lg:border-l-2">
             <blockquote className="relative z-2 m-0 border-l-8 border-coral bg-ink/76 p-6 font-quote text-3xl leading-tight font-medium tracking-tight shadow-[14px_14px_0_color-mix(in_srgb,var(--color-coral)_24%,transparent)] text-shadow-[0_2px_18px_rgba(0,0,0,0.75)] max-sm:border-l-6 max-sm:p-4 max-sm:text-3xl max-sm:shadow-[9px_9px_0_color-mix(in_srgb,var(--color-coral)_24%,transparent)] lg:text-4xl xl:text-5xl">

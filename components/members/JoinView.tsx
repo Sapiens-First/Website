@@ -1,11 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ComponentProps } from "react";
 import { signInWithGoogle } from "@/app/auth/actions";
 import { Button } from "@/components/ui/button";
 import { Kicker } from "@/components/ui/Text";
-import { EmailSignIn } from "./EmailSignIn";
-import { JoinSteps } from "./JoinSteps";
 
 const reasons = [
   "Build a movement that answers to people, not tech kings.",
@@ -17,12 +14,10 @@ export function JoinView({
   next,
   message,
   googleAction = signInWithGoogle,
-  emailAction,
 }: {
   next: string;
   message: string | null;
   googleAction?: (form: FormData) => void | Promise<void>;
-  emailAction?: ComponentProps<typeof EmailSignIn>["action"];
 }) {
   return (
     <main
@@ -30,7 +25,6 @@ export function JoinView({
       aria-labelledby="join-heading"
     >
       <div className="flex flex-col justify-center px-4 py-10 sm:px-10 md:px-10 md:py-14 lg:px-16 xl:px-24">
-        <JoinSteps current={1} className="mb-10 max-w-lg" />
         <Kicker>Join Sapiens First</Kicker>
         <h1
           className="font-display text-6xl leading-none font-extrabold tracking-tight uppercase sm:text-7xl md:text-6xl lg:text-7xl xl:text-[5rem]"
@@ -75,15 +69,6 @@ export function JoinView({
               Continue with Google
             </Button>
           </form>
-          <div
-            className="flex items-center gap-3 text-xs font-black tracking-widest text-muted-foreground uppercase"
-            aria-hidden="true"
-          >
-            <span className="h-0.5 flex-1 bg-rule" />
-            or
-            <span className="h-0.5 flex-1 bg-rule" />
-          </div>
-          <EmailSignIn next={next} action={emailAction} />
         </div>
         {message && (
           <p

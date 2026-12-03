@@ -1,8 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
-import { ActionLink } from "@/components/ui/button";
-import { Kicker } from "@/components/ui/Text";
 import { cn } from "@/lib/cn";
 
 const nextSteps = [
@@ -32,19 +30,22 @@ const nextSteps = [
 export function MemberWelcome({
   name,
   notice,
+  community,
 }: {
   name: string | null;
   notice?: ReactNode;
+  community?: ReactNode;
 }) {
   return (
     <main className="py-12 sm:py-20">
       <Container width="content">
-        <Kicker>You’re a member</Kicker>
         <h1 className="font-display text-5xl leading-none font-extrabold uppercase sm:text-7xl">
-          {name ? `Welcome, ${name}.` : "Welcome to Sapiens First."}
+          {name
+            ? `Welcome, ${name.trim().split(/\s+/)[0]}.`
+            : "Welcome to Sapiens First."}
         </h1>
-        <p className="mt-6 text-lg">Your membership is free. Welcome in.</p>
         {notice}
+        {community}
 
         <section aria-labelledby="next-steps" className="mt-12">
           <h2
@@ -78,29 +79,6 @@ export function MemberWelcome({
               </li>
             ))}
           </ol>
-          <p className="mt-4 flex items-center gap-3 border-2 border-dashed border-line p-4 text-sm">
-            <span className="bg-ink px-2 py-1 text-[0.65rem] font-black tracking-widest text-white uppercase">
-              Soon
-            </span>
-            Our member community on Discord is coming soon.
-          </p>
-        </section>
-
-        <section
-          aria-labelledby="account"
-          className="mt-12 border-t-2 border-ink pt-8"
-        >
-          <h2
-            id="account"
-            className="font-display text-3xl font-extrabold uppercase"
-          >
-            Your account
-          </h2>
-          <div className="mt-5 flex flex-wrap gap-4">
-            <ActionLink href="/dashboard/profile" variant="outline">
-              Edit your profile
-            </ActionLink>
-          </div>
         </section>
       </Container>
     </main>

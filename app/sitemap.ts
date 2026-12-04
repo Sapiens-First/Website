@@ -16,6 +16,7 @@ const routes = [
   "/campaigns/no-killer-robots",
   "/no-tech-kings",
   "/no-tech-kings/act",
+  "/no-tech-kings/volunteer",
   "/join",
   "/calendar",
   "/groups",

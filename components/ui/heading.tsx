@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/cn";
 
 const headingVariants = cva(
-  "font-display leading-none font-extrabold uppercase",
+  "font-display leading-none font-extrabold tracking-tight text-balance uppercase in-data-[theme=ntk]:leading-display in-data-[theme=ntk]:font-normal in-data-[theme=ntk]:text-shadow-lg",
   {
     variants: {
       size: {
@@ -12,6 +12,8 @@ const headingVariants = cva(
         lg: "text-4xl sm:text-5xl",
         md: "text-3xl sm:text-4xl",
         sm: "text-2xl",
+        xs: "text-xl",
+        label: "font-body text-base leading-tight font-bold normal-case",
       },
     },
     defaultVariants: { size: "lg" },

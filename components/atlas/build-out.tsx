@@ -1,5 +1,7 @@
 "use client";
 
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import { useMemo } from "react";
 import { circleLayout } from "@/lib/atlas/circles";
 import {
@@ -15,6 +17,7 @@ import type { AtlasRow } from "@/lib/atlas/model";
 import Circles from "./circles";
 import AtlasChart from "./options/atlas-chart";
 import { Sapling } from "./sapling";
+import { marker } from "./options/text";
 
 const LABELS: Record<FillState, string> = {
   filled: "Filled",
@@ -79,7 +82,7 @@ export function BuildOut({
           {(Object.keys(LABELS) as FillState[]).map((state) => (
             <li key={state} className="inline-flex min-h-11 items-center gap-2">
               <span
-                className="mk"
+                className={marker}
                 style={{ background: COLORS[state] }}
                 aria-hidden="true"
               />
@@ -92,7 +95,7 @@ export function BuildOut({
           </li>
         </ul>
         <div
-          className="ml-auto inline-flex items-center gap-0.5 rounded-[10px] bg-ink/5 p-[3px] [&_button]:min-h-11 [&_button]:cursor-pointer [&_button]:rounded-[7px] [&_button]:border-0 [&_button]:bg-transparent [&_button]:px-3.5 [&_button]:text-sm [&_button]:font-semibold [&_button]:text-muted-foreground [&_button[aria-pressed=true]]:bg-white [&_button[aria-pressed=true]]:text-ink"
+          className="ml-auto inline-flex items-center gap-0.5 rounded-lg bg-ink/5 p-0.75 [&_button]:min-h-11 [&_button]:cursor-pointer [&_button]:rounded-[7px] [&_button]:border-0 [&_button]:bg-transparent [&_button]:px-3.5 [&_button]:text-sm [&_button]:font-semibold [&_button]:text-muted-foreground [&_button[aria-pressed=true]]:bg-white [&_button[aria-pressed=true]]:text-ink"
           role="group"
           aria-label="Build-out display"
         >
@@ -144,19 +147,26 @@ export function BuildOut({
 
 function RoleNote({ role, state }: { role: BuildOutRow; state: FillState }) {
   return (
-    <section
+    <Section
+      tone="clear"
+      spacing="none"
       className="mt-6 max-w-3xl border-t border-rule pt-4"
+
       aria-label="Selected role"
     >
-      <h3 className="flex items-center gap-2 font-display text-2xl font-bold tracking-normal normal-case">
+      <Heading
+        as="h3"
+        size="sm"
+        className="flex items-center gap-2 leading-normal font-bold tracking-normal normal-case"
+      >
         {roleDisplayTitle(role.title, role.city)}
         {role.recently_assumed ? <Sapling /> : null}
-      </h3>
+      </Heading>
       <p className="mt-1 text-sm text-ink">
         {LABELS[state]}
         {role.outgoing ? ` · ${INTERIM_LEAD_STATUS}` : ""} · {role.region}
       </p>
       <p className="mt-2 text-sm leading-relaxed text-ink">{role.purpose}</p>
-    </section>
+    </Section>
   );
 }

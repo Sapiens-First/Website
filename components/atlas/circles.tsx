@@ -11,6 +11,15 @@ import { circleLayout, roleCount, type PackedNode } from "@/lib/atlas/circles";
 import type { FillState } from "@/lib/atlas/fill";
 import SeeAllList from "@/components/atlas/options/see-all-list";
 import { markerColor } from "@/components/atlas/options/markers";
+import {
+  fillLabel,
+  marker,
+  rowCount,
+  rowLink,
+  rowList,
+} from "@/components/atlas/options/text";
+import { Eyebrow } from "@/components/ui/text";
+import { cn } from "@/lib/cn";
 import { useHolders } from "./holders";
 import type { AtlasData } from "@/lib/atlas/model";
 import { Sapling } from "./sapling";
@@ -114,8 +123,9 @@ function kindOf(node: PackedNode, focus: PackedNode): DrawKind | null {
 }
 
 function quietStyle(node: PackedNode, focus: PackedNode) {
-  const ink = (alpha: number) => `rgba(24,37,31,${alpha})`;
-  const hue = node.kind === "anchor" ? "#FFC928" : node.hue;
+  const ink = (alpha: number) =>
+    `color-mix(in srgb, var(--color-ink) ${alpha * 100}%, transparent)`;
+  const hue = node.kind === "anchor" ? "var(--color-brand-yellow)" : node.hue;
   switch (kindOf(node, focus)) {
     case "outer":
       return { fill: "none", stroke: ink(0.12), width: 1 };
@@ -123,18 +133,18 @@ function quietStyle(node: PackedNode, focus: PackedNode) {
       return { fill: "none", stroke: ink(0.1), width: 1 };
     case "focus":
       return {
-        fill: `color-mix(in srgb, ${hue} 4%, #FFFDF5)`,
+        fill: `color-mix(in srgb, ${hue} 4%, var(--color-paper))`,
         stroke: ink(0.22),
         width: 1,
       };
     case "circle":
       return {
-        fill: `color-mix(in srgb, ${hue} ${node.kind === "anchor" ? 10 : 8}%, #FFFDF5)`,
+        fill: `color-mix(in srgb, ${hue} ${node.kind === "anchor" ? 10 : 8}%, var(--color-paper))`,
         stroke: ink(0.38),
         width: 1,
       };
     case "role":
-      return { fill: "#FFFFFF", stroke: ink(0.28), width: 1 };
+      return { fill: "var(--color-card)", stroke: ink(0.28), width: 1 };
     default:
       return { fill: "none", stroke: ink(0.16), width: 1 };
   }
@@ -325,7 +335,7 @@ export default function Circles({
   return (
     <div>
       <nav
-        className="flex min-h-6 flex-wrap items-center gap-1.5 text-[13px] font-semibold text-muted-foreground"
+        className="flex min-h-6 flex-wrap items-center gap-1.5 text-xs font-semibold text-muted-foreground"
         aria-label="Circle hierarchy"
       >
         {trail.map((node, index) => {
@@ -386,7 +396,7 @@ export default function Circles({
                         style={{ background: node.hue }}
                       />
                       <span>{node.row.Name}</span>
-                      <span className="text-[13px] text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         {pathFor(node)}
                       </span>
                     </a>
@@ -404,7 +414,7 @@ export default function Circles({
       )}
       {focus.kind === "outer" && !narrow && (
         <p
-          className="mt-2 text-[13px] font-semibold tracking-[0.08em] text-muted-foreground uppercase"
+          className="mt-2 text-xs font-semibold tracking-widest text-muted-foreground uppercase"
           aria-hidden="true"
         >
           Sapiens First Movement
@@ -487,7 +497,7 @@ export default function Circles({
                       tabIndex={node.parent === focus ? 0 : -1}
                       aria-label={`${role ? "Role" : "Circle"}: ${node.row.Name}, in ${node.parent?.kind === "outer" ? "Sapiens First Movement" : (node.parent?.row.Name ?? "Sapiens First Movement")}, ${role ? "view responsibilities" : "explore circle"}`}
                       aria-pressed={selectedNode === node}
-                      className="cursor-pointer focus:outline-none focus-visible:[&_.ring]:opacity-100"
+                      className="group cursor-pointer focus:outline-none focus-visible:[&_.ring]:opacity-100"
                       onMouseEnter={(event) => {
                         if (!labelHidden) return;
                         const bounds =
@@ -513,12 +523,16 @@ export default function Circles({
                         fill="transparent"
                       />
                       <circle
-                        className="quiet-hit"
+                        className="group-hover:stroke-ink/60"
                         cx={point.x}
                         cy={point.y}
                         r={point.r}
-                        fill={showRing && role ? "#FFF3D6" : look.fill}
-                        stroke={showRing ? "#B53236" : look.stroke}
+                        fill={
+                          showRing && role ? "var(--color-soft)" : look.fill
+                        }
+                        stroke={
+                          showRing ? "var(--color-coral-dark)" : look.stroke
+                        }
                         strokeWidth={showRing ? 1.5 : look.width}
                         vectorEffect="non-scaling-stroke"
                       />
@@ -527,7 +541,7 @@ export default function Circles({
                         cy={point.y}
                         r={point.r + 3}
                         fill="none"
-                        stroke="#B53236"
+                        stroke="var(--color-coral-dark)"
                         strokeWidth={2}
                         opacity={0}
                         className="pointer-events-none ring"
@@ -571,7 +585,7 @@ export default function Circles({
                       className="pointer-events-none fill-ink font-display font-bold uppercase"
                       fontSize={circleText.size}
                       textAnchor="middle"
-                      stroke="#FFFDF5"
+                      stroke="var(--color-paper)"
                       strokeWidth={4}
                       paintOrder="stroke"
                     >
@@ -601,7 +615,7 @@ export default function Circles({
                         }
                         fontSize={12}
                         fontWeight={400}
-                        fill="#59665E"
+                        fill="var(--color-muted-foreground)"
                         stroke="none"
                       >
                         {roleCount(node)}{" "}
@@ -621,19 +635,19 @@ export default function Circles({
         />
       </div>
       {showing.length > 0 && (
-        <div className="q-inside">
-          <p className="cap">
+        <div className="mt-4.5 border-t border-rule pt-3.5">
+          <Eyebrow className="text-muted-foreground">
             Inside{" "}
             {focus.kind === "outer" ? "Sapiens First Movement" : focus.row.Name}{" "}
             ({showing.length})
-          </p>
+          </Eyebrow>
           <SeeAllList
             items={showing}
             noun={
               showing.every((child) => child.kind === "role") ? "role" : "item"
             }
             itemKey={(child) => child.row.ID}
-            listClassName="links"
+            listClassName={cn(rowList, "mt-2")}
             forceOpen={showing
               .slice(5)
               .some((child) => child.row.ID === selected)}
@@ -641,12 +655,12 @@ export default function Circles({
               <a
                 href={url(child.row.ID)}
                 data-opt-id={child.row.ID}
-                className={selectedNode === child ? "sel" : undefined}
+                className={rowLink}
                 aria-current={selectedNode === child ? "true" : undefined}
               >
                 {child.row.Type === "Circle" ? (
                   <span
-                    className="mk"
+                    className={marker}
                     style={{ background: markerColor(child) }}
                     aria-hidden="true"
                   />
@@ -654,7 +668,7 @@ export default function Circles({
                 {child.row.Name}
                 {saplings?.has(child.row.ID) ? <Sapling /> : null}
                 {marks?.[child.row.ID] ? (
-                  <span className="fill" data-fill={marks[child.row.ID]}>
+                  <span className={fillLabel} data-fill={marks[child.row.ID]}>
                     {marks[child.row.ID] === "filled"
                       ? "Filled"
                       : marks[child.row.ID] === "open"
@@ -663,12 +677,12 @@ export default function Circles({
                   </span>
                 ) : null}
                 {child.row.Type === "Circle" ? (
-                  <span className="n">
+                  <span className={rowCount}>
                     {roleCount(child)}{" "}
                     {roleCount(child) === 1 ? "role" : "roles"}
                   </span>
                 ) : (
-                  <span className="ch" aria-hidden="true">
+                  <span className={rowCount} aria-hidden="true">
                     ›
                   </span>
                 )}
@@ -681,7 +695,7 @@ export default function Circles({
         {statusText}
         {queryText ? ` ${searchHits.length} matches.` : ""}
       </p>
-      <p className="q-note">
+      <p className="mt-2 text-xs text-muted-foreground">
         {roleKids.length > 0 && !labelRoles
           ? "Names are in the list below. Sizes show containment, not importance."
           : "Sizes show containment, not importance."}

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import {
   volunteerFailureState,
   volunteerFallbackLink,
@@ -22,8 +24,8 @@ export default function NoTechKingsError({
   const failure = volunteerFailureState();
   const again = retry ?? reset;
   return (
-    <main className="mx-auto w-full max-w-xl px-4 py-10 text-ink">
-      <p role="alert" className="text-sm font-bold">
+    <main className="mx-auto w-full max-w-xl px-4 py-10">
+      <Alert variant="destructive">
         {failure.message}{" "}
         <a
           href={volunteerFallbackLink.href}
@@ -32,14 +34,10 @@ export default function NoTechKingsError({
         >
           {volunteerFallbackLink.label}
         </a>
-      </p>
-      <button
-        type="button"
-        onClick={() => again()}
-        className="mt-4 inline-flex min-h-11 items-center rounded-full bg-brand-yellow px-5 text-[15px] font-bold text-ink"
-      >
+      </Alert>
+      <Button variant="secondary" className="mt-4" onClick={() => again()}>
         Try again
-      </button>
+      </Button>
     </main>
   );
 }

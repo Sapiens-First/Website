@@ -1,4 +1,5 @@
 "use client";
+import { Heading } from "@/components/ui/heading";
 import { useActionState } from "react";
 import { saveCampaignSignature } from "@/app/(public)/campaigns/actions";
 import Link from "next/link";
@@ -26,13 +27,19 @@ export default function CampaignSignatureForm({
       id="sign"
       className="scroll-mt-24 border-2 border-ink bg-white p-5 text-ink shadow-hard-lg sm:p-7"
     >
-      <h2 className="mb-3 font-display text-3xl font-extrabold uppercase sm:text-4xl">
+      <Heading size="md" className="mb-3">
         {signature ? "You’ve signed this campaign ✓" : "Sign the open letter."}
-      </h2>
+      </Heading>
       <p className="mb-5 leading-relaxed">{demand}</p>
       {signature ? (
         <div role="status">
-          <h3 className="text-xl font-bold">Your support is recorded.</h3>
+          <Heading
+            as="h3"
+            size="xs"
+            className="font-body leading-normal font-bold tracking-normal normal-case"
+          >
+            Your support is recorded.
+          </Heading>
           <p className="mt-3 text-sm">
             For contact preferences or deletion requests, email{" "}
             <a className="underline" href="mailto:ops@sapiensfirst.org">

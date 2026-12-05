@@ -1,3 +1,5 @@
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
@@ -21,7 +23,10 @@ export default function Page() {
   return (
     <>
       <main>
-        <section className="border-b-2 border-ink bg-paper px-7 py-20 text-center max-sm:scroll-mt-20 max-sm:pt-14 max-sm:pr-0 max-sm:pb-12 max-sm:pl-0 sm:px-12 lg:px-20 lg:py-24">
+        <Section
+          spacing="none"
+          className="px-7 py-20 text-center max-sm:scroll-mt-20 max-sm:pt-14 max-sm:pr-0 max-sm:pb-12 max-sm:pl-0 sm:px-12 lg:px-20 lg:py-24"
+        >
           <Container>
             <NorthStar
               variant="hero"
@@ -30,9 +35,13 @@ export default function Page() {
             <div className="mx-auto mt-0 mb-6 inline-block w-max bg-ink px-2.5 py-2 font-body text-xs font-black tracking-widest text-white uppercase">
               The Human Charter · V0.1
             </div>
-            <h1 className="relative z-2 mx-auto my-0 max-w-xl text-center font-display text-6xl leading-none font-extrabold tracking-tight uppercase max-sm:max-w-xs max-sm:text-5xl max-sm:tracking-tighter lg:text-8xl xl:text-9xl">
+            <Heading
+              as="h1"
+              size="sm"
+              className="relative z-2 mx-auto my-0 max-w-xl text-center text-6xl max-sm:max-w-xs max-sm:text-5xl max-sm:tracking-tighter lg:text-8xl xl:text-9xl"
+            >
               The Human Charter
-            </h1>
+            </Heading>
             <p className="mx-auto mt-7 mb-0 max-w-md font-body text-xl leading-snug font-bold text-ink lg:text-2xl xl:text-3xl">
               Eight Principles for the Future of Humanity.
             </p>
@@ -50,8 +59,12 @@ export default function Page() {
               </Button>
             </div>
           </Container>
-        </section>
-        <section className="relative overflow-hidden border-b-2 border-ink bg-ink max-sm:scroll-mt-20">
+        </Section>
+        <Section
+          tone="ink"
+          spacing="none"
+          className="relative overflow-hidden max-sm:scroll-mt-20"
+        >
           <StakesNight />
           <div className="relative z-1 px-7 py-20 font-display text-4xl leading-none tracking-tight text-white sm:px-12 lg:px-20 lg:py-24 xl:text-5xl">
             <Badge className="mb-7 w-max" tone="yellow">
@@ -64,9 +77,11 @@ export default function Page() {
               </em>
             </div>
           </div>
-        </section>
-        <section
-          className="border-b-2 border-ink bg-paper py-20 max-sm:scroll-mt-20 max-sm:py-14 lg:py-24"
+        </Section>
+        <Section
+          spacing="none"
+          className="py-20 max-sm:scroll-mt-20 max-sm:py-14 lg:py-24"
+
           id="principles"
           aria-labelledby="principles-heading"
         >
@@ -74,15 +89,17 @@ export default function Page() {
             <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
               <div>
                 <Badge tone="coral">The Principles</Badge>
-                <h2
-                  className="mt-5 font-display text-5xl leading-none font-extrabold tracking-tight uppercase lg:text-6xl xl:text-7xl"
+                <Heading
+                  size="sm"
+                  className="mt-5 text-5xl lg:text-6xl xl:text-7xl"
+
                   id="principles-heading"
                 >
                   Eight principles.{" "}
                   <span className="ink-underline ink-underline-brand-yellow">
                     Three pillars.
                   </span>
-                </h2>
+                </Heading>
               </div>
               <p className="max-w-xs text-base leading-snug font-semibold">
                 Tap a card to read the principle.
@@ -90,17 +107,22 @@ export default function Page() {
             </div>
             <PrincipleGrid />
           </Container>
-        </section>
-        <section
-          className="grid grid-cols-2 border-b-2 border-ink bg-paper max-lg:grid-cols-1 max-sm:scroll-mt-20"
+        </Section>
+        <Section
+          spacing="none"
+          className="grid grid-cols-2 max-lg:grid-cols-1 max-sm:scroll-mt-20"
+
           id="sign"
         >
           <div className="relative px-7 py-20 sm:px-12 lg:px-20 lg:py-24">
             <Badge tone="yellow">Sign the Charter</Badge>
-            <h2 className="mt-5 font-display text-5xl leading-none font-extrabold tracking-tight uppercase lg:text-6xl xl:text-7xl">
+            <Heading
+              size="sm"
+              className="mt-5 text-5xl lg:text-6xl xl:text-7xl"
+            >
               Add your name to the{" "}
               <span className="ink-underline">North Star.</span>
-            </h2>
+            </Heading>
             <p className="mx-0 mt-6 mb-7 max-w-sm font-body text-xl leading-snug text-ink lg:text-2xl xl:text-3xl">
               <strong>Join the movement fighting for these principles.</strong>
             </p>
@@ -119,7 +141,7 @@ export default function Page() {
               The Human Charter, v0.1
             </cite>
           </div>
-        </section>
+        </Section>
       </main>
     </>
   );

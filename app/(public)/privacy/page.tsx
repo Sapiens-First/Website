@@ -1,3 +1,4 @@
+import { Heading } from "@/components/ui/heading";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Container } from "@/components/layout/container";
@@ -15,18 +16,22 @@ export default function Page() {
       <main>
         <Container>
           <div className="mx-auto my-0 flex max-w-2xl flex-col gap-10 pt-24 pr-0 pb-28 pl-0 max-sm:pt-20 max-sm:pr-0 max-sm:pb-20 max-sm:pl-0">
-            <h1 className="relative z-2 max-w-xs font-display text-5xl leading-none font-extrabold tracking-tight uppercase max-sm:tracking-tighter sm:max-w-md sm:text-6xl lg:max-w-xl lg:text-8xl">
+            <Heading
+              as="h1"
+              size="sm"
+              className="relative z-2 max-w-xs text-5xl max-sm:tracking-tighter sm:max-w-md sm:text-6xl lg:max-w-xl lg:text-8xl"
+            >
               Privacy
-            </h1>
+            </Heading>
             <p className="text-lg leading-relaxed text-ink">
               When you sign up for Sapiens First, we collect your email address
               and the interest you select so we can respond with relevant
               information. We don&apos;t sell your personal information.
             </p>
             <div className="flex flex-col gap-4 text-lg leading-relaxed text-ink">
-              <h2 className="font-display text-3xl font-extrabold uppercase">
+              <Heading size="sm" className="text-3xl">
                 Member accounts
-              </h2>
+              </Heading>
               <p>
                 You sign in with Google, which shares your name and email with
                 us. Signing in doesn&apos;t sign you up for marketing emails or
@@ -49,9 +54,9 @@ export default function Page() {
               </p>
             </div>
             <div className="flex flex-col gap-4 text-lg leading-relaxed text-ink">
-              <h2 className="font-display text-3xl font-extrabold uppercase">
+              <Heading size="sm" className="text-3xl">
                 Campaign signatures
-              </h2>
+              </Heading>
               <p>
                 Signing a campaign records your email address, any optional
                 contact details, the campaign, when you signed, and whether you
@@ -82,12 +87,13 @@ export default function Page() {
               </p>
             </div>
             <div className="flex flex-col gap-4 text-lg leading-relaxed text-ink">
-              <h2
+              <Heading
+                size="sm"
+                className="scroll-mt-24 text-3xl"
                 id="sapiensos"
-                className="scroll-mt-24 font-display text-3xl font-extrabold uppercase"
               >
                 SapiensOS app
-              </h2>
+              </Heading>
               <p>SapiensOS is Sapiens First&apos;s learning app for Android.</p>
               <p>
                 <strong>What stays on your device.</strong> The app saves your

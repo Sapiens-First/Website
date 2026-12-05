@@ -1,5 +1,14 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
@@ -554,16 +563,20 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
 
   return (
     <main className="bg-paper pb-16">
-      <section id="outcomes" className="border-b-2 border-ink bg-brand-yellow">
+      <Section tone="yellow" spacing="none" id="outcomes">
         <Container className="py-10 sm:py-14 lg:py-16">
           <div className="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
               <Badge tone="ink" className="mb-5">
                 Sapiens First · movement growth model
               </Badge>
-              <h1 className="max-w-4xl font-display text-6xl leading-[0.92] font-extrabold tracking-tight uppercase sm:text-7xl lg:text-8xl">
+              <Heading
+                as="h1"
+                size="sm"
+                className="max-w-4xl text-6xl leading-display sm:text-7xl lg:text-8xl"
+              >
                 100k active people by September 2027.
-              </h1>
+              </Heading>
               <p className="mt-5 max-w-2xl text-lg leading-snug font-bold sm:text-xl">
                 Test what it would take to build that movement through action,
                 recruitment, and training.
@@ -622,16 +635,16 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
             </a>
           </nav>
         </Container>
-      </section>
+      </Section>
 
-      <section className="border-b-2 border-ink bg-paper py-10 sm:py-14">
+      <Section spacing="compact">
         <Container>
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
               <Badge tone="blue">Outcomes</Badge>
-              <h2 className="mt-4 font-display text-4xl leading-none font-extrabold uppercase sm:text-5xl">
+              <Heading size="lg" className="mt-4">
                 Participation over time
-              </h2>
+              </Heading>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-ink/75">
               Choose a month to inspect the model. Switch between total active
@@ -651,15 +664,17 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
                     ["monthly", "Monthly change"],
                   ] as const
                 ).map(([value, label]) => (
-                  <button
+                  <Button
                     key={value}
-                    className={`border-2 border-ink px-3 py-2 text-xs font-black tracking-wider uppercase ${chartMode === value ? "bg-brand-yellow" : "bg-white hover:bg-paper"}`}
+                    variant="outline"
+                    size="sm"
+                    className="tracking-wider"
                     type="button"
                     aria-pressed={chartMode === value}
                     onClick={() => setChartMode(value)}
                   >
                     {label}
-                  </button>
+                  </Button>
                 ))}
               </div>
               <p className="text-xs font-bold text-ink/60">{selected.date}</p>
@@ -698,27 +713,32 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
               mode={chartMode}
               triggerEvents={triggerEvents}
             />
-            <section
+            <Section
+              spacing="none"
+              className="mt-5 border-2 border-b-0 border-ink p-4 sm:p-5"
               aria-labelledby="trigger-events-heading"
-              className="mt-5 border-2 border-ink bg-paper p-4 sm:p-5"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="max-w-2xl">
                   <Badge tone="coral">Model a trigger</Badge>
-                  <h3
+                  <Heading
+                    as="h3"
+                    size="sm"
+                    className="mt-3 font-bold tracking-normal sm:text-3xl"
                     id="trigger-events-heading"
-                    className="mt-3 font-display text-2xl leading-none font-bold uppercase sm:text-3xl"
                   >
                     Add a trigger event to the model
-                  </h3>
+                  </Heading>
                   <p className="mt-2 text-sm leading-relaxed text-ink/75">
                     A public event can bring a short burst of attention. Add a
                     hypothetical one to test how timing, readiness, and
                     follow-up affect participation.
                   </p>
                 </div>
-                <button
-                  className="border-2 border-ink bg-brand-yellow px-3 py-2 text-xs font-black tracking-wider uppercase disabled:cursor-not-allowed disabled:opacity-50"
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  className="tracking-wider"
                   type="button"
                   disabled={triggerEvents.length >= 3}
                   onClick={addTriggerEvent}
@@ -726,7 +746,7 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
                   {triggerEvents.length === 0
                     ? "+ Add an example event"
                     : "+ Add another event"}
-                </button>
+                </Button>
               </div>
 
               {triggerEvents.length === 0 ? (
@@ -746,8 +766,10 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
                           Event {index + 1}
                         </legend>
                         <div className="mb-2 flex justify-end">
-                          <button
-                            className="text-xs font-bold text-coral-dark underline underline-offset-2"
+                          <Button
+                            variant="text"
+                            size="sm"
+                            className="text-coral-dark"
                             type="button"
                             aria-label={`Remove ${event.name}`}
                             onClick={() =>
@@ -757,7 +779,7 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
                             }
                           >
                             Remove
-                          </button>
+                          </Button>
                         </div>
                         <label className="block text-sm font-bold">
                           Event label
@@ -894,7 +916,7 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
                 </a>
                 .
               </p>
-            </section>
+            </Section>
             <label
               className="mt-2 block text-xs font-bold text-ink/70"
               htmlFor="journey-month"
@@ -956,30 +978,40 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
                 detail="Trained and active in the model"
               />
             </div>
-            <details className="mt-4 border-t-2 border-ink pt-3">
-              <summary className="cursor-pointer text-sm font-bold">
-                See this month’s activity details
-              </summary>
-              <div className="mt-3 grid grid-cols-2 border-t border-rule sm:grid-cols-4">
-                {[
-                  ["Invitations", selected.invitations],
-                  ["First actions", selected.actions],
-                  ["Repeat participants", selected.repeats],
-                  ["Follow-up gap", selected.followUpShortfall],
-                  ["Members", selected.members],
-                  ["New member roles", selected.newMembers],
-                  ["New organizers", selected.newlyTrained],
-                  ["Local circles", selected.circles],
-                ].map(([label, value]) => (
-                  <div className="border-b border-rule px-2 py-3" key={label}>
-                    <p className="text-xs font-bold text-ink/65">{label}</p>
-                    <p className="mt-1 font-display text-xl leading-none font-bold tabular-nums">
-                      {count(Number(value))}
-                    </p>
+            <Accordion type="single" collapsible>
+              <AccordionItem
+                value="item"
+                className="mt-4 border-t-2 border-ink pt-3"
+              >
+                <AccordionTrigger className="flex-none justify-start text-sm font-bold">
+                  See this month’s activity details
+                </AccordionTrigger>
+                <AccordionContent>
+                  <div className="mt-3 grid grid-cols-2 border-t border-rule sm:grid-cols-4">
+                    {[
+                      ["Invitations", selected.invitations],
+                      ["First actions", selected.actions],
+                      ["Repeat participants", selected.repeats],
+                      ["Follow-up gap", selected.followUpShortfall],
+                      ["Members", selected.members],
+                      ["New member roles", selected.newMembers],
+                      ["New organizers", selected.newlyTrained],
+                      ["Local circles", selected.circles],
+                    ].map(([label, value]) => (
+                      <div
+                        className="border-b border-rule px-2 py-3"
+                        key={label}
+                      >
+                        <p className="text-xs font-bold text-ink/65">{label}</p>
+                        <p className="mt-1 font-display text-xl leading-none font-bold tabular-nums">
+                          {count(Number(value))}
+                        </p>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </details>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
             <p className="mt-3 text-xs leading-relaxed text-ink/65">
               {chartMode === "cumulative"
                 ? "The total view uses a logarithmic scale: equal vertical gaps mean 10× growth. "
@@ -993,178 +1025,203 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
             direct-support staff are included.
           </p>
 
-          <details className="mt-5 border-t-2 border-ink pt-3">
-            <summary className="cursor-pointer text-sm font-bold">
-              See Q3 activity totals
-            </summary>
-            <div className="mt-3 grid grid-cols-2 border-t border-rule sm:grid-cols-3">
-              {[
-                ["Invitations", finalQuarter.invitations],
-                ["First actions", finalQuarter.actions],
-                ["Repeat participants", finalQuarter.repeats],
-                ["Follow-up gap", finalQuarter.followUpShortfall],
-                ["New member roles", finalQuarter.newMembers],
-                ["New organizers", finalQuarter.newlyTrained],
-              ].map(([label, value]) => (
-                <div className="border-b border-rule px-3 py-3" key={label}>
-                  <p className="text-xs font-bold text-ink/65">{label}</p>
-                  <p className="mt-1 font-display text-2xl leading-none font-bold tabular-nums">
-                    {shortCount(Number(value))}
+          <Accordion type="single" collapsible>
+            <AccordionItem
+              value="item"
+              className="mt-5 border-t-2 border-ink pt-3"
+            >
+              <AccordionTrigger className="flex-none justify-start text-sm font-bold">
+                See Q3 activity totals
+              </AccordionTrigger>
+              <AccordionContent>
+                <div className="mt-3 grid grid-cols-2 border-t border-rule sm:grid-cols-3">
+                  {[
+                    ["Invitations", finalQuarter.invitations],
+                    ["First actions", finalQuarter.actions],
+                    ["Repeat participants", finalQuarter.repeats],
+                    ["Follow-up gap", finalQuarter.followUpShortfall],
+                    ["New member roles", finalQuarter.newMembers],
+                    ["New organizers", finalQuarter.newlyTrained],
+                  ].map(([label, value]) => (
+                    <div className="border-b border-rule px-3 py-3" key={label}>
+                      <p className="text-xs font-bold text-ink/65">{label}</p>
+                      <p className="mt-1 font-display text-2xl leading-none font-bold tabular-nums">
+                        {shortCount(Number(value))}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+
+          <Accordion type="single" collapsible>
+            <AccordionItem
+              value="item"
+              className="mt-6 border-2 border-ink bg-white data-[state=open]:shadow-[5px_5px_0_var(--color-brand-yellow)]"
+            >
+              <AccordionTrigger className="px-4 py-4 font-display text-2xl leading-none font-bold uppercase sm:px-5 [&>svg]:text-brand-blue">
+                <span>Adjust the growth dials </span>
+              </AccordionTrigger>
+              <AccordionContent>
+                <div className="border-t-2 border-ink px-4 py-5 sm:px-5">
+                  <div className="mb-5 flex flex-wrap items-center gap-2">
+                    {(Object.keys(growthPresets) as GrowthPreset[]).map(
+                      (key) => (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="tracking-widest"
+                          type="button"
+                          key={key}
+                          aria-pressed={preset === key}
+                          onClick={() => choosePreset(key)}
+                        >
+                          {presetLabels[key]}
+                        </Button>
+                      ),
+                    )}
+                    {preset === "custom" && (
+                      <span className="px-2 py-2 text-xs font-bold text-ink/60">
+                        Your assumptions
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="grid gap-x-8 gap-y-7 md:grid-cols-2 lg:grid-cols-3">
+                    <fieldset>
+                      <legend className="mb-1 font-display text-xl font-bold uppercase">
+                        Invite & return
+                      </legend>
+                      <RangeDial
+                        label="Invitations per organizer / quarter"
+                        value={assumptions.invitationsPerOrganizer}
+                        min={5}
+                        max={10_000}
+                        step={5}
+                        output={count(assumptions.invitationsPerOrganizer)}
+                        onChange={(value) =>
+                          update("invitationsPerOrganizer", value)
+                        }
+                      />
+                      <RangeDial
+                        label="Invitation → first action"
+                        value={assumptions.invitationToAction}
+                        min={1}
+                        max={50}
+                        step={1}
+                        output={percent(assumptions.invitationToAction)}
+                        onChange={(value) =>
+                          update("invitationToAction", value)
+                        }
+                      />
+                      <RangeDial
+                        label="First action → repeat within 90 days"
+                        value={assumptions.actionToRepeat}
+                        min={1}
+                        max={100}
+                        step={1}
+                        output={percent(assumptions.actionToRepeat)}
+                        onChange={(value) => update("actionToRepeat", value)}
+                      />
+                    </fieldset>
+
+                    <fieldset>
+                      <legend className="mb-1 font-display text-xl font-bold uppercase">
+                        Recruit & train
+                      </legend>
+                      <RangeDial
+                        label="Repeat person → ongoing member role"
+                        value={assumptions.repeatToMember}
+                        min={1}
+                        max={100}
+                        step={1}
+                        output={percent(assumptions.repeatToMember)}
+                        onChange={(value) => update("repeatToMember", value)}
+                      />
+                      <RangeDial
+                        label="Eligible members → organizer each quarter"
+                        value={assumptions.memberToOrganizer}
+                        min={1}
+                        max={100}
+                        step={0.5}
+                        output={percent(assumptions.memberToOrganizer)}
+                        onChange={(value) => update("memberToOrganizer", value)}
+                      />
+                      <RangeDial
+                        label="Active participants retained each year"
+                        value={assumptions.participantRetention}
+                        min={20}
+                        max={99}
+                        step={1}
+                        output={percent(assumptions.participantRetention)}
+                        onChange={(value) =>
+                          update("participantRetention", value)
+                        }
+                      />
+                      <RangeDial
+                        label="Organizers retained each year"
+                        value={assumptions.organizerRetention}
+                        min={20}
+                        max={99}
+                        step={1}
+                        output={percent(assumptions.organizerRetention)}
+                        onChange={(value) =>
+                          update("organizerRetention", value)
+                        }
+                      />
+                    </fieldset>
+
+                    <fieldset>
+                      <legend className="mb-1 font-display text-xl font-bold uppercase">
+                        Starting size & capacity
+                      </legend>
+                      <CountDial
+                        label="Active participants at start"
+                        value={assumptions.startingPeople}
+                        min={1}
+                        max={100_000}
+                        onChange={(value) => update("startingPeople", value)}
+                      />
+                      <CountDial
+                        label="Trained organizers at start"
+                        value={assumptions.startingOrganizers}
+                        min={0}
+                        max={10_000}
+                        onChange={(value) =>
+                          update("startingOrganizers", value)
+                        }
+                      />
+                      <CountDial
+                        label="Members with an ongoing role"
+                        value={assumptions.startingMembers}
+                        min={0}
+                        max={100_000}
+                        onChange={(value) => update("startingMembers", value)}
+                      />
+                      <RangeDial
+                        label="Repeat participants per circle"
+                        value={assumptions.peoplePerCircle}
+                        min={20}
+                        max={40}
+                        step={1}
+                        output={count(assumptions.peoplePerCircle)}
+                        onChange={(value) => update("peoplePerCircle", value)}
+                      />
+                    </fieldset>
+                  </div>
+
+                  <p className="mt-5 max-w-3xl border-l-4 border-brand-yellow pl-3 text-xs leading-relaxed text-ink/70">
+                    The goal case is intentionally demanding: 500 invitations
+                    per organizer each quarter, 15.5% of eligible members
+                    becoming organizers each quarter, and 40 repeat participants
+                    per circle. Replace these assumptions with observed cohort
+                    rates as they become available.
                   </p>
                 </div>
-              ))}
-            </div>
-          </details>
-
-          <details className="mt-6 border-2 border-ink bg-white open:shadow-[5px_5px_0_var(--color-brand-yellow)]">
-            <summary className="cursor-pointer list-none px-4 py-4 font-display text-2xl leading-none font-bold uppercase sm:px-5">
-              Adjust the growth dials{" "}
-              <span className="float-right text-brand-blue">＋</span>
-            </summary>
-            <div className="border-t-2 border-ink px-4 py-5 sm:px-5">
-              <div className="mb-5 flex flex-wrap items-center gap-2">
-                {(Object.keys(growthPresets) as GrowthPreset[]).map((key) => (
-                  <button
-                    className={`border-2 border-ink px-3 py-2 text-xs font-black tracking-widest uppercase transition-colors ${preset === key ? "bg-brand-yellow" : "bg-white hover:bg-paper"}`}
-                    type="button"
-                    key={key}
-                    aria-pressed={preset === key}
-                    onClick={() => choosePreset(key)}
-                  >
-                    {presetLabels[key]}
-                  </button>
-                ))}
-                {preset === "custom" && (
-                  <span className="px-2 py-2 text-xs font-bold text-ink/60">
-                    Your assumptions
-                  </span>
-                )}
-              </div>
-
-              <div className="grid gap-x-8 gap-y-7 md:grid-cols-2 lg:grid-cols-3">
-                <fieldset>
-                  <legend className="mb-1 font-display text-xl font-bold uppercase">
-                    Invite & return
-                  </legend>
-                  <RangeDial
-                    label="Invitations per organizer / quarter"
-                    value={assumptions.invitationsPerOrganizer}
-                    min={5}
-                    max={10_000}
-                    step={5}
-                    output={count(assumptions.invitationsPerOrganizer)}
-                    onChange={(value) =>
-                      update("invitationsPerOrganizer", value)
-                    }
-                  />
-                  <RangeDial
-                    label="Invitation → first action"
-                    value={assumptions.invitationToAction}
-                    min={1}
-                    max={50}
-                    step={1}
-                    output={percent(assumptions.invitationToAction)}
-                    onChange={(value) => update("invitationToAction", value)}
-                  />
-                  <RangeDial
-                    label="First action → repeat within 90 days"
-                    value={assumptions.actionToRepeat}
-                    min={1}
-                    max={100}
-                    step={1}
-                    output={percent(assumptions.actionToRepeat)}
-                    onChange={(value) => update("actionToRepeat", value)}
-                  />
-                </fieldset>
-
-                <fieldset>
-                  <legend className="mb-1 font-display text-xl font-bold uppercase">
-                    Recruit & train
-                  </legend>
-                  <RangeDial
-                    label="Repeat person → ongoing member role"
-                    value={assumptions.repeatToMember}
-                    min={1}
-                    max={100}
-                    step={1}
-                    output={percent(assumptions.repeatToMember)}
-                    onChange={(value) => update("repeatToMember", value)}
-                  />
-                  <RangeDial
-                    label="Eligible members → organizer each quarter"
-                    value={assumptions.memberToOrganizer}
-                    min={1}
-                    max={100}
-                    step={0.5}
-                    output={percent(assumptions.memberToOrganizer)}
-                    onChange={(value) => update("memberToOrganizer", value)}
-                  />
-                  <RangeDial
-                    label="Active participants retained each year"
-                    value={assumptions.participantRetention}
-                    min={20}
-                    max={99}
-                    step={1}
-                    output={percent(assumptions.participantRetention)}
-                    onChange={(value) => update("participantRetention", value)}
-                  />
-                  <RangeDial
-                    label="Organizers retained each year"
-                    value={assumptions.organizerRetention}
-                    min={20}
-                    max={99}
-                    step={1}
-                    output={percent(assumptions.organizerRetention)}
-                    onChange={(value) => update("organizerRetention", value)}
-                  />
-                </fieldset>
-
-                <fieldset>
-                  <legend className="mb-1 font-display text-xl font-bold uppercase">
-                    Starting size & capacity
-                  </legend>
-                  <CountDial
-                    label="Active participants at start"
-                    value={assumptions.startingPeople}
-                    min={1}
-                    max={100_000}
-                    onChange={(value) => update("startingPeople", value)}
-                  />
-                  <CountDial
-                    label="Trained organizers at start"
-                    value={assumptions.startingOrganizers}
-                    min={0}
-                    max={10_000}
-                    onChange={(value) => update("startingOrganizers", value)}
-                  />
-                  <CountDial
-                    label="Members with an ongoing role"
-                    value={assumptions.startingMembers}
-                    min={0}
-                    max={100_000}
-                    onChange={(value) => update("startingMembers", value)}
-                  />
-                  <RangeDial
-                    label="Repeat participants per circle"
-                    value={assumptions.peoplePerCircle}
-                    min={20}
-                    max={40}
-                    step={1}
-                    output={count(assumptions.peoplePerCircle)}
-                    onChange={(value) => update("peoplePerCircle", value)}
-                  />
-                </fieldset>
-              </div>
-
-              <p className="mt-5 max-w-3xl border-l-4 border-brand-yellow pl-3 text-xs leading-relaxed text-ink/70">
-                The goal case is intentionally demanding: 500 invitations per
-                organizer each quarter, 15.5% of eligible members becoming
-                organizers each quarter, and 40 repeat participants per circle.
-                Replace these assumptions with observed cohort rates as they
-                become available.
-              </p>
-            </div>
-          </details>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
 
           <p className="mt-4 max-w-4xl text-xs leading-relaxed text-ink/65">
             <strong>Active participant:</strong> a distinct person completing at
@@ -1173,7 +1230,7 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
             counts and every conversion rate here are unverified assumptions.
           </p>
         </Container>
-      </section>
+      </Section>
       {children}
     </main>
   );

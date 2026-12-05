@@ -2,7 +2,7 @@ import { packEnclose, packSiblings } from "d3-hierarchy";
 import type { AtlasRow } from "./model";
 
 const ATLAS_ORGANIZATION_ID = "sapiens-first";
-export const ATLAS_ORGANIZATION_NAME = "Sapiens First Movement";
+const ATLAS_ORGANIZATION_NAME = "Sapiens First Movement";
 const ANCHOR_NAME = "Sapiens First Global";
 
 const HUES = ["#ED3B91", "#1678EE", "#00A878", "#8B4DFF", "#FF7870", "#16344A"];
@@ -88,25 +88,6 @@ function roleCountOf(node: PackedNode): number {
 
 export function roleCount(node: PackedNode) {
   return roleCountOf(node);
-}
-
-export function circleFill(node: PackedNode) {
-  if (node.kind === "role") return "#fff";
-  if (node.kind === "outer") return "var(--color-paper)";
-  if (node.kind === "anchor")
-    return "color-mix(in srgb, var(--color-brand-yellow) 16%, var(--color-paper))";
-  const amount = node.kind === "branch" ? 9 : 15;
-  return `color-mix(in srgb, ${node.hue} ${amount}%, var(--color-paper))`;
-}
-
-export function circleStroke(node: PackedNode) {
-  if (node.kind === "outer")
-    return "color-mix(in srgb, var(--color-ink) 22%, transparent)";
-  if (node.kind === "role" || node.kind === "branch" || node.kind === "nested")
-    return `color-mix(in srgb, ${node.hue} 90%, var(--color-ink))`;
-  if (node.kind === "anchor")
-    return "color-mix(in srgb, #C99A00 80%, var(--color-ink))";
-  return `color-mix(in srgb, ${node.hue} 90%, var(--color-ink))`;
 }
 
 export function circleLayout(records: AtlasRow[]): CircleModel {

@@ -2,6 +2,8 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "tw-animate-css";
+@custom-variant data-open (&:where([data-state="open"]), &:where([data-open]:not([data-open="false"])));
+@custom-variant data-closed (&:where([data-state="closed"]), &:where([data-closed]:not([data-closed="false"])));
 
 @theme static {
   --color-paper: #fffdf5;
@@ -33,6 +35,17 @@
   --color-sage-soft: #e6f2ea;
   --color-discord: #5865f2;
   --color-discord-dark: #4752c4;
+  --color-night: #070707;
+  --color-sun: #ffd08a;
+  --color-sun-deep: #ffa62b;
+  --color-skin-light: #efb98e;
+  --color-skin-tan: #d89266;
+  --color-skin-brown: #ad7050;
+  --color-skin-deep: #794b38;
+  --color-google-blue: #4285f4;
+  --color-google-green: #34a853;
+  --color-google-yellow: #fbbc05;
+  --color-google-red: #ea4335;
   --color-background: var(--color-paper);
   --color-foreground: var(--color-ink);
   --color-card: #ffffff;
@@ -55,6 +68,7 @@
   --font-quote: var(--font-dm-sans), system-ui, sans-serif;
   --radius: 0px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --leading-display: 0.88;
 }
 
 @theme inline {
@@ -127,6 +141,16 @@
   }
   a {
     @apply text-inherit no-underline;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    background-color: transparent;
   }
   h1,
   h2 {

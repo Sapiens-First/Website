@@ -11,8 +11,17 @@ import {
 } from "react";
 import { recordGovernorEmail } from "@/app/(public)/no-tech-kings/act/actions";
 import { NtkShare } from "@/components/no-tech-kings/ntk-share";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Heading } from "@/components/ui/heading";
+import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -33,8 +42,7 @@ import {
   type MailApp,
   type Sender,
 } from "@/lib/no-tech-kings/act";
-import ntk from "../ntk.module.css";
-import styles from "./act.module.css";
+import { cn } from "@/lib/cn";
 
 type Step = 1 | 2 | 3;
 type Mode = "help" | "own";
@@ -73,7 +81,7 @@ function detectPhone() {
     )
   )
     return true;
-  return /Macintosh/.test(ua) && navigator.maxTouchPoints > 1; // iPadOS reports as a Mac
+  return /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
 }
 
 const noSubscribe = () => () => {};
@@ -344,7 +352,7 @@ export function EmailGovernor() {
   });
 
   return (
-    <div className={styles.flow} data-theme="ntk">
+    <div className="mt-9 grid gap-3 text-left">
       <StepPanel
         n={1}
         title="Your details"
@@ -357,9 +365,15 @@ export function EmailGovernor() {
           stepRefs.current[0] = el;
         }}
       >
-        <form onSubmit={submitDetails} noValidate className={styles.grid}>
-          <div className={styles.field}>
-            <label htmlFor={`${id}-name`}>Name</label>
+        <form
+          onSubmit={submitDetails}
+          noValidate
+          className="grid gap-x-3 gap-y-4 sm:grid-cols-2"
+        >
+          <div className="grid gap-1.5 sm:col-span-2">
+            <Label htmlFor={`${id}-name`} className={fieldLabel}>
+              Name
+            </Label>
             <Input
               id={`${id}-name`}
               value={name}
@@ -370,8 +384,10 @@ export function EmailGovernor() {
               {...fieldProps("name")}
             />
           </div>
-          <div className={styles.field}>
-            <label htmlFor={`${id}-email`}>Email</label>
+          <div className="grid gap-1.5">
+            <Label htmlFor={`${id}-email`} className={fieldLabel}>
+              Email
+            </Label>
             <Input
               id={`${id}-email`}
               type="email"
@@ -383,8 +399,10 @@ export function EmailGovernor() {
               {...fieldProps("email")}
             />
           </div>
-          <div className={`${styles.field} ${styles.zipField}`}>
-            <label htmlFor={`${id}-zip`}>ZIP code</label>
+          <div className="grid gap-1.5">
+            <Label htmlFor={`${id}-zip`} className={fieldLabel}>
+              ZIP code
+            </Label>
             <Input
               id={`${id}-zip`}
               value={zip}
@@ -396,7 +414,7 @@ export function EmailGovernor() {
               {...fieldProps("zip")}
             />
           </div>
-          <label className={styles.check}>
+          <label className="flex cursor-pointer items-start gap-3 text-base font-medium sm:col-span-2">
             <Checkbox
               checked={updates}
               onCheckedChange={(checked) => setUpdates(checked === true)}
@@ -404,20 +422,22 @@ export function EmailGovernor() {
             />
             <span>Keep me posted about No Tech Kings and Sapiens First.</span>
           </label>
-          <p className={styles.privacy}>
+          <p className="-mt-2 ml-8 text-xs text-muted-foreground sm:col-span-2">
             We save your details to count the emails sent to the Governor.{" "}
-            <Link href="/privacy">Privacy</Link>
+            <Link href="/privacy" className="font-bold underline">
+              Privacy
+            </Link>
           </p>
           {error ? (
             <Alert
               id={`${id}-error`}
               variant="destructive"
-              className={styles.error}
+              className="sm:col-span-2"
             >
               {error.message}
             </Alert>
           ) : null}
-          <div className={styles.actions}>
+          <div className="mt-2 sm:col-span-2">
             <Button type="submit" variant="primary" size="lg">
               Continue →
             </Button>
@@ -435,35 +455,26 @@ export function EmailGovernor() {
           stepRefs.current[1] = el;
         }}
       >
-        <fieldset className={styles.modes}>
-          <legend className={ntk.srOnly}>How do you want to write it?</legend>
-          {(
-            [
-              ["help", "Help me write it"],
-              ["own", "I’ll write it myself"],
-            ] as const
-          ).map(([value, label]) => (
-            <label key={value} className={styles.mode}>
-              <input
-                type="radio"
-                name={`${id}-mode`}
-                value={value}
-                checked={mode === value}
-                onChange={() => chooseMode(value)}
-              />
-              <span>{label}</span>
-            </label>
-          ))}
-        </fieldset>
+        <Choice
+          legend="How do you want to write it?"
+          hideLegend
+          name={`${id}-mode`}
+          value={mode}
+          options={[
+            { value: "help", label: "Help me write it" },
+            { value: "own", label: "I’ll write it myself" },
+          ]}
+          onChange={chooseMode}
+        />
 
         {mode === "help" ? (
-          <div className={styles.story}>
-            <label htmlFor={`${id}-story`}>
+          <div className="grid gap-2">
+            <Label htmlFor={`${id}-story`} className={cn(fieldLabel, "block")}>
               Why does this matter to you?{" "}
-              <span className={styles.optional}>
+              <span className="mt-1 block text-sm font-medium tracking-normal normal-case">
                 Optional, but it makes your email count.
               </span>
-            </label>
+            </Label>
             <Textarea
               id={`${id}-story`}
               className="min-h-24"
@@ -472,7 +483,7 @@ export function EmailGovernor() {
               placeholder={example}
               onChange={(e) => setStory(e.target.value)}
             />
-            <div className={styles.actions}>
+            <div className="mt-2">
               <Button
                 variant={body.trim() ? "outline" : "primary"}
                 size="lg"
@@ -485,9 +496,11 @@ export function EmailGovernor() {
         ) : null}
 
         {showCompose ? (
-          <div className={styles.compose}>
-            <div className={styles.field}>
-              <label htmlFor={`${id}-subject`}>Subject</label>
+          <div className="mt-6 grid gap-4">
+            <div className="grid gap-1.5">
+              <Label htmlFor={`${id}-subject`} className={fieldLabel}>
+                Subject
+              </Label>
               <Input
                 id={`${id}-subject`}
                 value={subject}
@@ -496,8 +509,10 @@ export function EmailGovernor() {
                 autoComplete="off"
               />
             </div>
-            <div className={styles.field}>
-              <label htmlFor={`${id}-body`}>Message</label>
+            <div className="grid gap-1.5">
+              <Label htmlFor={`${id}-body`} className={fieldLabel}>
+                Message
+              </Label>
               <Textarea
                 id={`${id}-body`}
                 ref={bodyRef}
@@ -506,7 +521,7 @@ export function EmailGovernor() {
                 onChange={(e) => setBody(e.target.value)}
                 aria-describedby={bodyError ? `${id}-body-error` : undefined}
               />
-              <p className={styles.hint}>
+              <p className={hint}>
                 {mode === "help"
                   ? "Edit anything. Emails in your own words carry the most weight."
                   : "Write in the space after the greeting. The request and your signature are already in."}
@@ -516,16 +531,12 @@ export function EmailGovernor() {
         ) : null}
 
         {bodyError ? (
-          <Alert
-            id={`${id}-body-error`}
-            variant="destructive"
-            className={styles.error}
-          >
+          <Alert id={`${id}-body-error`} variant="destructive" className="mt-2">
             {bodyError}
           </Alert>
         ) : null}
         {showCompose && body.trim() ? (
-          <div className={styles.actions}>
+          <div className="mt-4">
             <Button variant="primary" size="lg" onClick={continueToSend}>
               Continue →
             </Button>
@@ -544,92 +555,146 @@ export function EmailGovernor() {
         }}
       >
         {!isPhone ? (
-          <fieldset className={styles.modes}>
-            <legend className={styles.legend}>Open in</legend>
-            {apps.map((a) => (
-              <label key={a.value} className={styles.mode}>
-                <input
-                  type="radio"
-                  name={`${id}-app`}
-                  value={a.value}
-                  checked={app === a.value}
-                  onChange={() => setApp(a.value)}
-                />
-                <span>{a.label}</span>
-              </label>
-            ))}
-          </fieldset>
+          <Choice
+            legend="Open in"
+            name={`${id}-app`}
+            value={app}
+            options={apps}
+            onChange={setApp}
+          />
         ) : null}
 
-        <a
-          href={sendHref}
-          onClick={onSend}
-          className={`${ntk.cta} ${styles.send}`}
-          {...(mailApp === "mailto"
-            ? {}
-            : { target: "_blank", rel: "noopener noreferrer" })}
+        <Button
+          asChild
+          variant="primary"
+          size="lg"
+          className="min-h-16 w-full sm:text-lg"
         >
-          Email Governor {governor.lastName} ↗
-          {mailApp === "mailto" ? null : (
-            <span className={ntk.srOnly}> (opens in a new tab)</span>
-          )}
-        </a>
-        <p className={styles.hint}>
+          <a
+            href={sendHref}
+            onClick={onSend}
+            {...(mailApp === "mailto"
+              ? {}
+              : { target: "_blank", rel: "noopener noreferrer" })}
+          >
+            Email Governor {governor.lastName} ↗
+            {mailApp === "mailto" ? null : (
+              <span className="sr-only"> (opens in a new tab)</span>
+            )}
+          </a>
+        </Button>
+        <p className={cn(hint, "mt-3 text-center")}>
           Your email opens ready to go, from your own inbox. Just press send.
         </p>
 
-        <details className={styles.manual}>
-          <summary>Didn’t open? Copy it instead.</summary>
-          <div className={styles.copyRow}>
-            <code>{governor.email}</code>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                onSend();
-                void copy(governor.email, "address");
-              }}
-            >
-              {copied === "address" ? "Copied" : "Copy address"}
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => void copy(subject, "subject")}
-            >
-              {copied === "subject" ? "Copied" : "Copy subject"}
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => void copy(body, "message")}
-            >
-              {copied === "message" ? "Copied" : "Copy message"}
-            </Button>
-          </div>
-        </details>
+        <Accordion
+          type="single"
+          collapsible
+          className="mt-5 border-t border-border pt-2"
+        >
+          <AccordionItem value="manual">
+            <AccordionTrigger className="py-2 text-sm font-semibold text-muted-foreground">
+              Didn’t open? Copy it instead.
+            </AccordionTrigger>
+            <AccordionContent className="flex flex-wrap items-center gap-2 pt-2">
+              <code className="basis-full text-base">{governor.email}</code>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  onSend();
+                  void copy(governor.email, "address");
+                }}
+              >
+                {copied === "address" ? "Copied" : "Copy address"}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => void copy(subject, "subject")}
+              >
+                {copied === "subject" ? "Copied" : "Copy subject"}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => void copy(body, "message")}
+              >
+                {copied === "message" ? "Copied" : "Copy message"}
+              </Button>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
       </StepPanel>
 
       {sent ? (
-        <section className={styles.done} aria-live="polite">
-          <h3 className={ntk.cardTitle}>{actCopy.doneTitle}</h3>
-          <p>{actCopy.doneBody}</p>
-          <div className={styles.doneLinks}>
-            <Link href="/no-tech-kings#involved" className={ntk.cta}>
-              Get involved →
-            </Link>
+        <Card
+          className="mt-6 animate-in items-center border-primary px-6 text-center duration-700 fade-in slide-in-from-bottom-2 sm:px-10"
+          aria-live="polite"
+        >
+          <Heading as="h3" size="sm" className="text-primary sm:text-3xl">
+            {actCopy.doneTitle}
+          </Heading>
+          <p className="max-w-120 text-lg leading-normal sm:text-xl">
+            {actCopy.doneBody}
+          </p>
+          <div className="flex flex-col items-center gap-2">
+            <Button asChild variant="primary" size="lg">
+              <Link href="/no-tech-kings#involved">Get involved →</Link>
+            </Button>
             <NtkShare />
           </div>
-          <button
-            type="button"
-            className={styles.textButton}
-            onClick={startOver}
-          >
+          <Button variant="link" onClick={startOver}>
             Write another email
-          </button>
-        </section>
+          </Button>
+        </Card>
       ) : null}
     </div>
+  );
+}
+
+const fieldLabel =
+  "text-xs font-bold tracking-widest text-muted-foreground uppercase";
+const hint = "text-sm text-muted-foreground";
+
+function Choice<T extends string>({
+  legend,
+  hideLegend = false,
+  name,
+  value,
+  options,
+  onChange,
+}: {
+  legend: string;
+  hideLegend?: boolean;
+  name: string;
+  value: T;
+  options: readonly { value: T; label: string }[];
+  onChange: (value: T) => void;
+}) {
+  return (
+    <fieldset className="mb-5 flex flex-wrap gap-2">
+      <legend
+        className={cn(fieldLabel, "mb-1.5 w-full", hideLegend && "sr-only")}
+      >
+        {legend}
+      </legend>
+      {options.map((option) => (
+        <label key={option.value} className="relative cursor-pointer">
+          <input
+            type="radio"
+            name={name}
+            value={option.value}
+            checked={value === option.value}
+            onChange={() => onChange(option.value)}
+            className="peer absolute inset-0 cursor-pointer opacity-0"
+          />
+          <span className="inline-flex min-h-11.5 items-center border-2 border-input px-4.5 text-sm font-bold transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-ring hover:border-foreground">
+            {option.label}
+          </span>
+        </label>
+      ))}
+    </fieldset>
   );
 }
 
@@ -651,37 +716,53 @@ function StepPanel({
   children: React.ReactNode;
 }) {
   return (
-    <section
-      ref={panelRef}
-      className={styles.step}
+    <Card
+      asChild
+      size="sm"
       data-state={state}
-      aria-labelledby={`step-${n}-title`}
+      className="scroll-mt-22 gap-0 py-0 transition-[border-color,opacity] duration-300 data-[state=locked]:opacity-50 data-[state=open]:border-input"
     >
-      <div className={styles.stepHead}>
-        <span className={styles.num} aria-hidden="true">
-          {state === "done" ? "✓" : n}
-        </span>
-        <h3
-          id={`step-${n}-title`}
-          className={styles.stepTitle}
-          tabIndex={-1}
-          data-step-title
-        >
-          <span className={ntk.srOnly}>Step {n}: </span>
-          {title}
-        </h3>
-        {state === "done" && onEdit ? (
-          <button type="button" className={styles.textButton} onClick={onEdit}>
-            Edit<span className={ntk.srOnly}> {title.toLowerCase()}</span>
-          </button>
+      <section ref={panelRef} aria-labelledby={`step-${n}-title`}>
+        <div className="flex items-center gap-3.5 px-5 py-4.5">
+          <span
+            aria-hidden="true"
+            className={cn(
+              "grid size-8.5 flex-none place-items-center border-2 border-input font-display text-base leading-none",
+              state === "open" &&
+                "border-primary bg-primary text-primary-foreground",
+              state === "done" && "border-primary text-primary",
+            )}
+          >
+            {state === "done" ? "✓" : n}
+          </span>
+          <Heading
+            as="h3"
+            size="xs"
+            id={`step-${n}-title`}
+            tabIndex={-1}
+            data-step-title
+            className="flex-1 outline-none sm:text-2xl"
+          >
+            <span className="sr-only">Step {n}: </span>
+            {title}
+          </Heading>
+          {state === "done" && onEdit ? (
+            <Button variant="link" onClick={onEdit}>
+              Edit<span className="sr-only"> {title.toLowerCase()}</span>
+            </Button>
+          ) : null}
+        </div>
+        {state === "done" && summary ? (
+          <p className="-mt-1.5 px-5 pb-4.5 pl-17 text-sm wrap-anywhere text-muted-foreground">
+            {summary}
+          </p>
         ) : null}
-      </div>
-      {state === "done" && summary ? (
-        <p className={styles.summary}>{summary}</p>
-      ) : null}
-      {state === "open" ? (
-        <div className={styles.stepBody}>{children}</div>
-      ) : null}
-    </section>
+        {state === "open" ? (
+          <div className="animate-in px-5 pt-1 pb-6 duration-500 fade-in slide-in-from-bottom-2">
+            {children}
+          </div>
+        ) : null}
+      </section>
+    </Card>
   );
 }

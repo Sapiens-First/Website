@@ -2,16 +2,19 @@ import type { ComponentProps } from "react";
 import { Bird, Doodle } from "@/components/ui/doodles";
 import { HeroHorizon } from "./hero-horizon";
 import { cn } from "@/lib/cn";
+import { Heading } from "@/components/ui/heading";
+import { Section } from "@/components/ui/section";
 
 export function SplitHero({
   className = "",
   ...props
 }: ComponentProps<"section">) {
   return (
-    <section
+    <Section
+      tone="clear"
+      spacing="none"
       className={cn(
-        "border-b-2 border-ink max-sm:scroll-mt-20",
-        "grid min-h-screen grid-cols-1 border-b-2 border-ink max-sm:min-h-0 lg:grid-cols-2",
+        "grid min-h-screen grid-cols-1 border-b-2 max-sm:min-h-0 max-sm:scroll-mt-20 lg:grid-cols-2",
         className,
       )}
       {...props}
@@ -70,7 +73,7 @@ export function HeroCollage({
   children?: React.ReactNode;
 }) {
   const poster =
-    "absolute z-2 -rotate-5 border-2 border-ink px-4 py-3.25 font-body text-[clamp(0.95rem,1.7vw,1.4rem)] leading-[0.95] font-[950] uppercase max-sm:px-2.75 max-sm:py-2.25 max-sm:text-[0.85rem]";
+    "absolute z-2 -rotate-5 border-2 border-ink px-4 py-3.25 font-body text-[clamp(0.95rem,1.7vw,1.4rem)] leading-none font-[950] uppercase max-sm:px-2.75 max-sm:py-2.25 max-sm:text-[0.85rem]";
   return (
     <HeroArt className="bg-brand-peach">
       <HeroHorizon />
@@ -129,9 +132,13 @@ export function FocusList({
             {String(index + 1).padStart(2, "0")}
           </span>
           <div className="min-w-0 flex-1">
-            <h3 className="m-0 text-xl leading-snug font-extrabold">
+            <Heading
+              as="h3"
+              size="xs"
+              className="m-0 font-body leading-snug tracking-normal normal-case"
+            >
               {item.title}
-            </h3>
+            </Heading>
             {item.text && (
               <p className="mx-0 mt-2 mb-0 text-base leading-relaxed">
                 {item.text}
@@ -158,9 +165,11 @@ export function PageHero({ className = "", ...props }: ComponentProps<"div">) {
 
 export function PageTitle({ className = "", ...props }: ComponentProps<"h1">) {
   return (
-    <h1
+    <Heading
+      as="h1"
+      size="display"
       className={cn(
-        "relative z-2 text-left font-display font-extrabold text-ink uppercase max-sm:tracking-tighter sm:max-w-md lg:max-w-xl",
+        "relative z-2 text-left text-ink sm:max-w-md lg:max-w-xl",
         className,
       )}
       {...props}

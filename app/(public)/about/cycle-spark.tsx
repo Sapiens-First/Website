@@ -11,7 +11,7 @@ export function CycleSpark() {
     >
       <defs>
         <radialGradient id="cycle-spark-glow">
-          <stop offset="0" stopColor="#fff6dc" />
+          <stop offset="0" stopColor="var(--color-soft)" />
           <stop offset="0.35" stopColor="var(--color-brand-yellow)" />
           <stop offset="1" stopColor="var(--color-coral)" stopOpacity="0" />
         </radialGradient>

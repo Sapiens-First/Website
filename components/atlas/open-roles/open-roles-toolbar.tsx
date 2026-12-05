@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import {
   buildCircleOptions,
@@ -80,20 +81,18 @@ export function OpenRolesToolbar({
           aria-label="Region"
         >
           {(["All", "NorCal", "SoCal"] as const).map((region) => (
-            <button
+            <Button
               key={region}
               type="button"
               role="radio"
               aria-checked={filters.region === region}
               onClick={() => onChange({ region })}
-              className={
-                filters.region === region
-                  ? "min-h-11 rounded-full border border-line bg-white px-4 text-sm font-bold text-ink shadow-sm"
-                  : "min-h-11 rounded-full px-4 text-sm font-bold text-muted-foreground"
-              }
+              variant="segment"
+              size="sm"
+              className="min-h-11 px-4 text-sm"
             >
               <span>{region}</span>
-            </button>
+            </Button>
           ))}
         </div>
         <FilterCombobox
@@ -143,13 +142,15 @@ export function OpenRolesToolbar({
             Showing {filteredCount} of {totalCount}
           </span>
           {hasFilters ? (
-            <button
+            <Button
               type="button"
               onClick={onClear}
-              className="min-h-11 px-2 text-sm font-bold text-coral-dark"
+              variant="text"
+              size="sm"
+              className="px-2 text-sm text-coral-dark no-underline"
             >
               <span>Clear all</span>
-            </button>
+            </Button>
           ) : null}
         </div>
       </div>

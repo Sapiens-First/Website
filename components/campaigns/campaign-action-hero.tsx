@@ -1,3 +1,5 @@
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
@@ -16,7 +18,7 @@ export default function CampaignActionHero({
 }) {
   const { title, demand } = campaigns[campaignId];
   return (
-    <section className="border-b-2 border-ink bg-paper py-5 sm:py-10">
+    <Section spacing="none" className="py-5 sm:py-10">
       <Container className="grid items-start gap-7 px-5 sm:gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
         <div className="lg:pt-2">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 lg:block">
@@ -27,9 +29,13 @@ export default function CampaignActionHero({
               <Badge tone="coral">{title}</Badge>
             </div>
           </div>
-          <h1 className="max-w-xl text-[2.5rem] leading-[0.98] text-balance sm:text-6xl xl:text-7xl">
+          <Heading
+            as="h1"
+            size="sm"
+            className="max-w-xl text-4xl leading-[0.98] sm:text-6xl xl:text-7xl"
+          >
             {headline}
-          </h1>
+          </Heading>
           <p className="mt-4 max-w-lg text-base leading-relaxed sm:text-lg">
             {description}
           </p>
@@ -56,6 +62,6 @@ export default function CampaignActionHero({
           demand={demand}
         />
       </Container>
-    </section>
+    </Section>
   );
 }

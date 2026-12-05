@@ -1,3 +1,4 @@
+import { Heading } from "@/components/ui/heading";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -24,13 +25,17 @@ export default async function Page() {
   const { account, unavailable } = await getPublicAccount();
   if (unavailable) {
     return (
-      <main className="mx-auto w-full max-w-[640px] px-4 pt-16 pb-16 sm:px-6">
+      <main className="mx-auto w-full max-w-160 px-4 pt-16 pb-16 sm:px-6">
         <Badge tone="ink" className="mb-3">
           Atlas
         </Badge>
-        <h1 className="text-[40px] leading-[0.95] tracking-tight normal-case">
+        <Heading
+          as="h1"
+          size="sm"
+          className="text-4xl leading-none normal-case"
+        >
           Sign-in is temporarily unavailable
-        </h1>
+        </Heading>
         <p className="mt-3 text-lg text-ink">
           You can still explore the map. Try signing in again in a moment.
         </p>
@@ -56,7 +61,7 @@ export default async function Page() {
     const above = circle?.parent;
     return {
       ...role,
-      hue: circle?.hue || node?.hue || "#ED3B91",
+      hue: circle?.hue || node?.hue || "var(--color-brand-pink)",
       circleName: role.circleName || circle?.row.Name || "",
       parentName:
         above && above.kind !== "outer" ? above.row.Name : role.parentName,

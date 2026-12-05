@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { alignmentMatrix, type AtlasData } from "@/lib/atlas/model";
 import { RecordLink } from "./record-details";
 
@@ -79,8 +80,10 @@ export default function Alignment({
                           : undefined
                       }
                     >
-                      <button
-                        className="cursor-pointer border-0 bg-transparent text-xs font-bold tracking-wide whitespace-nowrap text-ink uppercase [font:inherit] [writing-mode:horizontal-tb] hover:text-coral-dark"
+                      <Button
+                        variant="text"
+                        size="sm"
+                        className="tracking-wide whitespace-nowrap uppercase no-underline [writing-mode:horizontal-tb]"
                         type="button"
                         aria-pressed={col.ID === highlighted}
                         onClick={() =>
@@ -88,7 +91,7 @@ export default function Alignment({
                         }
                       >
                         {col.Name}
-                      </button>
+                      </Button>
                     </th>
                   ))}
                 </tr>

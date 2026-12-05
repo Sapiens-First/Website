@@ -1,5 +1,6 @@
 "use client";
 
+import { Heading } from "@/components/ui/heading";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -143,9 +144,9 @@ export default function SiteHeader() {
             >
               {footerGroups.map((group) => (
                 <div key={group.title}>
-                  <h2 className="mb-3 text-lg tracking-widest">
+                  <Heading size="sm" className="mb-3 text-lg tracking-widest">
                     {group.title}
-                  </h2>
+                  </Heading>
                   <ul className="grid gap-1">
                     {group.links.map((link) => (
                       <li key={link.href}>

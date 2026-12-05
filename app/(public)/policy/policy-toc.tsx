@@ -1,6 +1,14 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, type MouseEvent } from "react";
+import {
+  Fragment,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { Accordion } from "@/components/ui/accordion";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { cn } from "@/lib/cn";
 
@@ -30,30 +38,6 @@ export default function PolicyToc({ pillars }: { pillars: Pillar[] }) {
   );
   const activeId = useActiveSection(ids, 110) ?? ids[0];
 
-  useEffect(() => {
-    let timer: number | undefined;
-    const toggle = (event: Event) => {
-      const card = event.target;
-      if (!(card instanceof HTMLDetailsElement) || !card.open) return;
-      if (!card.hasAttribute("data-policy-card")) return;
-      window.clearTimeout(timer);
-      timer = scrollToCard(card);
-    };
-    document.addEventListener("toggle", toggle, true);
-    return () => {
-      document.removeEventListener("toggle", toggle, true);
-      window.clearTimeout(timer);
-    };
-  }, []);
-
-  function goTo(event: MouseEvent, id: string) {
-    event.preventDefault();
-    const target = document.getElementById(id);
-    if (target instanceof HTMLDetailsElement && !target.open)
-      target.open = true;
-    else target?.scrollIntoView({ behavior: "smooth" });
-  }
-
   const link = (id: string, title: string, className?: string) => (
     <a
       key={id}
@@ -62,7 +46,10 @@ export default function PolicyToc({ pillars }: { pillars: Pillar[] }) {
         className,
         activeId === id && "bg-brand-yellow font-semibold text-ink",
       )}
-      onClick={(event) => goTo(event, id)}
+      onClick={() => {
+        if (window.location.hash === `#${id}`)
+          window.dispatchEvent(new HashChangeEvent("hashchange"));
+      }}
     >
       {title}
     </a>
@@ -88,5 +75,39 @@ export default function PolicyToc({ pillars }: { pillars: Pillar[] }) {
         </Fragment>
       ))}
     </nav>
+  );
+}
+
+export function PolicyAccordion({ children }: { children: ReactNode }) {
+  const [value, setValue] = useState("");
+  const timer = useRef<number | undefined>(undefined);
+
+  function open(id: string) {
+    setValue(id);
+    const card = id ? document.getElementById(id) : null;
+    if (!card) return;
+    window.clearTimeout(timer.current);
+    timer.current = scrollToCard(card);
+  }
+
+  useEffect(() => {
+    const fromHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (document.getElementById(id)?.hasAttribute("data-policy-card")) {
+        open(id);
+      }
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => {
+      window.removeEventListener("hashchange", fromHash);
+      window.clearTimeout(timer.current);
+    };
+  }, []);
+
+  return (
+    <Accordion type="single" collapsible value={value} onValueChange={open}>
+      {children}
+    </Accordion>
   );
 }

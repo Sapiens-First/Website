@@ -1,3 +1,4 @@
+import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import ProfileForm from "@/app/(members)/onboarding/profile-form";
@@ -16,9 +17,9 @@ export function OnboardingView({
         <Badge tone="ink" className="mb-5">
           About you
         </Badge>
-        <h1 className="font-display text-5xl leading-none font-extrabold uppercase sm:text-7xl">
+        <Heading as="h1" size="xl">
           Let’s get to know you.
-        </h1>
+        </Heading>
         <p className="mt-6 text-lg leading-relaxed">
           Knowing where you live helps us connect you with members nearby. Your
           details stay private.{" "}

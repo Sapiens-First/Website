@@ -8,7 +8,6 @@ import AtlasChart from "./atlas-chart";
 import OptionDetail, { OptionOverview } from "./option-detail";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useWide } from "../../../hooks/use-wide";
-import "./options.css";
 
 export default function AtlasViews({
   mode,
@@ -22,7 +21,7 @@ export default function AtlasViews({
   query: string;
 }) {
   const model = useMemo(() => circleLayout(data.governance), [data.governance]);
-  const wide = useWide("(min-width: 900px)");
+  const wide = useWide("(min-width: 1024px)");
   const root = model.root;
   const node =
     selected && model.nodes.get(selected)?.kind !== "outer"
@@ -41,7 +40,7 @@ export default function AtlasViews({
         mode === "quiet"
           ? document.getElementById(`atlas-node-${id}`)
           : document.querySelector<HTMLElement>(
-              `.c-node[data-opt-id="${CSS.escape(id)}"], #atlas-option a[data-opt-id="${CSS.escape(id)}"]`,
+              `[data-opt-node][data-opt-id="${CSS.escape(id)}"], #atlas-option a[data-opt-id="${CSS.escape(id)}"]`,
             );
       target?.focus({ preventScroll: true });
     },
@@ -92,7 +91,7 @@ export default function AtlasViews({
       const target = event.target;
       if (
         target instanceof HTMLInputElement &&
-        target.closest(".opt-search") &&
+        target.closest("[data-atlas-search]") &&
         target.value
       ) {
         return;
@@ -109,7 +108,11 @@ export default function AtlasViews({
     <>
       <div
         id="atlas-option"
-        className={mode === "quiet" ? "a-grid" : undefined}
+        className={
+          mode === "quiet"
+            ? "grid items-start gap-12 *:min-w-0 lg:grid-cols-[minmax(0,1fr)_25rem]"
+            : undefined
+        }
         onClick={(event) => {
           const link = (event.target as HTMLElement).closest("a");
           if (!link) return;
@@ -125,7 +128,10 @@ export default function AtlasViews({
           <Circles data={data} selected={selected} query={query} />
         )}
         {mode === "quiet" ? (
-          <aside className="a-panel" aria-label="Details">
+          <aside
+            className="sticky top-36.5 hidden max-h-[calc(100vh-10.375rem)] overflow-auto rounded-2xl border border-line bg-card shadow-xs lg:block"
+            aria-label="Details"
+          >
             {wide && recordOpen && node ? (
               <OptionDetail node={node} onClose={close} base={base} />
             ) : (
@@ -139,7 +145,7 @@ export default function AtlasViews({
           showCloseButton={false}
           aria-labelledby="record-title"
           aria-describedby={undefined}
-          className="atlas-opt gap-0 overflow-auto overscroll-contain p-0 max-[899px]:inset-x-0 max-[899px]:top-auto max-[899px]:h-auto max-[899px]:max-h-[88vh] max-[899px]:w-full max-[899px]:border-t-2 max-[899px]:border-l-0 min-[900px]:w-110 min-[900px]:max-w-none"
+          className="gap-0 overflow-auto overscroll-contain p-0 max-lg:inset-x-0 max-lg:top-auto max-lg:h-auto max-lg:max-h-[88vh] max-lg:w-full max-lg:border-t-2 max-lg:border-l-0 lg:w-110 lg:max-w-none"
         >
           <SheetTitle className="sr-only">Details</SheetTitle>
           {recordOpen && node ? (

@@ -51,7 +51,7 @@ function AccordionContent({
     <AccordionPrimitive.Content
       data-slot="accordion-content"
       forceMount
-      className="overflow-hidden data-open:animate-accordion-down"
+      className="overflow-hidden data-open:animate-accordion-down data-closed:hidden"
       {...props}
     >
       <div className={className}>{children}</div>

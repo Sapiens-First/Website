@@ -1,3 +1,4 @@
+import { Heading } from "@/components/ui/heading";
 import Image from "next/image";
 import Link from "next/link";
 import flameLogo from "@/public/favicons/android-chrome-192x192.png";
@@ -18,7 +19,7 @@ export default function SiteFooter() {
             href="/"
             className={cn(
               focusRing,
-              "inline-flex items-center gap-2 font-display text-[1.35rem] leading-none font-extrabold text-ink no-underline",
+              "inline-flex items-center gap-2 font-display text-xl leading-none font-extrabold text-ink no-underline",
             )}
           >
             <Image
@@ -33,9 +34,12 @@ export default function SiteFooter() {
           <div className="flex flex-wrap gap-x-12 gap-y-8">
             {footerGroups.map((group) => (
               <div key={group.title} className="flex min-w-36 flex-col gap-1.5">
-                <h2 className="mb-1 font-display text-[1.05rem] leading-none font-extrabold tracking-[0.08em] uppercase">
+                <Heading
+                  size="sm"
+                  className="mb-1 text-[1.05rem] tracking-widest"
+                >
                   {group.title}
-                </h2>
+                </Heading>
                 {group.links.map((link) =>
                   link.external ? (
                     <ExternalLink

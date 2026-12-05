@@ -1,3 +1,5 @@
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
@@ -17,14 +19,14 @@ export const metadata: Metadata = pageMetadata({
 export default function GroupsPage() {
   return (
     <main>
-      <section className="py-14 sm:py-20">
+      <Section tone="clear" spacing="none" className="py-14 sm:py-20">
         <Container>
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
               <Badge>Find people near you</Badge>
-              <h1 className="mt-3 font-display text-4xl font-extrabold uppercase sm:text-6xl">
+              <Heading as="h1" size="sm" className="mt-3 text-4xl sm:text-6xl">
                 Join a local group
-              </h1>
+              </Heading>
             </div>
             <MapPins className="mr-auto ml-4 w-64 max-md:hidden lg:w-80" />
             <Button asChild variant="link">
@@ -49,11 +51,9 @@ export default function GroupsPage() {
             </a>
             .
           </p>
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-2 border-ink bg-brand-yellow p-6 shadow-[4px_4px_0_var(--color-ink)] sm:p-8">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-2 border-ink bg-brand-yellow p-6 shadow-hard sm:p-8">
             <div>
-              <h2 className="font-display text-3xl leading-none font-extrabold uppercase sm:text-4xl">
-                No group near you?
-              </h2>
+              <Heading size="md">No group near you?</Heading>
               <p className="mt-2 text-base sm:text-lg">
                 Start one. We&apos;ll help you find your first members and plan
                 your first gathering.
@@ -64,7 +64,7 @@ export default function GroupsPage() {
             </Button>
           </div>
         </Container>
-      </section>
+      </Section>
     </main>
   );
 }

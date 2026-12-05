@@ -2,15 +2,25 @@
 
 import Link from "next/link";
 import { useId, useRef, useState, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { ExternalLink } from "@/components/ui/external-link";
+import { Eyebrow } from "@/components/ui/text";
 import { publicCalendar } from "@/lib/calendar";
 import { campaignConfig } from "@/lib/no-tech-kings/config";
 import { ntkCopy } from "@/lib/no-tech-kings/copy";
 import { links } from "@/lib/no-tech-kings/links";
+import { cn } from "@/lib/cn";
 import styles from "./ntk.module.css";
 
 const copy = ntkCopy.involved;
 type View = "map" | "calendar" | "volunteer";
+
+const cardTitle =
+  "font-display text-xl leading-tight tracking-tight text-balance uppercase sm:text-2xl";
+const cardBody = "text-base leading-normal text-muted-foreground";
+const lift =
+  "transition-[border-color,background-color,translate] duration-300 ease-out-expo motion-safe:hover:-translate-y-0.5";
 
 export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
   const [view, setView] = useState<View>("map");
@@ -34,62 +44,87 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
     { key: "volunteer", ...copy.volunteer, index: "03" },
   ] as const;
   const windowTitle = copy[view].windowTitle;
+  const windowLink = "font-semibold text-primary hover:underline";
 
   return (
-    <div className={styles.involvedBody}>
-      <Link href="/no-tech-kings/volunteer" className={styles.startHere}>
-        <span className={styles.startCopy}>
-          <span className={styles.wayLabel}>{ntkCopy.startHere.label}</span>
-          <span className={styles.startTitle}>{ntkCopy.startHere.title}</span>
-          <span className={styles.wayBody}>{ntkCopy.startHere.body}</span>
-        </span>
-        <span className={styles.startGo} aria-hidden="true">
-          Volunteer →
-        </span>
-      </Link>
-      <div className={styles.ways}>
-        {cards.map((card) => (
-          <button
-            key={card.key}
-            type="button"
-            className={
-              card.key === "volunteer"
-                ? `${styles.way} ${styles.wayVolunteer}`
-                : styles.way
-            }
-            aria-pressed={view === card.key}
-            aria-controls={windowId}
-            onClick={() => show(card.key)}
+    <div className="mt-9">
+      <Card
+        asChild
+        className={cn(
+          lift,
+          "mb-3 flex-row flex-wrap items-center gap-x-6 gap-y-4 border-primary bg-[radial-gradient(ellipse_at_0%_0%,--alpha(var(--color-primary)/20%),transparent_60%)] px-6",
+        )}
+      >
+        <Link href="/no-tech-kings/volunteer">
+          <span className="flex min-w-72 flex-1 flex-col gap-1.5">
+            <Eyebrow as="span">{ntkCopy.startHere.label}</Eyebrow>
+            <span className={cardTitle}>{ntkCopy.startHere.title}</span>
+            <span className={cardBody}>{ntkCopy.startHere.body}</span>
+          </span>
+          <span
+            aria-hidden="true"
+            className="inline-flex min-h-13 items-center justify-center bg-primary px-6 text-sm font-black tracking-wide text-primary-foreground uppercase max-sm:w-full"
           >
-            <span className={styles.wayLabel}>
-              {card.index} · {card.label}
-            </span>
-            <span className={styles.wayTitle}>{card.title}</span>
-            <span className={styles.wayBody}>{card.body}</span>
-            <span className={styles.wayGo} aria-hidden="true">
-              {view === card.key ? "Showing below" : "Show"} ↓
-            </span>
-          </button>
+            Volunteer →
+          </span>
+        </Link>
+      </Card>
+      <div className="grid gap-3 md:grid-cols-3">
+        {cards.map((card) => (
+          <Card
+            key={card.key}
+            asChild
+            className={cn(
+              lift,
+              "cursor-pointer items-start gap-2 px-5.5 text-left text-foreground hover:border-foreground/40 aria-pressed:border-primary aria-pressed:bg-background/70",
+              card.key === "volunteer" && "border-primary/55",
+            )}
+          >
+            <button
+              type="button"
+              aria-pressed={view === card.key}
+              aria-controls={windowId}
+              onClick={() => show(card.key)}
+            >
+              <Eyebrow as="span">
+                {card.index} · {card.label}
+              </Eyebrow>
+              <span className={cardTitle}>{card.title}</span>
+              <span className={cardBody}>{card.body}</span>
+              <Eyebrow
+                as="span"
+                className={cn(
+                  "mt-auto pt-2",
+                  view !== card.key && "in-data-[theme=ntk]:text-foreground",
+                )}
+                aria-hidden="true"
+              >
+                {view === card.key ? "Showing below" : "Show"} ↓
+              </Eyebrow>
+            </button>
+          </Card>
         ))}
       </div>
 
-      <div
+      <Card
         ref={windowRef}
         id={windowId}
-        className={styles.window}
+        className="mt-4 scroll-mt-20 gap-0 bg-background/70 py-0 shadow-2xl"
         role="region"
         aria-label={windowTitle}
       >
-        <div className={styles.windowBar}>
-          <span className={styles.windowDots} aria-hidden="true">
-            <i />
-            <i />
-            <i />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-4 py-3">
+          <span className="flex gap-1.5" aria-hidden="true">
+            <i className="size-2 rounded-full bg-primary" />
+            <i className="size-2 rounded-full bg-border" />
+            <i className="size-2 rounded-full bg-border" />
           </span>
-          <span className={styles.windowTitle}>{windowTitle}</span>
-          <span className={styles.windowLinks}>
+          <Eyebrow as="span" className="in-data-[theme=ntk]:text-foreground">
+            {windowTitle}
+          </Eyebrow>
+          <span className="ml-auto flex flex-wrap gap-x-4.5 gap-y-1 text-base">
             {view === "map" ? (
-              <ExternalLink href={links.groupsMap.href}>
+              <ExternalLink href={links.groupsMap.href} className={windowLink}>
                 {copy.map.open} ↗
               </ExternalLink>
             ) : view === "volunteer" ? (
@@ -98,30 +133,41 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
                   href="/no-tech-kings/volunteer"
                   target="_blank"
                   rel="noopener"
+                  className={windowLink}
                 >
                   {copy.volunteer.open} ↗
                 </Link>
               ) : (
-                <ExternalLink href={campaignConfig.volunteerForm}>
+                <ExternalLink
+                  href={campaignConfig.volunteerForm}
+                  className={windowLink}
+                >
                   {copy.volunteer.open} ↗
                 </ExternalLink>
               )
             ) : (
               <>
-                <span className={styles.windowNote}>{copy.calendar.note}</span>
-                <ExternalLink href={publicCalendar.googleUrl}>
+                <span className="text-muted-foreground">
+                  {copy.calendar.note}
+                </span>
+                <ExternalLink
+                  href={publicCalendar.googleUrl}
+                  className={windowLink}
+                >
                   {copy.calendar.add} ↗
                 </ExternalLink>
-                <Link href="/calendar">{copy.calendar.full} →</Link>
+                <Link href="/calendar" className={windowLink}>
+                  {copy.calendar.full} →
+                </Link>
               </>
             )}
           </span>
         </div>
 
-        <div className={styles.windowBody} hidden={view !== "map"}>
+        <div hidden={view !== "map"}>
           {mapLoaded ? (
             <iframe
-              className={styles.mapEmbed}
+              className="block h-[clamp(26rem,68vh,40rem)] w-full"
               src={links.groupsMap.embedUrl}
               title={copy.map.iframeTitle}
               allow="geolocation;clipboard-write"
@@ -131,13 +177,10 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
           )}
         </div>
 
-        <div
-          className={`${styles.windowBody} ${styles.windowLight}`}
-          hidden={view !== "calendar"}
-        >
+        <div className="bg-white" hidden={view !== "calendar"}>
           {seen.has("calendar") ? (
             <iframe
-              className={styles.calendarEmbed}
+              className="block h-[clamp(24rem,60vh,34rem)] w-full"
               src={publicCalendar.embedUrl}
               title={copy.calendar.iframeTitle}
               loading="lazy"
@@ -145,22 +188,18 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
           ) : null}
         </div>
 
-        <div
-          id="volunteer"
-          className={`${styles.windowBody} ${styles.windowForm}`}
-          hidden={view !== "volunteer"}
-        >
+        <div id="volunteer" className="bg-paper" hidden={view !== "volunteer"}>
           {volunteer ? (
             <div className="p-3 sm:p-5">{volunteer}</div>
           ) : seen.has("volunteer") ? (
             <iframe
-              className={styles.formEmbed}
+              className="block h-[clamp(36rem,82vh,56rem)] w-full"
               src={`${campaignConfig.volunteerForm}?embedded=true`}
               title={copy.volunteer.iframeTitle}
             />
           ) : null}
         </div>
-      </div>
+      </Card>
     </div>
   );
 }
@@ -184,7 +223,12 @@ const pins = [
 
 function MapPoster({ onLoad }: { onLoad: () => void }) {
   return (
-    <div className={styles.mapPoster}>
+    <div
+      className={cn(
+        styles.mapPoster,
+        "relative grid h-[clamp(20rem,52vh,30rem)] place-items-center",
+      )}
+    >
       {pins.map(([x, y], i) => (
         <span
           key={i}
@@ -195,11 +239,18 @@ function MapPoster({ onLoad }: { onLoad: () => void }) {
           }
         />
       ))}
-      <div className={styles.mapPosterCopy}>
-        <button type="button" className={styles.cta} onClick={onLoad}>
+      <div className="relative text-center">
+        <Button
+          variant="primary"
+          size="lg"
+          className="shadow-[0_12px_40px_-10px] shadow-primary/55"
+          onClick={onLoad}
+        >
           {copy.map.load}
-        </button>
-        <p className={styles.mapPosterNote}>{copy.map.loadNote}</p>
+        </Button>
+        <p className="mt-3 text-sm text-muted-foreground">
+          {copy.map.loadNote}
+        </p>
       </div>
     </div>
   );

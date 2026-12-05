@@ -1,3 +1,4 @@
+import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { signOut } from "@/app/auth/actions";
@@ -24,9 +25,9 @@ export default async function ProfilePage() {
         <Button asChild variant="link" className="mb-5">
           <Link href="/dashboard">← Account overview</Link>
         </Button>
-        <h1 className="font-display text-5xl leading-none font-extrabold uppercase sm:text-7xl">
+        <Heading as="h1" size="xl">
           Edit your profile.
-        </h1>
+        </Heading>
         <p className="mt-6 text-lg">
           Keep your details up to date. Your profile stays private.
         </p>

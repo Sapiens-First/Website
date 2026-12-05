@@ -1,3 +1,4 @@
+import { Heading } from "@/components/ui/heading";
 import { Table } from "@/components/ui/table";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
@@ -34,9 +35,13 @@ export default function Page() {
         </Link>
         <article>
           <header className="mb-8 ml-72 max-w-3xl border-b border-solid border-b-rule pb-8 max-lg:ml-0 print:ml-0">
-            <h1 className="relative z-2 max-w-none font-body text-3xl leading-tight font-bold tracking-tight normal-case max-sm:tracking-tighter lg:text-5xl">
+            <Heading
+              as="h1"
+              size="sm"
+              className="relative z-2 max-w-none font-body text-3xl leading-tight font-bold normal-case max-sm:tracking-tighter lg:text-5xl"
+            >
               AI-Native Builder (Contract)
-            </h1>
+            </Heading>
             <p className="mx-0 mt-4 mb-6 text-lg text-ink [&_strong]:font-medium">
               <strong>
                 Remote · India preferred · 20 or 40 hours/week · 3 months
@@ -62,12 +67,13 @@ export default function Page() {
                   priorities, prototype solutions, and ship tools that help a
                   growing political movement scale.
                 </p>
-                <h2
+                <Heading
+                  size="sm"
+                  className="text-5xl lg:text-6xl xl:text-7xl"
                   id="about-sapiens-first"
-                  className="font-display text-5xl leading-none font-extrabold tracking-tight uppercase lg:text-6xl xl:text-7xl"
                 >
                   About Sapiens First
-                </h2>
+                </Heading>
                 <p>
                   We’re building political power to ensure technology serves the
                   common good. We organize people, train leaders, run campaigns,
@@ -90,12 +96,13 @@ export default function Page() {
                   This suits people who are self-directed and comfortable with
                   ambiguity.
                 </p>
-                <h2
+                <Heading
+                  size="sm"
+                  className="text-5xl lg:text-6xl xl:text-7xl"
                   id="the-role"
-                  className="font-display text-5xl leading-none font-extrabold tracking-tight uppercase lg:text-6xl xl:text-7xl"
                 >
                   About the Role
-                </h2>
+                </Heading>
                 <p>
                   You’ll research, build, and improve solutions across
                   organizing, campaigns, fundraising, media, and internal
@@ -128,12 +135,13 @@ export default function Page() {
                   Priorities will evolve. Part of the job is noticing problems
                   and deciding <strong>what’s worth building</strong>.
                 </p>
-                <h2
+                <Heading
+                  size="sm"
+                  className="text-5xl lg:text-6xl xl:text-7xl"
                   id="about-you"
-                  className="font-display text-5xl leading-none font-extrabold tracking-tight uppercase lg:text-6xl xl:text-7xl"
                 >
                   About You
-                </h2>
+                </Heading>
                 <ul>
                   <li>
                     <strong>Engineering ability:</strong> Build web products and
@@ -160,12 +168,13 @@ export default function Page() {
                   credentials, years of experience, or specific frameworks.
                   Students and early-career applicants are welcome.
                 </p>
-                <h2
+                <Heading
+                  size="sm"
+                  className="text-5xl lg:text-6xl xl:text-7xl"
                   id="benefits"
-                  className="font-display text-5xl leading-none font-extrabold tracking-tight uppercase lg:text-6xl xl:text-7xl"
                 >
                   Benefits
-                </h2>
+                </Heading>
                 <Table
                   className="mx-0 mt-0 mb-7 text-lg leading-relaxed [&_:is(th,td)]:border-b [&_:is(th,td)]:border-rule [&_:is(th,td)]:px-0 [&_:is(th,td)]:py-3.5 [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top max-sm:[&_td]:pt-0 max-sm:[&_td]:pb-4 [&_td_li]:mx-0 [&_td_li]:mt-0 [&_td_li]:mb-2 [&_td_li]:p-0 [&_td_li:last-child]:mb-0 [&_td_ul]:m-0 [&_td_ul]:list-none [&_td_ul]:p-0 [&_th]:w-40 [&_th]:pr-5 max-sm:[&_th]:border-b-0 max-sm:[&_th]:pt-4 max-sm:[&_th]:pr-0 max-sm:[&_th]:pb-1 print:[&_tr]:break-inside-avoid max-sm:[&,&_:is(tbody,tr,th,td)]:block max-sm:[&,&_:is(tbody,tr,th,td)]:w-full"
                   aria-labelledby="benefits"
@@ -215,12 +224,13 @@ export default function Page() {
                   </strong>{" "}
                   with growing technical and product ownership.
                 </p>
-                <h2
+                <Heading
+                  size="sm"
+                  className="text-5xl lg:text-6xl xl:text-7xl"
                   id="apply"
-                  className="font-display text-5xl leading-none font-extrabold tracking-tight uppercase lg:text-6xl xl:text-7xl"
                 >
                   Apply
-                </h2>
+                </Heading>
                 <p>
                   Email{" "}
                   <a href="mailto:hr@sapiensfirst.org?subject=AI-Native%20Builder">
@@ -250,9 +260,13 @@ export default function Page() {
                   </li>
                 </ol>
                 <div className="mx-0 mt-6 mb-4 border-l-3 border-coral-dark bg-soft px-5 py-4">
-                  <h3 className="mx-0 mt-0 mb-2 font-body text-base leading-snug tracking-normal normal-case">
+                  <Heading
+                    as="h3"
+                    size="sm"
+                    className="mx-0 mt-0 mb-2 font-body text-base leading-snug font-bold tracking-normal normal-case"
+                  >
                     Hiring process
-                  </h3>
+                  </Heading>
                   <p className="m-0! font-medium">
                     Application → 15-minute interview → 1-hour practical
                     exercise → offer

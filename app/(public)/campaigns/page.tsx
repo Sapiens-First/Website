@@ -1,3 +1,4 @@
+import { Section } from "@/components/ui/section";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHero, PageTitle } from "@/components/blocks/split-section";
@@ -26,7 +27,7 @@ export default function Page() {
           <Badge className="mb-6.5" tone="coral">
             Take action
           </Badge>
-          <PageTitle className="m-0 max-w-xl text-6xl leading-[0.9] tracking-tight lg:text-8xl">
+          <PageTitle className="m-0 max-w-xl leading-display">
             Our{" "}
             <span className="ink-underline ink-underline-brand-blue">
               Campaigns.
@@ -35,7 +36,11 @@ export default function Page() {
         </Container>
       </PageHero>
       <main>
-        <section className="relative border-b-2 border-ink bg-white px-0 py-16 max-md:py-12 max-sm:scroll-mt-20">
+        <Section
+          tone="white"
+          spacing="none"
+          className="relative px-0 py-16 max-md:py-12 max-sm:scroll-mt-20"
+        >
           <Container>
             <p className={bodyLarge}>
               Our long-term goal is to build movement power. Having intermediary
@@ -62,10 +67,12 @@ export default function Page() {
               involved in the fight for democracy.
             </p>
           </Container>
-        </section>
+        </Section>
 
-        <section
-          className="relative border-b-2 border-ink bg-paper px-0 py-20 max-md:py-12 max-sm:scroll-mt-20"
+        <Section
+          spacing="none"
+          className="relative px-0 py-20 max-md:py-12 max-sm:scroll-mt-20"
+
           id="campaigns"
         >
           <Container>
@@ -79,7 +86,7 @@ export default function Page() {
               }))}
             />
           </Container>
-        </section>
+        </Section>
       </main>
     </>
   );

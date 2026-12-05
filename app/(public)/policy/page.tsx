@@ -1,10 +1,16 @@
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/layout/container";
-import PolicyToc from "./policy-toc";
-import { ChevronDownIcon } from "lucide-react";
+import PolicyToc, { PolicyAccordion } from "./policy-toc";
+import {
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import { AgendaHouse } from "./agenda-house";
@@ -104,14 +110,18 @@ export default function Page() {
           <Badge tone="coral" className="mb-6.5">
             Policy Brief — Sapiens First
           </Badge>
-          <h1 className="relative z-2 m-0 text-left text-6xl lg:text-8xl">
+          <Heading
+            as="h1"
+            size="display"
+            className="relative z-2 m-0 text-left"
+          >
             A People&apos;s Agenda
             <br />
             for the{" "}
             <span className="ink-underline whitespace-normal ink-underline-brand-blue">
               Age of AI.
             </span>
-          </h1>
+          </Heading>
           <p className="mt-7 mr-0 mb-0 ml-0 text-xs font-bold tracking-wider uppercase">
             3 Pillars · 12 Policies · Updated July 2026
           </p>
@@ -119,7 +129,11 @@ export default function Page() {
         </Container>
       </div>
       <main>
-        <section className="border-b-2 border-ink bg-white pt-20 pb-24 max-sm:pt-12 max-sm:pb-16">
+        <Section
+          tone="white"
+          spacing="none"
+          className="pt-20 pb-24 max-sm:pt-12 max-sm:pb-16"
+        >
           <Container>
             <div className="flex items-start gap-14 max-lg:flex-col max-lg:gap-8">
               <aside className="sticky top-24 max-h-180 w-60 shrink-0 scrollbar-thin [scrollbar-color:var(--color-line)_transparent] overflow-y-auto max-lg:static max-lg:max-h-none max-lg:w-full max-lg:overflow-visible">
@@ -127,11 +141,14 @@ export default function Page() {
               </aside>
               <div className="min-w-0 flex-1">
                 <div className="[counter-reset:policy-num]">
-                  <section
+                  <Section
+                    tone="clear"
+                    spacing="none"
                     className={cn(
                       pillarClass,
                       "[--pillar-color:var(--color-coral)]",
                     )}
+
                     id="overview"
                   >
                     <div className={headingClass}>
@@ -164,58 +181,60 @@ export default function Page() {
                       you&apos;d like to contribute, please reach out to
                       ops@sapiensfirst.org.
                     </p>
-                  </section>
-                  {pillars.map((pillar, index) => (
-                    <section
-                      className={cn(pillarClass, pillarColors[index])}
-                      id={pillar.id}
-                      key={pillar.id}
-                    >
-                      <div className={headingClass}>
-                        <span className="text-ink">{pillar.title}</span>
-                      </div>
-                      <p className={cn(bodyClass, "mt-4 mb-8")}>
-                        {pillar.lead}
-                      </p>
-                      {pillar.policies.map((policy) => (
-                        <details
-                          className="group scroll-mt-25 border-t-2 border-ink transition-colors duration-350 [counter-increment:policy-num] last:border-b-2 open:bg-paper"
-                          id={policy.id}
-                          key={policy.id}
-                          name="policy"
-                          data-policy-card
-                        >
-                          <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 border-l-[6px] border-(--pillar-color) bg-transparent px-6 py-5 text-left focus-visible:outline-[3px] focus-visible:-outline-offset-2 focus-visible:outline-coral/40 max-sm:px-4 max-sm:py-4 [&::-webkit-details-marker]:hidden">
-                            <span className="font-display text-2xl leading-tight font-extrabold tracking-normal text-ink uppercase before:mr-3 before:font-bold before:tracking-wide before:content-[counter(policy-num,decimal-leading-zero)] xl:text-3xl">
-                              {policy.title}
-                            </span>
-                            <ChevronDownIcon
-                              aria-hidden="true"
-                              className="size-5 shrink-0 opacity-55 transition-transform duration-300 group-open:rotate-180 group-open:opacity-100"
-                            />
-                          </summary>
-                          <div className="border-t border-[color-mix(in_srgb,var(--color-coral)_20%,var(--color-line))] px-6 pt-1 pb-7 max-sm:px-4 max-sm:pb-5">
-                            {policy.id === "citizens-dividend" && (
-                              <div className="pt-5">
-                                <p className={bodyClass}>
-                                  A regular, unconditional cash payment funded
-                                  by a fair public share of AI-driven gains. We
-                                  call on lawmakers to publish a costed plan
-                                  that explains funding, eligibility, delivery
-                                  and how it works alongside existing support.
-                                </p>
-                                <Button asChild variant="link">
-                                  <Link href="/campaigns/citizens-dividend">
-                                    Explore the Citizens’ Dividend campaign →
-                                  </Link>
-                                </Button>
-                              </div>
-                            )}
-                          </div>
-                        </details>
-                      ))}
-                    </section>
-                  ))}
+                  </Section>
+                  <PolicyAccordion>
+                    {pillars.map((pillar, index) => (
+                      <Section
+                        tone="clear"
+                        spacing="none"
+                        className={cn(pillarClass, pillarColors[index])}
+
+                        id={pillar.id}
+                        key={pillar.id}
+                      >
+                        <div className={headingClass}>
+                          <span className="text-ink">{pillar.title}</span>
+                        </div>
+                        <p className={cn(bodyClass, "mt-4 mb-8")}>
+                          {pillar.lead}
+                        </p>
+                        {pillar.policies.map((policy) => (
+                          <AccordionItem
+                            className="scroll-mt-25 border-t-2 border-ink transition-colors duration-350 [counter-increment:policy-num] last:border-b-2 data-[state=open]:bg-paper"
+                            id={policy.id}
+                            key={policy.id}
+                            value={policy.id}
+                            data-policy-card
+                          >
+                            <AccordionTrigger className="w-full border-l-6 border-(--pillar-color) px-6 py-5 focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-coral/40 max-sm:px-4 max-sm:py-4 [&>svg]:opacity-55 aria-expanded:[&>svg]:opacity-100">
+                              <span className="font-display text-2xl leading-tight font-extrabold tracking-normal text-ink uppercase before:mr-3 before:font-bold before:tracking-wide before:content-[counter(policy-num,decimal-leading-zero)] xl:text-3xl">
+                                {policy.title}
+                              </span>
+                            </AccordionTrigger>
+                            <AccordionContent className="border-t border-coral/20 px-6 pt-1 pb-7 max-sm:px-4 max-sm:pb-5">
+                              {policy.id === "citizens-dividend" && (
+                                <div className="pt-5">
+                                  <p className={bodyClass}>
+                                    A regular, unconditional cash payment funded
+                                    by a fair public share of AI-driven gains.
+                                    We call on lawmakers to publish a costed
+                                    plan that explains funding, eligibility,
+                                    delivery and how it works alongside existing
+                                    support.
+                                  </p>
+                                  <Button asChild variant="link">
+                                    <Link href="/campaigns/citizens-dividend">
+                                      Explore the Citizens’ Dividend campaign →
+                                    </Link>
+                                  </Button>
+                                </div>
+                              )}
+                            </AccordionContent>
+                          </AccordionItem>
+                        ))}
+                      </Section>
+                    ))}
+                  </PolicyAccordion>
                   <p className="mt-1 text-left font-body text-sm tracking-wider text-ink opacity-60">
                     Sapiens First — A People&apos;s Agenda for the Age of AI ·
                     Updated July 2026
@@ -224,7 +243,7 @@ export default function Page() {
               </div>
             </div>
           </Container>
-        </section>
+        </Section>
       </main>
     </>
   );

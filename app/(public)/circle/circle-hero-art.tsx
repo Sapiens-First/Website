@@ -1,12 +1,28 @@
 import { HeroArt } from "@/components/blocks/split-section";
 
 const figures = [
-  { rotate: -15, body: "var(--color-brand-blue)", skin: "#efb98e" },
-  { rotate: 45, body: "var(--color-paper)", skin: "#794b38" },
-  { rotate: 105, body: "var(--color-brand-purple)", skin: "#d89266" },
-  { rotate: 165, body: "var(--color-brand-pink)", skin: "#efb98e" },
-  { rotate: 225, body: "var(--color-paper)", skin: "#ad7050" },
-  { rotate: 285, body: "var(--color-brand-blue)", skin: "#794b38" },
+  {
+    rotate: -15,
+    body: "var(--color-brand-blue)",
+    skin: "var(--color-skin-light)",
+  },
+  { rotate: 45, body: "var(--color-paper)", skin: "var(--color-skin-deep)" },
+  {
+    rotate: 105,
+    body: "var(--color-brand-purple)",
+    skin: "var(--color-skin-tan)",
+  },
+  {
+    rotate: 165,
+    body: "var(--color-brand-pink)",
+    skin: "var(--color-skin-light)",
+  },
+  { rotate: 225, body: "var(--color-paper)", skin: "var(--color-skin-brown)" },
+  {
+    rotate: 285,
+    body: "var(--color-brand-blue)",
+    skin: "var(--color-skin-deep)",
+  },
 ];
 
 export default function CircleHeroArt() {
@@ -171,7 +187,7 @@ export default function CircleHeroArt() {
             strokeWidth="3"
           ></path>
           <text
-            className="font-display text-[31px] font-extrabold tracking-[-0.5px]"
+            className="font-display text-3xl font-extrabold tracking-tight"
             x="16"
             y="36"
             fill="var(--color-ink)"
@@ -179,7 +195,7 @@ export default function CircleHeroArt() {
             FIND YOUR PEOPLE.
           </text>
           <text
-            className="font-display text-[31px] font-extrabold tracking-[-0.5px]"
+            className="font-display text-3xl font-extrabold tracking-tight"
             x="16"
             y="71"
             fill="var(--color-ink)"
@@ -195,7 +211,7 @@ export default function CircleHeroArt() {
         <g transform="translate(342 536) rotate(6)">
           <rect width="202" height="58" fill="var(--color-ink)"></rect>
           <text
-            className="font-display text-[31px] font-extrabold tracking-[-0.5px]"
+            className="font-display text-3xl font-extrabold tracking-tight"
             x="16"
             y="40"
             fill="var(--color-paper)"
@@ -212,7 +228,7 @@ export default function CircleHeroArt() {
           strokeLinejoin="round"
         ></path>
         <text
-          className="font-body text-[13px] font-bold tracking-[2px]"
+          className="font-body text-xs font-bold tracking-widest"
           x="135"
           y="586"
           fill="var(--color-ink)"

@@ -9,16 +9,20 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "border-ink bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground motion-safe:hover:-translate-y-0.5",
+          "border-ink bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground motion-safe:hover:-translate-y-0.5 in-data-[theme=ntk]:border-primary in-data-[theme=ntk]:hover:bg-primary in-data-[theme=ntk]:hover:text-primary-foreground in-data-[theme=ntk]:hover:brightness-110",
         brand:
           "border-ink bg-brand-blue text-white hover:bg-brand-blue-dark motion-safe:hover:-translate-y-px",
         secondary:
           "border-ink bg-secondary text-secondary-foreground hover:bg-secondary/80 motion-safe:hover:-translate-y-0.5",
         outline:
-          "border-ink bg-transparent text-ink hover:bg-ink hover:text-paper motion-safe:hover:-translate-y-0.5",
+          "border-ink bg-transparent text-ink hover:bg-ink hover:text-paper motion-safe:hover:-translate-y-0.5 aria-pressed:bg-secondary aria-pressed:text-secondary-foreground",
         ghost: "text-foreground hover:bg-accent hover:text-accent-foreground",
-        link: "border-0 border-b-2 border-ink text-ink hover:border-coral-dark hover:text-coral-dark",
+        link: "border-0 border-b-2 border-ink text-ink hover:border-coral-dark hover:text-coral-dark in-data-[theme=ntk]:border-primary in-data-[theme=ntk]:text-primary in-data-[theme=ntk]:hover:border-foreground in-data-[theme=ntk]:hover:text-foreground",
         discord: "border-ink bg-discord text-white hover:bg-discord-dark",
+        text: "border-0 font-bold normal-case underline underline-offset-4 hover:text-coral-dark",
+        pill: "rounded-full border border-line bg-card font-bold normal-case text-ink hover:border-ink",
+        segment:
+          "rounded-full border border-transparent font-bold normal-case text-muted-foreground hover:text-ink aria-checked:border-line aria-checked:bg-card aria-checked:text-ink aria-checked:shadow-sm",
       },
       size: {
         sm: "px-3 py-2 text-xs",
@@ -34,6 +38,7 @@ const buttonVariants = cva(
         variant: "link",
         className: "inline-block p-0 pb-0.5 text-xs tracking-wider",
       },
+      { variant: "text", className: "min-h-11 p-0" },
     ],
     defaultVariants: {
       variant: "outline",

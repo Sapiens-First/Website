@@ -1,3 +1,11 @@
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import { cn } from "@/lib/cn";
 import { Fragment } from "react";
 import {
@@ -214,13 +222,16 @@ export default function RecordDetails({
     succeeds: ["Succeeds", "Succeeded by"],
   };
   return (
-    <section
+    <Section
+      tone="clear"
+      spacing="none"
       className={cn(
         "mb-5 scroll-mt-36 rounded-lg border border-t-[3px] border-line border-t-coral-dark bg-white p-6 max-md:p-4 max-sm:rounded-none [&_dd]:m-0 [&_dd]:wrap-anywhere [&_dl]:mt-5 [&_dl]:grid [&_dl]:gap-x-5 [&_dl]:gap-y-2.5 [&_dl]:text-sm [&_dt]:m-0 [&_dt]:wrap-anywhere [&_h3]:mt-5 [&_h3]:mb-1.5 [&_h3]:text-xs [&_h3]:font-bold [&_h3]:tracking-wider [&_h3]:text-ink [&_h3]:uppercase",
         compact
           ? "max-h-200 overflow-y-auto p-5 max-md:max-h-none [&_dd]:mb-2.5 [&_dl]:grid-cols-1 [&_dl]:gap-1.5"
           : "max-md:[&_dd]:mb-2.5 [&_dl]:grid-cols-2 max-md:[&_dl]:grid-cols-1 max-md:[&_dl]:gap-1.5",
       )}
+
       aria-labelledby="record-title"
     >
       <a
@@ -235,14 +246,15 @@ export default function RecordDetails({
               ? "← Alignment matrix"
               : "← Back to list"}
       </a>
-      <h2
+      <Heading
+        size="sm"
+        className="mt-4 font-bold tracking-normal wrap-anywhere normal-case"
         id="record-title"
         tabIndex={-1}
-        className="mt-4 font-display text-2xl leading-none font-bold tracking-normal wrap-anywhere normal-case"
       >
         {row && <TypeIcon type={row.Type} />}
         {row?.Name || "Record not found"}
-      </h2>
+      </Heading>
       {!row ? (
         <p>No record exists for {id}.</p>
       ) : (
@@ -288,41 +300,49 @@ export default function RecordDetails({
             </>
           )}
           {(history.length > 0 || notes.length > 0) && (
-            <details className="mt-5 border-t border-solid border-t-line pt-3.5 [&_summary]:cursor-pointer [&_summary]:font-semibold">
-              <summary className="cursor-pointer text-ink underline underline-offset-2 hover:text-coral-dark">
-                History &amp; notes
-              </summary>
-              {notes.length > 0 && <FieldsList fields={notes} />}
-              <ul className="list-none pl-0 text-sm leading-normal [&_li]:mb-2.5 [&_li]:border-l-2 [&_li]:border-solid [&_li]:border-l-line [&_li]:pl-3.5 [&_small]:block [&_small]:text-xs [&_small]:text-ink">
-                {history.map((relation) => {
-                  const outgoing = relation["From ID"] === id;
-                  const state = isCurrent(relation, today)
-                    ? "Current"
-                    : relation["Valid from"] && today < relation["Valid from"]
-                      ? "Scheduled"
-                      : "Ended";
-                  const dates =
-                    relation["Valid from"] || relation["Valid until"]
-                      ? `${relation["Valid from"] || "start not recorded"} → ${relation["Valid until"] || "ongoing"}`
-                      : "Dates not recorded";
-                  return (
-                    <li key={relation.ID}>
-                      {labels[relation.Relationship]?.[outgoing ? 0 : 1]}{" "}
-                      <RecordLink
-                        id={relation[outgoing ? "To ID" : "From ID"]}
-                      />
-                      <small>
-                        {dates} · {state}
-                      </small>
-                      {relation.Notes && <small>{relation.Notes}</small>}
-                    </li>
-                  );
-                })}
-              </ul>
-            </details>
+            <Accordion type="single" collapsible>
+              <AccordionItem
+                value="item"
+                className="mt-5 border-t border-solid border-t-line pt-3.5"
+              >
+                <AccordionTrigger className="flex-none justify-start font-semibold text-ink underline underline-offset-2 hover:text-coral-dark">
+                  History &amp; notes
+                </AccordionTrigger>
+                <AccordionContent>
+                  {notes.length > 0 && <FieldsList fields={notes} />}
+                  <ul className="list-none pl-0 text-sm leading-normal [&_li]:mb-2.5 [&_li]:border-l-2 [&_li]:border-solid [&_li]:border-l-line [&_li]:pl-3.5 [&_small]:block [&_small]:text-xs [&_small]:text-ink">
+                    {history.map((relation) => {
+                      const outgoing = relation["From ID"] === id;
+                      const state = isCurrent(relation, today)
+                        ? "Current"
+                        : relation["Valid from"] &&
+                            today < relation["Valid from"]
+                          ? "Scheduled"
+                          : "Ended";
+                      const dates =
+                        relation["Valid from"] || relation["Valid until"]
+                          ? `${relation["Valid from"] || "start not recorded"} → ${relation["Valid until"] || "ongoing"}`
+                          : "Dates not recorded";
+                      return (
+                        <li key={relation.ID}>
+                          {labels[relation.Relationship]?.[outgoing ? 0 : 1]}{" "}
+                          <RecordLink
+                            id={relation[outgoing ? "To ID" : "From ID"]}
+                          />
+                          <small>
+                            {dates} · {state}
+                          </small>
+                          {relation.Notes && <small>{relation.Notes}</small>}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           )}
         </>
       )}
-    </section>
+    </Section>
   );
 }

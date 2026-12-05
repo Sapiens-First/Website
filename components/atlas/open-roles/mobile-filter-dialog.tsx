@@ -62,7 +62,7 @@ export function MobileFilterDialog({
           Filters
         </SheetTitle>
         <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-4">
-          <p className="text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase">
+          <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase">
             Region
           </p>
           <div
@@ -71,20 +71,18 @@ export function MobileFilterDialog({
             aria-label="Region"
           >
             {(["All", "NorCal", "SoCal"] as const).map((region) => (
-              <button
+              <Button
                 key={region}
                 type="button"
                 role="radio"
                 aria-checked={filters.region === region}
                 onClick={() => onChange({ region })}
-                className={
-                  filters.region === region
-                    ? "min-h-11 rounded-full border border-line bg-white px-4 text-sm font-bold"
-                    : "min-h-11 rounded-full px-4 text-sm font-bold text-muted-foreground"
-                }
+                variant="segment"
+                size="sm"
+                className="min-h-11 px-4 text-sm"
               >
                 <span>{region}</span>
-              </button>
+              </Button>
             ))}
           </div>
           <OptionSearch
@@ -105,7 +103,7 @@ export function MobileFilterDialog({
             selected={filters.circles}
             onToggle={(value) => toggle(filters.circles, value, "circles")}
           />
-          <p className="mt-5 text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase">
+          <p className="mt-5 text-xs font-bold tracking-widest text-muted-foreground uppercase">
             Level
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -139,7 +137,7 @@ export function MobileFilterDialog({
               );
             })}
           </div>
-          <p className="mt-5 text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase">
+          <p className="mt-5 text-xs font-bold tracking-widest text-muted-foreground uppercase">
             Status
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -209,7 +207,7 @@ function OptionSearch({
 }) {
   return (
     <div className="mt-5">
-      <p className="text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase">
+      <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase">
         {label}
       </p>
       <Input

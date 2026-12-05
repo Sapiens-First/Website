@@ -11,11 +11,13 @@ const sectionVariants = cva("border-b-2 border-ink", {
       yellow: "bg-brand-yellow",
       coral: "bg-coral",
       ink: "bg-ink text-paper",
+      clear: "border-b-0 bg-transparent",
     },
     spacing: {
       default: "py-16 sm:py-24",
       compact: "py-10 sm:py-14",
       none: "",
+      hero: "pt-28 pb-20 md:py-40",
     },
   },
   defaultVariants: { tone: "paper", spacing: "default" },

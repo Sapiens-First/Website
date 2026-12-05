@@ -1,5 +1,6 @@
 "use client";
 
+import { Heading } from "@/components/ui/heading";
 import { useState } from "react";
 import {
   Gauge,
@@ -69,9 +70,9 @@ function PillarLabel({ pillar }: { pillar: Pillar }) {
       <Badge tone={pillar.tone}>
         {pillar.numeral} · {pillar.value}
       </Badge>
-      <h3 className="mt-3 font-display text-3xl leading-none font-extrabold tracking-tight uppercase lg:text-4xl">
+      <Heading as="h3" size="sm" className="mt-3 text-3xl lg:text-4xl">
         {pillar.title}
-      </h3>
+      </Heading>
       <p className="mt-2 max-w-md text-base leading-snug text-ink/80">
         {pillar.deck}
       </p>
@@ -110,6 +111,7 @@ function PrincipleCard({
   const tile = tileColors[pillar.tone];
 
   return (
+    // eslint-disable-next-line no-restricted-syntax
     <button
       type="button"
       id={`principle-${number}`}
@@ -132,7 +134,7 @@ function PrincipleCard({
           <span className="font-display text-3xl leading-none font-extrabold tracking-tight opacity-85">
             {number}
           </span>
-          <span className="mt-2 font-display text-[2rem] leading-[0.92] font-extrabold tracking-tight text-balance uppercase sm:text-[1.6rem] lg:text-[2.15rem] xl:text-[2.3rem]">
+          <span className="mt-2 font-display text-3xl leading-display font-extrabold tracking-tight text-balance uppercase sm:text-2xl lg:text-4xl xl:text-4xl">
             {principle.short}
           </span>
           <span className="mt-auto flex items-end justify-between gap-4 pt-6">
@@ -164,7 +166,7 @@ function PrincipleCard({
             </span>
             <span className={cn("size-4 shrink-0 border-2 border-ink", tile)} />
           </span>
-          <span className="mt-4 font-display text-2xl leading-[0.95] font-extrabold tracking-tight uppercase lg:text-[1.7rem]">
+          <span className="mt-4 font-display text-2xl leading-none font-extrabold tracking-tight uppercase lg:text-3xl">
             {principle.title}
           </span>
           <span className="mt-3 text-base leading-snug">{principle.text}</span>

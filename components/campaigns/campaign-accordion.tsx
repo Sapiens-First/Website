@@ -1,5 +1,6 @@
 "use client";
 
+import { Card } from "@/components/ui/card";
 import Link from "next/link";
 import { Fragment, useState } from "react";
 import { Text } from "@/components/ui/text";
@@ -42,32 +43,36 @@ export default function CampaignAccordion({
     <div className="mt-7 mr-auto mb-0 ml-auto grid max-w-none grid-cols-4 gap-x-2.5 gap-y-0 max-lg:flex max-lg:flex-col max-lg:gap-2.5 max-md:max-w-full">
       {campaigns.map((campaign, index) => (
         <Fragment key={campaign.id}>
-          <button
+          <Card
+            asChild
             className={cn(
-              "group row-start-1 flex w-full cursor-pointer items-center justify-center gap-3.5 border-2 border-t-8 border-ink bg-white px-6 py-5 text-left font-[inherit] text-inherit transition-[background,border-color] duration-220 hover:bg-paper focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-[color-mix(in_srgb,var(--color-coral)_40%,transparent)] max-md:px-5",
+              "group row-start-1 w-full cursor-pointer flex-row items-center justify-center gap-3.5 border-t-8 px-6 py-5 text-left transition-[background,border-color] duration-220 hover:bg-paper focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-coral/40 max-md:px-5",
               tabColors[index],
               index > 0 && (index === 1 ? "delay-150" : "delay-300"),
               activeId === campaign.id &&
-                "border-b-white bg-white hover:bg-white max-lg:border-b-ink",
+                "border-b-card hover:bg-card max-lg:border-b-ink",
             )}
-            type="button"
-            aria-expanded={activeId === campaign.id}
-            aria-controls="campaign-shared-panel"
-            onClick={() => select(campaign.id)}
           >
-            <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-              <span className="mb-2 font-display text-3xl leading-none font-extrabold tracking-normal text-ink uppercase xl:text-4xl">
-                {campaign.title}
+            <button
+              type="button"
+              aria-expanded={activeId === campaign.id}
+              aria-controls="campaign-shared-panel"
+              onClick={() => select(campaign.id)}
+            >
+              <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                <span className="mb-2 font-display text-3xl leading-none font-extrabold tracking-normal text-ink uppercase xl:text-4xl">
+                  {campaign.title}
+                </span>
+                <span className="font-body text-lg font-medium text-ink">
+                  {campaign.objective}
+                </span>
               </span>
-              <span className="font-body text-lg font-medium text-ink">
-                {campaign.objective}
-              </span>
-            </span>
-            <ChevronDownIcon
-              aria-hidden="true"
-              className="size-5 shrink-0 transition-transform duration-300 group-aria-expanded:rotate-180"
-            />
-          </button>
+              <ChevronDownIcon
+                aria-hidden="true"
+                className="size-5 shrink-0 transition-transform duration-300 group-aria-expanded:rotate-180"
+              />
+            </button>
+          </Card>
           {panelPosition === campaign.id && (
             <div
               className={cn(

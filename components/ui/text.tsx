@@ -28,4 +28,21 @@ function Text({
   );
 }
 
-export { Text, textVariants };
+function Eyebrow({
+  as: Comp = "p",
+  className,
+  ...props
+}: ComponentProps<"p"> & { as?: "p" | "span" | "h2" | "h3" }) {
+  return (
+    <Comp
+      data-slot="eyebrow"
+      className={cn(
+        "font-body text-xs font-black tracking-widest text-coral-dark uppercase in-data-[theme=ntk]:text-primary",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export { Eyebrow, Text, textVariants };

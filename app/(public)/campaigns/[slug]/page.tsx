@@ -1,3 +1,5 @@
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -45,10 +47,12 @@ export default async function Page({
         headline={campaign.headline}
         description={campaign.description}
       />
-      <section className="border-b-2 border-ink bg-paper py-16 sm:py-24">
+      <Section>
         <Container>
           <Badge tone="yellow">What we are calling for</Badge>
-          <h2 className={heading}>Make it happen.</h2>
+          <Heading size="sm" className={heading}>
+            Make it happen.
+          </Heading>
           <p className="max-w-3xl text-lg leading-relaxed">{campaign.intro}</p>
           <div className="mt-10 grid gap-8 lg:grid-cols-3">
             {campaign.points.map((point, index) => (
@@ -56,23 +60,31 @@ export default async function Page({
                 <span className="font-display text-3xl font-extrabold text-coral-dark">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-4 mb-4 font-display text-3xl leading-none font-extrabold uppercase">
+                <Heading
+                  as="h3"
+                  size="sm"
+                  className="mt-4 mb-4 text-3xl tracking-normal"
+                >
                   {point.title}
-                </h3>
+                </Heading>
                 <p className="text-lg leading-relaxed">{point.text}</p>
               </article>
             ))}
           </div>
         </Container>
-      </section>
-      <section
+      </Section>
+      <Section
+        tone="soft"
+        spacing="none"
+        className="scroll-mt-24 py-12 sm:py-16"
         id="the-call"
-        className="scroll-mt-24 border-b-2 border-ink bg-soft py-12 sm:py-16"
       >
         <Container className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <div>
             <Badge tone="yellow">The public letter</Badge>
-            <h2 className={heading}>Our open letter.</h2>
+            <Heading size="sm" className={heading}>
+              Our open letter.
+            </Heading>
           </div>
           <article className="max-w-[65ch] border-2 border-ink bg-white p-6 sm:p-10">
             {campaign.letter.map((paragraph, index) => (
@@ -92,7 +104,7 @@ export default async function Page({
             </Button>
           </article>
         </Container>
-      </section>
+      </Section>
     </main>
   );
 }

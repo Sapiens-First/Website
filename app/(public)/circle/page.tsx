@@ -1,3 +1,5 @@
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
@@ -70,9 +72,13 @@ export default function Page() {
             <Badge tone="ink" className="mb-5">
               Local people. Shared purpose.
             </Badge>
-            <h1 className="relative z-2 max-w-xs font-display text-6xl font-extrabold tracking-tight uppercase max-sm:tracking-tighter sm:max-w-md lg:max-w-xl lg:text-8xl">
+            <Heading
+              as="h1"
+              size="display"
+              className="relative z-2 max-w-xs sm:max-w-md lg:max-w-xl"
+            >
               Start a local <span className="marker">group.</span>
-            </h1>
+            </Heading>
             <HeroLede>
               Create a home for action on Big Tech and democracy.
             </HeroLede>
@@ -91,24 +97,27 @@ export default function Page() {
           </HeroCopy>
           <CircleHeroArt />
         </SplitHero>
-        <section
+        <Section
+          tone="clear"
+          spacing="none"
           className={cn(
             "border-b-2 border-ink max-sm:scroll-mt-20",
             section,
             "bg-paper",
           )}
+
           id="why"
         >
           <Container className={grid}>
             <div>
               <Badge tone="yellow">What you get</Badge>
-              <h2 className={cn(h2)}>
+              <Heading size="sm" className={cn(h2)}>
                 Find your people.
                 <br />
                 <span className="ink-underline ink-underline-brand-yellow">
                   Make a difference.
                 </span>
-              </h2>
+              </Heading>
               <Text size="lg" className="mx-0 mt-6 mb-0 max-w-xl">
                 A local group is a small team of neighbors with a shared
                 purpose. It’s a place to turn concern about technology into
@@ -132,18 +141,23 @@ export default function Page() {
               ]}
             />
           </Container>
-        </section>
-        <section
+        </Section>
+        <Section
+          tone="clear"
+          spacing="none"
           className={cn(
             "border-b-2 border-ink max-sm:scroll-mt-20",
             section,
             "bg-white",
           )}
+
           id="getting-started"
         >
           <Container>
             <Badge tone="blue">Getting started</Badge>
-            <h2 className={cn(h2)}>Start small. Build together.</h2>
+            <Heading size="sm" className={cn(h2)}>
+              Start small. Build together.
+            </Heading>
             <ol className="mx-0 mt-11 mb-0 grid list-none grid-cols-3 gap-8 p-0 max-sm:grid-cols-1 max-sm:gap-7">
               {steps.map((step, index) => (
                 <li className="border-t-3 border-ink pt-6" key={step.title}>
@@ -156,35 +170,44 @@ export default function Page() {
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mx-0 mt-4 mb-3 text-xl">{step.title}</h3>
+                  <Heading
+                    as="h3"
+                    size="xs"
+                    className="mx-0 mt-4 mb-3 font-body leading-normal font-bold tracking-normal normal-case"
+                  >
+                    {step.title}
+                  </Heading>
                   <p className="m-0 text-base leading-relaxed">{step.text}</p>
                 </li>
               ))}
             </ol>
           </Container>
-        </section>
-        <section
-          className="border-b-2 border-ink bg-ink px-0 py-20 text-white max-sm:scroll-mt-20 max-sm:py-14"
+        </Section>
+        <Section
+          tone="ink"
+          spacing="none"
+          className="px-0 py-20 text-white max-sm:scroll-mt-20 max-sm:py-14"
+
           id="shared-leadership"
         >
           <Container className={grid}>
             <div>
               <Badge tone="yellow">Room for everyone to lead</Badge>
-              <h2 className={cn(h2)}>
+              <Heading size="sm" className={cn(h2)}>
                 Start a group.
                 <br />
                 Grow more leaders.
-              </h2>
+              </Heading>
               <Text size="lg" className="mx-0 mt-6 mb-0 max-w-lg text-white">
                 We’re building a movement with abundant leadership. Starting a
                 local group means helping others find their confidence, bring
                 their ideas, and take the lead alongside you.
               </Text>
             </div>
-            <ul className="m-0 list-none border-t border-[#777] p-0">
+            <ul className="m-0 list-none border-t border-paper/40 p-0">
               {leadership.map((item) => (
                 <li
-                  className="border-b border-[#777] px-0 py-5"
+                  className="border-b border-paper/40 px-0 py-5"
                   key={item.title}
                 >
                   <strong className="mb-1.5 block text-lg text-brand-yellow">
@@ -195,23 +218,26 @@ export default function Page() {
               ))}
             </ul>
           </Container>
-        </section>
-        <section
+        </Section>
+        <Section
+          tone="clear"
+          spacing="none"
           className={cn(
             "border-b-2 border-ink max-sm:scroll-mt-20",
             section,
             "bg-white",
           )}
+
           id="faq"
         >
           <Container>
             <Badge tone="purple">FAQ</Badge>
-            <h2 className={cn(h2)}>
+            <Heading size="sm" className={cn(h2)}>
               Before you{" "}
               <span className="ink-underline ink-underline-brand-yellow">
                 begin.
               </span>
-            </h2>
+            </Heading>
             <Faq open={1}>
               <FaqItem
                 number={1}
@@ -343,7 +369,7 @@ export default function Page() {
               </FaqItem>
             </Faq>
           </Container>
-        </section>
+        </Section>
       </main>
     </>
   );

@@ -2,16 +2,27 @@
 
 import AssigneeChip from "@/components/atlas/assignee-chip";
 import { roleCount, type PackedNode } from "@/lib/atlas/circles";
+import { XIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Heading } from "@/components/ui/heading";
+import { Eyebrow } from "@/components/ui/text";
 import SeeAllList from "./see-all-list";
 import { ancestors, circlesOf, markerColor, rolesOf } from "./markers";
-import { lines, plural } from "./text";
+import { lines, marker, plural, rowCount, rowLink, rowList } from "./text";
+
+const panel = "p-6 max-lg:px-5 max-lg:pt-4 max-lg:pb-7";
+const title = "mt-1.5 mb-3 outline-none";
+const purpose = "mb-4.5 text-lg leading-snug";
+const sub = "mt-5.5 mb-2.5 text-muted-foreground";
+const bullets = "m-0 list-disc pl-5 marker:text-ink/40 *:pb-2.5 *:leading-snug";
+const quiet = "text-sm text-muted-foreground";
 
 const recordUrl = (id: string, base = "chart") => `#governance/${base}/${id}`;
 
 function Marker({ node }: { node: PackedNode }) {
   return (
     <span
-      className="mk"
+      className={marker}
       style={{ background: markerColor(node) }}
       aria-hidden="true"
     />
@@ -32,35 +43,45 @@ export function OptionOverview({
   );
   const roleTotal = circles.reduce((sum, circle) => sum + roleCount(circle), 0);
   return (
-    <div className="rec overview">
-      <p className="cap">Overview</p>
-      <h2 id="overview-title" tabIndex={-1}>
+    <div className={panel}>
+      <Eyebrow className="text-muted-foreground">Overview</Eyebrow>
+      <Heading size="md" id="overview-title" tabIndex={-1} className={title}>
         Roles and circles
-      </h2>
-      <p className="purpose">
+      </Heading>
+      <p className={purpose}>
         Select a circle or a role to read what it is for.
       </p>
-      <div className="stats">
-        <div>
-          <b>{circleTotal}</b>
-          <span>circles</span>
-        </div>
-        <div>
-          <b>{roleTotal}</b>
-          <span>roles</span>
-        </div>
+      <div className="my-1.5 flex gap-7">
+        {(
+          [
+            [circleTotal, "circles"],
+            [roleTotal, "roles"],
+          ] as const
+        ).map(([value, label]) => (
+          <div key={label}>
+            <b className="block font-display text-4xl leading-none font-extrabold">
+              {value}
+            </b>
+            <span className={quiet}>{label}</span>
+          </div>
+        ))}
       </div>
-      <h3>Top-level circles</h3>
-      <ul className="links">
+      <Eyebrow as="h3" className={sub}>
+        Top-level circles
+      </Eyebrow>
+      <ul className={rowList}>
         {circles.map((circle) => (
           <li key={circle.row.ID}>
             <a
               href={recordUrl(circle.row.ID, base)}
               data-opt-id={circle.row.ID}
+              className={rowLink}
             >
               <Marker node={circle} />
               {circle.row.Name}
-              <span className="n">{plural(roleCount(circle), "role")}</span>
+              <span className={rowCount}>
+                {plural(roleCount(circle), "role")}
+              </span>
             </a>
           </li>
         ))}
@@ -95,15 +116,16 @@ export default function OptionDetail({
   const accountabilities = lines(node.row.Accountabilities || "");
   const privileges = lines(node.row.Privileges || "");
   return (
-    <div className="rec">
-      <div className="rec-top">
-        <div className="crumb">
+    <div className={panel}>
+      <div className="flex items-start gap-3">
+        <div className="flex min-h-11 flex-wrap items-center text-xs leading-tight font-bold tracking-wider text-muted-foreground uppercase">
           <span>{isRole ? "Role" : "Circle"} · in&nbsp;</span>
           {parent ? (
             <a
               href={recordUrl(parent.row.ID, base)}
               data-opt-id={parent.row.ID}
               title={path}
+              className="inline-flex min-h-11 items-center underline underline-offset-3"
             >
               {parent.row.Name}
             </a>
@@ -111,27 +133,28 @@ export default function OptionDetail({
             <span>Sapiens First Movement</span>
           )}
         </div>
-        <button
-          type="button"
-          className="close"
+        <Button
+          variant="ghost"
+          size="icon"
+          className="ml-auto"
           aria-label="Close"
           onClick={onClose}
         >
-          ×
-        </button>
+          <XIcon className="size-5" />
+        </Button>
       </div>
-      <h2 id="record-title" tabIndex={-1}>
+      <Heading size="md" id="record-title" tabIndex={-1} className={title}>
         {node.row.Name}
-      </h2>
-      <p className="purpose">{node.row.Purpose || "Purpose not documented."}</p>
+      </Heading>
+      <p className={purpose}>{node.row.Purpose || "Purpose not documented."}</p>
       {isRole ? (
-        <div className="row">
-          <span className="lb">Filled by</span>
+        <div className="mb-5 flex items-center justify-between gap-3 border-y border-rule py-3 text-sm">
+          <span className="font-semibold text-muted-foreground">Filled by</span>
           <AssigneeChip row={node.row} />
         </div>
       ) : (
-        <div className="row">
-          <span className="lb">Inside</span>
+        <div className="mb-5 flex items-center justify-between gap-3 border-y border-rule py-3 text-sm">
+          <span className="font-semibold text-muted-foreground">Inside</span>
           <span>
             {[
               circles.length ? plural(circles.length, "circle") : "",
@@ -144,17 +167,25 @@ export default function OptionDetail({
       )}
       {!isRole && circles.length > 0 ? (
         <>
-          <h3>Circles</h3>
+          <Eyebrow as="h3" className={sub}>
+            Circles
+          </Eyebrow>
           <SeeAllList
             items={circles}
             noun="circle"
             itemKey={(item) => item.row.ID}
-            listClassName="links"
+            listClassName={rowList}
             renderItem={(item) => (
-              <a href={recordUrl(item.row.ID, base)} data-opt-id={item.row.ID}>
+              <a
+                href={recordUrl(item.row.ID, base)}
+                data-opt-id={item.row.ID}
+                className={rowLink}
+              >
                 <Marker node={item} />
                 {item.row.Name}
-                <span className="n">{plural(roleCount(item), "role")}</span>
+                <span className={rowCount}>
+                  {plural(roleCount(item), "role")}
+                </span>
               </a>
             )}
           />
@@ -162,50 +193,62 @@ export default function OptionDetail({
       ) : null}
       {!isRole && roles.length > 0 ? (
         <>
-          <h3>Roles</h3>
+          <Eyebrow as="h3" className={sub}>
+            Roles
+          </Eyebrow>
           <SeeAllList
             items={roles}
             noun="role"
             itemKey={(item) => item.row.ID}
-            listClassName="links"
+            listClassName={rowList}
             renderItem={(item) => (
-              <a href={recordUrl(item.row.ID, base)} data-opt-id={item.row.ID}>
+              <a
+                href={recordUrl(item.row.ID, base)}
+                data-opt-id={item.row.ID}
+                className={rowLink}
+              >
                 {item.row.Name}
               </a>
             )}
           />
         </>
       ) : null}
-      <h3>Accountabilities</h3>
+      <Eyebrow as="h3" className={sub}>
+        Accountabilities
+      </Eyebrow>
       {accountabilities.length ? (
         <SeeAllList
           items={accountabilities}
           noun="accountability"
           itemKey={(item) => item}
-          listClassName="items"
+          listClassName={bullets}
           renderItem={(item) => item}
         />
       ) : (
-        <p className="empty">Not written down yet.</p>
+        <p className={quiet}>Not written down yet.</p>
       )}
       {isRole ? (
         <>
-          <h3>Privileges</h3>
+          <Eyebrow as="h3" className={sub}>
+            Privileges
+          </Eyebrow>
           {privileges.length ? (
             <SeeAllList
               items={privileges}
               noun="privilege"
               itemKey={(item) => item}
-              listClassName="items"
+              listClassName={bullets}
               renderItem={(item) => item}
             />
           ) : (
-            <p className="empty">Not written down yet.</p>
+            <p className={quiet}>Not written down yet.</p>
           )}
         </>
       ) : null}
       {node.row["Definition note"] ? (
-        <p className="note">{node.row["Definition note"]}</p>
+        <p className="mt-5 text-xs text-muted-foreground">
+          {node.row["Definition note"]}
+        </p>
       ) : null}
     </div>
   );

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   manifest: "/favicons/site.webmanifest",
 };
 
-export const viewport: Viewport = { themeColor: "#fffdf5" };
+export const viewport: Viewport = { themeColor: site.themeColor };
 
 const barlow = Barlow_Condensed({
   weight: ["400", "600", "700", "800"],

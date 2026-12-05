@@ -1,3 +1,4 @@
+import { Heading } from "@/components/ui/heading";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/site";
@@ -45,13 +46,13 @@ export default function Page() {
       <main>
         <Container>
           <div className="mx-auto my-0 flex max-w-2xl flex-col gap-10 pt-24 pr-0 pb-28 pl-0 max-sm:pt-20 max-sm:pr-0 max-sm:pb-20 max-sm:pl-0">
-            <h1 className="font-display text-4xl leading-none font-extrabold tracking-tight uppercase">
+            <Heading as="h1" size="sm" className="text-4xl">
               SapiensOS
-            </h1>
+            </Heading>
             <div className="flex flex-col gap-4 text-lg leading-relaxed text-ink">
-              <h2 className="font-display text-3xl font-extrabold uppercase">
+              <Heading size="sm" className="text-3xl">
                 Current version
-              </h2>
+              </Heading>
               <p>SapiensOS {versionLabel(current.version)}</p>
               <p>
                 <a className="text-coral-dark" href={current.href} download>
@@ -78,9 +79,9 @@ export default function Page() {
               </p>
             </div>
             <div className="flex flex-col gap-4 text-lg leading-relaxed text-ink">
-              <h2 className="font-display text-3xl font-extrabold uppercase">
+              <Heading size="sm" className="text-3xl">
                 Version releases
-              </h2>
+              </Heading>
               <ul className="flex flex-col gap-6">
                 {releases
                   .slice()

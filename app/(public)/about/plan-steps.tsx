@@ -1,3 +1,4 @@
+import { Heading } from "@/components/ui/heading";
 import type { CSSProperties } from "react";
 import { InView } from "@/components/ui/in-view";
 import { cn } from "@/lib/cn";
@@ -56,7 +57,7 @@ export function PlanSteps() {
               ))}
               <span
                 className={cn(
-                  "relative grid size-25 place-items-center rounded-full border-2 border-ink shadow-[3px_3px_0_var(--color-ink)]",
+                  "relative grid size-25 place-items-center rounded-full border-2 border-ink shadow-hard-sm",
                   step.color,
                 )}
               >
@@ -68,9 +69,13 @@ export function PlanSteps() {
                 </svg>
               </span>
             </span>
-            <h3 className="m-0 font-display text-3xl leading-tight font-extrabold text-balance uppercase">
+            <Heading
+              as="h3"
+              size="sm"
+              className="m-0 text-3xl leading-tight tracking-normal"
+            >
               {step.title}
-            </h3>
+            </Heading>
           </li>
         ))}
       </ol>

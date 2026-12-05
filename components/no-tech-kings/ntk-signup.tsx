@@ -8,17 +8,11 @@ import { ntkCopy, redesignCopy } from "@/lib/no-tech-kings/copy";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import styles from "./ntk.module.css";
+import { Label } from "@/components/ui/label";
 
 const supporterList = "membership" satisfies Interest;
 
-export function NtkSignup({
-  stacked = false,
-  className,
-}: {
-  stacked?: boolean;
-  className?: string;
-}) {
+export function NtkSignup() {
   const [state, action, pending] = useActionState(saveInterest, {
     message: "",
   });
@@ -29,37 +23,31 @@ export function NtkSignup({
     if (state.saved) statusRef.current?.focus();
   }, [state.saved]);
 
-  const classes = [
-    styles.signup,
-    stacked ? styles.signupStacked : "",
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
-
   if (state.saved) {
     return (
-      <div className={classes}>
-        <p
-          ref={statusRef}
-          role="status"
-          tabIndex={-1}
-          className={styles.success}
-        >
-          {redesignCopy.signupSuccess}
-        </p>
-      </div>
+      <p
+        ref={statusRef}
+        role="status"
+        tabIndex={-1}
+        className="mx-auto mt-8 max-w-152 text-lg font-medium text-balance"
+      >
+        {redesignCopy.signupSuccess}
+      </p>
     );
   }
 
   return (
-    <div className={classes} data-theme="ntk">
-      <form action={action} aria-busy={pending} className={styles.form}>
+    <div className="mx-auto mt-8 max-w-152">
+      <form
+        action={action}
+        aria-busy={pending}
+        className="flex flex-wrap justify-center gap-2"
+      >
         <input type="hidden" name="interest" value={supporterList} />
-        <div className={styles.field}>
-          <label className={styles.srOnly} htmlFor={inputId}>
+        <div className="w-full sm:min-w-64 sm:flex-1">
+          <Label className="sr-only" htmlFor={inputId}>
             Email address
-          </label>
+          </Label>
           <Input
             id={inputId}
             className="h-14 bg-background/60"
@@ -76,18 +64,21 @@ export function NtkSignup({
           variant="primary"
           size="lg"
           disabled={pending}
-          className={`h-14 ${styles.button}`}
+          className="h-14 max-sm:w-full"
         >
           {pending ? "Saving…" : ntkCopy.signupButton}
         </Button>
       </form>
       {state.message ? (
-        <Alert variant="destructive" className={styles.error}>
+        <Alert variant="destructive" className="mt-3.5">
           {state.message}
         </Alert>
       ) : null}
-      <p className={styles.privacy}>
-        {redesignCopy.signupPrivacy} <Link href="/privacy">Privacy</Link>
+      <p className="mx-auto mt-3.5 max-w-md text-sm text-muted-foreground text-shadow-md">
+        {redesignCopy.signupPrivacy}{" "}
+        <Link href="/privacy" className="font-bold underline">
+          Privacy
+        </Link>
       </p>
     </div>
   );

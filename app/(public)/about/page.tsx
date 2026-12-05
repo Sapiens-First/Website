@@ -1,3 +1,11 @@
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
@@ -72,13 +80,17 @@ export default function Page() {
             <Badge tone="ink" className="mb-5">
               About Sapiens First
             </Badge>
-            <h1 className="relative z-2 max-w-xs font-display text-6xl font-extrabold tracking-tight uppercase max-sm:tracking-tighter sm:max-w-md lg:max-w-xl lg:text-8xl">
+            <Heading
+              as="h1"
+              size="display"
+              className="relative z-2 max-w-xs sm:max-w-md lg:max-w-xl"
+            >
               Building the{" "}
               <span className="inline-block -rotate-2 bg-brand-yellow px-[0.08em] leading-none whitespace-nowrap">
                 pro-human
               </span>{" "}
               movement.
-            </h1>
+            </Heading>
             <HeroLede>
               We build political power to make sure artificial intelligence
               benefits the common good.
@@ -97,22 +109,25 @@ export default function Page() {
             <HeroFlock />
           </HeroCollage>
         </SplitHero>
-        <section
+        <Section
+          tone="clear"
+          spacing="none"
           className={cn(
             "border-b-2 border-ink max-sm:scroll-mt-20",
             aboutSection,
           )}
+
           id="vision"
         >
           <Container className={aboutGrid}>
             <div>
               <Badge tone="coral">Vision</Badge>
-              <h2 className={cn(h2, "mt-5")}>
+              <Heading size="sm" className={cn(h2, "mt-5")}>
                 We imagine tech for the{" "}
                 <span className="ink-underline ink-underline-brand-blue">
                   common good.
                 </span>
-              </h2>
+              </Heading>
               <Text size="lg" className="mx-0 mt-6 mb-0 max-w-md">
                 AI will reshape democracy, prosperity, and security. We&apos;re
                 building the political power to make sure it reshapes them for
@@ -125,67 +140,87 @@ export default function Page() {
             <FocusConverge />
           </Container>
           <Container>
-            <details
-              className={cn("group", "mt-11 border-t-2 border-b-2 border-ink")}
+            <Accordion
+              type="single"
+              collapsible
+              className="mt-11 border-y-2 border-ink"
               id="focus-areas"
             >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-0 py-6 font-display text-2xl leading-tight font-extrabold uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue xl:text-3xl [&::-webkit-details-marker]:hidden">
-                Our focus areas{" "}
-                <span
-                  aria-hidden="true"
-                  className="after:content-['+'] group-open:after:content-['−']"
-                ></span>
-              </summary>
-              {focusAreas.map((area) => (
-                <article
-                  className={cn(
-                    "mt-0 mb-7 border-l-6 pt-0 pr-0 pb-0 pl-5",
-                    area.border,
-                  )}
-                  key={area.title}
+              <AccordionItem value="focus">
+                <AccordionTrigger
+                  className="gap-6 py-6 font-display text-2xl leading-tight font-extrabold uppercase focus-visible:outline-offset-4 focus-visible:outline-brand-blue xl:text-3xl"
+                  icon={
+                    <span
+                      aria-hidden="true"
+                      className="after:content-['+'] group-aria-expanded/accordion-trigger:after:content-['−']"
+                    />
+                  }
                 >
-                  <h3 className="mb-3.5 font-display text-2xl leading-tight font-extrabold uppercase xl:text-3xl">
-                    {area.title}
-                  </h3>
-                  <p className="max-w-4xl text-base leading-normal">
-                    {area.text}
-                  </p>
-                </article>
-              ))}
-            </details>
+                  Our focus areas
+                </AccordionTrigger>
+                <AccordionContent>
+                  {focusAreas.map((area) => (
+                    <article
+                      className={cn(
+                        "mt-0 mb-7 border-l-6 pt-0 pr-0 pb-0 pl-5",
+                        area.border,
+                      )}
+                      key={area.title}
+                    >
+                      <Heading
+                        as="h3"
+                        size="sm"
+                        className="mb-3.5 leading-tight tracking-normal xl:text-3xl"
+                      >
+                        {area.title}
+                      </Heading>
+                      <p className="max-w-4xl text-base leading-normal">
+                        {area.text}
+                      </p>
+                    </article>
+                  ))}
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </Container>
-        </section>
-        <section
+        </Section>
+        <Section
+          tone="clear"
+          spacing="none"
           className="border-b-2 border-ink bg-brand-blue-soft py-25 max-sm:scroll-mt-20 max-sm:py-16"
+
           id="roadmap"
         >
           <Container>
             <Badge tone="blue">Our Plan</Badge>
-            <h2 className={cn(h2, "mt-4.5")}>
+            <Heading size="sm" className={cn(h2, "mt-4.5")}>
               City by city,{" "}
               <span className="ink-underline ink-underline-brand-blue">
                 state by state.
               </span>
-            </h2>
+            </Heading>
             <Text size="lg" className="mt-6 max-w-3xl">
               We start local groups in our cities and schools, win state
               campaigns, and build toward federal action.
             </Text>
             <PlanSteps />
           </Container>
-        </section>
-        <section
-          className="border-b-2 border-ink bg-white px-0 py-24 max-sm:scroll-mt-20 max-sm:py-16"
+        </Section>
+        <Section
+          tone="white"
+          spacing="none"
+          className="px-0 py-24 max-sm:scroll-mt-20 max-sm:py-16"
+
           id="strategy"
         >
           <Container>
             <Badge tone="purple">Strategy</Badge>
-            <h2 className={cn(h2, "mt-5")}>
+            <Heading size="sm" className={cn(h2, "mt-5")}>
               We build{" "}
               <span className="ink-underline ink-underline-brand-purple">
                 movement power.
               </span>
-            </h2>
+            </Heading>
             <Text size="lg" className="mt-8 max-w-3xl">
               We believe power comes from the bottom-up. We build movement power
               through a cycle of civic engagement.
@@ -238,12 +273,15 @@ export default function Page() {
               <Link href="/learn">Read the Guide →</Link>
             </Button>
           </Container>
-        </section>
-        <section
+        </Section>
+        <Section
+          tone="clear"
+          spacing="none"
           className={cn(
             "border-b-2 border-ink max-sm:scroll-mt-20",
             aboutSection,
           )}
+
           id="founder"
         >
           <Container className={aboutGrid}>
@@ -260,12 +298,12 @@ export default function Page() {
             </FounderStack>
             <div>
               <Badge tone="yellow">Founder</Badge>
-              <h2 className={cn(h2, "mt-5")}>
+              <Heading size="sm" className={cn(h2, "mt-5")}>
                 Rohan Prasad{" "}
                 <span className="ink-underline ink-underline-brand-yellow after:w-[min(100%,3.5em)]">
                   Executive Director.
                 </span>
-              </h2>
+              </Heading>
               <Text size="lg" className="mx-0 mt-6 mb-0 max-w-md">
                 Rohan founded Sapiens First because he realized no one was doing
                 anything about the AI Crisis. Previously, Rohan worked at an AI
@@ -303,7 +341,7 @@ export default function Page() {
               </div>
             </div>
           </Container>
-        </section>
+        </Section>
       </main>
     </>
   );

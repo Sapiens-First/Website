@@ -1,3 +1,5 @@
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container } from "@/components/layout/container";
@@ -39,21 +41,23 @@ export function MemberWelcome({
   return (
     <main className="py-12 sm:py-20">
       <Container width="content">
-        <h1 className="font-display text-5xl leading-none font-extrabold uppercase sm:text-7xl">
+        <Heading as="h1" size="xl">
           {name
             ? `Welcome, ${name.trim().split(/\s+/)[0]}.`
             : "Welcome to Sapiens First."}
-        </h1>
+        </Heading>
         {notice}
         {community}
 
-        <section aria-labelledby="next-steps" className="mt-12">
-          <h2
-            id="next-steps"
-            className="font-display text-3xl font-extrabold uppercase"
-          >
+        <Section
+          tone="clear"
+          spacing="none"
+          className="mt-12"
+          aria-labelledby="next-steps"
+        >
+          <Heading size="sm" className="text-3xl" id="next-steps">
             Your next steps
-          </h2>
+          </Heading>
           <ol className="mt-5 grid gap-4 md:grid-cols-3">
             {nextSteps.map((step, index) => (
               <li
@@ -66,9 +70,13 @@ export function MemberWelcome({
                 <span className="font-display text-sm font-extrabold tracking-widest text-muted-foreground uppercase">
                   Step {index + 1}
                 </span>
-                <h3 className="mt-1 font-display text-2xl font-extrabold uppercase">
+                <Heading
+                  as="h3"
+                  size="sm"
+                  className="mt-1 leading-normal tracking-normal"
+                >
                   {step.title}
-                </h3>
+                </Heading>
                 <p className="mt-2 flex-1 leading-snug">{step.body}</p>
                 <Link
                   href={step.href}
@@ -79,7 +87,7 @@ export function MemberWelcome({
               </li>
             ))}
           </ol>
-        </section>
+        </Section>
       </Container>
     </main>
   );

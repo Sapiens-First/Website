@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { Section } from "@/components/ui/section";
+import { cn } from "@/lib/cn";
+import { ntkFontVars } from "@/lib/no-tech-kings/fonts";
 import styles from "./ntk.module.css";
 
 const FIRST_LIGHT = 0.22;
@@ -98,8 +101,41 @@ export function NtkStage({
   }, []);
 
   return (
-    <div ref={ref} className={`${styles.page} ${className ?? ""}`}>
+    <div
+      ref={ref}
+      data-theme="ntk"
+      className={cn(
+        styles.stage,
+        ntkFontVars,
+        "relative isolate flex-1 bg-background font-body text-lg leading-relaxed text-foreground **:focus-visible:outline-2 **:focus-visible:outline-offset-3 **:focus-visible:outline-ring",
+        className,
+      )}
+    >
       {children}
     </div>
+  );
+}
+
+export const ntkLede =
+  "max-w-136 text-lg leading-snug font-medium text-balance sm:text-xl";
+
+export function NtkScene({
+  left = false,
+  className,
+  ...props
+}: React.ComponentProps<typeof Section> & { left?: boolean }) {
+  return (
+    <Section
+      tone="clear"
+      spacing="none"
+      className={cn(
+        "relative z-1 flex min-h-[calc(100svh-4rem)] scroll-mt-14 px-5 pt-18 pb-16 sm:px-10 lg:px-15",
+        left
+          ? "items-start pt-24 text-left"
+          : "items-center justify-center text-center",
+        className,
+      )}
+      {...props}
+    />
   );
 }

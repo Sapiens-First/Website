@@ -31,13 +31,14 @@ const steps = [
 export default function CycleNodes() {
   const [active, setActive] = useState<string | null>(null);
   return steps.map((step) => (
+    // eslint-disable-next-line no-restricted-syntax
     <button
       key={step.id}
       className={cn(
         "group",
         cycleSpark.node,
         cn(
-          "absolute z-2 box-border flex aspect-square w-[34%] cursor-pointer items-center justify-center rounded-full border-3 border-ink p-[6%] font-display text-[clamp(1.235rem,2.34vw,1.56rem)] font-extrabold text-ink uppercase shadow-[6px_6px_0_var(--color-ink)] transition-transform duration-160 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink max-sm:text-xl",
+          "absolute z-2 box-border flex aspect-square w-[34%] cursor-pointer items-center justify-center rounded-full border-3 border-ink p-[6%] font-display text-[clamp(1.235rem,2.34vw,1.56rem)] font-extrabold text-ink uppercase shadow-hard-lg transition-transform duration-160 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink max-sm:text-xl",
           "motion-safe:hover:-translate-y-1.25 motion-safe:focus-visible:-translate-y-1.25 motion-safe:aria-pressed:-translate-y-1.25 motion-reduce:transition-none",
           step.className,
         ),
@@ -52,7 +53,7 @@ export default function CycleNodes() {
       <span>{step.label}</span>
       <span
         className={cn(
-          "pointer-events-none invisible absolute bottom-[calc(100%+14px)] z-4 w-[min(220px,64vw)] translate-y-1.5 border-2 border-solid border-ink bg-white px-3 py-2.5 font-body text-xs leading-snug font-semibold tracking-normal text-ink normal-case opacity-0 shadow-[4px_4px_0_var(--color-ink)] transition-[opacity,translate,visibility] duration-150",
+          "pointer-events-none invisible absolute bottom-[calc(100%+14px)] z-4 w-[min(220px,64vw)] translate-y-1.5 border-2 border-solid border-ink bg-white px-3 py-2.5 font-body text-xs leading-snug font-semibold tracking-normal text-ink normal-case opacity-0 shadow-hard transition-[opacity,translate,visibility] duration-150",
           "group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:visible group-focus-visible:translate-y-0 group-focus-visible:opacity-100 group-aria-pressed:visible group-aria-pressed:translate-y-0 group-aria-pressed:opacity-100",
           step.tip,
         )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import { useEffect } from "react";
 import { Container } from "@/components/layout/container";
@@ -24,7 +25,9 @@ export default function ErrorPage({
         <Badge tone="ink" className="mb-5">
           Error
         </Badge>
-        <h1 className="text-6xl lg:text-8xl">Something went wrong.</h1>
+        <Heading as="h1" size="display">
+          Something went wrong.
+        </Heading>
         <Text size="lead" className="mt-6 max-w-xl">
           This page couldn&apos;t load. Try again, or head back home.
         </Text>

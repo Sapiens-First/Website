@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import { plural } from "./text";
 
 export default function SeeAllList<T>({
@@ -31,22 +32,30 @@ export default function SeeAllList<T>({
   const open = !long || mode === "open" || (mode === "auto" && forceOpen);
   const [live, setLive] = useState("");
   return (
-    <div className={long && open ? "lst is-open" : "lst"}>
+    <div>
       <ul id={listId} className={listClassName}>
-        {items.map((item, index) => (
-          <li
-            key={itemKey(item)}
-            data-extra={long && index >= 5 ? "" : undefined}
-            hidden={long && index >= 5 && !open}
-          >
-            {renderItem(item)}
-          </li>
-        ))}
+        {items.map((item, index) => {
+          const extra = long && index >= 5;
+          return (
+            <li
+              key={itemKey(item)}
+              className={
+                extra
+                  ? "animate-in duration-300 fade-in slide-in-from-top-1 motion-reduce:animate-none"
+                  : undefined
+              }
+              hidden={extra && !open}
+            >
+              {renderItem(item)}
+            </li>
+          );
+        })}
       </ul>
       {long ? (
-        <button
-          type="button"
-          className="more"
+        <Button
+          variant="text"
+          size="sm"
+          className="decoration-coral decoration-2 hover:decoration-ink"
           aria-expanded={open}
           aria-controls={listId}
           onClick={() => {
@@ -60,10 +69,8 @@ export default function SeeAllList<T>({
           }}
         >
           {open ? "Show fewer" : `See all ${plural(items.length, noun)}`}{" "}
-          <span className="ar" aria-hidden="true">
-            {open ? "↑" : "↓"}
-          </span>
-        </button>
+          <span aria-hidden="true">{open ? "↑" : "↓"}</span>
+        </Button>
       ) : null}
       <p className="sr-only" aria-live="polite">
         {live}

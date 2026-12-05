@@ -22,7 +22,7 @@ export default function AssigneeChip({ row }: { row: AtlasRow }) {
   if (!holders) {
     return (
       <span
-        className="inline-flex items-center gap-1.5 rounded-full bg-ink/6 px-2.5 py-1 text-[13px] font-semibold text-muted-foreground"
+        className="inline-flex items-center gap-1.5 rounded-full bg-ink/6 px-2.5 py-1 text-xs font-semibold text-muted-foreground"
         title="Names are visible to signed-in members"
       >
         <Lock />
@@ -33,14 +33,12 @@ export default function AssigneeChip({ row }: { row: AtlasRow }) {
   const names = holders[row.ID] ?? [];
   if (!names.length) {
     return (
-      <span className="text-[15px] font-semibold text-muted-foreground">
+      <span className="text-sm font-semibold text-muted-foreground">
         Unfilled
       </span>
     );
   }
   return (
-    <span className="text-[15px] font-semibold text-ink">
-      {names.join(", ")}
-    </span>
+    <span className="text-sm font-semibold text-ink">{names.join(", ")}</span>
   );
 }

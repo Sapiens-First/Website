@@ -25,7 +25,6 @@ import RecordDetails, {
   RecordLink,
   TypeIcon,
 } from "./record-details";
-import { consumeReturnFocus } from "./governance-panel";
 import AtlasViews from "@/components/atlas/options/atlas-views";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import OptionSearch from "@/components/atlas/options/option-search";
@@ -35,6 +34,18 @@ import { AtlasLookupsProvider } from "./atlas-lookups-context";
 import { useHolders } from "./holders";
 import { AtlasTable, AtlasBadge } from "./atlas-ui";
 import { cn } from "@/lib/cn";
+import { SearchIcon } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Heading } from "@/components/ui/heading";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Section } from "@/components/ui/section";
+import { searchBox } from "@/components/atlas/options/text";
 
 const AtlasPreviewTabs = dynamic(() => import("./atlas-preview-tabs"));
 
@@ -163,11 +174,6 @@ export default function AtlasExplorer({
     window.location.assign(hash);
   }
   useEffect(() => {
-    const returnId = consumeReturnFocus();
-    if (returnId) {
-      document.getElementById(`atlas-node-${returnId}`)?.focus();
-      return;
-    }
     if (view === "open" || view === "buildout") return;
     if (
       view === "governance" &&
@@ -218,20 +224,25 @@ export default function AtlasExplorer({
     ) : null;
   return (
     <AtlasLookupsProvider value={lookups}>
-      <section
-        className="atlas-opt relative z-2 pb-8"
+      <Section
+        tone="clear"
+        spacing="none"
+        className="relative z-2 pb-8"
         aria-labelledby="view-title"
       >
         <div
           id="atlas-toolbar"
-          className="z-20 -mx-4 mb-6 flex min-h-0 flex-wrap items-center gap-3 px-4 sm:-mx-6 sm:px-6"
+          className="sticky top-15 z-20 -mx-4 mb-6 flex flex-wrap items-center gap-3 border-y border-rule bg-background px-4 py-2 max-sm:contents sm:-mx-6 sm:px-6"
         >
           <Tabs
             value={view}
             onValueChange={(value) => navigate(value as View)}
             activationMode="manual"
           >
-            <TabsList className="opt-views shrink-0" aria-label="Atlas view">
+            <TabsList
+              className="shrink-0 max-sm:mb-3 max-sm:flex max-sm:w-full max-sm:overflow-x-auto max-sm:*:min-h-11 max-sm:*:flex-none"
+              aria-label="Atlas view"
+            >
               {(["governance", "domains", "people"] as View[])
                 .filter((value) => canSeePeople || value !== "people")
                 .map((value) => (
@@ -256,47 +267,33 @@ export default function AtlasExplorer({
               setQuery={setQuery}
             />
           ) : view === "open" ? null : (
-            <label className="opt-search relative flex h-11 max-w-[340px] min-w-0 flex-[1_1_200px] items-center [&_input]:h-11 [&_input]:w-full [&_input]:rounded-[10px] [&_input]:border [&_input]:border-ink/22 [&_input]:bg-white [&_input]:pr-3 [&_input]:pl-8 [&_input]:text-sm [&_input]:text-ink [&_input]:outline-none [&_input]:placeholder:text-muted-foreground [&_input:focus]:border-coral-dark [&_input:focus]:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-coral)_22%,transparent)]">
-              <svg
-                className="pointer-events-none absolute left-2.75 text-muted-foreground"
-                width="15"
-                height="15"
-                viewBox="0 0 16 16"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="7"
-                  cy="7"
-                  r="5.25"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="M11 11L14.5 14.5"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span className="absolute h-px w-px overflow-hidden [clip-path:inset(50%)]">
+            <div className={searchBox}>
+              <Label htmlFor="atlas-view-search" className="sr-only">
                 Search this view
-              </span>
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder={
-                  view === "people"
-                    ? "Search people or roles…"
-                    : view === "domains"
-                      ? "Search our work…"
-                      : view === "buildout"
-                        ? "Search the California build-out…"
-                        : "Search roles and circles…"
-                }
-              />
-            </label>
+              </Label>
+              <div className="relative">
+                <SearchIcon
+                  className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <Input
+                  id="atlas-view-search"
+                  type="search"
+                  className="pl-10"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder={
+                    view === "people"
+                      ? "Search people or roles…"
+                      : view === "domains"
+                        ? "Search our work…"
+                        : view === "buildout"
+                          ? "Search the California build-out…"
+                          : "Search roles and circles…"
+                  }
+                />
+              </div>
+            </div>
           )}
           {view !== "people" && view !== "open" && view !== "buildout" && (
             <Tabs
@@ -307,7 +304,10 @@ export default function AtlasExplorer({
               activationMode="manual"
               className="ml-auto"
             >
-              <TabsList className="opt-display shrink-0" aria-label="Display">
+              <TabsList
+                className="shrink-0 max-sm:mb-3 max-sm:flex max-sm:w-full max-sm:*:min-h-11 max-sm:*:flex-1"
+                aria-label="Display"
+              >
                 {formats.map((value) => (
                   <TabsTrigger key={value} value={value}>
                     {value === "outline"
@@ -353,13 +353,15 @@ export default function AtlasExplorer({
                   className="border-b border-rule p-4 transition-colors duration-150 last:border-b-0 hover:bg-surface"
                   aria-labelledby={`person-${person.id}`}
                 >
-                  <h3
-                    className="inline-flex items-center gap-2 font-body text-base leading-tight font-bold"
+                  <Heading
+                    as="h3"
+                    size="label"
+                    className="inline-flex items-center gap-2"
                     id={`person-${person.id}`}
                   >
                     <TypeIcon type="Person" />
                     {person.name}
-                  </h3>
+                  </Heading>
                   {person.level ? (
                     <AtlasBadge className="ml-2 align-middle">
                       {person.level}
@@ -477,16 +479,25 @@ export default function AtlasExplorer({
                       <span className="mt-0.5 ml-5 block text-xs font-medium tracking-wide text-ink uppercase">
                         {row.Type} · {row.ID}
                       </span>
-                      <details className="mt-2 text-xs font-normal [&_summary]:inline-flex [&_summary]:min-h-11 [&_summary]:cursor-pointer [&_summary]:items-center [&_summary]:text-ink [&_summary]:underline [&_summary]:underline-offset-2 [&_summary:hover]:text-coral-dark">
-                        <summary
-                          aria-label={`${group === "domains" ? "More details" : "Responsibilities"}: ${row.Name}`}
-                        >
-                          {group === "domains"
-                            ? "More details"
-                            : "Responsibilities"}
-                        </summary>
-                        <FieldsList fields={extraFields(row)} />
-                      </details>
+                      <Accordion
+                        type="single"
+                        collapsible
+                        className="mt-2 text-xs font-normal"
+                      >
+                        <AccordionItem value="more">
+                          <AccordionTrigger
+                            className="min-h-11 flex-none justify-start gap-1 text-ink underline underline-offset-2 hover:text-coral-dark [&>svg]:size-3.5"
+                            aria-label={`${group === "domains" ? "More details" : "Responsibilities"}: ${row.Name}`}
+                          >
+                            {group === "domains"
+                              ? "More details"
+                              : "Responsibilities"}
+                          </AccordionTrigger>
+                          <AccordionContent>
+                            <FieldsList fields={extraFields(row)} />
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
                     </th>
                     <td>
                       <span className="[display:-webkit-box] max-w-lg overflow-hidden text-ellipsis whitespace-normal text-ink [-webkit-box-orient:vertical] [-webkit-line-clamp:1]">
@@ -530,7 +541,7 @@ export default function AtlasExplorer({
             above.
           </p>
         </noscript>
-      </section>
+      </Section>
     </AtlasLookupsProvider>
   );
 }

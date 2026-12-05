@@ -1,3 +1,11 @@
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
@@ -17,14 +25,19 @@ export const metadata: Metadata = pageMetadata({
 export default function CalendarPage() {
   return (
     <main>
-      <section id="upcoming-events" className="scroll-mt-24 py-14 sm:py-20">
+      <Section
+        tone="clear"
+        spacing="none"
+        className="scroll-mt-24 py-14 sm:py-20"
+        id="upcoming-events"
+      >
         <Container>
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
               <Badge>Make a plan to join us</Badge>
-              <h1 className="mt-3 font-display text-4xl font-extrabold uppercase sm:text-6xl">
+              <Heading as="h1" size="sm" className="mt-3 text-4xl sm:text-6xl">
                 Upcoming events
-              </h1>
+              </Heading>
             </div>
             <MonthSparks className="mr-auto ml-6 max-md:hidden" />
             <Button asChild variant="link">
@@ -62,9 +75,7 @@ export default function CalendarPage() {
           </p>
 
           <div className="mt-10 border-t-2 border-ink pt-8">
-            <h2 className="font-display text-3xl font-extrabold uppercase sm:text-4xl">
-              Keep us on your calendar
-            </h2>
+            <Heading size="md">Keep us on your calendar</Heading>
             <p className="mt-3 max-w-2xl leading-relaxed">
               Subscribe for future events and schedule updates. Google Calendar
               will ask you to confirm adding this calendar to your account.
@@ -81,25 +92,33 @@ export default function CalendarPage() {
                 </Link>
               </Button>
             </div>
-            <details className="mt-6 max-w-3xl border-2 border-ink p-5">
-              <summary className="cursor-pointer font-bold">
-                Need a calendar subscription URL?
-              </summary>
-              <p className="mt-4 leading-relaxed">
-                In your calendar app, choose “Subscribe from web” or “Add by
-                URL” and paste this public iCal address. Choose a subscription
-                rather than a one-time import to receive updates.
-              </p>
-              <a
-                className="mt-3 block text-sm break-all underline underline-offset-4"
-                href={publicCalendar.icalUrl}
+            <Accordion type="single" collapsible>
+              <AccordionItem
+                value="item"
+                className="mt-6 max-w-3xl border-2 border-ink p-5"
               >
-                {publicCalendar.icalUrl}
-              </a>
-            </details>
+                <AccordionTrigger className="flex-none justify-start font-bold">
+                  Need a calendar subscription URL?
+                </AccordionTrigger>
+                <AccordionContent>
+                  <p className="mt-4 leading-relaxed">
+                    In your calendar app, choose “Subscribe from web” or “Add by
+                    URL” and paste this public iCal address. Choose a
+                    subscription rather than a one-time import to receive
+                    updates.
+                  </p>
+                  <a
+                    className="mt-3 block text-sm break-all underline underline-offset-4"
+                    href={publicCalendar.icalUrl}
+                  >
+                    {publicCalendar.icalUrl}
+                  </a>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </div>
         </Container>
-      </section>
+      </Section>
     </main>
   );
 }

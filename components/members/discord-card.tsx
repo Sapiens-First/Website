@@ -1,3 +1,5 @@
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import { Button } from "@/components/ui/button";
 import {
   connectDiscord,
@@ -57,17 +59,15 @@ export async function DiscordCard({ notice }: { notice?: string }) {
         : `Linked as @${link.discord_username}, but you’re not in the server yet.`;
 
   return (
-    <section
+    <Section
+      spacing="none"
+      className="mt-8 flex flex-col gap-5 border-2 border-b-0 border-ink p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
       aria-labelledby="discord-community"
-      className="mt-8 flex flex-col gap-5 border-2 border-ink bg-paper p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
     >
       <div>
-        <h2
-          id="discord-community"
-          className="font-display text-3xl font-extrabold uppercase"
-        >
+        <Heading size="sm" className="text-3xl" id="discord-community">
           Meet the movement on Discord
-        </h2>
+        </Heading>
         <div role="status" className="mt-2">
           {(notice && Object.hasOwn(notices, notice) && notices[notice]) ||
             status}
@@ -100,6 +100,6 @@ export async function DiscordCard({ notice }: { notice?: string }) {
             </Button>
           </form>
         ))}
-    </section>
+    </Section>
   );
 }

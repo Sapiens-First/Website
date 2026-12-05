@@ -1,5 +1,6 @@
 "use client";
 
+import { Heading } from "@/components/ui/heading";
 import type { OpenRoleItem } from "@/lib/atlas/open-roles";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -41,9 +42,13 @@ export function RoleDetailDialog({
               </div>
             </div>
             <p className="mt-5 text-base leading-7">{item.purpose}</p>
-            <h4 className="mt-6 font-display text-2xl font-extrabold">
+            <Heading
+              as="h4"
+              size="sm"
+              className="mt-6 leading-normal tracking-normal normal-case"
+            >
               What you&apos;d do
-            </h4>
+            </Heading>
             <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6">
               {item.accountabilities.map((line) => (
                 <li key={line}>{line}</li>

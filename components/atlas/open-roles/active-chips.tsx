@@ -8,19 +8,22 @@ export function ActiveChips({
   return (
     <>
       {chips.map((chip) => (
-        <button
+        <Button
           key={chip.id}
           type="button"
           onClick={() => onRemove(chip.id)}
-          className="inline-flex min-h-9 shrink-0 items-center gap-2 rounded-full border border-line bg-white px-3 text-xs font-bold"
+          variant="pill"
+          size="sm"
+          className="min-h-9 shrink-0"
         >
           <span>{chip.label}</span>
           <span className="text-coral-dark" aria-hidden="true">
             ×
           </span>
           <span className="sr-only">Remove {chip.label}</span>
-        </button>
+        </Button>
       ))}
     </>
   );
 }
+import { Button } from "@/components/ui/button";

@@ -1,3 +1,4 @@
+import { Heading } from "@/components/ui/heading";
 import type { ComponentProps } from "react";
 import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
@@ -16,12 +17,12 @@ export function AgreementView({
         <Badge tone="ink" className="mb-5">
           Member agreement
         </Badge>
-        <h1 className="font-display text-5xl leading-none font-extrabold uppercase sm:text-7xl">
+        <Heading as="h1" size="xl">
           Our shared{" "}
           <span className="ink-underline ink-underline-brand-yellow">
             commitments.
           </span>
-        </h1>
+        </Heading>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed">
           Sapiens First is a peaceful, people-first movement. These commitments
           come from our core values, and every member makes them.

@@ -1,5 +1,6 @@
 "use client";
 
+import { Heading } from "@/components/ui/heading";
 import { useActionState } from "react";
 import { acceptAgreement } from "@/app/(members)/agreement/actions";
 import { Alert } from "@/components/ui/alert";
@@ -30,9 +31,7 @@ export function AgreementForm({
     <form action={formAction} className="mt-10">
       <input type="hidden" name="next" value={next} />
       <input type="hidden" name="version" value={AGREEMENT_VERSION} />
-      <h2 className="font-display text-2xl font-extrabold uppercase">
-        As a member of Sapiens First, I agree to:
-      </h2>
+      <Heading size="sm">As a member of Sapiens First, I agree to:</Heading>
       <ol className="mt-5 grid gap-3 sm:grid-cols-2">
         {commitments.map(({ title, body }, index) => (
           <li

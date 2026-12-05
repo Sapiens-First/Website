@@ -1,3 +1,4 @@
+import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
@@ -14,7 +15,9 @@ export default function NotFound() {
         <Badge tone="ink" className="mb-5">
           Error 404
         </Badge>
-        <h1 className="text-6xl lg:text-8xl">Page not found.</h1>
+        <Heading as="h1" size="display">
+          Page not found.
+        </Heading>
         <Text size="lead" className="mt-6 max-w-xl">
           The page you&apos;re looking for has moved or doesn&apos;t exist.
         </Text>

@@ -1,3 +1,5 @@
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
@@ -115,9 +117,13 @@ export default function Page() {
             <Badge tone="ink" className="mb-5">
               Fellowship · Rolling Cohorts
             </Badge>
-            <h1 className="relative z-2 max-w-xs font-display text-6xl font-extrabold tracking-tight uppercase max-sm:tracking-tighter sm:max-w-md lg:max-w-xl lg:text-8xl">
+            <Heading
+              as="h1"
+              size="display"
+              className="relative z-2 max-w-xs sm:max-w-md lg:max-w-xl"
+            >
               Become a <span className="marker">Fellow.</span>
-            </h1>
+            </Heading>
             <HeroLede>
               As a Fellow, you&apos;ll get hands-on experience, mentorship, and
               play a key role in our movement.
@@ -149,7 +155,9 @@ export default function Page() {
             ]}
           />
         </SplitHero>
-        <section
+        <Section
+          tone="clear"
+          spacing="none"
           className={"border-b-2 border-ink bg-ink p-0 max-sm:scroll-mt-20"}
         >
           <div className="grid grid-cols-4 max-lg:grid-cols-2 max-sm:grid-cols-1">
@@ -175,24 +183,27 @@ export default function Page() {
               </div>
             ))}
           </div>
-        </section>
-        <section
+        </Section>
+        <Section
+          tone="clear"
+          spacing="none"
           className={cn(
             "border-b-2 border-ink max-sm:scroll-mt-20",
             section,
             "bg-white",
           )}
+
           id="about"
         >
           <Container className="grid grid-cols-2 items-start gap-16 max-lg:grid-cols-1">
             <div>
               <Badge tone="coral">About</Badge>
-              <h2 className={cn(h2)}>
+              <Heading size="sm" className={cn(h2)}>
                 We imagine tech that serves the{" "}
                 <span className="ink-underline ink-underline-brand-blue">
                   common good.
                 </span>
-              </h2>
+              </Heading>
               <Text size="lg" className="mx-0 mt-6 mb-0 max-w-md">
                 Our mission is to achieve revolutionary political change for
                 technology before the arrival of superintelligence.
@@ -214,13 +225,16 @@ export default function Page() {
               </div>
             </div>
           </Container>
-        </section>
-        <section
+        </Section>
+        <Section
+          tone="clear"
+          spacing="none"
           className={cn(
             "border-b-2 border-ink max-sm:scroll-mt-20",
             section,
             "bg-paper",
           )}
+
           id="about-you"
         >
           <FunLayer>
@@ -237,12 +251,12 @@ export default function Page() {
           <Container className="grid grid-cols-2 items-start gap-16 max-lg:grid-cols-1">
             <div>
               <Badge tone="yellow">About you</Badge>
-              <h2 className={cn(h2)}>
+              <Heading size="sm" className={cn(h2)}>
                 We&apos;re looking for people who{" "}
                 <span className="ink-underline ink-underline-brand-yellow">
                   care deeply.
                 </span>
-              </h2>
+              </Heading>
               <p className="mt-6 font-semibold text-ink italic">
                 We look for enthusiasm, dedication, and a desire to grow.
               </p>
@@ -257,24 +271,27 @@ export default function Page() {
               ]}
             />
           </Container>
-        </section>
-        <section
+        </Section>
+        <Section
+          tone="clear"
+          spacing="none"
           className={cn(
             "border-b-2 border-ink max-sm:scroll-mt-20",
             section,
             "bg-white",
           )}
+
           id="roles"
         >
           <Container>
             <Badge tone="coral">Roles</Badge>
-            <h2 className={cn(h2)}>
+            <Heading size="sm" className={cn(h2)}>
               Four{" "}
               <span className="ink-underline ink-underline-brand-purple">
                 workstreams,
               </span>{" "}
               one movement.
-            </h2>
+            </Heading>
             <Text size="lg" className="mt-6 max-w-lg">
               We are currently looking for people to work on four primary
               workstreams.
@@ -337,13 +354,16 @@ export default function Page() {
               ))}
             </Accordion>
           </Container>
-        </section>
-        <section
+        </Section>
+        <Section
+          tone="clear"
+          spacing="none"
           className={cn(
             "border-b-2 border-ink max-sm:scroll-mt-20",
             section,
             "bg-paper",
           )}
+
           id="benefits"
         >
           <FunLayer>
@@ -357,12 +377,12 @@ export default function Page() {
           <Container className="grid grid-cols-2 items-start gap-16 max-lg:grid-cols-1">
             <div>
               <Badge tone="coral">Benefits</Badge>
-              <h2 className={cn(h2)}>
+              <Heading size="sm" className={cn(h2)}>
                 What you{" "}
                 <span className="ink-underline ink-underline-brand-blue">
                   receive.
                 </span>
-              </h2>
+              </Heading>
             </div>
             <div>
               <Text size="lg" className="mx-0 mt-6 mb-0 max-w-xl">
@@ -373,23 +393,26 @@ export default function Page() {
               </Text>
             </div>
           </Container>
-        </section>
-        <section
+        </Section>
+        <Section
+          tone="clear"
+          spacing="none"
           className={cn(
             "border-b-2 border-ink max-sm:scroll-mt-20",
             section,
             "bg-white",
           )}
+
           id="faq"
         >
           <Container>
             <Badge tone="coral">FAQ</Badge>
-            <h2 className={cn(h2)}>
+            <Heading size="sm" className={cn(h2)}>
               Questions,{" "}
               <span className="ink-underline ink-underline-brand-purple">
                 answered.
               </span>
-            </h2>
+            </Heading>
             <Faq open={1}>
               <FaqItem number={1} question={<>What is the Fellowship?</>}>
                 <p>
@@ -510,7 +533,7 @@ export default function Page() {
               </FaqItem>
             </Faq>
           </Container>
-        </section>
+        </Section>
       </main>
     </>
   );

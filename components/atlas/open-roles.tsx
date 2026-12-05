@@ -1,5 +1,8 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import {
   useEffect,
   useMemo,
@@ -159,17 +162,23 @@ export function OpenRoles({
   }
 
   return (
-    <section className="min-w-0" aria-labelledby="openRolesHeading">
+    <Section
+      tone="clear"
+      spacing="none"
+      className="min-w-0"
+      aria-labelledby="openRolesHeading"
+    >
       <div className="mb-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <h2
+            <Heading
+              size="sm"
+              className="scroll-mt-30 text-3xl normal-case outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-dark"
               id="openRolesHeading"
               tabIndex={-1}
-              className="scroll-mt-[7.5rem] font-display text-[32px] leading-none font-extrabold normal-case outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-dark"
             >
               {showingPriority ? "Priority roles" : "Open roles"}
-            </h2>
+            </Heading>
             {showingPriority ? null : (
               <span className="shrink-0 rounded-full border border-line bg-white px-3 py-1 text-sm font-bold">
                 {items.length} open
@@ -177,9 +186,11 @@ export function OpenRoles({
             )}
           </div>
           <div className="relative">
-            <button
+            <Button
               type="button"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full px-2 text-sm font-bold"
+              variant="ghost"
+              size="sm"
+              className="min-h-11 gap-2 rounded-full px-2 text-sm normal-case"
               aria-expanded={helpOpen}
               aria-controls="how-roles-open"
               onClick={() => setHelpOpen((current) => !current)}
@@ -191,12 +202,12 @@ export function OpenRoles({
                 i
               </span>
               <span className="sr-only sm:not-sr-only">How roles open</span>
-            </button>
+            </Button>
             {helpOpen ? (
               <div
                 id="how-roles-open"
                 role="note"
-                className="absolute right-0 z-30 mt-2 w-[280px] rounded-lg border border-line bg-white p-4 text-sm leading-6 shadow-xl"
+                className="absolute right-0 z-30 mt-2 w-70 rounded-lg border border-line bg-white p-4 text-sm leading-6 shadow-xl"
               >
                 <p>
                   Roles open top-down: a role opens once the role above it is
@@ -211,20 +222,22 @@ export function OpenRoles({
         </div>
         <DraftNote />
         {showAll ? (
-          <button
+          <Button
             type="button"
-            className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-ink underline decoration-coral underline-offset-4"
+            variant="text"
+            size="sm"
+            className="mt-2 gap-1 text-sm decoration-coral"
             aria-expanded={true}
             aria-controls={OPEN_ROLES_LIST_ID}
             onClick={() => reveal(false)}
           >
             Show priority roles only
-          </button>
+          </Button>
         ) : null}
       </div>
 
       {showingPriority ? null : (
-        <label className="relative mb-3 flex max-w-[340px] items-center">
+        <label className="relative mb-3 flex max-w-85 items-center">
           <span className="sr-only">Search open roles</span>
           <svg
             className="pointer-events-none absolute left-3 text-muted-foreground"
@@ -253,7 +266,7 @@ export function OpenRoles({
             value={localQuery}
             onChange={(event) => setLocalQuery(event.target.value)}
             placeholder="Search open roles…"
-            className="h-11 w-full rounded-[10px] border border-ink/22 bg-white pr-3 pl-8 text-sm text-ink outline-none placeholder:text-muted-foreground focus:border-coral-dark focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-coral)_22%,transparent)]"
+            className="h-11 w-full rounded-lg border border-ink/22 bg-white pr-3 pl-8 text-sm text-ink outline-none placeholder:text-muted-foreground focus:border-coral-dark focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-coral)_22%,transparent)]"
           />
         </label>
       )}
@@ -272,14 +285,16 @@ export function OpenRoles({
       {showingPriority ? null : (
         <div className="mb-4 sm:hidden">
           <div className="flex items-center gap-2">
-            <button
+            <Button
               type="button"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-white px-4 text-sm font-bold"
+              variant="pill"
+              size="sm"
+              className="min-h-11 gap-2 border-2 border-ink px-4 text-sm"
               onClick={() => setFiltersOpen(true)}
             >
               <span aria-hidden="true">☰</span>
               <span>Filters</span>
-            </button>
+            </Button>
             {hasFilters ? (
               <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-1">
                 <ActiveChips chips={chips} onRemove={removeChip} />
@@ -299,7 +314,7 @@ export function OpenRoles({
           className="overflow-visible sm:overflow-hidden sm:rounded-lg sm:border sm:border-line sm:bg-white"
         >
           <div
-            className={`hidden gap-4 bg-soft px-4 py-3 text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase lg:grid ${apply ? "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_248px_8.5rem]" : "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_248px_24px]"}`}
+            className={`hidden gap-4 bg-soft px-4 py-3 text-xs font-bold tracking-widest text-muted-foreground uppercase lg:grid ${apply ? "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_248px_8.5rem]" : "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_248px_24px]"}`}
           >
             <div>Role</div>
             <div>Where</div>
@@ -310,7 +325,7 @@ export function OpenRoles({
           <div
             className={
               showingPriority
-                ? "sm:divide-y sm:divide-rule max-sm:[&_.role-row:last-child]:mb-0 max-sm:[&_.role-row:last-child]:rounded-b-none"
+                ? "sm:divide-y sm:divide-rule max-sm:[&_[data-role]:last-child]:mb-0 max-sm:[&_[data-role]:last-child]:rounded-b-none"
                 : "sm:divide-y sm:divide-rule"
             }
           >
@@ -327,9 +342,10 @@ export function OpenRoles({
             ))}
           </div>
           {showingPriority ? (
-            <button
+            <Button
               type="button"
-              className="flex min-h-11 w-full items-center justify-between border-t border-rule bg-white px-4 text-left text-sm font-bold text-ink max-sm:rounded-b-xl max-sm:border max-sm:border-line"
+              variant="ghost"
+              className="min-h-11 w-full justify-between border-0 border-t border-rule bg-card px-4 py-0 text-left font-bold normal-case max-sm:rounded-b-xl max-sm:border max-sm:border-line"
               aria-expanded={false}
               aria-controls={OPEN_ROLES_LIST_ID}
               onClick={() => reveal(true)}
@@ -343,20 +359,21 @@ export function OpenRoles({
               >
                 <path d="m7.5 4 6 6-6 6-1.2-1.4 4.6-4.6-4.6-4.6L7.5 4Z" />
               </svg>
-            </button>
+            </Button>
           ) : null}
         </div>
       )}
       {!showingPriority &&
       filtered.length > 100 &&
       visible.length < filtered.length ? (
-        <button
+        <Button
           type="button"
-          className="mt-4 min-h-11 rounded-full border-2 border-ink bg-brand-yellow px-5 text-sm font-bold"
+          variant="secondary"
+          className="mt-4 min-h-11 rounded-full px-5 py-0 font-bold normal-case"
           onClick={() => setVisibleLimit((current) => current + 30)}
         >
           <span>Show 30 more</span>
-        </button>
+        </Button>
       ) : null}
 
       <RoleDetailDialog
@@ -374,6 +391,6 @@ export function OpenRoles({
         onClear={clearFilters}
         onClose={() => setFiltersOpen(false)}
       />
-    </section>
+    </Section>
   );
 }

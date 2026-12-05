@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { campaignMeta, ntkCopy } from "@/lib/no-tech-kings/copy";
-import styles from "./ntk.module.css";
 
 export function NtkShare() {
   const [copied, setCopied] = useState(false);
@@ -25,10 +25,15 @@ export function NtkShare() {
   }
 
   return (
-    <button type="button" className={styles.share} onClick={share}>
+    <Button
+      variant="ghost"
+      size="sm"
+      className="mt-8 tracking-widest text-primary hover:bg-transparent hover:text-primary hover:underline"
+      onClick={share}
+    >
       <span aria-live="polite">
         {copied ? ntkCopy.shareCopied : ntkCopy.share}
       </span>
-    </button>
+    </Button>
   );
 }

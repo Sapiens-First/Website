@@ -11,7 +11,7 @@ import {
 import { circleLayout, type PackedNode } from "@/lib/atlas/circles";
 import type { AtlasRow } from "@/lib/atlas/model";
 import { markerColor } from "./markers";
-import { plural } from "./text";
+import { marker, plural, searchBox } from "./text";
 
 export default function OptionSearch({
   records,
@@ -41,7 +41,8 @@ export default function OptionSearch({
     <Command
       shouldFilter={false}
       label="Search roles and circles"
-      className="opt-search search"
+      data-atlas-search
+      className={searchBox}
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
         event.stopPropagation();
@@ -55,9 +56,11 @@ export default function OptionSearch({
         placeholder="Search roles and circles…"
       />
       {text ? (
-        <CommandList className="results">
-          <p className="count">{plural(hits.length, "match")}</p>
-          <CommandEmpty className="none">
+        <CommandList className="absolute inset-x-0 top-[calc(100%+0.375rem)] z-30 max-h-[min(60vh,26rem)] rounded-xl border border-line bg-popover p-1.5 shadow-lg max-sm:inset-x-4">
+          <p className="px-2.5 pt-2 pb-1.5 text-xs font-bold tracking-widest text-muted-foreground uppercase">
+            {plural(hits.length, "match")}
+          </p>
+          <CommandEmpty className="px-2.5 py-3.5 text-left">
             No matches. Try another search.
           </CommandEmpty>
           {hits.map((row) => {
@@ -71,14 +74,15 @@ export default function OptionSearch({
               <CommandItem
                 key={row.ID}
                 value={row.ID}
+                className="gap-2.5 rounded-lg px-2.5 text-base"
                 onSelect={() => {
                   setQuery("");
                   openHit(row.ID);
                 }}
               >
                 <Marker node={node} />
-                <span className="nm">{row.Name}</span>
-                <span className="pt">
+                <span className="font-semibold">{row.Name}</span>
+                <span className="ml-auto text-right text-xs text-muted-foreground">
                   {row.Type} · {parentName}
                 </span>
               </CommandItem>
@@ -98,7 +102,7 @@ function openHit(id: string) {
 function Marker({ node }: { node: PackedNode | undefined }) {
   return (
     <span
-      className="mk"
+      className={marker}
       style={{ background: node ? markerColor(node) : "var(--color-ink)" }}
       aria-hidden="true"
     />

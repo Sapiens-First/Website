@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 export const site = {
   url: "https://sapiensfirst.org",
+  themeColor: "#fffdf5",
   docsUrl: "https://docs.sapiensfirst.org",
   donationUrl:
     "https://www.zeffy.com/en-US/donation-form/support-sapiens-first",

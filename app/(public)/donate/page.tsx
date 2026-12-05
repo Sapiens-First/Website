@@ -1,3 +1,5 @@
+import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/ui/heading";
 import type { Metadata } from "next";
 import { pageMetadata, site } from "@/lib/site";
 import { Button } from "@/components/ui/button";
@@ -17,7 +19,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const donateButton =
-  "min-h-14 min-w-56 bg-brand-yellow text-base shadow-[3px_3px_0_var(--color-ink)] max-sm:w-full";
+  "min-h-14 min-w-56 bg-brand-yellow text-base shadow-hard-sm max-sm:w-full";
 const copyLink =
   "underline underline-offset-4 hover:text-coral-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink";
 
@@ -70,21 +72,27 @@ const giftTiers = [
 export default function Page() {
   return (
     <main>
-      <section
+      <Section
+        tone="clear"
+        spacing="none"
         className="border-b-2 border-ink py-12 sm:py-16"
+
         aria-labelledby="donate-heading"
       >
         <Container className="grid items-center gap-8 sm:grid-cols-2 sm:gap-12">
           <div>
-            <h1
-              className="font-display text-5xl leading-none font-extrabold tracking-tight text-balance uppercase sm:text-6xl lg:text-7xl xl:text-8xl"
+            <Heading
+              as="h1"
+              size="sm"
+              className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl"
+
               id="donate-heading"
             >
               Help keep the future{" "}
               <span className="ink-underline ink-underline-brand-yellow">
                 human.
               </span>
-            </h1>
+            </Heading>
             <p className="mt-6 max-w-lg text-xl leading-relaxed lg:text-2xl">
               We bring people together to act on AI. Help us build local groups,
               train organizers, and win change.
@@ -103,18 +111,23 @@ export default function Page() {
             </Button>
           </div>
         </Container>
-      </section>
-      <section
-        className="border-b-2 border-ink py-10 sm:py-14"
+      </Section>
+      <Section
+        tone="clear"
+        spacing="compact"
+        className="border-b-2 border-ink"
+
         aria-labelledby="funding-heading"
       >
-        <Container className="border-2 border-ink bg-brand-yellow p-6 shadow-[4px_4px_0_var(--color-ink)] sm:p-10">
-          <h2
-            className="font-display text-3xl leading-tight font-extrabold uppercase sm:text-4xl"
+        <Container className="border-2 border-ink bg-brand-yellow p-6 shadow-hard sm:p-10">
+          <Heading
+            size="md"
+            className="leading-tight"
+
             id="funding-heading"
           >
             Support our local groups.
-          </h2>
+          </Heading>
           <div className="mt-8 grid items-center gap-8 sm:grid-cols-2 sm:gap-12">
             <SeedCities className="mx-auto w-32 -rotate-4 sm:w-48" />
             <div>
@@ -142,21 +155,26 @@ export default function Page() {
             </div>
           </div>
         </Container>
-      </section>
-      <section
+      </Section>
+      <Section
+        tone="clear"
+        spacing="none"
         className="border-b-2 border-ink py-12 sm:py-16"
+
         aria-labelledby="progress-heading"
       >
         <Container>
           <p className="mb-3 text-sm font-bold tracking-widest uppercase">
             Our story
           </p>
-          <h2
-            className="max-w-xl font-display text-4xl leading-none font-extrabold uppercase sm:text-5xl"
+          <Heading
+            size="lg"
+            className="max-w-xl"
+
             id="progress-heading"
           >
             Building a Statewide Movement.
-          </h2>
+          </Heading>
           <Rise className="mt-8 grid gap-8 sm:grid-cols-3">
             {progress.map((item) => (
               <div
@@ -171,19 +189,23 @@ export default function Page() {
             ))}
           </Rise>
         </Container>
-      </section>
-      <section
+      </Section>
+      <Section
+        tone="clear"
+        spacing="none"
         className="relative overflow-hidden border-b-2 border-ink bg-coral-soft py-12 sm:py-16"
+
         aria-labelledby="giving-heading"
       >
         <Container className="grid gap-6 md:grid-cols-2 md:gap-12">
           <div>
-            <h2
-              className="font-display text-4xl leading-none font-extrabold uppercase sm:text-5xl"
+            <Heading
+              size="lg"
+
               id="giving-heading"
             >
               Be a founding patron.
-            </h2>
+            </Heading>
             <PatronCircle className="mx-auto mt-8 w-64 sm:w-72 md:mx-0 md:mt-10" />
           </div>
           <div className="space-y-5 text-lg leading-relaxed">
@@ -212,7 +234,7 @@ export default function Page() {
             </p>
           </div>
         </Container>
-      </section>
+      </Section>
     </main>
   );
 }

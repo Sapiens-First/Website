@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import {
@@ -17,7 +18,7 @@ import { InvolvedFire } from "@/components/home/story/InvolvedFire";
 import Image from "next/image";
 import StatGrid from "@/components/home/StatGrid";
 import NtkFeature from "@/components/home/NtkFeature";
-import { ActionLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import InterestForm from "@/components/members/InterestForm";
 import { cn } from "@/lib/cn";
 
@@ -71,12 +72,12 @@ export default function Page() {
               Stand up to Big Tech and fight for democracy.
             </p>
             <div className="relative z-2 flex flex-wrap gap-3 lg:gap-4">
-              <ActionLink href="/join" variant="primary" size="hero">
-                Join as member →
-              </ActionLink>
-              <ActionLink href="/donate" variant="secondary" size="hero">
-                Donate →
-              </ActionLink>
+              <Button asChild variant="primary" size="hero">
+                <Link href="/join">Join as member →</Link>
+              </Button>
+              <Button asChild variant="secondary" size="hero">
+                <Link href="/donate">Donate →</Link>
+              </Button>
             </div>
             <a
               href="#involved"

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata, site } from "@/lib/site";
-import { ActionLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/Container";
 import Link from "next/link";
 import { DonateCircle } from "@/components/donate/story/DonateCircle";
@@ -92,15 +92,15 @@ export default function Page() {
           </div>
           <div className="text-center">
             <DonateCircle className="mx-auto hidden h-auto w-full max-w-78 sm:block" />
-            <ActionLink
+            <Button
+              asChild
               variant="secondary"
               className={donateButton + " sm:mt-6"}
-              href={site.donationUrl}
-              target="_blank"
-              rel="noopener"
             >
-              Donate →
-            </ActionLink>
+              <Link href={site.donationUrl} target="_blank" rel="noopener">
+                Donate →
+              </Link>
+            </Button>
           </div>
         </Container>
       </section>
@@ -130,15 +130,15 @@ export default function Page() {
                   </div>
                 ))}
               </dl>
-              <ActionLink
+              <Button
+                asChild
                 variant="secondary"
                 className={donateButton + " mt-6"}
-                href={site.donationUrl}
-                target="_blank"
-                rel="noopener"
               >
-                Donate →
-              </ActionLink>
+                <Link href={site.donationUrl} target="_blank" rel="noopener">
+                  Donate →
+                </Link>
+              </Button>
             </div>
           </div>
         </Container>

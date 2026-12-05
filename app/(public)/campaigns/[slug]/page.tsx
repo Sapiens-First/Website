@@ -1,9 +1,10 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { campaigns, type CampaignId } from "@/lib/campaigns";
 import { pageMetadata } from "@/lib/site";
 import { Container } from "@/components/layout/Container";
-import { ActionLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import CampaignActionHero from "@/components/campaigns/CampaignActionHero";
 
@@ -86,9 +87,9 @@ export default async function Page({
                 {paragraph}
               </p>
             ))}
-            <ActionLink href="#sign" variant="primary" className="mt-8">
-              Add my signature ↑
-            </ActionLink>
+            <Button asChild variant="primary" className="mt-8">
+              <Link href="#sign">Add my signature ↑</Link>
+            </Button>
           </article>
         </Container>
       </section>

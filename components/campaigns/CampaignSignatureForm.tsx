@@ -3,6 +3,7 @@ import { useActionState } from "react";
 import { saveCampaignSignature } from "@/app/(public)/campaigns/actions";
 import Link from "next/link";
 import type { CampaignId } from "@/lib/campaigns";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -23,7 +24,7 @@ export default function CampaignSignatureForm({
   return (
     <div
       id="sign"
-      className="scroll-mt-24 border-2 border-ink bg-white p-5 text-ink shadow-[6px_6px_0_0_var(--color-ink)] sm:p-7"
+      className="scroll-mt-24 border-2 border-ink bg-white p-5 text-ink shadow-hard-lg sm:p-7"
     >
       <h2 className="mb-3 font-display text-3xl font-extrabold uppercase sm:text-4xl">
         {signature ? "You’ve signed this campaign ✓" : "Sign the open letter."}
@@ -75,14 +76,14 @@ export default function CampaignSignatureForm({
             ))}
           </div>
           <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed">
-            <Checkbox name="agreed" required />
+            <Checkbox name="agreed" required className="mt-0.5" />
             <span>
               I support the {title} call above and agree to have my signature
               recorded by Sapiens First. *
             </span>
           </label>
           <label className="mt-3 flex min-h-11 items-start gap-3 text-sm leading-relaxed">
-            <Checkbox name="updates" />
+            <Checkbox name="updates" className="mt-0.5" />
             <span>
               Email me updates and ways to take action for this campaign.
               (Optional)
@@ -106,9 +107,9 @@ export default function CampaignSignatureForm({
             .
           </p>
           {state.message && (
-            <p className="mt-4 font-semibold" role="alert">
+            <Alert variant="destructive" className="mt-4 font-semibold">
               {state.message}
-            </p>
+            </Alert>
           )}
         </form>
       )}

@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import CircleHeroArt from "@/components/circle/CircleHeroArt";
 import { Container } from "@/components/layout/Container";
-import { FaqItem, FaqList } from "@/components/sections/Faq";
+import { Faq, FaqItem } from "@/components/blocks/faq";
 import {
   SplitHero,
   HeroCopy,
@@ -212,11 +212,10 @@ export default function Page() {
                 begin.
               </span>
             </h2>
-            <FaqList>
+            <Faq open={1}>
               <FaqItem
                 number={1}
                 question={<>How much time am I committing?</>}
-                open
               >
                 <p>
                   Starting a local group takes about{" "}
@@ -342,7 +341,7 @@ export default function Page() {
                   your community and the work you want to do together.
                 </p>
               </FaqItem>
-            </FaqList>
+            </Faq>
           </Container>
         </section>
       </main>

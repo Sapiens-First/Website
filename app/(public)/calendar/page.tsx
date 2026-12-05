@@ -1,6 +1,7 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
-import { ActionLink, TextLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MonthSparks } from "@/components/calendar/story/MonthSparks";
 import { publicCalendar } from "@/lib/calendar";
@@ -26,9 +27,11 @@ export default function CalendarPage() {
               </h1>
             </div>
             <MonthSparks className="mr-auto ml-6 max-md:hidden" />
-            <TextLink href={publicCalendar.embedUrl}>
-              Open calendar in a new page ↗
-            </TextLink>
+            <Button asChild variant="link">
+              <Link href={publicCalendar.embedUrl}>
+                Open calendar in a new page ↗
+              </Link>
+            </Button>
           </div>
           <p id="calendar-timezone" className="mb-5 leading-relaxed">
             Times below are shown in Pacific Time. Subscribe to see events in
@@ -67,12 +70,16 @@ export default function CalendarPage() {
               will ask you to confirm adding this calendar to your account.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <ActionLink href={publicCalendar.googleUrl} variant="primary">
-                Add to Google Calendar ↗
-              </ActionLink>
-              <ActionLink href={publicCalendar.subscriptionUrl}>
-                Subscribe in Apple Calendar / Outlook ↗
-              </ActionLink>
+              <Button asChild variant="primary">
+                <Link href={publicCalendar.googleUrl}>
+                  Add to Google Calendar ↗
+                </Link>
+              </Button>
+              <Button asChild>
+                <Link href={publicCalendar.subscriptionUrl}>
+                  Subscribe in Apple Calendar / Outlook ↗
+                </Link>
+              </Button>
             </div>
             <details className="mt-6 max-w-3xl border-2 border-ink p-5">
               <summary className="cursor-pointer font-bold">

@@ -3,6 +3,12 @@
 import { useActionState, useId } from "react";
 import { submitVolunteer } from "@/app/(public)/no-tech-kings/volunteer/actions";
 import { volunteerFallbackLink } from "@/lib/no-tech-kings/volunteer-fallback";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import {
   GENERAL_HELP_LABEL,
   ROLE_HELP_LEAD,
@@ -12,9 +18,6 @@ import {
   volunteerCopy,
   type RoleChoice,
 } from "@/lib/no-tech-kings/volunteer";
-
-const inputClass =
-  "mt-1 h-12 w-full rounded-md border-2 border-ink bg-white px-3 text-base text-ink";
 
 const empty = {
   message: "",
@@ -45,12 +48,10 @@ function ChoiceList({
         {choices.map((choice) => (
           <li key={choice.id}>
             <label className="flex min-h-11 items-center gap-3 py-1.5 text-base leading-snug">
-              <input
-                type="checkbox"
+              <Checkbox
                 name="role"
                 value={choice.id}
                 defaultChecked={selected.has(choice.id)}
-                className="h-5 w-5 shrink-0"
               />
               <span>{choice.label}</span>
             </label>
@@ -133,10 +134,10 @@ export function VolunteerForm({
         ] as const
       ).map(([name, label, type, autoComplete, maxLength, help]) => (
         <div key={name} className="mt-4">
-          <label htmlFor={name} className="font-bold">
+          <Label htmlFor={name}>
             {label} <span className="text-coral-dark">*</span>
-          </label>
-          <input
+          </Label>
+          <Input
             id={name}
             name={name}
             type={type}
@@ -145,7 +146,7 @@ export function VolunteerForm({
             autoComplete={autoComplete}
             inputMode={type === "tel" ? "tel" : undefined}
             aria-describedby={help ? `${name}-help` : undefined}
-            className={inputClass}
+            className="mt-1"
           />
           {help ? (
             <p id={`${name}-help`} className="mt-1 text-sm text-ink/70">
@@ -164,25 +165,20 @@ export function VolunteerForm({
           {joinOptions.map((option) => (
             <li key={option}>
               <label className="flex min-h-11 items-center gap-3 text-base">
-                <input
-                  type="checkbox"
-                  name="join"
-                  value={option}
-                  className="h-5 w-5 shrink-0"
-                />
+                <Checkbox name="join" value={option} />
                 <span>{option}</span>
               </label>
             </li>
           ))}
         </ul>
-        <label htmlFor="joinOther" className="mt-1 block text-sm font-bold">
+        <Label htmlFor="joinOther" className="mt-1 block text-sm">
           If you chose Other, tell us how
-        </label>
-        <input
+        </Label>
+        <Input
           id="joinOther"
           name="joinOther"
           maxLength={160}
-          className={inputClass}
+          className="mt-1"
         />
       </fieldset>
 
@@ -224,16 +220,14 @@ export function VolunteerForm({
       </fieldset>
 
       <div className="mt-4">
-        <label htmlFor={elseId} className="font-bold">
-          {volunteerCopy.else}
-        </label>
-        <textarea
+        <Label htmlFor={elseId}>{volunteerCopy.else}</Label>
+        <Textarea
           id={elseId}
           name="anything"
           rows={4}
           maxLength={2000}
           aria-describedby={`${elseId}-help`}
-          className="mt-1 w-full rounded-md border-2 border-ink bg-white px-3 py-2 text-base text-ink"
+          className="mt-1"
         />
         <p id={`${elseId}-help`} className="mt-1 text-sm text-ink/70">
           {volunteerCopy.elseHelp}
@@ -241,7 +235,7 @@ export function VolunteerForm({
       </div>
 
       {state.message ? (
-        <p role="alert" className="mt-3 text-sm font-bold">
+        <Alert variant="destructive" className="mt-3 font-bold">
           {state.message}{" "}
           {state.fallback ? (
             <a
@@ -252,15 +246,16 @@ export function VolunteerForm({
               {volunteerFallbackLink.label}
             </a>
           ) : null}
-        </p>
+        </Alert>
       ) : null}
-      <button
+      <Button
         type="submit"
+        variant="secondary"
         disabled={pending}
-        className="mt-4 inline-flex min-h-11 items-center rounded-full bg-brand-yellow px-5 text-[15px] font-bold text-ink disabled:opacity-70"
+        className="mt-4"
       >
         {pending ? "Sending…" : "Submit"}
-      </button>
+      </Button>
     </form>
   );
 }

@@ -1,7 +1,8 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { signOut } from "@/app/auth/actions";
 import { Container } from "@/components/layout/Container";
-import { Button, TextLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import ProfileForm from "@/app/(members)/onboarding/ProfileForm";
 import { requireAccountProfile } from "@/lib/members/access";
 import {
@@ -20,9 +21,9 @@ export default async function ProfilePage() {
   return (
     <main className="py-14 sm:py-20">
       <Container width="content" className="max-w-3xl">
-        <TextLink href="/dashboard" className="mb-5">
-          ← Account overview
-        </TextLink>
+        <Button asChild variant="link" className="mb-5">
+          <Link href="/dashboard">← Account overview</Link>
+        </Button>
         <h1 className="font-display text-5xl leading-none font-extrabold uppercase sm:text-7xl">
           Edit your profile.
         </h1>

@@ -1,6 +1,7 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
-import { ActionLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Text } from "@/components/ui/text";
 
@@ -18,10 +19,12 @@ export default function NotFound() {
           The page you&apos;re looking for has moved or doesn&apos;t exist.
         </Text>
         <div className="mt-10 flex flex-wrap gap-3">
-          <ActionLink href="/" variant="primary">
-            Back to home
-          </ActionLink>
-          <ActionLink href="/join">Join →</ActionLink>
+          <Button asChild variant="primary">
+            <Link href="/">Back to home</Link>
+          </Button>
+          <Button asChild>
+            <Link href="/join">Join →</Link>
+          </Button>
         </div>
       </Container>
     </main>

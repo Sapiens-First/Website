@@ -1,3 +1,4 @@
+import { Alert } from "@/components/ui/alert";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { DiscordCard } from "@/components/members/DiscordCard";
@@ -34,14 +35,14 @@ export default async function DashboardPage({
       notice={
         <>
           {updated === "profile" && (
-            <p role="status" className="mt-6 border-l-4 border-ink p-3">
+            <Alert role="status" className="mt-6">
               Your profile has been saved.
-            </p>
+            </Alert>
           )}
           {error === "signout" && (
-            <p role="alert" className="mt-6">
+            <Alert variant="destructive" className="mt-6">
               We couldn&apos;t sign you out. Please try again.
-            </p>
+            </Alert>
           )}
         </>
       }

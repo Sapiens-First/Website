@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import CycleNodes from "@/components/about/CycleNodes";
@@ -6,7 +7,7 @@ import { FocusConverge } from "@/components/about/story/FocusConverge";
 import { PlanSteps } from "@/components/about/story/PlanSteps";
 import { CycleSpark } from "@/components/about/story/CycleSpark";
 import { FounderStack } from "@/components/about/story/FounderStack";
-import { TextLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   HeroCollage,
   HeroCopy,
@@ -117,9 +118,9 @@ export default function Page() {
                 building the political power to make sure it reshapes them for
                 the better.
               </Text>
-              <TextLink className="mt-4" href="/policy">
-                Read our Recommendations →
-              </TextLink>
+              <Button asChild variant="link" className="mt-4">
+                <Link href="/policy">Read our Recommendations →</Link>
+              </Button>
             </div>
             <FocusConverge />
           </Container>
@@ -233,9 +234,9 @@ export default function Page() {
               <CycleSpark />
               <CycleNodes />
             </div>
-            <TextLink className="mt-8 ml-auto block w-max" href="/learn">
-              Read the Guide →
-            </TextLink>
+            <Button asChild variant="link" className="mt-8 ml-auto block w-max">
+              <Link href="/learn">Read the Guide →</Link>
+            </Button>
           </Container>
         </section>
         <section

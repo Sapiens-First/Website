@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect } from "react";
 import { Container } from "@/components/layout/Container";
-import { ActionLink, Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Text } from "@/components/ui/text";
 
@@ -31,7 +32,9 @@ export default function ErrorPage({
           <Button variant="primary" onClick={retry}>
             Try again
           </Button>
-          <ActionLink href="/">Back to home</ActionLink>
+          <Button asChild>
+            <Link href="/">Back to home</Link>
+          </Button>
         </div>
       </Container>
     </main>

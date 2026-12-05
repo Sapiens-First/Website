@@ -1,11 +1,12 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/layout/Container";
 import PolicyToc from "@/components/policy/PolicyToc";
-import { Accordion, AccordionChevron } from "@/components/sections/Faq";
+import { ChevronDownIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { TextLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { AgendaHouse } from "@/components/policy/story/AgendaHouse";
 
 export const metadata: Metadata = pageMetadata({
@@ -177,8 +178,8 @@ export default function Page() {
                         {pillar.lead}
                       </p>
                       {pillar.policies.map((policy) => (
-                        <Accordion
-                          className="scroll-mt-25 border-t-2 border-ink transition-colors duration-350 [counter-increment:policy-num] last:border-b-2 open:bg-paper"
+                        <details
+                          className="group scroll-mt-25 border-t-2 border-ink transition-colors duration-350 [counter-increment:policy-num] last:border-b-2 open:bg-paper"
                           id={policy.id}
                           key={policy.id}
                           name="policy"
@@ -188,7 +189,10 @@ export default function Page() {
                             <span className="font-display text-2xl leading-tight font-extrabold tracking-normal text-ink uppercase before:mr-3 before:font-bold before:tracking-wide before:content-[counter(policy-num,decimal-leading-zero)] xl:text-3xl">
                               {policy.title}
                             </span>
-                            <AccordionChevron className="size-2.25 border-r-[1.5px] border-b-[1.5px] opacity-55 group-open:opacity-100" />
+                            <ChevronDownIcon
+                              aria-hidden="true"
+                              className="size-5 shrink-0 opacity-55 transition-transform duration-300 group-open:rotate-180 group-open:opacity-100"
+                            />
                           </summary>
                           <div className="border-t border-[color-mix(in_srgb,var(--color-coral)_20%,var(--color-line))] px-6 pt-1 pb-7 max-sm:px-4 max-sm:pb-5">
                             {policy.id === "citizens-dividend" && (
@@ -200,13 +204,15 @@ export default function Page() {
                                   that explains funding, eligibility, delivery
                                   and how it works alongside existing support.
                                 </p>
-                                <TextLink href="/campaigns/citizens-dividend">
-                                  Explore the Citizens’ Dividend campaign →
-                                </TextLink>
+                                <Button asChild variant="link">
+                                  <Link href="/campaigns/citizens-dividend">
+                                    Explore the Citizens’ Dividend campaign →
+                                  </Link>
+                                </Button>
                               </div>
                             )}
                           </div>
-                        </Accordion>
+                        </details>
                       ))}
                     </section>
                   ))}

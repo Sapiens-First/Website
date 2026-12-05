@@ -1,6 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import {
   buildCircleOptions,
   buildCityOptions,
@@ -29,33 +33,8 @@ export function MobileFilterDialog({
   onClear: () => void;
   onClose: () => void;
 }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const onCloseRef = useRef(onClose);
-
-  useEffect(() => {
-    onCloseRef.current = onClose;
-  });
   const [cityQuery, setCityQuery] = useState("");
   const [circleQuery, setCircleQuery] = useState("");
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog || !open) return;
-    if (!dialog.open) dialog.showModal();
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-    const finish = () => {
-      document.body.style.overflow = "";
-      onCloseRef.current();
-    };
-    dialog.addEventListener("close", finish);
-    return () => {
-      dialog.removeEventListener("close", finish);
-      document.body.style.overflow = "";
-      if (dialog.open) dialog.close();
-    };
-  }, [open]);
 
   const cities = buildCityOptions(items).filter((option) =>
     option.label.toLowerCase().includes(cityQuery.trim().toLowerCase()),
@@ -73,36 +52,15 @@ export function MobileFilterDialog({
   }
 
   return (
-    <dialog
-      ref={dialogRef}
-      className="filter-dialog"
-      aria-labelledby="filter-dialog-title"
-      onMouseDown={(event) => {
-        if (event.target === dialogRef.current) dialogRef.current?.close();
-      }}
-    >
-      <div className="absolute right-0 bottom-0 left-0 flex max-h-[92dvh] flex-col rounded-t-xl border-t-2 border-ink bg-paper shadow-2xl">
-        <div
-          className="mx-auto mt-3 h-1.5 w-12 rounded-full bg-line"
-          aria-hidden="true"
-        />
-        <div className="flex items-center justify-between px-4 pt-4">
-          <h3
-            id="filter-dialog-title"
-            className="font-display text-3xl font-extrabold normal-case"
-          >
-            Filters
-          </h3>
-          <button
-            ref={closeRef}
-            type="button"
-            className="grid min-h-11 min-w-11 place-items-center rounded-full"
-            aria-label="Close filters"
-            onClick={() => dialogRef.current?.close()}
-          >
-            <span aria-hidden="true">×</span>
-          </button>
-        </div>
+    <Sheet open={open} onOpenChange={(next) => !next && onClose()}>
+      <SheetContent
+        side="bottom"
+        aria-describedby={undefined}
+        className="max-h-[92dvh] gap-0"
+      >
+        <SheetTitle className="px-4 pt-5 text-3xl normal-case">
+          Filters
+        </SheetTitle>
         <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-4">
           <p className="text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase">
             Region
@@ -219,24 +177,16 @@ export function MobileFilterDialog({
             })}
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-3 border-t border-rule bg-paper p-4">
-          <button
-            type="button"
-            onClick={onClear}
-            className="min-h-11 px-2 text-sm font-bold text-coral-dark"
-          >
-            <span>Clear all</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => dialogRef.current?.close()}
-            className="flex min-h-11 flex-1 items-center justify-center rounded-full border-2 border-ink bg-brand-yellow px-5 text-sm font-bold"
-          >
-            <span>Show {filteredCount} roles</span>
-          </button>
+        <div className="flex shrink-0 items-center gap-3 border-t border-rule p-4">
+          <Button variant="ghost" onClick={onClear} className="text-coral-dark">
+            Clear all
+          </Button>
+          <Button variant="secondary" onClick={onClose} className="flex-1">
+            Show {filteredCount} roles
+          </Button>
         </div>
-      </div>
-    </dialog>
+      </SheetContent>
+    </Sheet>
   );
 }
 
@@ -262,9 +212,9 @@ function OptionSearch({
       <p className="text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase">
         {label}
       </p>
-      <input
+      <Input
         aria-label={label === "City" ? "Search cities" : "Search circles"}
-        className="mt-2 min-h-11 w-full rounded-md border border-line px-3 text-sm"
+        className="mt-2"
         placeholder={placeholder}
         autoComplete="off"
         value={query}
@@ -280,11 +230,9 @@ function OptionSearch({
             key={option.value}
             className="flex min-h-11 items-center gap-3 rounded-md px-2 text-sm"
           >
-            <input
-              type="checkbox"
+            <Checkbox
               checked={selected.includes(option.value)}
-              onChange={() => onToggle(option.value)}
-              className="h-4 w-4 accent-coral-dark"
+              onCheckedChange={() => onToggle(option.value)}
             />
             <span className="min-w-0 flex-1 truncate">{option.label}</span>
             <span className="text-muted-foreground">{option.count}</span>

@@ -1,6 +1,7 @@
+import { Table } from "@/components/ui/table";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { ActionLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import BuilderToc from "@/components/careers/BuilderToc";
@@ -44,13 +45,9 @@ export default function Page() {
             <p>
               <strong>₹50–70k/month for full-time</strong>
             </p>
-            <ActionLink
-              className="print:hidden"
-              variant="primary"
-              href="#apply"
-            >
-              Apply for this role →
-            </ActionLink>
+            <Button asChild variant="primary" className="print:hidden">
+              <Link href="#apply">Apply for this role →</Link>
+            </Button>
           </header>
           <div className="grid grid-cols-1 items-start gap-12 max-lg:block lg:grid-cols-12 print:block">
             <aside className="sticky top-28 max-h-180 overflow-y-auto max-lg:static max-lg:mb-8 max-lg:max-h-none max-lg:overflow-visible lg:col-span-3 print:hidden">
@@ -169,8 +166,8 @@ export default function Page() {
                 >
                   Benefits
                 </h2>
-                <table
-                  className="mx-0 mt-0 mb-7 w-full border-collapse text-lg leading-relaxed [&_:is(th,td)]:border-b [&_:is(th,td)]:border-rule [&_:is(th,td)]:px-0 [&_:is(th,td)]:py-3.5 [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top max-sm:[&_td]:pt-0 max-sm:[&_td]:pb-4 [&_td_li]:mx-0 [&_td_li]:mt-0 [&_td_li]:mb-2 [&_td_li]:p-0 [&_td_li:last-child]:mb-0 [&_td_ul]:m-0 [&_td_ul]:list-none [&_td_ul]:p-0 [&_th]:w-40 [&_th]:pr-5 max-sm:[&_th]:border-b-0 max-sm:[&_th]:pt-4 max-sm:[&_th]:pr-0 max-sm:[&_th]:pb-1 print:[&_tr]:break-inside-avoid max-sm:[&,&_:is(tbody,tr,th,td)]:block max-sm:[&,&_:is(tbody,tr,th,td)]:w-full"
+                <Table
+                  className="mx-0 mt-0 mb-7 text-lg leading-relaxed [&_:is(th,td)]:border-b [&_:is(th,td)]:border-rule [&_:is(th,td)]:px-0 [&_:is(th,td)]:py-3.5 [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top max-sm:[&_td]:pt-0 max-sm:[&_td]:pb-4 [&_td_li]:mx-0 [&_td_li]:mt-0 [&_td_li]:mb-2 [&_td_li]:p-0 [&_td_li:last-child]:mb-0 [&_td_ul]:m-0 [&_td_ul]:list-none [&_td_ul]:p-0 [&_th]:w-40 [&_th]:pr-5 max-sm:[&_th]:border-b-0 max-sm:[&_th]:pt-4 max-sm:[&_th]:pr-0 max-sm:[&_th]:pb-1 print:[&_tr]:break-inside-avoid max-sm:[&,&_:is(tbody,tr,th,td)]:block max-sm:[&,&_:is(tbody,tr,th,td)]:w-full"
                   aria-labelledby="benefits"
                 >
                   <tbody>
@@ -208,7 +205,7 @@ export default function Page() {
                       </td>
                     </tr>
                   </tbody>
-                </table>
+                </Table>
                 <p>
                   This is a young organization with less structure and room to
                   shape how we work. You’ll gain experience across engineering,
@@ -263,13 +260,11 @@ export default function Page() {
                 </div>
                 <p>We may not be able to reply to every application.</p>
               </div>
-              <ActionLink
-                className="mt-7 print:hidden"
-                variant="primary"
-                href="mailto:hr@sapiensfirst.org?subject=AI-Native%20Builder"
-              >
-                Email your application →
-              </ActionLink>
+              <Button asChild variant="primary" className="mt-7 print:hidden">
+                <Link href="mailto:hr@sapiensfirst.org?subject=AI-Native%20Builder">
+                  Email your application →
+                </Link>
+              </Button>
             </div>
           </div>
         </article>

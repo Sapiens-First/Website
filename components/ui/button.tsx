@@ -1,5 +1,4 @@
 import * as React from "react";
-import Link from "next/link";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 import { cn } from "@/lib/cn";
@@ -11,6 +10,8 @@ const buttonVariants = cva(
       variant: {
         primary:
           "border-ink bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground motion-safe:hover:-translate-y-0.5",
+        brand:
+          "border-ink bg-brand-blue text-white hover:bg-brand-blue-dark motion-safe:hover:-translate-y-px",
         secondary:
           "border-ink bg-secondary text-secondary-foreground hover:bg-secondary/80 motion-safe:hover:-translate-y-0.5",
         outline:
@@ -24,7 +25,8 @@ const buttonVariants = cva(
         default: "px-4 py-3 text-sm",
         lg: "px-5 py-3.5 text-base",
         hero: "px-4 py-3 text-sm lg:px-7 lg:py-4 lg:text-base 2xl:text-lg",
-        icon: "size-11 p-0",
+        nav: "h-10 px-3 font-display text-xl leading-none font-extrabold normal-case sm:h-11 sm:px-4 sm:text-2xl",
+        icon: "size-10 p-0 sm:size-11",
       },
     },
     compoundVariants: [
@@ -64,26 +66,4 @@ function Button({
   );
 }
 
-type ActionLinkProps = React.ComponentProps<typeof Link> &
-  VariantProps<typeof buttonVariants>;
-
-function ActionLink({ className, variant, size, ...props }: ActionLinkProps) {
-  return (
-    <Link
-      data-slot="button"
-      className={cn(buttonVariants({ variant, size }), className)}
-      {...props}
-    />
-  );
-}
-
-function TextLink({ className, ...props }: React.ComponentProps<typeof Link>) {
-  return (
-    <Link
-      className={cn(buttonVariants({ variant: "link" }), className)}
-      {...props}
-    />
-  );
-}
-
-export { ActionLink, Button, buttonVariants, TextLink };
+export { Button, buttonVariants };

@@ -6,7 +6,7 @@ import type { AtlasData } from "@/lib/atlas/model";
 import Circles from "@/components/atlas/Circles";
 import AtlasChart from "./AtlasChart";
 import OptionDetail, { OptionOverview } from "./OptionDetail";
-import OptionDrawer from "./OptionDrawer";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { useWide } from "./useWide";
 import "./options.css";
 
@@ -134,11 +134,19 @@ export default function AtlasViews({
           </aside>
         ) : null}
       </div>
-      <OptionDrawer open={sheet} labelledBy="record-title" onClose={close}>
-        {recordOpen && node ? (
-          <OptionDetail node={node} onClose={close} base={base} />
-        ) : null}
-      </OptionDrawer>
+      <Sheet open={sheet} onOpenChange={(open) => !open && close()}>
+        <SheetContent
+          showCloseButton={false}
+          aria-labelledby="record-title"
+          aria-describedby={undefined}
+          className="atlas-opt gap-0 overflow-auto overscroll-contain p-0 max-[899px]:inset-x-0 max-[899px]:top-auto max-[899px]:h-auto max-[899px]:max-h-[88vh] max-[899px]:w-full max-[899px]:border-t-2 max-[899px]:border-l-0 min-[900px]:w-110 min-[900px]:max-w-none"
+        >
+          <SheetTitle className="sr-only">Details</SheetTitle>
+          {recordOpen && node ? (
+            <OptionDetail node={node} onClose={close} base={base} />
+          ) : null}
+        </SheetContent>
+      </Sheet>
     </>
   );
 }

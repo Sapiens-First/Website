@@ -2,7 +2,8 @@ import Image from "next/image";
 import crown from "@/public/no-tech-kings/three-point-crown.svg";
 import Link from "next/link";
 import { NtkFooter, NtkHeader } from "@/components/no-tech-kings/NtkChrome";
-import { NtkFaq } from "@/components/no-tech-kings/NtkFaq";
+import { Faq, FaqItem } from "@/components/blocks/faq";
+import { ExternalLink } from "@/components/redesign/ExternalLink";
 import { NtkInvolved } from "@/components/no-tech-kings/NtkInvolved";
 import { VolunteerForm } from "@/components/no-tech-kings/VolunteerForm";
 import { currentOpenedToken } from "@/lib/no-tech-kings/volunteer-guard";
@@ -14,7 +15,7 @@ import { NtkSignup } from "@/components/no-tech-kings/NtkSignup";
 import { NtkSky } from "@/components/no-tech-kings/NtkSky";
 import { NtkStage } from "@/components/no-tech-kings/NtkStage";
 import { ntkFontVars } from "@/lib/no-tech-kings/fonts";
-import { ntkCopy } from "@/lib/no-tech-kings/copy";
+import { ntkCopy, ntkFaq } from "@/lib/no-tech-kings/copy";
 import styles from "./ntk.module.css";
 
 const crownAlt =
@@ -126,7 +127,43 @@ export async function CampaignPage() {
             />
           </div>
           <div className={`${styles.inner} ${styles.faq}`} id="faq" data-inview>
-            <NtkFaq />
+            <h2 className={styles.sectionTitle}>{ntkFaq.title}</h2>
+            <p className={styles.involvedLede}>{ntkFaq.lede}</p>
+            <Faq
+              data-theme="ntk"
+              className="mt-9 max-w-4xl rounded-2xl border-2 border-t-2 bg-background/60 px-4 text-foreground backdrop-blur-sm sm:px-7"
+            >
+              {ntkFaq.items.map((item, i) => (
+                <FaqItem
+                  key={item.question}
+                  number={i + 1}
+                  question={item.question}
+                >
+                  {item.answer.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                  {"links" in item && item.links ? (
+                    <p className="flex flex-wrap gap-x-5 gap-y-1.5 font-semibold text-primary [&_a:hover]:underline">
+                      {item.links.map((link) =>
+                        "external" in link && link.external ? (
+                          <ExternalLink key={link.href} href={link.href}>
+                            {link.label} ↗
+                          </ExternalLink>
+                        ) : link.href.startsWith("#") ? (
+                          <a key={link.href} href={link.href}>
+                            {link.label} ↑
+                          </a>
+                        ) : (
+                          <Link key={link.href} href={link.href}>
+                            {link.label} →
+                          </Link>
+                        ),
+                      )}
+                    </p>
+                  ) : null}
+                </FaqItem>
+              ))}
+            </Faq>
           </div>
           <div
             className={`${styles.inner} ${styles.closer}`}

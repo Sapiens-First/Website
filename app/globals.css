@@ -85,6 +85,7 @@
   --color-border: rgba(255, 253, 245, 0.16);
   --color-input: rgba(255, 253, 245, 0.4);
   --color-ring: #ffc928;
+  --color-destructive: #ffb4a8;
   --font-display: var(--ntk-display), "Arial Black", sans-serif;
   --font-body: var(--ntk-sans), system-ui, sans-serif;
 }

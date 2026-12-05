@@ -1,7 +1,22 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Container } from "@/components/layout/Container";
-import { FaqItem, FaqList } from "@/components/sections/Faq";
+import { Faq, FaqItem } from "@/components/blocks/faq";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import {
   SplitHero,
   HeroCopy,
@@ -10,7 +25,7 @@ import {
   FocusList,
 } from "@/components/sections/SplitSection";
 import InterestForm from "@/components/members/InterestForm";
-import { TextLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Text } from "@/components/ui/text";
 import { Bird, Doodle, FunLayer, Moon, Star } from "@/components/ui/doodles";
@@ -182,9 +197,9 @@ export default function Page() {
                 Our mission is to achieve revolutionary political change for
                 technology before the arrival of superintelligence.
               </Text>
-              <TextLink className="mt-4" href="/learn">
-                Learn more →
-              </TextLink>
+              <Button asChild variant="link" className="mt-4">
+                <Link href="/learn">Learn more →</Link>
+              </Button>
             </div>
             <div className="relative min-h-100 overflow-hidden border-2 border-ink bg-paper max-lg:min-h-80">
               <div className="absolute top-1/2 left-1/2 size-55 -translate-1/2 rounded-full bg-coral shadow-[14px_-12px_0_var(--color-brand-yellow),-14px_14px_0_var(--color-brand-blue)]"></div>
@@ -264,16 +279,26 @@ export default function Page() {
               We are currently looking for people to work on four primary
               workstreams.
             </Text>
-            <div className="mt-11 border-t-2 border-ink">
+            <Accordion
+              type="multiple"
+              defaultValue={[roles[0].title]}
+              className="mt-11 border-t-2 border-ink"
+            >
               {roles.map((role, index) => (
-                <details
-                  className={cn("group", "relative border-b-2 border-ink")}
+                <AccordionItem
+                  className="relative border-b-2 border-ink"
                   key={role.title}
-                  open={index === 0}
+                  value={role.title}
                 >
-                  <summary
+                  <AccordionTrigger
+                    icon={
+                      <span
+                        className="absolute top-7 right-5.5 grid size-5.5 place-items-center border-2 border-ink text-sm font-black after:content-['+'] group-aria-expanded/accordion-trigger:after:content-['–'] max-sm:top-5.5 max-sm:right-4.5"
+                        aria-hidden="true"
+                      />
+                    }
                     className={cn(
-                      "relative flex cursor-pointer list-none flex-wrap items-baseline justify-between gap-x-6 gap-y-4 pt-6 pr-11 pb-6 pl-5 max-sm:pt-5 max-sm:pr-10 max-sm:pb-5 max-sm:pl-4 [&::-webkit-details-marker]:hidden",
+                      "relative flex-wrap items-baseline justify-between gap-x-6 gap-y-4 pt-6 pr-11 pb-6 pl-5 max-sm:pt-5 max-sm:pr-10 max-sm:pb-5 max-sm:pl-4",
                       "before:absolute before:inset-y-0 before:left-0 before:w-2 before:content-['']",
                       roleColors[index % roleColors.length],
                     )}
@@ -284,12 +309,8 @@ export default function Page() {
                     <span className="border-2 border-ink px-2 py-1 text-xs font-black tracking-wider whitespace-nowrap uppercase">
                       Remote-friendly
                     </span>
-                    <span
-                      className="absolute top-7 right-5.5 grid size-5.5 place-items-center border-2 border-ink text-sm font-black after:content-['+'] group-open:after:content-['–'] max-sm:top-5.5 max-sm:right-4.5"
-                      aria-hidden="true"
-                    ></span>
-                  </summary>
-                  <div className="pt-0 pr-5 pb-8 pl-11 max-sm:pr-4 max-sm:pb-6 max-sm:pl-8">
+                  </AccordionTrigger>
+                  <AccordionContent className="pt-0 pr-5 pb-8 pl-11 max-sm:pr-4 max-sm:pb-6 max-sm:pl-8">
                     <p className="max-w-3xl text-base leading-normal font-medium">
                       {role.description}
                     </p>
@@ -311,10 +332,10 @@ export default function Page() {
                         {role.note}
                       </p>
                     )}
-                  </div>
-                </details>
+                  </AccordionContent>
+                </AccordionItem>
               ))}
-            </div>
+            </Accordion>
           </Container>
         </section>
         <section
@@ -369,8 +390,8 @@ export default function Page() {
                 answered.
               </span>
             </h2>
-            <FaqList>
-              <FaqItem number={1} question={<>What is the Fellowship?</>} open>
+            <Faq open={1}>
+              <FaqItem number={1} question={<>What is the Fellowship?</>}>
                 <p>
                   Each Fellow will own a priority project, and sync with a team
                   working on a similar project. There&apos;ll also be
@@ -399,9 +420,9 @@ export default function Page() {
                 <ol>
                   <li>
                     Express interest at{" "}
-                    <TextLink href="#signup">
-                      sapiensfirst.org/fellowship
-                    </TextLink>
+                    <Button asChild variant="link">
+                      <Link href="#signup">sapiensfirst.org/fellowship</Link>
+                    </Button>
                   </li>
                   <li>
                     Meet with the Executive Director to discuss your interests
@@ -422,53 +443,53 @@ export default function Page() {
                   </>
                 }
               >
-                <div className="mb-3.5 overflow-x-auto">
-                  <table className="w-full border-collapse text-sm [&_:is(th,td)]:border-b [&_:is(th,td)]:border-rule [&_:is(th,td)]:py-2.5 [&_:is(th,td)]:pr-4 [&_:is(th,td)]:pl-0 [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top [&_th]:text-xs [&_th]:font-black [&_th]:tracking-wider [&_th]:text-coral-dark [&_th]:uppercase">
-                    <thead>
-                      <tr>
-                        <th>Activity</th>
-                        <th>Content</th>
-                        <th>Timing</th>
-                        <th>Priority</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>Department Sync</td>
-                        <td>
+                <div className="mb-3.5">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Activity</TableHead>
+                        <TableHead>Content</TableHead>
+                        <TableHead>Timing</TableHead>
+                        <TableHead>Priority</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      <TableRow>
+                        <TableCell>Department Sync</TableCell>
+                        <TableCell>
                           {
                             "Synchronous meeting or written memo sharing progress & reflections on your project"
                           }
-                        </td>
-                        <td>Weekly or biweekly (45 min)</td>
-                        <td>Required</td>
-                      </tr>
-                      <tr>
-                        <td>1-1s with Rohan</td>
-                        <td>
+                        </TableCell>
+                        <TableCell>Weekly or biweekly (45 min)</TableCell>
+                        <TableCell>Required</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell>1-1s with Rohan</TableCell>
+                        <TableCell>
                           Chat about the movement, strategy, or future project
                           direction
-                        </td>
-                        <td>Weekly or biweekly (30 min)</td>
-                        <td>Required</td>
-                      </tr>
-                      <tr>
-                        <td>General Meetings</td>
-                        <td>
+                        </TableCell>
+                        <TableCell>Weekly or biweekly (30 min)</TableCell>
+                        <TableCell>Required</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell>General Meetings</TableCell>
+                        <TableCell>
                           Discussions with Fellows about social change,
                           leadership, and your current work.
-                        </td>
-                        <td>Tuesdays, 6:30–7:30pm PT</td>
-                        <td>Optional</td>
-                      </tr>
-                      <tr>
-                        <td>Socials in SF / Oakland</td>
-                        <td>Bowling, karaoke, or pizza</td>
-                        <td>Monthly or spontaneous</td>
-                        <td>Optional</td>
-                      </tr>
-                    </tbody>
-                  </table>
+                        </TableCell>
+                        <TableCell>Tuesdays, 6:30–7:30pm PT</TableCell>
+                        <TableCell>Optional</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell>Socials in SF / Oakland</TableCell>
+                        <TableCell>Bowling, karaoke, or pizza</TableCell>
+                        <TableCell>Monthly or spontaneous</TableCell>
+                        <TableCell>Optional</TableCell>
+                      </TableRow>
+                    </TableBody>
+                  </Table>
                 </div>
                 <p>By week, the program will roughly be:</p>
                 <ul>
@@ -487,7 +508,7 @@ export default function Page() {
                   </li>
                 </ul>
               </FaqItem>
-            </FaqList>
+            </Faq>
           </Container>
         </section>
       </main>

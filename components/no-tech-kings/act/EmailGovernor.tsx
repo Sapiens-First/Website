@@ -11,6 +11,11 @@ import {
 } from "react";
 import { recordGovernorEmail } from "@/app/(public)/no-tech-kings/act/actions";
 import { NtkShare } from "@/components/no-tech-kings/NtkShare";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import {
   actCopy,
   assemble,
@@ -339,7 +344,7 @@ export function EmailGovernor() {
   });
 
   return (
-    <div className={styles.flow}>
+    <div className={styles.flow} data-theme="ntk">
       <StepPanel
         n={1}
         title="Your details"
@@ -355,9 +360,8 @@ export function EmailGovernor() {
         <form onSubmit={submitDetails} noValidate className={styles.grid}>
           <div className={styles.field}>
             <label htmlFor={`${id}-name`}>Name</label>
-            <input
+            <Input
               id={`${id}-name`}
-              className={ntk.input}
               value={name}
               onChange={(e) => setName(e.target.value)}
               autoComplete="name"
@@ -368,9 +372,8 @@ export function EmailGovernor() {
           </div>
           <div className={styles.field}>
             <label htmlFor={`${id}-email`}>Email</label>
-            <input
+            <Input
               id={`${id}-email`}
-              className={ntk.input}
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -382,9 +385,8 @@ export function EmailGovernor() {
           </div>
           <div className={`${styles.field} ${styles.zipField}`}>
             <label htmlFor={`${id}-zip`}>ZIP code</label>
-            <input
+            <Input
               id={`${id}-zip`}
-              className={ntk.input}
               value={zip}
               onChange={(e) => setZip(e.target.value)}
               inputMode="numeric"
@@ -395,10 +397,10 @@ export function EmailGovernor() {
             />
           </div>
           <label className={styles.check}>
-            <input
-              type="checkbox"
+            <Checkbox
               checked={updates}
-              onChange={(e) => setUpdates(e.target.checked)}
+              onCheckedChange={(checked) => setUpdates(checked === true)}
+              className="mt-0.5"
             />
             <span>Keep me posted about No Tech Kings and Sapiens First.</span>
           </label>
@@ -407,14 +409,18 @@ export function EmailGovernor() {
             <Link href="/privacy">Privacy</Link>
           </p>
           {error ? (
-            <p id={`${id}-error`} role="alert" className={styles.error}>
+            <Alert
+              id={`${id}-error`}
+              variant="destructive"
+              className={styles.error}
+            >
               {error.message}
-            </p>
+            </Alert>
           ) : null}
           <div className={styles.actions}>
-            <button type="submit" className={ntk.button}>
+            <Button type="submit" variant="primary" size="lg">
               Continue →
-            </button>
+            </Button>
           </div>
         </form>
       </StepPanel>
@@ -458,23 +464,22 @@ export function EmailGovernor() {
                 Optional, but it makes your email count.
               </span>
             </label>
-            <textarea
+            <Textarea
               id={`${id}-story`}
-              className={styles.textarea}
-              rows={3}
+              className="min-h-24"
               maxLength={maxStory}
               value={story}
               placeholder={example}
               onChange={(e) => setStory(e.target.value)}
             />
             <div className={styles.actions}>
-              <button
-                type="button"
-                className={body.trim() ? styles.ghost : ntk.button}
+              <Button
+                variant={body.trim() ? "outline" : "primary"}
+                size="lg"
                 onClick={writeForMe}
               >
                 {body.trim() ? "Write a different draft" : "Write my email →"}
-              </button>
+              </Button>
             </div>
           </div>
         ) : null}
@@ -483,9 +488,8 @@ export function EmailGovernor() {
           <div className={styles.compose}>
             <div className={styles.field}>
               <label htmlFor={`${id}-subject`}>Subject</label>
-              <input
+              <Input
                 id={`${id}-subject`}
-                className={ntk.input}
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 maxLength={150}
@@ -494,10 +498,10 @@ export function EmailGovernor() {
             </div>
             <div className={styles.field}>
               <label htmlFor={`${id}-body`}>Message</label>
-              <textarea
+              <Textarea
                 id={`${id}-body`}
                 ref={bodyRef}
-                className={`${styles.textarea} ${styles.letter}`}
+                className="min-h-96 bg-foreground/5"
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
                 aria-describedby={bodyError ? `${id}-body-error` : undefined}
@@ -512,19 +516,19 @@ export function EmailGovernor() {
         ) : null}
 
         {bodyError ? (
-          <p id={`${id}-body-error`} role="alert" className={styles.error}>
+          <Alert
+            id={`${id}-body-error`}
+            variant="destructive"
+            className={styles.error}
+          >
             {bodyError}
-          </p>
+          </Alert>
         ) : null}
         {showCompose && body.trim() ? (
           <div className={styles.actions}>
-            <button
-              type="button"
-              className={ntk.button}
-              onClick={continueToSend}
-            >
+            <Button variant="primary" size="lg" onClick={continueToSend}>
               Continue →
-            </button>
+            </Button>
           </div>
         ) : null}
       </StepPanel>
@@ -578,30 +582,30 @@ export function EmailGovernor() {
           <summary>Didn’t open? Copy it instead.</summary>
           <div className={styles.copyRow}>
             <code>{governor.email}</code>
-            <button
-              type="button"
-              className={styles.ghost}
+            <Button
+              variant="outline"
+              size="sm"
               onClick={() => {
                 onSend();
                 void copy(governor.email, "address");
               }}
             >
               {copied === "address" ? "Copied" : "Copy address"}
-            </button>
-            <button
-              type="button"
-              className={styles.ghost}
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
               onClick={() => void copy(subject, "subject")}
             >
               {copied === "subject" ? "Copied" : "Copy subject"}
-            </button>
-            <button
-              type="button"
-              className={styles.ghost}
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
               onClick={() => void copy(body, "message")}
             >
               {copied === "message" ? "Copied" : "Copy message"}
-            </button>
+            </Button>
           </div>
         </details>
       </StepPanel>

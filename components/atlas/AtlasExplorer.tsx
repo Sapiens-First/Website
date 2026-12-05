@@ -27,6 +27,7 @@ import RecordDetails, {
 } from "@/components/atlas/RecordDetails";
 import { consumeReturnFocus } from "@/components/atlas/GovernancePanel";
 import AtlasViews from "@/components/atlas/options/AtlasViews";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import OptionSearch from "@/components/atlas/options/OptionSearch";
 import DomainOutline from "@/components/atlas/DomainOutline";
 import Alignment from "@/components/atlas/Alignment";
@@ -227,46 +228,29 @@ export default function AtlasExplorer({
           id="atlas-toolbar"
           className="z-20 -mx-4 mb-6 flex min-h-0 flex-wrap items-center gap-3 px-4 sm:-mx-6 sm:px-6"
         >
-          <div
-            className="opt-views inline-flex max-w-full shrink-0 flex-wrap items-center gap-0.5 rounded-[10px] bg-ink/5 p-[3px] [&_button]:min-h-11 [&_button]:cursor-pointer [&_button]:rounded-[7px] [&_button]:border-0 [&_button]:bg-transparent [&_button]:px-3.5 [&_button]:py-0 [&_button]:text-sm [&_button]:font-semibold [&_button]:text-muted-foreground [&_button[aria-pressed='true']]:bg-white [&_button[aria-pressed='true']]:text-ink [&_button[aria-pressed='true']]:shadow-[0_1px_2px_rgba(24,37,31,0.12)]"
-            role="group"
-            aria-label="Atlas view"
+          <Tabs
+            value={view}
+            onValueChange={(value) => navigate(value as View)}
+            activationMode="manual"
           >
-            {(["governance", "domains", "people"] as View[])
-              .filter((value) => canSeePeople || value !== "people")
-              .map((value) => (
-                <button
-                  type="button"
-                  key={value}
-                  aria-pressed={view === value}
-                  onClick={() => navigate(value)}
-                >
-                  <span>
+            <TabsList className="opt-views shrink-0" aria-label="Atlas view">
+              {(["governance", "domains", "people"] as View[])
+                .filter((value) => canSeePeople || value !== "people")
+                .map((value) => (
+                  <TabsTrigger key={value} value={value}>
                     {value === "governance"
                       ? "Roles"
                       : value === "domains"
                         ? "Domains"
                         : "People"}
-                  </span>
-                </button>
-              ))}
-            <button
-              type="button"
-              aria-pressed={view === "open"}
-              onClick={() => navigate("open")}
-            >
-              Open roles
-            </button>
-            {preview ? (
-              <button
-                type="button"
-                aria-pressed={view === "buildout"}
-                onClick={() => navigate("buildout")}
-              >
-                California
-              </button>
-            ) : null}
-          </div>
+                  </TabsTrigger>
+                ))}
+              <TabsTrigger value="open">Open roles</TabsTrigger>
+              {preview ? (
+                <TabsTrigger value="buildout">California</TabsTrigger>
+              ) : null}
+            </TabsList>
+          </Tabs>
           {view === "governance" ? (
             <OptionSearch
               records={data.governance}
@@ -317,32 +301,28 @@ export default function AtlasExplorer({
             </label>
           )}
           {view !== "people" && view !== "open" && view !== "buildout" && (
-            <div
-              className='opt-display ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-[10px] bg-ink/5 p-[3px] [&_button]:min-h-11 [&_button]:cursor-pointer [&_button]:rounded-[7px] [&_button]:border-0 [&_button]:bg-transparent [&_button]:px-3.5 [&_button]:py-0 [&_button]:text-sm [&_button]:font-semibold [&_button]:text-muted-foreground [&_button[aria-pressed="true"]]:bg-white [&_button[aria-pressed="true"]]:text-ink [&_button[aria-pressed="true"]]:shadow-[0_1px_2px_rgba(24,37,31,0.12)]'
-              role="group"
-              aria-label="Display"
+            <Tabs
+              value={format === "circles" ? "chart" : format}
+              onValueChange={(value) =>
+                navigate(view, value as Format, selected)
+              }
+              activationMode="manual"
+              className="ml-auto"
             >
-              {formats.map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={
-                    value === "chart"
-                      ? format === "chart" || format === "circles"
-                      : format === value
-                  }
-                  onClick={() => navigate(view, value, selected)}
-                >
-                  {value === "outline"
-                    ? "Explorer"
-                    : value === "chart"
-                      ? "Chart"
-                      : value === "quiet"
-                        ? "Circles"
-                        : value[0].toUpperCase() + value.slice(1)}
-                </button>
-              ))}
-            </div>
+              <TabsList className="opt-display shrink-0" aria-label="Display">
+                {formats.map((value) => (
+                  <TabsTrigger key={value} value={value}>
+                    {value === "outline"
+                      ? "Explorer"
+                      : value === "chart"
+                        ? "Chart"
+                        : value === "quiet"
+                          ? "Circles"
+                          : value[0].toUpperCase() + value.slice(1)}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
           )}
         </div>
         {view !== "people" && format === "table" && detail}

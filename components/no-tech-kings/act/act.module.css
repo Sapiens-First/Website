@@ -203,10 +203,6 @@
   text-transform: uppercase;
   color: var(--muted);
 }
-.field input[aria-invalid="true"],
-.story textarea[aria-invalid="true"] {
-  border-color: #ff7870;
-}
 .optional {
   display: block;
   margin-top: 0.2rem;
@@ -214,25 +210,6 @@
   letter-spacing: 0;
   text-transform: none;
   font-size: 0.9rem;
-}
-.textarea {
-  width: 100%;
-  padding: 0.9rem 1.05rem;
-  border: 1.5px solid var(--input-border);
-  border-radius: 0;
-  background: rgba(7, 7, 7, 0.62);
-  color: var(--ink);
-  font: inherit;
-  font-size: 1rem;
-  line-height: 1.55;
-  resize: vertical;
-}
-.textarea::placeholder {
-  color: var(--muted);
-}
-.letter {
-  min-height: 24rem;
-  background: rgba(255, 253, 245, 0.04);
 }
 .hint {
   margin: 0.2rem 0 0;
@@ -247,16 +224,6 @@
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
-}
-.check input,
-.mode input {
-  accent-color: var(--gold);
-}
-.check input {
-  flex: none;
-  width: 1.2rem;
-  height: 1.2rem;
-  margin-top: 0.2rem;
 }
 .privacy {
   margin: -0.4rem 0 0 1.9rem;
@@ -341,24 +308,6 @@
   margin-top: 1.5rem;
 }
 
-.ghost {
-  min-height: 2.9rem;
-  padding: 0 1.1rem;
-  border: 1.5px solid var(--input-border);
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.ghost:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-}
 .textButton {
   padding: 0.3rem 0;
   border: 0;

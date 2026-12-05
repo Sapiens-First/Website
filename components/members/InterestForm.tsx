@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useId } from "react";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -69,9 +70,9 @@ export default function InterestForm({
             We&apos;ll email you about ways to get involved.
           </p>
           {state.message && (
-            <p role="alert" className="text-sm font-semibold">
+            <Alert variant="destructive" className="font-semibold">
               {state.message}
-            </p>
+            </Alert>
           )}
         </form>
       )}

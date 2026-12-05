@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { Container } from "@/components/layout/Container";
-import { ActionLink, TextLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { campaigns, type CampaignId } from "@/lib/campaigns";
 import CampaignSignatureForm from "./CampaignSignatureForm";
@@ -19,9 +20,9 @@ export default function CampaignActionHero({
       <Container className="grid items-start gap-7 px-5 sm:gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
         <div className="lg:pt-2">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 lg:block">
-            <TextLink className="lg:mb-5" href="/campaigns">
-              ← All campaigns
-            </TextLink>
+            <Button asChild variant="link" className="lg:mb-5">
+              <Link href="/campaigns">← All campaigns</Link>
+            </Button>
             <div>
               <Badge tone="coral">{title}</Badge>
             </div>
@@ -33,19 +34,16 @@ export default function CampaignActionHero({
             {description}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3 sm:gap-5">
-            <ActionLink
-              href="#sign"
-              variant="primary"
-              className="text-xs sm:text-sm"
-            >
-              Sign the letter ↓
-            </ActionLink>
-            <TextLink
-              href="#the-call"
+            <Button asChild variant="primary" className="text-xs sm:text-sm">
+              <Link href="#sign">Sign the letter ↓</Link>
+            </Button>
+            <Button
+              asChild
+              variant="link"
               className="text-xs tracking-normal normal-case sm:text-sm"
             >
-              Read the letter ↓
-            </TextLink>
+              <Link href="#the-call">Read the letter ↓</Link>
+            </Button>
           </div>
           <p className="mt-6 hidden max-w-sm border-t-2 border-ink pt-4 text-sm leading-relaxed lg:block">
             Your voice belongs in the debate. Add your support for the call, or

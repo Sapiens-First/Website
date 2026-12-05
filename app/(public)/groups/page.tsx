@@ -1,6 +1,7 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
-import { ActionLink, TextLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MapPins } from "@/components/groups/story/MapPins";
 import { links } from "@/lib/no-tech-kings/links";
@@ -26,9 +27,9 @@ export default function GroupsPage() {
               </h1>
             </div>
             <MapPins className="mr-auto ml-4 w-64 max-md:hidden lg:w-80" />
-            <TextLink href={links.groupsMap.href}>
-              Open map in a new page ↗
-            </TextLink>
+            <Button asChild variant="link">
+              <Link href={links.groupsMap.href}>Open map in a new page ↗</Link>
+            </Button>
           </div>
           <div className="border-2 border-ink bg-white">
             <iframe
@@ -58,9 +59,9 @@ export default function GroupsPage() {
                 your first gathering.
               </p>
             </div>
-            <ActionLink href={links.volunteerPage.href} className="bg-paper">
-              Start a local group
-            </ActionLink>
+            <Button asChild className="bg-paper">
+              <Link href={links.volunteerPage.href}>Start a local group</Link>
+            </Button>
           </div>
         </Container>
       </section>

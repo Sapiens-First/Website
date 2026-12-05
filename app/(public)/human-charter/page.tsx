@@ -1,7 +1,8 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
-import { ActionLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/cn";
 import { NorthStar } from "@/components/charter/story/NorthStar";
@@ -44,20 +45,12 @@ export default function Page() {
               offer the Human Charter — eight principles for a brighter future.
             </p>
             <div className="mt-9 flex flex-wrap justify-center gap-3 max-sm:gap-2">
-              <ActionLink
-                className="tracking-wide"
-                variant="primary"
-                href="#sign"
-              >
-                Add Your Name →
-              </ActionLink>
-              <ActionLink
-                className="tracking-wide"
-                variant="outline"
-                href="#principles"
-              >
-                Read the Principles ↓
-              </ActionLink>
+              <Button asChild variant="primary" className="tracking-wide">
+                <Link href="#sign">Add Your Name →</Link>
+              </Button>
+              <Button asChild variant="outline" className="tracking-wide">
+                <Link href="#principles">Read the Principles ↓</Link>
+              </Button>
             </div>
           </Container>
         </section>

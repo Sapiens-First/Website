@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { acceptAgreement } from "@/app/(members)/agreement/actions";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -97,13 +98,13 @@ export function AgreementForm({
         </span>
       </label>
       {state.error && (
-        <p
+        <Alert
           id="agreement-error"
-          role="alert"
-          className="mt-3 font-semibold text-destructive"
+          variant="destructive"
+          className="mt-3 font-semibold"
         >
           {state.error}
-        </p>
+        </Alert>
       )}
       <Button
         type="submit"

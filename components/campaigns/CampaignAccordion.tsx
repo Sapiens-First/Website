@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { Fragment, useState } from "react";
 import { Text } from "@/components/ui/text";
-import { AccordionChevron } from "@/components/sections/Faq";
+import { ChevronDownIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { TextLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
 type Campaign = {
   id: string;
@@ -62,7 +63,10 @@ export default function CampaignAccordion({
                 {campaign.objective}
               </span>
             </span>
-            <AccordionChevron />
+            <ChevronDownIcon
+              aria-hidden="true"
+              className="size-5 shrink-0 transition-transform duration-300 group-aria-expanded:rotate-180"
+            />
           </button>
           {panelPosition === campaign.id && (
             <div
@@ -94,9 +98,11 @@ export default function CampaignAccordion({
                         </li>
                       ))}
                     </ul>
-                    <TextLink className="mt-5" href={`/campaigns/${panel.id}`}>
-                      Explore the campaign →
-                    </TextLink>
+                    <Button asChild variant="link" className="mt-5">
+                      <Link href={`/campaigns/${panel.id}`}>
+                        Explore the campaign →
+                      </Link>
+                    </Button>
                   </div>
                 )}
               </div>

@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -53,7 +54,7 @@ export default function ProfileForm({
   };
   const [state, formAction, pending] = useActionState(action, initialState);
   const [country, setCountry] = useState(initialValues.country_code || "");
-  const summary = useRef<HTMLParagraphElement>(null);
+  const summary = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (state.message) summary.current?.focus();
   }, [state]);
@@ -67,14 +68,14 @@ export default function ProfileForm({
       >
         <input type="hidden" name="next" value={next} />
         {state.message && (
-          <p
+          <Alert
             ref={summary}
             tabIndex={-1}
-            role="alert"
-            className="mt-5 border-l-4 border-destructive p-3"
+            variant="destructive"
+            className="mt-5"
           >
             {state.message}
-          </p>
+          </Alert>
         )}
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
           {(Object.keys(profileFields) as ProfileField[]).map((field) => {

@@ -64,7 +64,9 @@ export function BuildOut({
     [governance],
   );
   const model = useMemo(() => circleLayout(governance), [governance]);
-  const role = rows.find((item) => item.id === selected && item.type === "Role");
+  const role = rows.find(
+    (item) => item.id === selected && item.type === "Role",
+  );
 
   return (
     <div className="min-w-0">

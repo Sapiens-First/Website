@@ -33,37 +33,3 @@ export function useCountdown(): CountdownState {
   const [, days, hours, minutes] = value.split(":");
   return { kind: "live", days, hours, minutes };
 }
-
-export function Countdown() {
-  const state = useCountdown();
-  if (state.kind === "hidden") return null;
-  if (state.kind === "date") {
-    return (
-      <p className="mt-[1.15rem] font-display text-2xl leading-none font-extrabold max-[699px]:mt-3">
-        {campaignConfig.eventDateLabel}
-      </p>
-    );
-  }
-  const boxes = [
-    [state.days, "Days"],
-    [state.hours, "Hours"],
-    [state.minutes, "Minutes"],
-  ] as const;
-  return (
-    <div className="mt-[1.15rem] flex gap-2 max-[699px]:mt-3">
-      {boxes.map(([amount, unit]) => (
-        <div
-          key={unit}
-          className="min-w-14 border-2 border-ink bg-soft px-2 pt-1.5 pb-1.5 text-center"
-        >
-          <strong className="block font-display text-[1.75rem] leading-none font-extrabold">
-            {amount}
-          </strong>
-          <span className="mt-0.5 block text-sm font-bold tracking-wide text-muted-foreground uppercase">
-            {unit}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}

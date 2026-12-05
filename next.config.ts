@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
       "/onboarding/:path*",
       "/agreement/:path*",
       "/dashboard/:path*",
+      "/atlas/me",
     ].map((source) => ({
       source,
       headers: [

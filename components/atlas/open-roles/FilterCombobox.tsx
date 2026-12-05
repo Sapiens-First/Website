@@ -71,9 +71,7 @@ export function FilterCombobox({
         aria-controls={`${id}-pop`}
         onClick={() => onToggle(!open)}
       >
-        <span>
-          {selected.length ? `${label} · ${selected.length}` : label}
-        </span>
+        <span>{selected.length ? `${label} · ${selected.length}` : label}</span>
         <svg
           className="h-4 w-4 text-muted-foreground"
           viewBox="0 0 20 20"

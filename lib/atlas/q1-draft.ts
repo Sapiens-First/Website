@@ -18,6 +18,7 @@ const CITIES = [
   "Santa Ana",
   "Irvine",
   "Chula Vista",
+  "Berkeley",
 ] as const;
 
 const NEIGHBORHOOD_CITIES = new Set([
@@ -173,7 +174,7 @@ function applyOpenRolePriorities(roles: Q1Role[]) {
   }
 }
 
-export function q1Draft(options?: { berkeley?: boolean }): {
+export function q1Draft(): {
   circles: Q1Circle[];
   roles: Q1Role[];
 } {
@@ -227,8 +228,7 @@ export function q1Draft(options?: { berkeley?: boolean }): {
     }),
   ];
 
-  const cities = options?.berkeley ? [...CITIES, "Berkeley" as const] : [...CITIES];
-  for (const city of cities) {
+  for (const city of CITIES) {
     const circleId = `q1-city-${slug(city)}`;
     const region = REGION_BY_CITY[city] ?? "SoCal";
     const steppingDown = city === "Berkeley";
@@ -266,9 +266,21 @@ export function q1Draft(options?: { berkeley?: boolean }): {
       }),
     );
     const childRoles = [
-      ["Community Lead", `Welcome new activists in ${city} and help each one find a place in the chapter.`, COMMUNITY_ACCOUNTABILITIES],
-      ["Empowerment Lead", `Help activists in ${city} build skills and take on roles.`, EMPOWERMENT_ACCOUNTABILITIES],
-      ["Campaigns Lead", `Run the chapter's part in the organization's campaigns in ${city}.`, CAMPAIGNS_ACCOUNTABILITIES],
+      [
+        "Community Lead",
+        `Welcome new activists in ${city} and help each one find a place in the chapter.`,
+        COMMUNITY_ACCOUNTABILITIES,
+      ],
+      [
+        "Empowerment Lead",
+        `Help activists in ${city} build skills and take on roles.`,
+        EMPOWERMENT_ACCOUNTABILITIES,
+      ],
+      [
+        "Campaigns Lead",
+        `Run the chapter's part in the organization's campaigns in ${city}.`,
+        CAMPAIGNS_ACCOUNTABILITIES,
+      ],
     ] as const;
     for (const [title, purpose, accountabilities] of childRoles) {
       roles.push(

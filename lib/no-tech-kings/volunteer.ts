@@ -59,7 +59,7 @@ export type VolunteerPayload = {
 };
 
 export function openRoleItems(live: readonly AtlasRow[] = []) {
-  return toOpenRoleItems(readBuildOut(live, { berkeley: true }));
+  return toOpenRoleItems(readBuildOut(live));
 }
 
 export function roleInterestChoices(

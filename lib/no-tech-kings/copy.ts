@@ -1,10 +1,5 @@
 import { reportUrl } from "@/lib/no-tech-kings/act";
 
-export const explanations = {
-  volunteer: "Open a short form to tell us how you want to help.",
-  joinCommunity: "Open a local group chat.",
-} as const;
-
 export const campaignMeta = {
   title: "No Tech Kings",
   description:
@@ -118,7 +113,7 @@ export const ntkCopy = {
 } as const;
 
 type FaqLink = { label: string; href: string; external?: boolean };
-export type Faq = {
+type Faq = {
   question: string;
   answer: readonly string[];
   links?: readonly FaqLink[];

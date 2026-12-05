@@ -33,7 +33,9 @@ export function HoldersProvider({ children }: { children: ReactNode }) {
     };
   }, []);
   return (
-    <HoldersContext.Provider value={session}>{children}</HoldersContext.Provider>
+    <HoldersContext.Provider value={session}>
+      {children}
+    </HoldersContext.Provider>
   );
 }
 

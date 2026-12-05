@@ -52,7 +52,9 @@ function Node({
           >
             <span
               className="mk"
-              style={{ background: mark ? FILL_COLOR[mark] : markerColor(node) }}
+              style={{
+                background: mark ? FILL_COLOR[mark] : markerColor(node),
+              }}
               aria-hidden="true"
             />
             {node.row.Name}
@@ -137,7 +139,9 @@ export default function AtlasChart({
 }) {
   const wide = !stacked && circlesOf(root).some((circle) => leaves(circle) > 6);
   return (
-    <div className={wide ? "c-wrap c-wide" : stacked ? "c-wrap c-stack" : "c-wrap"}>
+    <div
+      className={wide ? "c-wrap c-wide" : stacked ? "c-wrap c-stack" : "c-wrap"}
+    >
       <div className="c-root">
         <span className="cap">Sapiens First Movement</span>
       </div>

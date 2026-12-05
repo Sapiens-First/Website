@@ -136,7 +136,10 @@ export function OpenRolesToolbar({
         />
         <div className="min-w-4 flex-1" />
         <div className="ml-auto flex shrink-0 items-center gap-3">
-          <span className="text-sm font-bold text-muted-foreground" aria-live="polite">
+          <span
+            className="text-sm font-bold text-muted-foreground"
+            aria-live="polite"
+          >
             Showing {filteredCount} of {totalCount}
           </span>
           {hasFilters ? (

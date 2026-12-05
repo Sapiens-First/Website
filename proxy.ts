@@ -43,5 +43,6 @@ export const config = {
     "/onboarding/:path*",
     "/agreement/:path*",
     "/dashboard/:path*",
+    "/atlas/me",
   ],
 };

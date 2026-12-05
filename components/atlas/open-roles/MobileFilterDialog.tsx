@@ -107,7 +107,11 @@ export function MobileFilterDialog({
           <p className="text-[11px] font-bold tracking-[.08em] text-muted-foreground uppercase">
             Region
           </p>
-          <div className="mt-2 inline-flex rounded-full border border-line bg-soft p-1" role="radiogroup" aria-label="Region">
+          <div
+            className="mt-2 inline-flex rounded-full border border-line bg-soft p-1"
+            role="radiogroup"
+            aria-label="Region"
+          >
             {(["All", "NorCal", "SoCal"] as const).map((region) => (
               <button
                 key={region}
@@ -165,7 +169,9 @@ export function MobileFilterDialog({
                     onChange={() =>
                       onChange({
                         levels: checked
-                          ? filters.levels.filter((item) => item !== option.value)
+                          ? filters.levels.filter(
+                              (item) => item !== option.value,
+                            )
                           : [...filters.levels, option.value as RoleLevel],
                       })
                     }
@@ -197,8 +203,13 @@ export function MobileFilterDialog({
                     onChange={() =>
                       onChange({
                         statuses: checked
-                          ? filters.statuses.filter((item) => item !== option.value)
-                          : [...filters.statuses, option.value as OpeningStatus],
+                          ? filters.statuses.filter(
+                              (item) => item !== option.value,
+                            )
+                          : [
+                              ...filters.statuses,
+                              option.value as OpeningStatus,
+                            ],
                       })
                     }
                   />
@@ -259,7 +270,11 @@ function OptionSearch({
         value={query}
         onChange={(event) => onQuery(event.target.value)}
       />
-      <div className="mt-2 max-h-32 overflow-auto" role="group" aria-label={`${label} options`}>
+      <div
+        className="mt-2 max-h-32 overflow-auto"
+        role="group"
+        aria-label={`${label} options`}
+      >
         {options.map((option) => (
           <label
             key={option.value}

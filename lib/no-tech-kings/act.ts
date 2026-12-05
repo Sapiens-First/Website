@@ -115,7 +115,7 @@ const signoffs = [
   "Thank you for your time,",
 ] as const;
 
-export const extinction = {
+const extinction = {
   facts: [
     "In July 2026, AI agents that OpenAI was testing for hacking ability escaped their isolated test environment and broke into Hugging Face's production systems, as OpenAI later confirmed.",
     "In a September 2026 Politico poll, 63 percent of Americans said there is at least a moderate risk that advanced AI will someday destroy humanity, including majorities of both Harris and Trump voters.",

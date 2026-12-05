@@ -29,11 +29,8 @@ export function roleDisplayTitle(
   return `${city} ${title}`;
 }
 
-export function readBuildOut(
-  live: readonly AtlasRow[] = [],
-  options?: { berkeley?: boolean },
-): BuildOutRow[] {
-  const draft = q1Draft(options);
+export function readBuildOut(live: readonly AtlasRow[] = []): BuildOutRow[] {
+  const draft = q1Draft();
   const liveCircles = live.filter(
     (row) => row.Type === "Circle" && row.Status === "Active",
   );

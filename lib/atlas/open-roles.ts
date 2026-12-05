@@ -20,11 +20,7 @@ type BuildOutLikeRow = {
 type RegionFilter = "All" | "NorCal" | "SoCal";
 
 export type RoleLevel =
-  | "State"
-  | "Regional"
-  | "Chapter lead"
-  | "Chapter team"
-  | "Neighborhood";
+  "State" | "Regional" | "Chapter lead" | "Chapter team" | "Neighborhood";
 
 export const INTERIM_LEAD_STATUS = "open (interim lead in place)";
 
@@ -117,12 +113,7 @@ function firstSentence(text: string) {
   return `${sentence.slice(0, 77).trim()}…`;
 }
 
-function summaryFor(
-  id: string,
-  title: string,
-  place: string,
-  purpose: string,
-) {
+function summaryFor(id: string, title: string, place: string, purpose: string) {
   const known = knownSummaries[id];
   if (known) return known;
   const template = SUMMARY_TEMPLATES[title];
@@ -158,7 +149,9 @@ export function laterRoleCount(rows: readonly BuildOutLikeRow[]) {
   ).length;
 }
 
-export function toOpenRoleItems(rows: readonly BuildOutLikeRow[]): OpenRoleItem[] {
+export function toOpenRoleItems(
+  rows: readonly BuildOutLikeRow[],
+): OpenRoleItem[] {
   const circles = new Map(
     rows.filter((row) => row.type === "Circle").map((row) => [row.id, row]),
   );
@@ -259,10 +252,7 @@ export function matchesOpenRole(
   if (filters.region !== "All" && item.region !== filters.region) return false;
   if (filters.cities.length > 0 && !filters.cities.includes(item.place))
     return false;
-  if (
-    filters.circles.length > 0 &&
-    !filters.circles.includes(item.circleTitle)
-  )
+  if (filters.circles.length > 0 && !filters.circles.includes(item.circleTitle))
     return false;
   if (filters.levels.length > 0 && !filters.levels.includes(item.level))
     return false;
@@ -302,7 +292,9 @@ export function sortOpenRoles(items: readonly OpenRoleItem[]) {
   });
 }
 
-export function buildCityOptions(items: readonly OpenRoleItem[]): FilterOption[] {
+export function buildCityOptions(
+  items: readonly OpenRoleItem[],
+): FilterOption[] {
   return countOptions(items.map((item) => item.place));
 }
 

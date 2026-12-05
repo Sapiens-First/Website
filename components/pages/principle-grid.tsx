@@ -1,5 +1,6 @@
 "use client";
 
+import { Eyebrow } from "@/components/ui/text";
 import { Heading } from "@/components/ui/heading";
 import { useState } from "react";
 import {
@@ -14,8 +15,8 @@ import {
   Wrench,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { NorthStar } from "./north-star";
-import { pillars, type Pillar, type Principle } from "./principles";
+import { NorthStar } from "@/components/pages/north-star";
+import { pillars, type Pillar, type Principle } from "@/lib/principles";
 import { cn } from "@/lib/cn";
 import styles from "./principle-grid.module.css";
 
@@ -70,7 +71,7 @@ function PillarLabel({ pillar }: { pillar: Pillar }) {
       <Badge tone={pillar.tone}>
         {pillar.numeral} · {pillar.value}
       </Badge>
-      <Heading as="h3" size="sm" className="mt-3 text-3xl lg:text-4xl">
+      <Heading as="h3" size="md" className="mt-3">
         {pillar.title}
       </Heading>
       <p className="mt-2 max-w-md text-base leading-snug text-ink/80">
@@ -90,9 +91,9 @@ function CharterTile() {
       <p className="mt-4 font-display text-2xl leading-none font-extrabold tracking-tight uppercase lg:text-3xl">
         The Human Charter
       </p>
-      <p className="mt-2 text-xs font-bold tracking-widest text-brand-yellow uppercase">
+      <Eyebrow tone="plain" className="mt-2 text-brand-yellow">
         8 principles · 3 pillars
-      </p>
+      </Eyebrow>
     </div>
   );
 }
@@ -111,7 +112,6 @@ function PrincipleCard({
   const tile = tileColors[pillar.tone];
 
   return (
-    // eslint-disable-next-line no-restricted-syntax
     <button
       type="button"
       id={`principle-${number}`}
@@ -119,7 +119,7 @@ function PrincipleCard({
       onClick={() => setFlipped((f) => !f)}
       className={cn(
         styles.card,
-        "group block w-full scroll-mt-28 text-left font-body focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink lg:aspect-square",
+        "group block w-full text-left lg:aspect-square",
       )}
     >
       <span className={styles.inner}>
@@ -138,13 +138,17 @@ function PrincipleCard({
             {principle.short}
           </span>
           <span className="mt-auto flex items-end justify-between gap-4 pt-6">
-            <span className="flex items-center gap-1.5 text-xs font-black tracking-widest uppercase opacity-80">
+            <Eyebrow
+              as="span"
+              tone="plain"
+              className="flex items-center gap-1.5 opacity-80"
+            >
               Read
               <RotateCw
                 className="size-3.5 transition-transform duration-300 group-hover:rotate-90"
                 aria-hidden="true"
               />
-            </span>
+            </Eyebrow>
             <Icon
               className="size-14 shrink-0 transition-transform duration-300 group-hover:-rotate-6 sm:size-16 lg:size-20"
               strokeWidth={1.5}
@@ -156,24 +160,28 @@ function PrincipleCard({
           className={cn(
             styles.face,
             styles.back,
-            "flex flex-col border-2 border-ink bg-paper p-5 text-ink lg:p-6",
+            "flex flex-col border-2 border-ink bg-paper p-5 lg:p-6",
           )}
           aria-hidden={!flipped}
         >
           <span className="flex items-center justify-between gap-3">
-            <span className="text-xs font-black tracking-widest uppercase">
+            <Eyebrow as="span" tone="plain">
               {number} · {pillar.value}
-            </span>
+            </Eyebrow>
             <span className={cn("size-4 shrink-0 border-2 border-ink", tile)} />
           </span>
           <span className="mt-4 font-display text-2xl leading-none font-extrabold tracking-tight uppercase lg:text-3xl">
             {principle.title}
           </span>
           <span className="mt-3 text-base leading-snug">{principle.text}</span>
-          <span className="mt-auto flex items-center gap-1.5 pt-4 text-xs font-black tracking-widest uppercase opacity-60">
+          <Eyebrow
+            as="span"
+            tone="plain"
+            className="mt-auto flex items-center gap-1.5 pt-4 opacity-60"
+          >
             Back
             <RotateCw className="size-3.5" aria-hidden="true" />
-          </span>
+          </Eyebrow>
         </span>
       </span>
     </button>

@@ -25,7 +25,7 @@ export default function CampaignSignatureForm({
   return (
     <div
       id="sign"
-      className="scroll-mt-24 border-2 border-ink bg-white p-5 text-ink shadow-hard-lg sm:p-7"
+      className="border-2 border-ink bg-white p-5 shadow-hard-lg sm:p-7"
     >
       <Heading size="md" className="mb-3">
         {signature ? "You’ve signed this campaign ✓" : "Sign the open letter."}
@@ -33,11 +33,7 @@ export default function CampaignSignatureForm({
       <p className="mb-5 leading-relaxed">{demand}</p>
       {signature ? (
         <div role="status">
-          <Heading
-            as="h3"
-            size="xs"
-            className="font-body leading-normal font-bold tracking-normal normal-case"
-          >
+          <Heading as="h3" size="title">
             Your support is recorded.
           </Heading>
           <p className="mt-3 text-sm">

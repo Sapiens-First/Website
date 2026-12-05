@@ -71,8 +71,8 @@ export function PlanSteps() {
             </span>
             <Heading
               as="h3"
-              size="sm"
-              className="m-0 text-3xl leading-tight tracking-normal"
+              size="md"
+              className="leading-tight tracking-normal"
             >
               {step.title}
             </Heading>

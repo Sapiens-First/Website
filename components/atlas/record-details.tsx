@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/ui/text";
 import {
   Accordion,
   AccordionContent,
@@ -53,7 +54,7 @@ export function LinkedRecords({
 }) {
   if (!ids.length) return <span>Not recorded</span>;
   return (
-    <ul className="list-none p-0 [&_a]:inline-flex [&_a]:items-center [&_a]:gap-1.5 [&_a:hover]:text-coral-dark [&_li+li]:mt-1.5">
+    <ul className="list-none space-y-1.5 [&_a]:inline-flex [&_a]:items-center [&_a]:gap-1.5 [&_a:hover]:text-coral-dark">
       {ids.map((id) => (
         <li key={id}>
           <RecordLink id={id} format={format} />
@@ -73,30 +74,30 @@ export function Ownership({ row, format }: { row: AtlasRow; format?: Format }) {
       {result.ids.map((id) => {
         const owner = rowsById.get(id);
         return owner && assigneeName(owner) ? (
-          <p key={id} className={"mt-2 text-xs leading-relaxed text-ink"}>
+          <p key={id} className={"mt-2 text-xs leading-relaxed"}>
             Energized by <Assignee row={owner} />
           </p>
         ) : null;
       })}
       {result.kind === "undelegated" && (
-        <p className={"mt-2 text-xs leading-relaxed text-ink"}>
+        <p className={"mt-2 text-xs leading-relaxed"}>
           Held by this circle; not delegated to a role.
         </p>
       )}
       {result.kind === "unfilled" && (
-        <p className={"mt-2 text-xs leading-relaxed text-ink"}>
+        <p className={"mt-2 text-xs leading-relaxed"}>
           The role retains responsibility for this work. Circle Lead coverage
           applies while the role is unfilled.
         </p>
       )}
       {result.kind === "unknown" && (
-        <p className={"mt-2 text-xs leading-relaxed text-ink"}>
+        <p className={"mt-2 text-xs leading-relaxed"}>
           Containing circle not recorded; default responsibility cannot be
           resolved.
         </p>
       )}
       {coverage && (
-        <p className={"mt-2 text-xs leading-relaxed text-ink"}>
+        <p className={"mt-2 text-xs leading-relaxed"}>
           {coverage.circleId && (
             <>
               Coverage through <RecordLink id={coverage.circleId} />:{" "}
@@ -145,19 +146,38 @@ export function extraFields(row: AtlasRow) {
     fields.push(["Privileges", ""]);
   return fields;
 }
-export function FieldsList({ fields }: { fields: string[][] }) {
+const fieldLayouts = {
+  list: ["mt-3", "mt-2.5", "mt-0.5"],
+  grid: [
+    "mt-5 grid grid-cols-2 gap-x-5 gap-y-2.5 text-sm max-md:grid-cols-1 max-md:gap-1.5",
+    "wrap-anywhere",
+    "wrap-anywhere max-md:mb-2.5",
+  ],
+  stack: ["mt-5 grid gap-1.5 text-sm", "wrap-anywhere", "mb-2.5 wrap-anywhere"],
+};
+
+const sub = "mt-5 mb-1.5";
+
+export function FieldsList({
+  fields,
+  layout = "list",
+}: {
+  fields: string[][];
+  layout?: keyof typeof fieldLayouts;
+}) {
+  const [list, term, detail] = fieldLayouts[layout];
   return (
-    <dl className="mt-3">
+    <dl className={list}>
       {fields.map(([key, value]) => (
         <Fragment key={key}>
-          <dt className="mt-2.5 text-xs font-bold tracking-wider text-ink uppercase">
+          <Eyebrow as="dt" tone="plain" className={term}>
             {key}
-          </dt>
-          <dd className="mt-0.5 whitespace-pre-wrap">
+          </Eyebrow>
+          <dd className={cn("whitespace-pre-wrap", detail)}>
             {key === "Circle ID" && value ? (
               <RecordLink id={value} />
             ) : ["Accountabilities", "Privileges"].includes(key) && value ? (
-              <ul className={"m-0 list-disc pl-5 [&_li+li]:mt-1.5"}>
+              <ul className="list-disc space-y-1.5 pl-5">
                 {value
                   .split(/[;\n]+/)
                   .map((s) => s.trim())
@@ -216,6 +236,7 @@ export default function RecordDetails({
         .filter((key) => row[key])
         .map((key) => [key, row[key]])
     : [];
+  const layout = compact ? "stack" : "grid";
   const labels: Record<string, string[]> = {
     owns: ["Owns", "Owned by"],
     supports: ["Supports", "Supported by"],
@@ -226,12 +247,9 @@ export default function RecordDetails({
       tone="clear"
       spacing="none"
       className={cn(
-        "mb-5 scroll-mt-36 rounded-lg border border-t-[3px] border-line border-t-coral-dark bg-white p-6 max-md:p-4 max-sm:rounded-none [&_dd]:m-0 [&_dd]:wrap-anywhere [&_dl]:mt-5 [&_dl]:grid [&_dl]:gap-x-5 [&_dl]:gap-y-2.5 [&_dl]:text-sm [&_dt]:m-0 [&_dt]:wrap-anywhere [&_h3]:mt-5 [&_h3]:mb-1.5 [&_h3]:text-xs [&_h3]:font-bold [&_h3]:tracking-wider [&_h3]:text-ink [&_h3]:uppercase",
-        compact
-          ? "max-h-200 overflow-y-auto p-5 max-md:max-h-none [&_dd]:mb-2.5 [&_dl]:grid-cols-1 [&_dl]:gap-1.5"
-          : "max-md:[&_dd]:mb-2.5 [&_dl]:grid-cols-2 max-md:[&_dl]:grid-cols-1 max-md:[&_dl]:gap-1.5",
+        "mb-5 scroll-mt-36 rounded-lg border border-t-3 border-line border-t-coral-dark bg-white p-6 max-md:p-4 max-sm:rounded-none",
+        compact && "max-h-200 overflow-y-auto p-5 max-md:max-h-none",
       )}
-
       aria-labelledby="record-title"
     >
       <a
@@ -259,12 +277,14 @@ export default function RecordDetails({
         <p>No record exists for {id}.</p>
       ) : (
         <>
-          <p className={"text-xs tracking-wide text-ink"}>
+          <p className={"text-xs tracking-wide"}>
             {row.ID} · {row.Type} · {row.Status}
           </p>
           {parents.length > 0 && (
             <>
-              <h3>Part of</h3>
+              <Eyebrow as="h3" tone="plain" className={sub}>
+                Part of
+              </Eyebrow>
               <LinkedRecords ids={parents} format={format} />
             </>
           )}
@@ -273,29 +293,37 @@ export default function RecordDetails({
           </p>
           {group === "domains" ? (
             <>
-              <h3>Responsibility</h3>
+              <Eyebrow as="h3" tone="plain" className={sub}>
+                Responsibility
+              </Eyebrow>
               <Ownership row={row} format={format} />
             </>
           ) : (
             owned.length > 0 && (
               <>
-                <h3>Linked work</h3>
+                <Eyebrow as="h3" tone="plain" className={sub}>
+                  Linked work
+                </Eyebrow>
                 <LinkedRecords ids={owned} />
               </>
             )
           )}
           {group === "governance" && row.Status !== "Retired" && (
             <>
-              <h3>Filled by</h3>
+              <Eyebrow as="h3" tone="plain" className={sub}>
+                Filled by
+              </Eyebrow>
               <p>
                 <Assignee row={row} />
               </p>
             </>
           )}
-          <FieldsList fields={extraFields(row)} />
+          <FieldsList fields={extraFields(row)} layout={layout} />
           {children.length > 0 && (
             <>
-              <h3>Contains</h3>
+              <Eyebrow as="h3" tone="plain" className={sub}>
+                Contains
+              </Eyebrow>
               <LinkedRecords ids={children} format={format} />
             </>
           )}
@@ -303,14 +331,16 @@ export default function RecordDetails({
             <Accordion type="single" collapsible>
               <AccordionItem
                 value="item"
-                className="mt-5 border-t border-solid border-t-line pt-3.5"
+                className="mt-5 border-t border-t-line pt-3.5"
               >
                 <AccordionTrigger className="flex-none justify-start font-semibold text-ink underline underline-offset-2 hover:text-coral-dark">
                   History &amp; notes
                 </AccordionTrigger>
                 <AccordionContent>
-                  {notes.length > 0 && <FieldsList fields={notes} />}
-                  <ul className="list-none pl-0 text-sm leading-normal [&_li]:mb-2.5 [&_li]:border-l-2 [&_li]:border-solid [&_li]:border-l-line [&_li]:pl-3.5 [&_small]:block [&_small]:text-xs [&_small]:text-ink">
+                  {notes.length > 0 && (
+                    <FieldsList fields={notes} layout={layout} />
+                  )}
+                  <ul className="list-none text-sm leading-normal">
                     {history.map((relation) => {
                       const outgoing = relation["From ID"] === id;
                       const state = isCurrent(relation, today)
@@ -324,15 +354,22 @@ export default function RecordDetails({
                           ? `${relation["Valid from"] || "start not recorded"} → ${relation["Valid until"] || "ongoing"}`
                           : "Dates not recorded";
                       return (
-                        <li key={relation.ID}>
+                        <li
+                          key={relation.ID}
+                          className="mb-2.5 border-l-2 border-l-line pl-3.5"
+                        >
                           {labels[relation.Relationship]?.[outgoing ? 0 : 1]}{" "}
                           <RecordLink
                             id={relation[outgoing ? "To ID" : "From ID"]}
                           />
-                          <small>
+                          <small className="block text-xs">
                             {dates} · {state}
                           </small>
-                          {relation.Notes && <small>{relation.Notes}</small>}
+                          {relation.Notes && (
+                            <small className="block text-xs">
+                              {relation.Notes}
+                            </small>
+                          )}
                         </li>
                       );
                     })}

@@ -5,11 +5,11 @@ import { pageMetadata, site } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import Link from "next/link";
-import { DonateCircle } from "./donate-circle";
-import { SeedCities } from "./seed-cities";
-import { PatronCircle } from "./patron-circle";
-import { CountUp } from "./count-up";
-import { Rise } from "./rise";
+import { DonateCircle } from "@/components/pages/donate-circle";
+import { SeedCities } from "@/components/pages/seed-cities";
+import { PatronCircle } from "@/components/pages/patron-circle";
+import { CountUp } from "@/components/pages/count-up";
+import { Rise } from "@/components/pages/rise";
 
 export const metadata: Metadata = pageMetadata({
   title: "Donate",
@@ -20,8 +20,7 @@ export const metadata: Metadata = pageMetadata({
 
 const donateButton =
   "min-h-14 min-w-56 bg-brand-yellow text-base shadow-hard-sm max-sm:w-full";
-const copyLink =
-  "underline underline-offset-4 hover:text-coral-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink";
+const copyLink = "underline underline-offset-4 hover:text-coral-dark";
 
 const progress = [
   {
@@ -74,8 +73,8 @@ export default function Page() {
     <main>
       <Section
         tone="clear"
-        spacing="none"
-        className="border-b-2 border-ink py-12 sm:py-16"
+        spacing="compact"
+        className="border-b-2 border-ink"
 
         aria-labelledby="donate-heading"
       >
@@ -83,8 +82,7 @@ export default function Page() {
           <div>
             <Heading
               as="h1"
-              size="sm"
-              className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl"
+              size="display"
 
               id="donate-heading"
             >
@@ -158,8 +156,8 @@ export default function Page() {
       </Section>
       <Section
         tone="clear"
-        spacing="none"
-        className="border-b-2 border-ink py-12 sm:py-16"
+        spacing="compact"
+        className="border-b-2 border-ink"
 
         aria-labelledby="progress-heading"
       >
@@ -192,8 +190,8 @@ export default function Page() {
       </Section>
       <Section
         tone="clear"
-        spacing="none"
-        className="relative overflow-hidden border-b-2 border-ink bg-coral-soft py-12 sm:py-16"
+        spacing="compact"
+        className="relative overflow-hidden border-b-2 border-ink bg-coral-soft"
 
         aria-labelledby="giving-heading"
       >

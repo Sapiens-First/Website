@@ -22,31 +22,14 @@
     0 0 0 2px color-mix(in oklch, var(--color-brand-yellow) 90%, transparent),
     0 0 24px 4px color-mix(in oklch, var(--color-brand-yellow) 70%, transparent);
   opacity: 0;
-  animation: flare var(--lap) ease-out infinite;
+  --ripple-from: 1;
+  --ripple-to: 1.2;
+  animation: var(--animate-ripple);
+  animation-duration: var(--lap);
 }
 .node:nth-of-type(2)::after {
   animation-delay: calc(var(--lap) / -3 * 2);
 }
 .node:nth-of-type(3)::after {
   animation-delay: calc(var(--lap) / -3);
-}
-@keyframes flare {
-  0% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  22%,
-  100% {
-    opacity: 0;
-    transform: scale(1.2);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .spark {
-    display: none;
-  }
-  .node::after {
-    animation: none;
-  }
 }

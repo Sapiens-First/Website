@@ -14,7 +14,7 @@ export function SplitHero({
       tone="clear"
       spacing="none"
       className={cn(
-        "grid min-h-screen grid-cols-1 border-b-2 max-sm:min-h-0 max-sm:scroll-mt-20 lg:grid-cols-2",
+        "grid min-h-screen grid-cols-1 border-b-2 max-sm:min-h-0 lg:grid-cols-2",
         className,
       )}
       {...props}
@@ -44,7 +44,7 @@ export function HeroLede({ className = "", ...props }: ComponentProps<"p">) {
   return (
     <p
       className={cn(
-        "relative z-2 mt-7.5 mb-6.5 max-w-md font-body text-lg leading-[1.45] font-semibold max-sm:max-w-none max-sm:text-base xl:text-xl",
+        "relative z-2 mt-7.5 mb-6.5 max-w-md text-lg leading-normal font-semibold max-sm:max-w-none max-sm:text-base xl:text-xl",
         className,
       )}
       {...props}
@@ -73,7 +73,7 @@ export function HeroCollage({
   children?: React.ReactNode;
 }) {
   const poster =
-    "absolute z-2 -rotate-5 border-2 border-ink px-4 py-3.25 font-body text-[clamp(0.95rem,1.7vw,1.4rem)] leading-none font-[950] uppercase max-sm:px-2.75 max-sm:py-2.25 max-sm:text-[0.85rem]";
+    "absolute z-2 -rotate-5 border-2 border-ink px-4 py-3 text-[clamp(0.95rem,1.7vw,1.4rem)] leading-none font-black uppercase max-sm:px-3 max-sm:py-2 max-sm:text-sm";
   return (
     <HeroArt className="bg-brand-peach">
       <HeroHorizon />
@@ -87,17 +87,17 @@ export function HeroCollage({
           <div
             className={cn(
               poster,
-              "top-[34%] left-[7%] rotate-4 bg-paper text-ink max-sm:left-[5%]",
+              "top-[34%] left-[7%] rotate-4 bg-paper max-sm:left-[5%]",
             )}
           >
             {posters[1]}
           </div>
         </>
       )}
-      <Doodle className="top-[8%] left-[10%] z-2 -rotate-6 text-ink">
+      <Doodle className="top-[8%] left-[10%] z-2 -rotate-6">
         <Bird />
       </Doodle>
-      <Doodle className="top-[16%] left-[20%] z-2 scale-70 rotate-4 text-ink">
+      <Doodle className="top-[16%] left-[20%] z-2 scale-70 rotate-4">
         <Bird />
       </Doodle>
       {children}
@@ -120,7 +120,7 @@ export function FocusList({
     <div className="border-t-2 border-ink">
       {items.map((item, index) => (
         <div
-          className="flex items-start gap-4 border-b border-rule px-0 py-6 max-sm:gap-3"
+          className="flex items-start gap-4 border-b border-rule py-6 max-sm:gap-3"
           key={index}
         >
           <span
@@ -132,17 +132,11 @@ export function FocusList({
             {String(index + 1).padStart(2, "0")}
           </span>
           <div className="min-w-0 flex-1">
-            <Heading
-              as="h3"
-              size="xs"
-              className="m-0 font-body leading-snug tracking-normal normal-case"
-            >
+            <Heading as="h3" size="title">
               {item.title}
             </Heading>
             {item.text && (
-              <p className="mx-0 mt-2 mb-0 text-base leading-relaxed">
-                {item.text}
-              </p>
+              <p className="mt-2 text-base leading-relaxed">{item.text}</p>
             )}
           </div>
         </div>
@@ -169,7 +163,7 @@ export function PageTitle({ className = "", ...props }: ComponentProps<"h1">) {
       as="h1"
       size="display"
       className={cn(
-        "relative z-2 text-left text-ink sm:max-w-md lg:max-w-xl",
+        "relative z-2 text-left sm:max-w-md lg:max-w-xl",
         className,
       )}
       {...props}

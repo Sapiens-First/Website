@@ -65,7 +65,7 @@ export async function DiscordCard({ notice }: { notice?: string }) {
       aria-labelledby="discord-community"
     >
       <div>
-        <Heading size="sm" className="text-3xl" id="discord-community">
+        <Heading size="md" id="discord-community">
           Meet the movement on Discord
         </Heading>
         <div role="status" className="mt-2">

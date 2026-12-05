@@ -1,4 +1,5 @@
 "use client";
+import { Badge } from "@/components/ui/badge";
 
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
@@ -172,17 +173,17 @@ export function OpenRoles({
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <Heading
-              size="sm"
-              className="scroll-mt-30 text-3xl normal-case outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-dark"
+              size="md"
+              className="scroll-mt-30 normal-case outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-dark"
               id="openRolesHeading"
               tabIndex={-1}
             >
               {showingPriority ? "Priority roles" : "Open roles"}
             </Heading>
             {showingPriority ? null : (
-              <span className="shrink-0 rounded-full border border-line bg-white px-3 py-1 text-sm font-bold">
+              <Badge tone="chip" className="shrink-0 px-3 text-sm">
                 {items.length} open
-              </span>
+              </Badge>
             )}
           </div>
           <div className="relative">
@@ -196,7 +197,7 @@ export function OpenRoles({
               onClick={() => setHelpOpen((current) => !current)}
             >
               <span
-                className="grid h-7 w-7 place-items-center rounded-full border border-line text-xs"
+                className="grid size-7 place-items-center rounded-full border border-line text-xs"
                 aria-hidden="true"
               >
                 i
@@ -266,7 +267,7 @@ export function OpenRoles({
             value={localQuery}
             onChange={(event) => setLocalQuery(event.target.value)}
             placeholder="Search open roles…"
-            className="h-11 w-full rounded-lg border border-ink/22 bg-white pr-3 pl-8 text-sm text-ink outline-none placeholder:text-muted-foreground focus:border-coral-dark focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--color-coral)_22%,transparent)]"
+            className="h-11 w-full rounded-lg border border-ink/22 bg-white pr-3 pl-8 text-sm text-ink outline-none placeholder:text-muted-foreground focus:border-coral-dark focus:ring-3 focus:ring-coral/22"
           />
         </label>
       )}
@@ -352,7 +353,7 @@ export function OpenRoles({
             >
               <span>See all {items.length} open roles</span>
               <svg
-                className="h-5 w-5 text-muted-foreground"
+                className="size-5 text-muted-foreground"
                 viewBox="0 0 20 20"
                 fill="currentColor"
                 aria-hidden="true"

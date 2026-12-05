@@ -15,23 +15,21 @@ export default function Page() {
     <>
       <main>
         <Container>
-          <div className="mx-auto my-0 flex max-w-2xl flex-col gap-10 pt-24 pr-0 pb-28 pl-0 max-sm:pt-20 max-sm:pr-0 max-sm:pb-20 max-sm:pl-0">
+          <div className="mx-auto flex max-w-2xl flex-col gap-10 pt-24 pb-28 max-sm:py-20">
             <Heading
               as="h1"
-              size="sm"
-              className="relative z-2 max-w-xs text-5xl max-sm:tracking-tighter sm:max-w-md sm:text-6xl lg:max-w-xl lg:text-8xl"
+              size="display"
+              className="relative z-2 max-w-xs sm:max-w-md lg:max-w-xl"
             >
               Privacy
             </Heading>
-            <p className="text-lg leading-relaxed text-ink">
+            <p className="text-lg leading-relaxed">
               When you sign up for Sapiens First, we collect your email address
               and the interest you select so we can respond with relevant
               information. We don&apos;t sell your personal information.
             </p>
-            <div className="flex flex-col gap-4 text-lg leading-relaxed text-ink">
-              <Heading size="sm" className="text-3xl">
-                Member accounts
-              </Heading>
+            <div className="flex flex-col gap-4 text-lg leading-relaxed">
+              <Heading size="md">Member accounts</Heading>
               <p>
                 You sign in with Google, which shares your name and email with
                 us. Signing in doesn&apos;t sign you up for marketing emails or
@@ -53,10 +51,8 @@ export default function Page() {
                 your data or have it deleted.
               </p>
             </div>
-            <div className="flex flex-col gap-4 text-lg leading-relaxed text-ink">
-              <Heading size="sm" className="text-3xl">
-                Campaign signatures
-              </Heading>
+            <div className="flex flex-col gap-4 text-lg leading-relaxed">
+              <Heading size="md">Campaign signatures</Heading>
               <p>
                 Signing a campaign records your email address, any optional
                 contact details, the campaign, when you signed, and whether you
@@ -86,10 +82,10 @@ export default function Page() {
                 communication preferences.
               </p>
             </div>
-            <div className="flex flex-col gap-4 text-lg leading-relaxed text-ink">
+            <div className="flex flex-col gap-4 text-lg leading-relaxed">
               <Heading
-                size="sm"
-                className="scroll-mt-24 text-3xl"
+                size="md"
+
                 id="sapiensos"
               >
                 SapiensOS app
@@ -135,14 +131,14 @@ export default function Page() {
               </p>
               <p className="text-sm">Last updated: November 30, 2026</p>
             </div>
-            <p className="text-lg leading-relaxed text-ink">
+            <p className="text-lg leading-relaxed">
               To opt out, change your preferences or request deletion, email{" "}
               <a className="text-coral-dark" href="mailto:ops@sapiensfirst.org">
                 ops@sapiensfirst.org
               </a>
               .
             </p>
-            <p className="border-t border-solid border-t-line pt-4 text-sm leading-relaxed text-ink">
+            <p className="border-t border-t-line pt-4 text-sm leading-relaxed">
               We use authentication cookies for account access and Vercel
               Analytics and Speed Insights to understand website usage and
               performance.

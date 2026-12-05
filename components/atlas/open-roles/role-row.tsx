@@ -1,3 +1,5 @@
+import { Badge } from "@/components/ui/badge";
+import { Eyebrow } from "@/components/ui/text";
 import Link from "next/link";
 import { ChevronRightIcon } from "lucide-react";
 import { INTERIM_LEAD_STATUS, type OpenRoleItem } from "@/lib/atlas/open-roles";
@@ -7,7 +9,7 @@ import { volunteerApplyPath } from "@/lib/no-tech-kings/volunteer";
 function OpenPill() {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-sage-soft px-2.5 py-1 text-xs font-bold text-success-dark">
-      <span className="h-2 w-2 rounded-full bg-success-dark" />
+      <span className="size-2 rounded-full bg-success-dark" />
       Open
     </span>
   );
@@ -15,9 +17,9 @@ function OpenPill() {
 
 export function LevelChip({ level }: { level: OpenRoleItem["level"] }) {
   return (
-    <span className="inline-flex items-center rounded-full border border-line bg-soft px-2.5 py-1 text-xs font-bold text-ink">
+    <Badge tone="chip" className="bg-soft">
       {level}
-    </span>
+    </Badge>
   );
 }
 
@@ -25,7 +27,7 @@ function ReplacementPill() {
   return (
     <span className="inline-flex max-w-50 items-center gap-1.5 rounded-full bg-coral-soft px-2.5 py-1 text-left text-xs font-bold whitespace-normal text-coral-dark sm:max-w-none sm:whitespace-nowrap">
       <span
-        className="h-2 w-2 shrink-0 rounded-full bg-coral-dark"
+        className="size-2 shrink-0 rounded-full bg-coral-dark"
         aria-hidden="true"
       />
       {INTERIM_LEAD_STATUS}
@@ -78,9 +80,13 @@ export function RoleRow({
         onClick={(event) => onOpen(item, event.currentTarget)}
         aria-label={`View details for ${item.title}`}
       />
-      <span className="col-start-1 row-start-1 block min-w-0 truncate text-xs font-bold tracking-widest uppercase sm:hidden">
+      <Eyebrow
+        as="span"
+        tone="plain"
+        className="col-start-1 row-start-1 block min-w-0 truncate sm:hidden"
+      >
         {item.place}
-      </span>
+      </Eyebrow>
       <span className="col-span-full row-start-2 block min-w-0 font-display text-2xl leading-6 font-bold sm:col-span-1 sm:col-start-1 sm:row-start-1">
         {item.title}
       </span>

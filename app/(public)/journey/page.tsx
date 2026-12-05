@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/ui/text";
 import {
   Accordion,
   AccordionContent,
@@ -7,7 +8,7 @@ import {
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import type { Metadata } from "next";
-import GrowthJourney from "./growth-journey";
+import GrowthJourney from "@/components/pages/growth-journey";
 import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
 import { pageMetadata } from "@/lib/site";
@@ -33,10 +34,10 @@ function QuarterCard({
   action: string;
 }) {
   return (
-    <article className="border-2 border-ink bg-white p-4 shadow-[4px_4px_0_var(--color-brand-yellow)]">
-      <p className="text-xs font-black tracking-widest text-coral-dark uppercase">
+    <article className="border-2 border-ink bg-white p-4 shadow-hard shadow-brand-yellow">
+      <Eyebrow>
         {quarter} · {date}
-      </p>
+      </Eyebrow>
       <p className="mt-2 font-display text-3xl leading-none font-bold uppercase">
         {target}
       </p>
@@ -115,9 +116,9 @@ export default function Page() {
           </div>
 
           <div className="mt-8">
-            <p className="mb-3 text-xs font-black tracking-widest uppercase">
+            <Eyebrow tone="plain" className="mb-3">
               The organizing loop
-            </p>
+            </Eyebrow>
             <div className="grid gap-3 md:grid-cols-3">
               {[
                 ["01", "Act", "Give people a meaningful campaign action."],
@@ -139,8 +140,8 @@ export default function Page() {
                   <p className="text-xs font-black tracking-widest">{number}</p>
                   <Heading
                     as="h3"
-                    size="sm"
-                    className="mt-2 text-3xl font-bold tracking-normal"
+                    size="md"
+                    className="mt-2 font-bold tracking-normal"
                   >
                     {title}
                   </Heading>
@@ -214,9 +215,7 @@ export default function Page() {
               <AccordionContent>
                 <div className="mt-4 grid gap-3 md:grid-cols-2">
                   <article className="border-2 border-ink bg-paper p-4">
-                    <p className="text-xs font-black tracking-widest text-coral-dark uppercase">
-                      March–May 2026 · reconstructed
-                    </p>
+                    <Eyebrow>March–May 2026 · reconstructed</Eyebrow>
                     <Heading
                       as="h4"
                       size="sm"
@@ -233,9 +232,7 @@ export default function Page() {
                     </p>
                   </article>
                   <article className="border-2 border-ink bg-paper p-4">
-                    <p className="text-xs font-black tracking-widest text-coral-dark uppercase">
-                      Q2 2026 · inferred from notes
-                    </p>
+                    <Eyebrow>Q2 2026 · inferred from notes</Eyebrow>
                     <Heading
                       as="h4"
                       size="sm"
@@ -251,9 +248,7 @@ export default function Page() {
                     </p>
                   </article>
                   <article className="border-2 border-ink bg-paper p-4">
-                    <p className="text-xs font-black tracking-widest text-coral-dark uppercase">
-                      Q3 2026 · formal OKRs
-                    </p>
+                    <Eyebrow>Q3 2026 · formal OKRs</Eyebrow>
                     <Heading
                       as="h4"
                       size="sm"
@@ -270,9 +265,7 @@ export default function Page() {
                     </p>
                   </article>
                   <article className="border-2 border-ink bg-paper p-4">
-                    <p className="text-xs font-black tracking-widest text-coral-dark uppercase">
-                      Q4 2026 · underway at Oct 16
-                    </p>
+                    <Eyebrow>Q4 2026 · underway at Oct 16</Eyebrow>
                     <Heading
                       as="h4"
                       size="sm"
@@ -357,7 +350,7 @@ export default function Page() {
               value="item"
               className="border-2 border-ink bg-white data-[state=open]:shadow-[5px_5px_0_var(--color-brand-blue)]"
             >
-              <AccordionTrigger className="px-4 py-4 font-display text-3xl leading-none font-bold uppercase sm:px-5 [&>svg]:text-brand-blue">
+              <AccordionTrigger className="p-4 font-display text-3xl leading-none font-bold uppercase sm:px-5 [&>svg]:text-brand-blue">
                 <span>
                   Scorecard{" "}
                   <span className="font-body text-sm font-bold normal-case">

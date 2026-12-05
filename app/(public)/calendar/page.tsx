@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MonthSparks } from "./month-sparks";
+import { MonthSparks } from "@/components/pages/month-sparks";
 import { publicCalendar } from "@/lib/calendar";
 import { pageMetadata } from "@/lib/site";
 
@@ -27,15 +27,15 @@ export default function CalendarPage() {
     <main>
       <Section
         tone="clear"
-        spacing="none"
-        className="scroll-mt-24 py-14 sm:py-20"
+        spacing="compact"
+
         id="upcoming-events"
       >
         <Container>
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
               <Badge>Make a plan to join us</Badge>
-              <Heading as="h1" size="sm" className="mt-3 text-4xl sm:text-6xl">
+              <Heading as="h1" className="mt-3">
                 Upcoming events
               </Heading>
             </div>

@@ -1,9 +1,10 @@
+import { cn } from "@/lib/cn";
 import styles from "./cycle-spark.module.css";
 
 export function CycleSpark() {
   return (
     <svg
-      className={styles.spark}
+      className={cn(styles.spark, "motion-reduce:hidden")}
       viewBox="0 0 380 330"
       preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"

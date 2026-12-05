@@ -17,12 +17,12 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const bodyLarge =
-  "mx-0 mt-0 mb-5 max-w-4xl text-left text-lg leading-normal font-medium text-ink last:mb-0 xl:text-xl";
+  "mb-5 max-w-4xl text-left text-lg leading-normal font-medium last:mb-0 xl:text-xl";
 
 export default function Page() {
   return (
     <>
-      <PageHero className="px-0 pt-20 pb-20 max-md:pt-20 max-md:pb-20 max-sm:pt-14 max-sm:pb-12">
+      <PageHero className="px-0 py-20 max-md:py-20 max-sm:pt-14 max-sm:pb-12">
         <Container>
           <Badge className="mb-6.5" tone="coral">
             Take action
@@ -36,11 +36,7 @@ export default function Page() {
         </Container>
       </PageHero>
       <main>
-        <Section
-          tone="white"
-          spacing="none"
-          className="relative px-0 py-16 max-md:py-12 max-sm:scroll-mt-20"
-        >
+        <Section tone="white" spacing="compact" className="relative">
           <Container>
             <p className={bodyLarge}>
               Our long-term goal is to build movement power. Having intermediary
@@ -70,8 +66,7 @@ export default function Page() {
         </Section>
 
         <Section
-          spacing="none"
-          className="relative px-0 py-20 max-md:py-12 max-sm:scroll-mt-20"
+          className="relative"
 
           id="campaigns"
         >

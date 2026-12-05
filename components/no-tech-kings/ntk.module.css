@@ -94,7 +94,9 @@
     color-mix(in oklch, #ed3b91 12%, transparent) 70%,
     transparent 80%
   );
-  animation: pulse 10s ease-in-out infinite;
+  --breathe: 1.06;
+  animation: var(--animate-breathe);
+  animation-duration: 10s;
 }
 .sun {
   position: absolute;
@@ -137,7 +139,10 @@
   height: 100%;
 }
 .rays path {
-  animation: shimmer var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+  --twinkle: 0.35;
+  animation: var(--animate-twinkle);
+  animation-duration: var(--dur, 9s);
+  animation-delay: var(--delay, 0s);
 }
 .vignette {
   position: absolute;
@@ -196,12 +201,17 @@
   border-radius: 50%;
   background: var(--color-primary);
   box-shadow: 0 0 0 0.45rem rgba(255, 201, 40, 0.16);
-  animation: shimmer 3.2s ease-in-out infinite;
+  --twinkle: 0.35;
+  animation: var(--animate-twinkle);
+  animation-duration: 3.2s;
   animation-delay: calc(var(--i) * -0.37s);
 }
 
 .rise {
-  animation: rise 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --enter-y: 22px;
+  animation: var(--animate-enter);
+  animation-duration: 0.95s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   animation-delay: var(--d, 0s);
 }
 .stage[data-reveal] [data-inview] {
@@ -214,48 +224,4 @@
 .stage[data-reveal] [data-inview][data-in] {
   opacity: 1;
   transform: none;
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes pulse {
-  0%,
-  100% {
-    scale: 1;
-  }
-  50% {
-    scale: 1.06;
-  }
-}
-@keyframes shimmer {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rise,
-  .bloom,
-  .rays path {
-    animation: none;
-  }
-  .rays path {
-    opacity: 0.7;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pin {
-    animation: none;
-  }
 }

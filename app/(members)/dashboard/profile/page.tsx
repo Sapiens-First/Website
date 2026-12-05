@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { signOut } from "@/app/auth/actions";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
-import ProfileForm from "@/app/(members)/onboarding/profile-form";
+import ProfileForm from "@/components/members/profile-form";
 import { requireAccountProfile } from "@/lib/members/access";
 import {
   getProfileCountries,

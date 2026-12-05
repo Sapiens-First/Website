@@ -20,8 +20,8 @@ export default function MyRolesError({
       </Badge>
       <Heading
         as="h1"
-        size="sm"
-        className="mb-8 text-4xl leading-none normal-case sm:text-6xl"
+
+        className="mb-8 normal-case"
       >
         Your roles
       </Heading>
@@ -29,7 +29,7 @@ export default function MyRolesError({
         variant="destructive"
         className="max-w-2xl border-l-4 bg-coral-soft p-6"
       >
-        <p className="m-0 font-semibold text-ink">
+        <p className="font-semibold text-ink">
           We couldn&apos;t load your roles.
         </p>
         <p className="mt-2 mb-4 text-sm text-ink">

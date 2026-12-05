@@ -41,7 +41,7 @@ export default function SeeAllList<T>({
               key={itemKey(item)}
               className={
                 extra
-                  ? "animate-in duration-300 fade-in slide-in-from-top-1 motion-reduce:animate-none"
+                  ? "animate-in duration-300 fade-in slide-in-from-top-1"
                   : undefined
               }
               hidden={extra && !open}

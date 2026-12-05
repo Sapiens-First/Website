@@ -23,7 +23,7 @@ export const searchBox =
 export const marker = "inline-block size-2.5 flex-none rounded-xs";
 export const rowList = "m-0 list-none border-t border-rule p-0";
 export const rowLink =
-  "flex min-h-11 items-center gap-2.5 border-b border-rule px-1 text-base no-underline hover:text-coral-dark aria-[current=true]:border-l-3 aria-[current=true]:border-l-coral aria-[current=true]:pl-3 aria-[current=true]:font-bold";
+  "flex min-h-11 items-center gap-2.5 border-b border-rule px-1 text-base hover:text-coral-dark aria-[current=true]:border-l-3 aria-[current=true]:border-l-coral aria-[current=true]:pl-3 aria-[current=true]:font-bold";
 export const rowCount = "ml-auto text-xs text-muted-foreground";
 export const fillLabel =
   "ml-auto text-xs font-bold tracking-wide text-muted-foreground uppercase data-[fill=filled]:text-ink data-[fill=open]:text-coral-dark";

@@ -1,5 +1,6 @@
 "use client";
 
+import { Eyebrow } from "@/components/ui/text";
 import { useMemo } from "react";
 import {
   Command,
@@ -57,9 +58,9 @@ export default function OptionSearch({
       />
       {text ? (
         <CommandList className="absolute inset-x-0 top-[calc(100%+0.375rem)] z-30 max-h-[min(60vh,26rem)] rounded-xl border border-line bg-popover p-1.5 shadow-lg max-sm:inset-x-4">
-          <p className="px-2.5 pt-2 pb-1.5 text-xs font-bold tracking-widest text-muted-foreground uppercase">
+          <Eyebrow tone="muted" className="px-2.5 pt-2 pb-1.5">
             {plural(hits.length, "match")}
-          </p>
+          </Eyebrow>
           <CommandEmpty className="px-2.5 py-3.5 text-left">
             No matches. Try another search.
           </CommandEmpty>

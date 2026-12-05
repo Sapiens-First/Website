@@ -6,20 +6,19 @@ import { ExternalLink } from "@/components/ui/external-link";
 import { footerGroups } from "@/lib/site-nav";
 import { cn } from "@/lib/cn";
 
-const focusRing =
-  "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-blue";
+const focusRing = "focus-visible:outline-brand-blue";
 const footerLink = `${focusRing} text-[0.9375rem] font-[650] text-ink no-underline hover:underline`;
 
 export default function SiteFooter() {
   return (
-    <footer className="border-t border-rule bg-soft pt-10 pb-6 text-ink">
+    <footer className="border-t border-rule bg-soft pt-10 pb-6">
       <div className="mx-auto w-full max-w-[calc(72rem+2*clamp(1rem,4vw,2.5rem))] px-[clamp(1rem,4vw,2.5rem)]">
         <div className="flex flex-wrap justify-between gap-x-12 gap-y-8">
           <Link
             href="/"
             className={cn(
               focusRing,
-              "inline-flex items-center gap-2 font-display text-xl leading-none font-extrabold text-ink no-underline",
+              "inline-flex items-center gap-2 font-display text-xl leading-none font-extrabold text-ink",
             )}
           >
             <Image
@@ -34,10 +33,7 @@ export default function SiteFooter() {
           <div className="flex flex-wrap gap-x-12 gap-y-8">
             {footerGroups.map((group) => (
               <div key={group.title} className="flex min-w-36 flex-col gap-1.5">
-                <Heading
-                  size="sm"
-                  className="mb-1 text-[1.05rem] tracking-widest"
-                >
+                <Heading size="sm" className="mb-1 text-base tracking-widest">
                   {group.title}
                 </Heading>
                 {group.links.map((link) =>
@@ -71,11 +67,11 @@ export default function SiteFooter() {
             <a
               href="https://www.instagram.com/sapiensfirst.global/"
               aria-label="Sapiens First on Instagram"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-ink text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-blue"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-ink focus-visible:outline-brand-blue"
             >
               <svg
                 viewBox="0 0 24 24"
-                className="size-[1.15rem]"
+                className="size-4.5"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.8"
@@ -95,11 +91,11 @@ export default function SiteFooter() {
             <a
               href="https://www.linkedin.com/company/sapiens-first/"
               aria-label="Sapiens First on LinkedIn"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-ink text-ink focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-brand-blue"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-ink focus-visible:outline-brand-blue"
             >
               <svg
                 viewBox="0 0 24 24"
-                className="size-[1.15rem]"
+                className="size-4.5"
                 fill="currentColor"
                 aria-hidden="true"
               >

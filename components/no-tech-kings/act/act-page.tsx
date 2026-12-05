@@ -43,10 +43,8 @@ export function ActPage() {
               priority
             />
             <Eyebrow
-              className={cn(
-                ntk.rise,
-                "mb-3.5 text-base in-data-[theme=ntk]:text-foreground",
-              )}
+              tone="plain"
+              className={cn(ntk.rise, "mb-3.5 text-base")}
               style={d(".1s")}
             >
               {actCopy.heroDate}

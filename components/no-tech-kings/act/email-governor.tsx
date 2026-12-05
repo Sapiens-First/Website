@@ -720,7 +720,7 @@ function StepPanel({
       asChild
       size="sm"
       data-state={state}
-      className="scroll-mt-22 gap-0 py-0 transition-[border-color,opacity] duration-300 data-[state=locked]:opacity-50 data-[state=open]:border-input"
+      className="gap-0 py-0 transition duration-300 data-[state=locked]:opacity-50 data-[state=open]:border-input"
     >
       <section ref={panelRef} aria-labelledby={`step-${n}-title`}>
         <div className="flex items-center gap-3.5 px-5 py-4.5">

@@ -1,0 +1,57 @@
+.wash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in oklch, white 50%, transparent);
+  pointer-events: none;
+}
+
+.map {
+  position: absolute;
+  top: 16%;
+  right: -20%;
+  z-index: 1;
+  width: 112%;
+  aspect-ratio: 1000 / 589;
+  rotate: -9deg;
+  pointer-events: none;
+}
+@media (max-width: 639px) {
+  .map {
+    top: 13%;
+    right: -26%;
+    width: 120%;
+  }
+}
+
+.city {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 50%;
+  background: var(--ember);
+  box-shadow: var(--ember-glow);
+  opacity: 0.8;
+  --burst-rest: 0;
+  animation: var(--animate-burst);
+  animation-duration: var(--t);
+  animation-delay: var(--d);
+}
+
+.city i {
+  position: absolute;
+  left: 1px;
+  top: 0;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #ff9a4a;
+  box-shadow: 0 0 4px #ff5a26;
+  opacity: 0;
+  --ember-x: 6px;
+  --ember-y: -34px;
+  animation: var(--animate-ember);
+  animation-duration: var(--t);
+  animation-delay: var(--d);
+}

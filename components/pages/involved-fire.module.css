@@ -18,21 +18,9 @@
     transparent 80%
   );
   transform-origin: 40% 100%;
-  animation: flicker 5s ease-in-out infinite alternate;
-}
-@keyframes flicker {
-  30% {
-    scale: 1.04 1.08;
-    opacity: 0.9;
-  }
-  60% {
-    scale: 0.98 0.96;
-    opacity: 1;
-  }
-  100% {
-    scale: 1.03 1.1;
-    opacity: 0.85;
-  }
+  --breathe: 1.03 1.1;
+  animation: var(--animate-breathe);
+  animation-duration: 10s;
 }
 
 .fire i {
@@ -46,31 +34,9 @@
     0 0 calc(var(--s) * 2) var(--color-brand-yellow),
     0 0 calc(var(--s) * 4) var(--color-coral);
   opacity: 0;
-  animation: rise var(--t) ease-out var(--d) infinite;
-}
-@keyframes rise {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(1);
-  }
-  10% {
-    opacity: 1;
-  }
-  70% {
-    opacity: 0.7;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--drift), -70vh) scale(0.3);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .glow,
-  .fire i {
-    animation: none;
-  }
-  .fire i {
-    display: none;
-  }
+  --ember-x: var(--drift);
+  --ember-y: -70vh;
+  animation: var(--animate-ember);
+  animation-duration: var(--t);
+  animation-delay: var(--d);
 }

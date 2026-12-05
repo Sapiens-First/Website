@@ -31,8 +31,7 @@ export function JoinView({
         </Badge>
         <Heading
           as="h1"
-          size="sm"
-          className="text-6xl sm:text-7xl md:text-6xl lg:text-7xl xl:text-7xl"
+          size="xl"
 
           id="join-heading"
         >
@@ -52,7 +51,7 @@ export function JoinView({
             <li key={reason} className="flex gap-3 leading-snug">
               <span
                 aria-hidden="true"
-                className="mt-0.5 grid size-5 shrink-0 place-items-center bg-success text-[0.7rem] font-black text-white"
+                className="mt-0.5 grid size-5 shrink-0 place-items-center bg-success text-xs font-black text-white"
               >
                 ✓
               </span>

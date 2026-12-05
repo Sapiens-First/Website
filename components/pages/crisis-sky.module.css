@@ -38,13 +38,10 @@
   );
   filter: blur(28px);
   scale: 1.15;
-  animation: breathe 7s ease-in-out infinite alternate;
-}
-@keyframes breathe {
-  to {
-    opacity: 0.6;
-    scale: 1.22;
-  }
+  --breathe: 1.22;
+  --twinkle: 0.6;
+  animation: var(--animate-breathe), var(--animate-twinkle);
+  animation-duration: 14s;
 }
 
 .field {
@@ -57,16 +54,10 @@
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 0 calc(var(--s) * 3) rgb(255 255 255 / 0.7);
-  animation: twinkle 4.2s ease-in-out var(--d) infinite;
-}
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.9;
-  }
-  50% {
-    opacity: 0.2;
-  }
+  opacity: 0.9;
+  animation: var(--animate-twinkle);
+  animation-duration: 4.2s;
+  animation-delay: var(--d);
 }
 
 .stars {
@@ -76,7 +67,10 @@
     );
 }
 .stars > i {
-  animation: sparkle 3.6s ease-in-out infinite;
+  --breathe: 1.35;
+  --breathe-rotate: 20deg;
+  animation: var(--animate-breathe);
+  animation-duration: 3.6s;
 }
 .stars > i:nth-child(3n + 1) {
   animation-delay: -1.2s;
@@ -86,23 +80,6 @@
 }
 .stars > i:nth-child(4n) {
   animation-duration: 4.4s;
-}
-@keyframes sparkle {
-  0%,
-  100% {
-    opacity: 1;
-    scale: 1;
-    rotate: 0deg;
-  }
-  45% {
-    opacity: 0.45;
-    scale: 0.6;
-  }
-  55% {
-    opacity: 1;
-    scale: 1.35;
-    rotate: 20deg;
-  }
 }
 
 .moon {
@@ -130,13 +107,10 @@
     0 0 22px rgb(255 246 220 / 0.85),
     0 0 80px rgb(255 232 180 / 0.55),
     0 0 180px rgb(255 214 150 / 0.3);
+  --twinkle: 1;
   opacity: 0.85;
-  animation: moonglow 6s ease-in-out infinite alternate;
-}
-@keyframes moonglow {
-  to {
-    opacity: 1;
-  }
+  animation: var(--animate-twinkle);
+  animation-duration: 12s;
 }
 
 .asteroid {
@@ -212,16 +186,5 @@
     right: -6.875rem;
     width: 320px;
     opacity: 0.6;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sky *,
-  .moon::after,
-  .stars > i {
-    animation: none !important;
-  }
-  .meteor {
-    display: none;
   }
 }

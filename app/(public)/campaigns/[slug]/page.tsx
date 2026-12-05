@@ -60,11 +60,7 @@ export default async function Page({
                 <span className="font-display text-3xl font-extrabold text-coral-dark">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <Heading
-                  as="h3"
-                  size="sm"
-                  className="mt-4 mb-4 text-3xl tracking-normal"
-                >
+                <Heading as="h3" size="md" className="my-4 tracking-normal">
                   {point.title}
                 </Heading>
                 <p className="text-lg leading-relaxed">{point.text}</p>
@@ -75,8 +71,8 @@ export default async function Page({
       </Section>
       <Section
         tone="soft"
-        spacing="none"
-        className="scroll-mt-24 py-12 sm:py-16"
+        spacing="compact"
+
         id="the-call"
       >
         <Container className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
@@ -86,13 +82,13 @@ export default async function Page({
               Our open letter.
             </Heading>
           </div>
-          <article className="max-w-[65ch] border-2 border-ink bg-white p-6 sm:p-10">
+          <article className="max-w-prose border-2 border-ink bg-white p-6 sm:p-10">
             {campaign.letter.map((paragraph, index) => (
               <p
                 className={
                   index === campaign.letter.length - 1
-                    ? "m-0 text-xl leading-relaxed font-bold text-coral-dark"
-                    : "mb-6 text-lg leading-[1.7]"
+                    ? "text-xl leading-relaxed font-bold text-coral-dark"
+                    : "mb-6 text-lg leading-relaxed"
                 }
                 key={paragraph}
               >

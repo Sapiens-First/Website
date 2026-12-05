@@ -28,18 +28,33 @@ function Text({
   );
 }
 
+const eyebrowVariants = cva(
+  "font-body text-xs font-black tracking-widest uppercase",
+  {
+    variants: {
+      tone: {
+        coral: "text-coral-dark in-data-[theme=ntk]:text-primary",
+        muted: "text-muted-foreground",
+        plain: "",
+      },
+    },
+    defaultVariants: { tone: "coral" },
+  },
+);
+
 function Eyebrow({
   as: Comp = "p",
+  tone,
   className,
   ...props
-}: ComponentProps<"p"> & { as?: "p" | "span" | "h2" | "h3" }) {
+}: ComponentProps<"p"> &
+  VariantProps<typeof eyebrowVariants> & {
+    as?: "p" | "span" | "div" | "dt" | "h2" | "h3";
+  }) {
   return (
     <Comp
       data-slot="eyebrow"
-      className={cn(
-        "font-body text-xs font-black tracking-widest text-coral-dark uppercase in-data-[theme=ntk]:text-primary",
-        className,
-      )}
+      className={cn(eyebrowVariants({ tone }), className)}
       {...props}
     />
   );

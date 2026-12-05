@@ -6,6 +6,14 @@
 @custom-variant data-closed (&:where([data-state="closed"]), &:where([data-closed]:not([data-closed="false"])));
 
 @theme static {
+  --animate-turn: turn 90s linear infinite;
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
+  --animate-breathe: breathe 6s ease-in-out infinite;
+  --animate-burst: burst 8s ease-out infinite backwards;
+  --animate-ripple: ripple 4s ease-out infinite;
+  --animate-float: float 5s ease-in-out infinite alternate;
+  --animate-ember: ember 6s ease-out infinite;
+  --animate-enter: enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   --color-paper: #fffdf5;
   --color-soft: #fff3d6;
   --color-surface: rgba(24, 37, 31, 0.05);
@@ -116,15 +124,18 @@
     border-color: currentColor;
   }
   html {
-    scroll-behavior: smooth;
+    @apply motion-safe:scroll-smooth;
   }
-  #main,
-  #signup,
-  #declaration,
-  #event,
-  #tea-party,
-  #demands {
-    scroll-margin-top: 5.5rem;
+  [id] {
+    @apply scroll-mt-24 max-sm:scroll-mt-20;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  :root {
+    --ember: radial-gradient(circle, #fff2e0 0%, #ff6a2c 50%, #d8401f 100%);
+    --ember-glow:
+      0 0 5px 1px rgb(255 106 44 / 0.8), 0 0 13px 3px rgb(224 72 30 / 0.45);
   }
   body {
     @apply flex min-h-screen flex-col overflow-x-hidden bg-paper font-body text-ink;
@@ -159,111 +170,8 @@
   [hidden] {
     display: none !important;
   }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
 }
 
-@layer components {
-  .doc-body {
-    @apply font-body text-lg leading-relaxed font-normal wrap-anywhere text-ink;
-  }
-  .doc-body h1,
-  .doc-body h2,
-  .doc-body h3,
-  .doc-body h4 {
-    @apply max-w-none scroll-mt-28 text-balance text-ink;
-  }
-  .doc-body h1 {
-    @apply mt-20 mr-0 mb-7 ml-0 pt-10 font-display text-4xl leading-tight font-extrabold tracking-tight uppercase xl:text-5xl;
-    border-top: 3px solid var(--color-ink);
-  }
-  .doc-body h1:first-of-type {
-    @apply mt-0 border-t-0 pt-0;
-  }
-  .doc-body h2 {
-    @apply mt-12 mr-0 mb-6 ml-0 font-display text-3xl leading-tight font-extrabold tracking-normal uppercase xl:text-4xl;
-  }
-  .doc-body h3 {
-    @apply mt-9 mr-0 mb-4 ml-0 font-display text-2xl leading-tight font-bold uppercase xl:text-3xl;
-  }
-  .doc-body h4 {
-    @apply mt-7 mr-0 mb-3.5 ml-0 font-body text-lg leading-snug font-bold;
-  }
-  .doc-body p {
-    @apply mt-0 mr-0 mb-6 ml-0;
-    font: inherit;
-    @apply text-inherit;
-  }
-  .doc-body p:empty {
-    @apply hidden;
-  }
-  .doc-body ul,
-  .doc-body ol {
-    @apply mt-0 mr-0 mb-6 ml-0;
-    font: inherit;
-    @apply text-inherit;
-    padding-left: 1.4em;
-  }
-  .doc-body ul {
-    @apply list-disc;
-  }
-  .doc-body ol {
-    @apply list-decimal;
-  }
-  .doc-body li {
-    @apply mb-3;
-  }
-  .doc-body li:last-child {
-    @apply mb-0;
-  }
-  .doc-body li > p {
-    @apply mb-3;
-  }
-  .doc-body ul ul,
-  .doc-body ol ol,
-  .doc-body ul ol,
-  .doc-body ol ul {
-    @apply mt-3 mr-0 mb-0 ml-0;
-  }
-  .doc-body a {
-    @apply text-inherit underline underline-offset-4;
-    text-decoration-color: var(--color-coral);
-    text-decoration-thickness: 2px;
-  }
-  .doc-body a:hover {
-    text-decoration-color: var(--color-ink);
-  }
-  .doc-body strong {
-    @apply font-bold;
-  }
-  .doc-body em {
-    @apply italic;
-  }
-  .doc-body img {
-    @apply h-auto max-w-full;
-  }
-  .doc-body table {
-    @apply mx-0 my-7 block w-full max-w-full border-collapse overflow-x-auto;
-  }
-  .doc-body td,
-  .doc-body th {
-    @apply border border-solid border-line px-4 py-3.5 text-base leading-relaxed;
-    vertical-align: top;
-  }
-  .doc-body tr:first-child td,
-  .doc-body th {
-    @apply font-bold;
-    background: var(--color-brand-blue-soft);
-  }
-  @variant max-sm {
-    .doc-body h1 {
-      @apply mt-14 pt-8;
-    }
-  }
-}
 @utility ink-underline {
   position: relative;
   display: inline-block;
@@ -346,4 +254,86 @@ html[data-site-bg]
 [data-paused] *::before,
 [data-paused] *::after {
   animation-play-state: paused !important;
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes twinkle {
+  50% {
+    opacity: var(--twinkle, 0.2);
+  }
+}
+@keyframes breathe {
+  50% {
+    scale: var(--breathe, 1.1);
+    rotate: var(--breathe-rotate, 0deg);
+  }
+}
+@keyframes burst {
+  0%,
+  100% {
+    opacity: var(--burst-rest, 0.2);
+    scale: 0.6;
+  }
+  6% {
+    opacity: 1;
+    scale: 1.6;
+  }
+  14%,
+  60% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes ripple {
+  from {
+    opacity: var(--ripple-from, 0.6);
+    scale: 1;
+  }
+  40%,
+  to {
+    opacity: 0;
+    scale: var(--ripple-to, 2);
+  }
+}
+@keyframes float {
+  to {
+    transform: translate(var(--float-x, 0), var(--float-y, -5px))
+      scale(var(--float-scale, 1));
+  }
+}
+@keyframes ember {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  10% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--ember-x, 0), var(--ember-y, -40px)) scale(0.35);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: var(--enter-opacity, 0);
+    translate: var(--enter-x, 0) var(--enter-y, 0);
+    scale: var(--enter-scale, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }

@@ -39,8 +39,8 @@
   border-radius: 50% 50% 50% 0;
   background: var(--color-coral);
   rotate: -45deg;
-  opacity: 0;
-  animation: land 9s cubic-bezier(0.34, 1.4, 0.64, 1) var(--delay) infinite;
+  animation: land 9s cubic-bezier(0.34, 1.4, 0.64, 1) var(--delay) infinite
+    backwards;
 }
 @keyframes land {
   0% {
@@ -68,30 +68,9 @@
   border: 2px solid var(--color-coral);
   border-radius: 50%;
   opacity: 0;
-  animation: ripple 9s ease-out var(--delay) infinite;
-}
-@keyframes ripple {
-  0%,
-  4% {
-    opacity: 0;
-    scale: 0.4;
-  }
-  6% {
-    opacity: 0.9;
-  }
-  18%,
-  100% {
-    opacity: 0;
-    scale: 2.4;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pin b {
-    animation: none;
-    opacity: 1;
-  }
-  .pin i {
-    display: none;
-  }
+  --ripple-from: 0.9;
+  --ripple-to: 2.4;
+  animation: var(--animate-ripple);
+  animation-duration: 9s;
+  animation-delay: var(--delay);
 }

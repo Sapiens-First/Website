@@ -52,7 +52,7 @@ export function AtlasRolesLink() {
   return (
     <a
       href="/atlas/me"
-      className="inline-flex min-h-11 items-center text-sm font-semibold text-ink underline underline-offset-2"
+      className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-2"
     >
       {signedIn ? "My roles" : "Sign in to see your roles"} →
     </a>

@@ -3,7 +3,7 @@ import { Heading } from "@/components/ui/heading";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
-import CircleHeroArt from "./circle-hero-art";
+import CircleHeroArt from "@/components/pages/circle-hero-art";
 import { Container } from "@/components/layout/container";
 import { Faq, FaqItem } from "@/components/blocks/faq";
 import {
@@ -90,7 +90,7 @@ export default function Page() {
               <Badge tone="outline">try for 3 months</Badge>
             </div>
             <InterestForm interest="start-a-circle" />
-            <p className="relative z-2 mx-0 mt-3.5 mb-0 max-w-lg text-sm font-medium text-ink italic">
+            <p className="relative z-2 mt-3.5 max-w-lg text-sm font-medium italic">
               Start with a conversation. Expressing interest doesn’t commit you
               to running a group.
             </p>
@@ -100,11 +100,7 @@ export default function Page() {
         <Section
           tone="clear"
           spacing="none"
-          className={cn(
-            "border-b-2 border-ink max-sm:scroll-mt-20",
-            section,
-            "bg-paper",
-          )}
+          className={cn("border-b-2 border-ink", section, "bg-paper")}
 
           id="why"
         >
@@ -118,7 +114,7 @@ export default function Page() {
                   Make a difference.
                 </span>
               </Heading>
-              <Text size="lg" className="mx-0 mt-6 mb-0 max-w-xl">
+              <Text size="lg" className="mt-6 max-w-xl">
                 A local group is a small team of neighbors with a shared
                 purpose. It’s a place to turn concern about technology into
                 connection, learning, and action.
@@ -145,11 +141,7 @@ export default function Page() {
         <Section
           tone="clear"
           spacing="none"
-          className={cn(
-            "border-b-2 border-ink max-sm:scroll-mt-20",
-            section,
-            "bg-white",
-          )}
+          className={cn("border-b-2 border-ink", section, "bg-white")}
 
           id="getting-started"
         >
@@ -158,7 +150,7 @@ export default function Page() {
             <Heading size="sm" className={cn(h2)}>
               Start small. Build together.
             </Heading>
-            <ol className="mx-0 mt-11 mb-0 grid list-none grid-cols-3 gap-8 p-0 max-sm:grid-cols-1 max-sm:gap-7">
+            <ol className="mt-11 grid list-none grid-cols-3 gap-8 max-sm:grid-cols-1 max-sm:gap-7">
               {steps.map((step, index) => (
                 <li className="border-t-3 border-ink pt-6" key={step.title}>
                   <span
@@ -170,14 +162,10 @@ export default function Page() {
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <Heading
-                    as="h3"
-                    size="xs"
-                    className="mx-0 mt-4 mb-3 font-body leading-normal font-bold tracking-normal normal-case"
-                  >
+                  <Heading as="h3" size="title" className="mt-4 mb-3">
                     {step.title}
                   </Heading>
-                  <p className="m-0 text-base leading-relaxed">{step.text}</p>
+                  <p className="text-base leading-relaxed">{step.text}</p>
                 </li>
               ))}
             </ol>
@@ -185,8 +173,7 @@ export default function Page() {
         </Section>
         <Section
           tone="ink"
-          spacing="none"
-          className="px-0 py-20 text-white max-sm:scroll-mt-20 max-sm:py-14"
+          className="text-white"
 
           id="shared-leadership"
         >
@@ -198,18 +185,15 @@ export default function Page() {
                 <br />
                 Grow more leaders.
               </Heading>
-              <Text size="lg" className="mx-0 mt-6 mb-0 max-w-lg text-white">
+              <Text size="lg" className="mt-6 max-w-lg text-white">
                 We’re building a movement with abundant leadership. Starting a
                 local group means helping others find their confidence, bring
                 their ideas, and take the lead alongside you.
               </Text>
             </div>
-            <ul className="m-0 list-none border-t border-paper/40 p-0">
+            <ul className="list-none border-t border-paper/40">
               {leadership.map((item) => (
-                <li
-                  className="border-b border-paper/40 px-0 py-5"
-                  key={item.title}
-                >
+                <li className="border-b border-paper/40 py-5" key={item.title}>
                   <strong className="mb-1.5 block text-lg text-brand-yellow">
                     {item.title}
                   </strong>
@@ -222,11 +206,7 @@ export default function Page() {
         <Section
           tone="clear"
           spacing="none"
-          className={cn(
-            "border-b-2 border-ink max-sm:scroll-mt-20",
-            section,
-            "bg-white",
-          )}
+          className={cn("border-b-2 border-ink", section, "bg-white")}
 
           id="faq"
         >

@@ -359,7 +359,7 @@ export default function Circles({
                       : undefined
                   }
                   tabIndex={node === focus && node.depth > 0 ? -1 : undefined}
-                  className="font-bold text-ink"
+                  className="font-bold"
                   aria-current="page"
                 >
                   {label}
@@ -367,7 +367,7 @@ export default function Circles({
               ) : (
                 <a
                   href={node.depth === 0 ? hashBase : url(node.row.ID)}
-                  className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline decoration-ink/22 underline-offset-[3px] hover:text-coral-dark"
+                  className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline decoration-ink/22 underline-offset-3 hover:text-coral-dark"
                 >
                   {label}
                 </a>
@@ -380,11 +380,11 @@ export default function Circles({
         <div className="mt-3 rounded-xl border border-ink/14 bg-white px-4 py-3">
           {searchHits.length > 0 ? (
             <>
-              <p className="m-0 text-sm font-semibold text-ink">
+              <p className="text-sm font-semibold text-ink">
                 {searchHits.length}{" "}
                 {searchHits.length === 1 ? "match" : "matches"}
               </p>
-              <ul className="m-0 mt-2 list-none p-0">
+              <ul className="m-0 mt-2 list-none">
                 {searchHits.slice(0, 12).map((node) => (
                   <li key={node.row.ID}>
                     <a
@@ -392,7 +392,7 @@ export default function Circles({
                       className="flex min-h-11 items-center gap-2 text-base text-ink no-underline"
                     >
                       <span
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        className="size-2.5 shrink-0 rounded-full"
                         style={{ background: node.hue }}
                       />
                       <span>{node.row.Name}</span>
@@ -405,7 +405,7 @@ export default function Circles({
               </ul>
             </>
           ) : (
-            <p className="m-0 text-sm text-ink">
+            <p className="text-sm text-ink">
               No circles or roles match &quot;{query}&quot;. Try another word,
               or use the list below.
             </p>
@@ -636,7 +636,7 @@ export default function Circles({
       </div>
       {showing.length > 0 && (
         <div className="mt-4.5 border-t border-rule pt-3.5">
-          <Eyebrow className="text-muted-foreground">
+          <Eyebrow tone="muted">
             Inside{" "}
             {focus.kind === "outer" ? "Sapiens First Movement" : focus.row.Name}{" "}
             ({showing.length})

@@ -8,11 +8,13 @@ const headingVariants = cva(
     variants: {
       size: {
         display: "text-6xl tracking-tight max-sm:tracking-tighter lg:text-8xl",
-        xl: "text-5xl sm:text-7xl",
-        lg: "text-4xl sm:text-5xl",
-        md: "text-3xl sm:text-4xl",
+        xl: "text-5xl lg:text-6xl xl:text-7xl",
+        lg: "text-4xl sm:text-5xl lg:text-6xl",
+        md: "text-3xl lg:text-4xl",
         sm: "text-2xl",
         xs: "text-xl",
+        title:
+          "font-body text-xl leading-snug font-bold tracking-normal normal-case",
         label: "font-body text-base leading-tight font-bold normal-case",
       },
     },

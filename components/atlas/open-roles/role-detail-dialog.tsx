@@ -1,5 +1,6 @@
 "use client";
 
+import { Eyebrow } from "@/components/ui/text";
 import { Heading } from "@/components/ui/heading";
 import type { OpenRoleItem } from "@/lib/atlas/open-roles";
 import { Button } from "@/components/ui/button";
@@ -29,9 +30,9 @@ export function RoleDetailDialog({
       >
         {item ? (
           <>
-            <span className="pr-12 text-xs font-bold tracking-widest text-muted-foreground uppercase">
+            <Eyebrow as="span" tone="muted" className="pr-12">
               {item.place} · {item.circleTitle}
-            </span>
+            </Eyebrow>
             <div className="mt-2 border-b border-rule pb-5">
               <SheetTitle className="text-4xl normal-case">
                 {item.title}

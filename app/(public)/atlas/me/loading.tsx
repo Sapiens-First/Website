@@ -26,15 +26,15 @@ export default function Loading() {
       </Badge>
       <Heading
         as="h1"
-        size="sm"
-        className="text-4xl leading-none normal-case sm:text-6xl"
+
+        className="normal-case"
       >
         Your roles
       </Heading>
       <p className="sr-only" role="status">
         Loading your roles…
       </p>
-      <div className="mt-8 grid grid-cols-1 gap-4 min-[860px]:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card />
         <Card />
         <Card />

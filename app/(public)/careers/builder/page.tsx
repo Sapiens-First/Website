@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
-import BuilderToc from "./builder-toc";
+import BuilderToc from "@/components/pages/builder-toc";
 
 export const metadata: Metadata = pageMetadata({
   title: "AI-Native Builder (Contract) — Careers",
@@ -15,14 +15,14 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const prose =
-  "[&_:is(p,li)]:text-lg [&_:is(p,li)]:leading-relaxed [&_:is(ul,ol)]:mx-0 [&_:is(ul,ol)]:mt-0 [&_:is(ul,ol)]:mb-5 [&_:is(ul,ol)]:pl-6 [&_a:hover]:text-coral-dark [&_li]:mb-3 [&_li]:pl-0.5 [&_p]:mx-0 [&_p]:mt-0 [&_p]:mb-4";
+  "[&_:is(p,li)]:text-lg [&_:is(p,li)]:leading-relaxed [&_:is(ul,ol)]:mb-5 [&_:is(ul,ol)]:pl-6 [&_a:hover]:text-coral-dark [&_li]:mb-3 [&_li]:pl-0.5 [&_p]:mb-4";
 
 export default function Page() {
   return (
     <>
       <main
         className={cn(
-          "mx-auto my-0 w-full max-w-6xl px-5 pt-12 pb-20 max-lg:max-w-3xl max-sm:pt-7 max-sm:pb-14 print:w-full print:p-0",
+          "mx-auto w-full max-w-6xl px-5 pt-12 pb-20 max-lg:max-w-3xl max-sm:pt-7 max-sm:pb-14 print:w-full print:p-0",
           prose,
         )}
       >
@@ -34,7 +34,7 @@ export default function Page() {
           <span className="underline underline-offset-4">All careers</span>
         </Link>
         <article>
-          <header className="mb-8 ml-72 max-w-3xl border-b border-solid border-b-rule pb-8 max-lg:ml-0 print:ml-0">
+          <header className="mb-8 ml-72 max-w-3xl border-b border-b-rule pb-8 max-lg:ml-0 print:ml-0">
             <Heading
               as="h1"
               size="sm"
@@ -42,7 +42,7 @@ export default function Page() {
             >
               AI-Native Builder (Contract)
             </Heading>
-            <p className="mx-0 mt-4 mb-6 text-lg text-ink [&_strong]:font-medium">
+            <p className="mt-4 mb-6 text-lg [&_strong]:font-medium">
               <strong>
                 Remote · India preferred · 20 or 40 hours/week · 3 months
               </strong>
@@ -58,8 +58,8 @@ export default function Page() {
             <aside className="sticky top-28 max-h-180 overflow-y-auto max-lg:static max-lg:mb-8 max-lg:max-h-none max-lg:overflow-visible lg:col-span-3 print:hidden">
               <BuilderToc />
             </aside>
-            <div className="max-w-4xl min-w-0 text-lg text-ink lg:col-span-9">
-              <div className="print:[&_:is(h2,h3)]:break-after-avoid [&_a]:wrap-anywhere [&_a]:underline [&_a]:underline-offset-2 [&_h2]:mx-0 [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:scroll-mt-28 [&_h2]:font-body [&_h2]:text-2xl [&_h2]:leading-snug [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-balance [&_h2]:normal-case max-lg:[&_h2]:scroll-mt-44 max-sm:[&_h2]:scroll-mt-20">
+            <div className="max-w-4xl min-w-0 text-lg lg:col-span-9">
+              <div className="print:[&_:is(h2,h3)]:break-after-avoid [&_a]:wrap-anywhere [&_a]:underline [&_a]:underline-offset-2 [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl">
                 <p className="text-xl! leading-relaxed">
                   Turn messy organizational problems into{" "}
                   <strong>useful software, automations, and systems</strong>.
@@ -68,8 +68,8 @@ export default function Page() {
                   growing political movement scale.
                 </p>
                 <Heading
-                  size="sm"
-                  className="text-5xl lg:text-6xl xl:text-7xl"
+                  size="title"
+
                   id="about-sapiens-first"
                 >
                   About Sapiens First
@@ -97,8 +97,8 @@ export default function Page() {
                   ambiguity.
                 </p>
                 <Heading
-                  size="sm"
-                  className="text-5xl lg:text-6xl xl:text-7xl"
+                  size="title"
+
                   id="the-role"
                 >
                   About the Role
@@ -136,8 +136,8 @@ export default function Page() {
                   and deciding <strong>what’s worth building</strong>.
                 </p>
                 <Heading
-                  size="sm"
-                  className="text-5xl lg:text-6xl xl:text-7xl"
+                  size="title"
+
                   id="about-you"
                 >
                   About You
@@ -169,14 +169,14 @@ export default function Page() {
                   Students and early-career applicants are welcome.
                 </p>
                 <Heading
-                  size="sm"
-                  className="text-5xl lg:text-6xl xl:text-7xl"
+                  size="title"
+
                   id="benefits"
                 >
                   Benefits
                 </Heading>
                 <Table
-                  className="mx-0 mt-0 mb-7 text-lg leading-relaxed [&_:is(th,td)]:border-b [&_:is(th,td)]:border-rule [&_:is(th,td)]:px-0 [&_:is(th,td)]:py-3.5 [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top max-sm:[&_td]:pt-0 max-sm:[&_td]:pb-4 [&_td_li]:mx-0 [&_td_li]:mt-0 [&_td_li]:mb-2 [&_td_li]:p-0 [&_td_li:last-child]:mb-0 [&_td_ul]:m-0 [&_td_ul]:list-none [&_td_ul]:p-0 [&_th]:w-40 [&_th]:pr-5 max-sm:[&_th]:border-b-0 max-sm:[&_th]:pt-4 max-sm:[&_th]:pr-0 max-sm:[&_th]:pb-1 print:[&_tr]:break-inside-avoid max-sm:[&,&_:is(tbody,tr,th,td)]:block max-sm:[&,&_:is(tbody,tr,th,td)]:w-full"
+                  className="mb-7 text-lg leading-relaxed [&_:is(th,td)]:border-b [&_:is(th,td)]:border-rule [&_:is(th,td)]:px-0 [&_:is(th,td)]:py-3.5 [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top max-sm:[&_td]:pt-0 max-sm:[&_td]:pb-4 [&_td_li]:mb-2 [&_td_li]:p-0 [&_td_li:last-child]:mb-0 [&_td_ul]:mb-0 [&_td_ul]:list-none [&_td_ul]:p-0 [&_th]:w-40 [&_th]:pr-5 max-sm:[&_th]:border-b-0 max-sm:[&_th]:pt-4 max-sm:[&_th]:pr-0 max-sm:[&_th]:pb-1 print:[&_tr]:break-inside-avoid max-sm:[&,&_:is(tbody,tr,th,td)]:block max-sm:[&,&_:is(tbody,tr,th,td)]:w-full"
                   aria-labelledby="benefits"
                 >
                   <tbody>
@@ -225,8 +225,8 @@ export default function Page() {
                   with growing technical and product ownership.
                 </p>
                 <Heading
-                  size="sm"
-                  className="text-5xl lg:text-6xl xl:text-7xl"
+                  size="title"
+
                   id="apply"
                 >
                   Apply
@@ -259,12 +259,8 @@ export default function Page() {
                     <strong>Are you applying for 20 or 40 hours/week?</strong>
                   </li>
                 </ol>
-                <div className="mx-0 mt-6 mb-4 border-l-3 border-coral-dark bg-soft px-5 py-4">
-                  <Heading
-                    as="h3"
-                    size="sm"
-                    className="mx-0 mt-0 mb-2 font-body text-base leading-snug font-bold tracking-normal normal-case"
-                  >
+                <div className="mt-6 mb-4 border-l-3 border-coral-dark bg-soft px-5 py-4">
+                  <Heading as="h3" size="label" className="mb-2">
                     Hiring process
                   </Heading>
                   <p className="m-0! font-medium">

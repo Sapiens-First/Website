@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MapPins } from "./map-pins";
+import { MapPins } from "@/components/pages/map-pins";
 import { links } from "@/lib/no-tech-kings/links";
 import { pageMetadata } from "@/lib/site";
 
@@ -19,12 +19,12 @@ export const metadata: Metadata = pageMetadata({
 export default function GroupsPage() {
   return (
     <main>
-      <Section tone="clear" spacing="none" className="py-14 sm:py-20">
+      <Section tone="clear" spacing="compact">
         <Container>
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
               <Badge>Find people near you</Badge>
-              <Heading as="h1" size="sm" className="mt-3 text-4xl sm:text-6xl">
+              <Heading as="h1" className="mt-3">
                 Join a local group
               </Heading>
             </div>

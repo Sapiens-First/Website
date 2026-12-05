@@ -13,7 +13,7 @@ import { lines, marker, plural, rowCount, rowLink, rowList } from "./text";
 const panel = "p-6 max-lg:px-5 max-lg:pt-4 max-lg:pb-7";
 const title = "mt-1.5 mb-3 outline-none";
 const purpose = "mb-4.5 text-lg leading-snug";
-const sub = "mt-5.5 mb-2.5 text-muted-foreground";
+const sub = "mt-5.5 mb-2.5";
 const bullets = "m-0 list-disc pl-5 marker:text-ink/40 *:pb-2.5 *:leading-snug";
 const quiet = "text-sm text-muted-foreground";
 
@@ -44,7 +44,7 @@ export function OptionOverview({
   const roleTotal = circles.reduce((sum, circle) => sum + roleCount(circle), 0);
   return (
     <div className={panel}>
-      <Eyebrow className="text-muted-foreground">Overview</Eyebrow>
+      <Eyebrow tone="muted">Overview</Eyebrow>
       <Heading size="md" id="overview-title" tabIndex={-1} className={title}>
         Roles and circles
       </Heading>
@@ -66,7 +66,7 @@ export function OptionOverview({
           </div>
         ))}
       </div>
-      <Eyebrow as="h3" className={sub}>
+      <Eyebrow as="h3" tone="muted" className={sub}>
         Top-level circles
       </Eyebrow>
       <ul className={rowList}>
@@ -118,7 +118,11 @@ export default function OptionDetail({
   return (
     <div className={panel}>
       <div className="flex items-start gap-3">
-        <div className="flex min-h-11 flex-wrap items-center text-xs leading-tight font-bold tracking-wider text-muted-foreground uppercase">
+        <Eyebrow
+          as="div"
+          tone="muted"
+          className="flex min-h-11 flex-wrap items-center leading-tight"
+        >
           <span>{isRole ? "Role" : "Circle"} · in&nbsp;</span>
           {parent ? (
             <a
@@ -132,7 +136,7 @@ export default function OptionDetail({
           ) : (
             <span>Sapiens First Movement</span>
           )}
-        </div>
+        </Eyebrow>
         <Button
           variant="ghost"
           size="icon"
@@ -167,7 +171,7 @@ export default function OptionDetail({
       )}
       {!isRole && circles.length > 0 ? (
         <>
-          <Eyebrow as="h3" className={sub}>
+          <Eyebrow as="h3" tone="muted" className={sub}>
             Circles
           </Eyebrow>
           <SeeAllList
@@ -193,7 +197,7 @@ export default function OptionDetail({
       ) : null}
       {!isRole && roles.length > 0 ? (
         <>
-          <Eyebrow as="h3" className={sub}>
+          <Eyebrow as="h3" tone="muted" className={sub}>
             Roles
           </Eyebrow>
           <SeeAllList
@@ -213,7 +217,7 @@ export default function OptionDetail({
           />
         </>
       ) : null}
-      <Eyebrow as="h3" className={sub}>
+      <Eyebrow as="h3" tone="muted" className={sub}>
         Accountabilities
       </Eyebrow>
       {accountabilities.length ? (
@@ -229,7 +233,7 @@ export default function OptionDetail({
       )}
       {isRole ? (
         <>
-          <Eyebrow as="h3" className={sub}>
+          <Eyebrow as="h3" tone="muted" className={sub}>
             Privileges
           </Eyebrow>
           {privileges.length ? (

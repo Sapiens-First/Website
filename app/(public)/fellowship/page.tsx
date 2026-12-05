@@ -29,7 +29,7 @@ import {
 import InterestForm from "@/components/members/interest-form";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Text } from "@/components/ui/text";
+import { Eyebrow, Text } from "@/components/ui/text";
 import { Bird, Doodle, FunLayer, Moon, Star } from "@/components/ui/doodles";
 import { cn } from "@/lib/cn";
 
@@ -44,7 +44,7 @@ const h2 = "mt-5 text-4xl lg:text-5xl xl:text-6xl max-sm:text-5xl";
 const section =
   "relative overflow-hidden border-b-2 border-ink py-24 max-sm:py-14";
 const artTag =
-  "absolute border-2 border-ink bg-white px-3.25 py-2.5 text-xs font-black uppercase";
+  "absolute border-2 border-ink bg-white px-3 py-2.5 text-xs font-black uppercase";
 
 const facts = [
   { value: "Rolling", label: "Program dates", color: "text-coral" },
@@ -158,7 +158,7 @@ export default function Page() {
         <Section
           tone="clear"
           spacing="none"
-          className={"border-b-2 border-ink bg-ink p-0 max-sm:scroll-mt-20"}
+          className={"border-b-2 border-ink bg-ink p-0"}
         >
           <div className="grid grid-cols-4 max-lg:grid-cols-2 max-sm:grid-cols-1">
             {facts.map((fact, index) => (
@@ -187,11 +187,7 @@ export default function Page() {
         <Section
           tone="clear"
           spacing="none"
-          className={cn(
-            "border-b-2 border-ink max-sm:scroll-mt-20",
-            section,
-            "bg-white",
-          )}
+          className={cn("border-b-2 border-ink", section, "bg-white")}
 
           id="about"
         >
@@ -204,7 +200,7 @@ export default function Page() {
                   common good.
                 </span>
               </Heading>
-              <Text size="lg" className="mx-0 mt-6 mb-0 max-w-md">
+              <Text size="lg" className="mt-6 max-w-md">
                 Our mission is to achieve revolutionary political change for
                 technology before the arrival of superintelligence.
               </Text>
@@ -229,19 +225,15 @@ export default function Page() {
         <Section
           tone="clear"
           spacing="none"
-          className={cn(
-            "border-b-2 border-ink max-sm:scroll-mt-20",
-            section,
-            "bg-paper",
-          )}
+          className={cn("border-b-2 border-ink", section, "bg-paper")}
 
           id="about-you"
         >
           <FunLayer>
-            <Doodle className="top-[8%] left-[5%] -rotate-8 text-ink">
+            <Doodle className="top-[8%] left-[5%] -rotate-8">
               <Bird />
             </Doodle>
-            <Doodle className="top-[16%] left-[13%] scale-70 rotate-6 text-ink">
+            <Doodle className="top-[16%] left-[13%] scale-70 rotate-6">
               <Bird />
             </Doodle>
             <Doodle className="right-[6%] bottom-[12%] w-14 text-brand-yellow">
@@ -257,7 +249,7 @@ export default function Page() {
                   care deeply.
                 </span>
               </Heading>
-              <p className="mt-6 font-semibold text-ink italic">
+              <p className="mt-6 font-semibold italic">
                 We look for enthusiasm, dedication, and a desire to grow.
               </p>
             </div>
@@ -275,11 +267,7 @@ export default function Page() {
         <Section
           tone="clear"
           spacing="none"
-          className={cn(
-            "border-b-2 border-ink max-sm:scroll-mt-20",
-            section,
-            "bg-white",
-          )}
+          className={cn("border-b-2 border-ink", section, "bg-white")}
 
           id="roles"
         >
@@ -315,7 +303,7 @@ export default function Page() {
                       />
                     }
                     className={cn(
-                      "relative flex-wrap items-baseline justify-between gap-x-6 gap-y-4 pt-6 pr-11 pb-6 pl-5 max-sm:pt-5 max-sm:pr-10 max-sm:pb-5 max-sm:pl-4",
+                      "relative flex-wrap items-baseline justify-between gap-x-6 gap-y-4 py-6 pr-11 pl-5 max-sm:py-5 max-sm:pr-10 max-sm:pl-4",
                       "before:absolute before:inset-y-0 before:left-0 before:w-2 before:content-['']",
                       roleColors[index % roleColors.length],
                     )}
@@ -323,18 +311,22 @@ export default function Page() {
                     <span className="pl-3.5 font-display text-2xl font-extrabold tracking-normal uppercase max-sm:pl-2.5 max-sm:text-xl xl:text-4xl">
                       {role.title}
                     </span>
-                    <span className="border-2 border-ink px-2 py-1 text-xs font-black tracking-wider whitespace-nowrap uppercase">
+                    <Eyebrow
+                      as="span"
+                      tone="plain"
+                      className="border-2 border-ink px-2 py-1 whitespace-nowrap"
+                    >
                       Remote-friendly
-                    </span>
+                    </Eyebrow>
                   </AccordionTrigger>
-                  <AccordionContent className="pt-0 pr-5 pb-8 pl-11 max-sm:pr-4 max-sm:pb-6 max-sm:pl-8">
+                  <AccordionContent className="pr-5 pb-8 pl-11 max-sm:pr-4 max-sm:pb-6 max-sm:pl-8">
                     <p className="max-w-3xl text-base leading-normal font-medium">
                       {role.description}
                     </p>
-                    <span className="mx-0 mt-5 mb-2.5 block text-xs font-black tracking-widest text-coral-dark uppercase">
+                    <Eyebrow as="span" className="mt-5 mb-2.5 block">
                       Example activities
-                    </span>
-                    <ul className="m-0 flex list-none flex-col gap-2 p-0">
+                    </Eyebrow>
+                    <ul className="flex list-none flex-col gap-2">
                       {role.activities.map((activity) => (
                         <li
                           className="relative pl-4 text-base leading-normal font-semibold before:absolute before:left-0 before:text-ink before:opacity-50 before:content-['–']"
@@ -345,7 +337,7 @@ export default function Page() {
                       ))}
                     </ul>
                     {role.note && (
-                      <p className="mt-4 max-w-3xl font-semibold text-ink italic">
+                      <p className="mt-4 max-w-3xl font-semibold italic">
                         {role.note}
                       </p>
                     )}
@@ -358,16 +350,12 @@ export default function Page() {
         <Section
           tone="clear"
           spacing="none"
-          className={cn(
-            "border-b-2 border-ink max-sm:scroll-mt-20",
-            section,
-            "bg-paper",
-          )}
+          className={cn("border-b-2 border-ink", section, "bg-paper")}
 
           id="benefits"
         >
           <FunLayer>
-            <Doodle className="top-[20%] right-[10%] rotate-8 text-ink">
+            <Doodle className="top-[20%] right-[10%] rotate-8">
               <Bird />
             </Doodle>
             <Doodle className="right-[4%] bottom-[16%] w-3.5 -rotate-10 text-coral">
@@ -385,7 +373,7 @@ export default function Page() {
               </Heading>
             </div>
             <div>
-              <Text size="lg" className="mx-0 mt-6 mb-0 max-w-xl">
+              <Text size="lg" className="mt-6 max-w-xl">
                 This is a volunteer program, but we provide support (travel,
                 meals) for in-person activities, and will reimburse
                 organizational expenses. Strong fellows may be invited to extend
@@ -397,11 +385,7 @@ export default function Page() {
         <Section
           tone="clear"
           spacing="none"
-          className={cn(
-            "border-b-2 border-ink max-sm:scroll-mt-20",
-            section,
-            "bg-white",
-          )}
+          className={cn("border-b-2 border-ink", section, "bg-white")}
 
           id="faq"
         >

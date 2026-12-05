@@ -51,10 +51,8 @@ export async function CampaignPage() {
               priority
             />
             <Eyebrow
-              className={cn(
-                styles.rise,
-                "mb-3.5 text-base in-data-[theme=ntk]:text-foreground",
-              )}
+              tone="plain"
+              className={cn(styles.rise, "mb-3.5 text-base")}
               style={{ "--d": ".1s" } as React.CSSProperties}
             >
               {ntkCopy.heroDate}
@@ -113,9 +111,7 @@ export async function CampaignPage() {
             <div className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
               {ntkCopy.demands.map((demand) => (
                 <article key={demand.title}>
-                  <Heading as="h3" size="lg" className="lg:text-6xl">
-                    {demand.title}
-                  </Heading>
+                  <Heading as="h3">{demand.title}</Heading>
                   <p className={cn(ntkLede, "mt-4 max-w-104")}>{demand.body}</p>
                 </article>
               ))}
@@ -149,11 +145,7 @@ export async function CampaignPage() {
               }
             />
           </div>
-          <div
-            className="mt-24 w-full max-w-6xl scroll-mt-22 sm:mt-40"
-            id="faq"
-            data-inview
-          >
+          <div className="mt-24 w-full max-w-6xl sm:mt-40" id="faq" data-inview>
             <Heading size="xl">{ntkFaq.title}</Heading>
             <p className={cn(ntkLede, "mt-4")}>{ntkFaq.lede}</p>
             <Faq className="mt-9 max-w-4xl rounded-2xl border-2 border-t-2 bg-background/60 px-4 backdrop-blur-sm sm:px-7">

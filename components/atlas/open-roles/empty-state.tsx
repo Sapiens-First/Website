@@ -10,8 +10,8 @@ export function EmptyState({
       <div className="rounded-lg border border-line bg-white p-10 text-center">
         <Heading
           as="h3"
-          size="sm"
-          className="text-3xl leading-normal tracking-normal normal-case"
+          size="md"
+          className="leading-normal tracking-normal normal-case"
         >
           No open roles right now
         </Heading>
@@ -25,8 +25,8 @@ export function EmptyState({
     <div className="rounded-lg border border-line bg-white p-10 text-center">
       <Heading
         as="h3"
-        size="sm"
-        className="text-3xl leading-normal tracking-normal normal-case"
+        size="md"
+        className="leading-normal tracking-normal normal-case"
       >
         No roles match
       </Heading>

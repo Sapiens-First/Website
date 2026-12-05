@@ -5,7 +5,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import SiteHeader from "@/components/layout/site-header";
 import SiteFooter from "@/components/layout/site-footer";
 import SiteBackdrop from "@/components/layout/site-backdrop";
-import { CampaignChrome } from "@/components/layout/campaign-chrome";
+import { CampaignChrome } from "@/components/campaigns/campaign-chrome";
 import { SkipLink } from "@/components/layout/skip-link";
 import { site } from "@/lib/site";
 import "./globals.css";

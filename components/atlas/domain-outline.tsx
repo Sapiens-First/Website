@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Fragment, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import {
@@ -127,7 +128,7 @@ export default function DomainOutline({
     ) : (
       <>
         {name.slice(0, index)}
-        <mark className="rounded-xs px-px py-0 text-inherit [background:color-mix(in_srgb,var(--color-coral)_45%,transparent)]">
+        <mark className="rounded-xs px-px text-inherit [background:color-mix(in_srgb,var(--color-coral)_45%,transparent)]">
           {name.slice(index, index + query.length)}
         </mark>
         {name.slice(index + query.length)}
@@ -148,9 +149,9 @@ export default function DomainOutline({
       >
         <div
           className={cn(
-            "flex cursor-default items-baseline gap-2 rounded-md px-2 py-1.5 transition-colors duration-150 hover:bg-surface focus-visible:outline-[3px] focus-visible:-outline-offset-1 focus-visible:outline-coral-dark",
+            "flex cursor-default items-baseline gap-2 rounded-md px-2 py-1.5 transition-colors duration-150 hover:bg-surface focus-visible:-outline-offset-1 focus-visible:outline-coral-dark",
             selected === node.row.ID &&
-              "bg-[color-mix(in_srgb,var(--color-coral)_8%,white)] shadow-[inset_3px_0_0_var(--color-coral-dark)]",
+              "bg-coral/8 shadow-[inset_3px_0_0_var(--color-coral-dark)]",
           )}
           data-outline-row
           data-id={node.row.ID}
@@ -165,7 +166,7 @@ export default function DomainOutline({
               variant="ghost"
               size="icon"
               className={cn(
-                "size-4.5 flex-none border-0 text-ink transition-transform duration-150 before:text-base before:leading-none before:content-['›'] hover:bg-transparent motion-reduce:transition-none sm:size-4.5",
+                "size-4.5 flex-none border-0 text-ink transition-transform duration-150 before:text-base before:leading-none before:content-['›'] hover:bg-transparent sm:size-4.5",
                 open && "rotate-90",
               )}
               type="button"
@@ -177,7 +178,7 @@ export default function DomainOutline({
             />
           ) : (
             <span
-              className="inline-flex h-4 w-4 flex-none items-center justify-center before:h-1 before:w-1 before:rounded-full before:content-[''] before:[background:color-mix(in_srgb,var(--color-ink)_40%,transparent)]"
+              className="inline-flex size-4 flex-none items-center justify-center before:size-1 before:rounded-full before:content-[''] before:[background:color-mix(in_srgb,var(--color-ink)_40%,transparent)]"
               aria-hidden="true"
             />
           )}
@@ -199,7 +200,10 @@ export default function DomainOutline({
         {open && node.children.length > 0 && (
           <ul
             role="group"
-            className="m-0 ml-2 list-none border-l border-solid border-l-rule p-0 pl-5"
+            className={cn(
+              "ml-2 list-none border-l border-l-rule pl-5",
+              depth === 0 && "space-y-0.5",
+            )}
           >
             {node.children.map((child) => branch(child, depth + 1))}
           </ul>
@@ -208,10 +212,10 @@ export default function DomainOutline({
     );
   }
   return (
-    <div className="min-w-0 rounded-lg border border-solid border-line bg-white px-2.5 py-1.5">
+    <div className="min-w-0 rounded-lg border border-line bg-white px-2.5 py-1.5">
       {chain.length > 0 && (
         <nav
-          className="mt-1 mr-1 mb-0.5 ml-1 font-body text-xs leading-loose font-bold tracking-normal wrap-anywhere text-ink [&_a]:text-inherit [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-coral-dark"
+          className="mx-1 mt-1 mb-0.5 font-body text-xs leading-loose font-bold tracking-normal wrap-anywhere text-ink [&_a]:text-inherit [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-coral-dark"
           aria-label="Domain hierarchy"
         >
           {chain.map((node, i) => (
@@ -220,7 +224,7 @@ export default function DomainOutline({
                 <span className={"mx-2 my-0 font-normal text-ink"}>›</span>
               )}
               {i === chain.length - 1 ? (
-                <span className={"font-extrabold text-ink"} aria-current="page">
+                <span className={"font-extrabold"} aria-current="page">
                   {node.row.Name}
                 </span>
               ) : (
@@ -230,7 +234,7 @@ export default function DomainOutline({
           ))}
         </nav>
       )}
-      <div className={"flex justify-end pt-1 pr-1 pb-0.5 pl-1"}>
+      <div className={"flex justify-end px-1 pt-1 pb-0.5"}>
         <Popover open={menuOpen} onOpenChange={setMenuOpen}>
           <PopoverTrigger asChild>
             <Button
@@ -273,7 +277,7 @@ export default function DomainOutline({
       ) : (
         <>
           {query && (
-            <p className="mt-2.5 mr-1 mb-1 ml-1 text-xs leading-relaxed text-ink">
+            <p className="mx-1 mt-2.5 mb-1 text-xs leading-relaxed text-ink">
               {matches.length} search{" "}
               {matches.length === 1 ? "result" : "results"}
             </p>
@@ -290,7 +294,7 @@ export default function DomainOutline({
           ) : (
             <ul
               ref={tree}
-              className="m-0 list-none p-0 [&_>_li]:mt-2.5 [&_>_li_>_ul_>_li]:mt-0.5"
+              className="list-none space-y-2.5"
               role="tree"
               aria-label="Domains hierarchy"
             >
@@ -300,7 +304,7 @@ export default function DomainOutline({
             </ul>
           )}
           {!query && (
-            <p className="mt-2.5 mr-1 mb-1 ml-1 text-xs leading-relaxed text-ink">
+            <p className="mx-1 mt-2.5 mb-1 text-xs leading-relaxed text-ink">
               Select the chevron to expand a branch, or a name to read its
               purpose and responsibilities.
             </p>
@@ -316,9 +320,9 @@ export default function DomainOutline({
           <AccordionItem value="unplaced">
             <AccordionTrigger className="flex-none justify-start gap-2 text-xs font-bold">
               Uncategorized
-              <span className="rounded-full border border-line bg-soft px-2 py-1 leading-none">
+              <Badge tone="chip" className="bg-soft leading-none">
                 {unplaced.length}
-              </span>
+              </Badge>
             </AccordionTrigger>
             <AccordionContent className="[&_a]:flex [&_a]:items-center [&_a]:gap-2 [&_a]:rounded-md [&_a]:p-1.5 [&_a:hover]:bg-surface [&_a:hover]:text-coral-dark">
               <p className="mt-2.5 text-xs leading-relaxed">
@@ -326,7 +330,7 @@ export default function DomainOutline({
                 Mission record. They are shown here rather than silently
                 dropped.
               </p>
-              <ul className="list-none pl-0">
+              <ul className="list-none">
                 {unplaced.map((node) => (
                   <li key={node.row.ID} className="mt-0.5 text-sm">
                     <RecordLink id={node.row.ID} format="outline" />

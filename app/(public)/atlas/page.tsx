@@ -34,7 +34,7 @@ export default async function Page() {
         <Heading as="h1" size="lg" className="mb-3.5 max-w-xl normal-case">
           How the movement works.
         </Heading>
-        <p className="max-w-xl text-lg leading-normal text-ink">
+        <p className="max-w-xl text-lg leading-normal">
           Atlas is not available in this environment.
         </p>
       </main>
@@ -44,7 +44,7 @@ export default async function Page() {
   const mission = data.domains.find((row) => row.Type === "Mission")?.Purpose;
   return (
     <>
-      <main className="mx-auto w-full max-w-300 px-4 pb-8 **:focus-visible:outline-[3px] **:focus-visible:outline-offset-2 **:focus-visible:outline-coral-dark sm:px-6 [&_#record-title]:focus-visible:outline-none [&_a]:underline-offset-2">
+      <main className="mx-auto w-full max-w-300 px-4 pb-8 **:focus-visible:outline-coral-dark sm:px-6 [&_#record-title]:focus-visible:outline-none [&_a]:underline-offset-2">
         <HoldersProvider>
           <Section
             tone="clear"
@@ -58,13 +58,13 @@ export default async function Page() {
             </Badge>
             <Heading
               as="h1"
-              size="sm"
-              className="mb-2.5 text-4xl leading-none normal-case sm:text-6xl"
+
+              className="mb-2.5 normal-case"
               id="atlas-title"
             >
               How the movement works.
             </Heading>
-            <p className="max-w-[56ch] text-lg text-ink">
+            <p className="max-w-[56ch] text-lg">
               Our circles and roles, and what each one is for. Signed-in members
               can also see who fills each role.
               {mission ? (
@@ -76,13 +76,13 @@ export default async function Page() {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3.5">
               <Accordion type="single" collapsible>
                 <AccordionItem value="item" className="group border-0">
-                  <AccordionTrigger className="group/how inline-flex min-h-11 w-max flex-none items-center justify-start font-body text-xs font-bold tracking-wide text-coral-dark group-data-[state=open]:mb-4">
+                  <AccordionTrigger className="group/how inline-flex min-h-11 w-max flex-none items-center justify-start text-xs font-bold tracking-wide text-coral-dark group-data-[state=open]:mb-4">
                     <span className="border-b border-coral/55 pb-0.5 underline underline-offset-2 group-hover/how:border-current">
                       How Atlas works
                     </span>
                   </AccordionTrigger>
                   <AccordionContent>
-                    <p className="my-3.5 max-w-3xl text-sm leading-relaxed text-ink">
+                    <p className="my-3.5 max-w-3xl text-sm leading-relaxed">
                       <strong>Roles</strong> lists responsibilities and access.
                       Circles group roles that share a purpose.{" "}
                       <strong>Domains</strong> maps our work.{" "}
@@ -95,7 +95,7 @@ export default async function Page() {
                     >
                       From mission to projects
                     </Heading>
-                    <p className="my-3.5 max-w-3xl text-sm leading-relaxed text-ink">
+                    <p className="my-3.5 max-w-3xl text-sm leading-relaxed">
                       Mission leads to pillars, then programs, then projects and
                       products. Planning windows run from three years for the
                       mission to three months for projects. These are planning
@@ -108,14 +108,14 @@ export default async function Page() {
                     >
                       Reading a role
                     </Heading>
-                    <p className="my-3.5 max-w-3xl text-sm leading-relaxed text-ink">
+                    <p className="my-3.5 max-w-3xl text-sm leading-relaxed">
                       <strong>Purpose</strong> says why the role exists.{" "}
                       <strong>Accountabilities</strong> lists its ongoing work.{" "}
                       <strong>Privileges</strong> records what access it has. If
                       access details are missing, they have not been written
                       down yet.
                     </p>
-                    <p className="my-3.5 max-w-3xl text-sm leading-relaxed text-ink">
+                    <p className="my-3.5 max-w-3xl text-sm leading-relaxed">
                       Linked work shows who is responsible. It does not by
                       itself grant formal Holacracy authority or system access.
                     </p>

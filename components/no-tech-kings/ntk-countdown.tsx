@@ -29,7 +29,7 @@ export function NtkCountdown({ className }: { className?: string }) {
           <strong className="block font-display text-4xl leading-none font-normal tracking-tight sm:text-5xl">
             {amount}
           </strong>
-          <Eyebrow as="span" className="mt-2 block text-muted-foreground">
+          <Eyebrow as="span" tone="muted" className="mt-2 block">
             {unit}
           </Eyebrow>
         </div>

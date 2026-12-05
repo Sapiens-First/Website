@@ -228,7 +228,7 @@ export default function CircleHeroArt() {
           strokeLinejoin="round"
         ></path>
         <text
-          className="font-body text-xs font-bold tracking-widest"
+          className="text-xs font-bold tracking-widest"
           x="135"
           y="586"
           fill="var(--color-ink)"

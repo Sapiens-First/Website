@@ -39,12 +39,8 @@
   );
   mask: radial-gradient(circle closest-side, #000 25%, transparent 75%);
   filter: blur(5px);
-  animation: turn 200s linear infinite;
-}
-@keyframes turn {
-  to {
-    rotate: 360deg;
-  }
+  animation: var(--animate-turn);
+  animation-duration: 200s;
 }
 
 .horizon {
@@ -70,10 +66,4 @@
 }
 .daybreak[data-wait]:not([data-in]) .horizon {
   opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rays {
-    animation: none;
-  }
 }

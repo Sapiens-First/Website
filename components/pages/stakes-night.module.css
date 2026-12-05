@@ -17,12 +17,9 @@
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 0 calc(var(--s) * 3) rgb(255 255 255 / 0.7);
-  animation: twinkle 4.4s ease-in-out var(--d) infinite;
-}
-@keyframes twinkle {
-  50% {
-    opacity: 0.2;
-  }
+  animation: var(--animate-twinkle);
+  animation-duration: 4.4s;
+  animation-delay: var(--d);
 }
 
 .north {
@@ -43,13 +40,10 @@
     42% 42%
   );
   filter: drop-shadow(0 0 6px var(--color-brand-yellow));
-  animation: pulse 3.2s ease-in-out infinite;
-}
-@keyframes pulse {
-  50% {
-    scale: 1.45;
-    rotate: 45deg;
-  }
+  --breathe: 1.45;
+  --breathe-rotate: 45deg;
+  animation: var(--animate-breathe);
+  animation-duration: 3.2s;
 }
 
 .glow {
@@ -63,12 +57,5 @@
     top: 8%;
     right: 8%;
     width: 18px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .night i,
-  .north {
-    animation: none;
   }
 }

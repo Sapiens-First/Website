@@ -47,18 +47,10 @@
   border: 2px solid var(--color-ink);
   border-radius: 50%;
   opacity: 0;
-  animation: ripple 3.6s ease-out infinite;
+  --ripple-from: 0.45;
+  --ripple-to: calc(1.6 + var(--i) * 0.35);
+  animation: var(--animate-ripple);
   animation-delay: calc(var(--start) + 1s + var(--r) * 0.45s);
-}
-@keyframes ripple {
-  0% {
-    opacity: 0.45;
-    scale: 1;
-  }
-  100% {
-    opacity: 0;
-    scale: calc(1.6 + var(--i) * 0.35);
-  }
 }
 
 [data-wait] .badge,
@@ -97,10 +89,4 @@
 }
 [data-wait]:not([data-in]) .ripple {
   animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ripple {
-    display: none;
-  }
 }

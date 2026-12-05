@@ -107,7 +107,7 @@ export function NtkStage({
       className={cn(
         styles.stage,
         ntkFontVars,
-        "relative isolate flex-1 bg-background font-body text-lg leading-relaxed text-foreground **:focus-visible:outline-2 **:focus-visible:outline-offset-3 **:focus-visible:outline-ring",
+        "relative isolate flex-1 bg-background font-body text-lg leading-relaxed text-foreground",
         className,
       )}
     >

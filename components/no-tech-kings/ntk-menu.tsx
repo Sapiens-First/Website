@@ -22,7 +22,7 @@ export function NtkMenu({ nav }: { nav: readonly BarLink[] }) {
           data-theme="ntk"
           size="icon"
           aria-label="Open menu"
-          className="size-10 border-input bg-transparent text-foreground hover:bg-accent min-[1000px]:hidden sm:size-10"
+          className="size-10 border-input bg-transparent text-foreground hover:bg-accent sm:size-10 lg:hidden"
         >
           <MenuIcon className="size-5" />
         </Button>

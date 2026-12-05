@@ -20,7 +20,7 @@ type Layout = { list: string; item: string; node: string; root: string };
 
 const stack: Layout = {
   list: "relative m-0 list-none p-0",
-  item: "relative block pt-2.5 pl-3 before:absolute before:top-8 before:left-0 before:w-2.5 before:border-t before:border-line after:absolute after:top-0 after:bottom-0 after:left-0 after:border-l after:border-line last:after:bottom-auto last:after:h-8.5",
+  item: "relative block pt-2.5 pl-3 before:absolute before:top-8 before:left-0 before:w-2.5 before:border-t before:border-line after:absolute after:inset-y-0 after:left-0 after:border-l after:border-line last:after:bottom-auto last:after:h-8.5",
   node: "",
   root: "text-left",
 };
@@ -91,7 +91,7 @@ function Node({
             href={`${hashBase}/${node.row.ID}`}
             data-opt-id={node.row.ID}
             className={cn(
-              "inline-flex min-h-11 items-center gap-2 font-display text-xl leading-none font-bold uppercase no-underline hover:text-coral-dark",
+              "inline-flex min-h-11 items-center gap-2 font-display text-xl leading-none font-bold uppercase hover:text-coral-dark",
               selectedName,
             )}
             aria-current={selected === node.row.ID ? "true" : undefined}
@@ -193,7 +193,7 @@ export default function AtlasChart({
   return (
     <div>
       <div className={cn("mt-2", stack.root, tree?.root)}>
-        <Eyebrow as="span" className="text-muted-foreground">
+        <Eyebrow as="span" tone="muted">
           Sapiens First Movement
         </Eyebrow>
       </div>

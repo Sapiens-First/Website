@@ -55,7 +55,7 @@ export function MemberWelcome({
           className="mt-12"
           aria-labelledby="next-steps"
         >
-          <Heading size="sm" className="text-3xl" id="next-steps">
+          <Heading size="md" id="next-steps">
             Your next steps
           </Heading>
           <ol className="mt-5 grid gap-4 md:grid-cols-3">

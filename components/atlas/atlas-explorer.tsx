@@ -377,13 +377,16 @@ export default function AtlasExplorer({
                     {person.roles.length}{" "}
                     {person.roles.length === 1 ? "assignment" : "assignments"}
                   </p>
-                  <ul className="list-none p-0 [&_a]:inline-flex [&_a]:items-center [&_a]:gap-1.5 [&_a:hover]:text-coral-dark [&_li+li]:mt-1.5">
+                  <ul className="list-none space-y-1.5">
                     {person.roles.map((role) => (
                       <li key={role.ID}>
-                        <a href={`#governance/circles/${role.ID}`}>
+                        <a
+                          className="inline-flex items-center gap-1.5 hover:text-coral-dark"
+                          href={`#governance/circles/${role.ID}`}
+                        >
                           <TypeIcon type={role.Type} />
                           {role.Name}
-                          <span className="text-xs tracking-wide text-ink uppercase">
+                          <span className="text-xs tracking-wide uppercase">
                             {role.Type}
                           </span>
                         </a>
@@ -444,14 +447,14 @@ export default function AtlasExplorer({
           </div>
         ) : (
           <div
-            className="overflow-x-auto rounded-lg border border-solid border-line"
+            className="overflow-x-auto rounded-lg border border-line"
             hidden={!matches.length}
             tabIndex={0}
             role="region"
             aria-label={`${titles[view]} table`}
           >
             <AtlasTable>
-              <caption className="absolute h-px w-px overflow-hidden [clip-path:inset(50%)]">
+              <caption className="absolute size-px overflow-hidden [clip-path:inset(50%)]">
                 {titles[view]}
               </caption>
               <thead>
@@ -476,7 +479,7 @@ export default function AtlasExplorer({
                   <tr key={row.ID}>
                     <th scope="row">
                       <RecordLink id={row.ID} format="table" />
-                      <span className="mt-0.5 ml-5 block text-xs font-medium tracking-wide text-ink uppercase">
+                      <span className="mt-0.5 ml-5 block text-xs font-medium tracking-wide uppercase">
                         {row.Type} · {row.ID}
                       </span>
                       <Accordion
@@ -486,7 +489,7 @@ export default function AtlasExplorer({
                       >
                         <AccordionItem value="more">
                           <AccordionTrigger
-                            className="min-h-11 flex-none justify-start gap-1 text-ink underline underline-offset-2 hover:text-coral-dark [&>svg]:size-3.5"
+                            className="min-h-11 flex-none justify-start gap-1 underline underline-offset-2 hover:text-coral-dark [&>svg]:size-3.5"
                             aria-label={`${group === "domains" ? "More details" : "Responsibilities"}: ${row.Name}`}
                           >
                             {group === "domains"
@@ -500,7 +503,7 @@ export default function AtlasExplorer({
                       </Accordion>
                     </th>
                     <td>
-                      <span className="[display:-webkit-box] max-w-lg overflow-hidden text-ellipsis whitespace-normal text-ink [-webkit-box-orient:vertical] [-webkit-line-clamp:1]">
+                      <span className="line-clamp-1 max-w-lg overflow-hidden">
                         {row.Purpose || "Not documented"}
                       </span>
                     </td>

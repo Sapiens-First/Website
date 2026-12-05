@@ -44,7 +44,7 @@ export default function PolicyToc({ pillars }: { pillars: Pillar[] }) {
       href={`#${id}`}
       className={cn(
         className,
-        activeId === id && "bg-brand-yellow font-semibold text-ink",
+        activeId === id && "bg-brand-yellow font-semibold",
       )}
       onClick={() => {
         if (window.location.hash === `#${id}`)
@@ -57,19 +57,23 @@ export default function PolicyToc({ pillars }: { pillars: Pillar[] }) {
 
   return (
     <nav className="max-lg:mb-2 max-lg:border max-lg:border-line max-lg:px-5 max-lg:pt-4 max-lg:pb-3.5">
-      <span className="mb-1 block border-b border-line pb-2.5 font-body text-sm font-extrabold tracking-widest text-ink uppercase max-lg:mb-2">
+      <span className="mb-1 block border-b border-line pb-2.5 text-sm font-extrabold tracking-widest uppercase max-lg:mb-2">
         Contents
       </span>
       {groups.map((group) => (
         <Fragment key={group.id}>
-          <div className="mt-4 mb-0.5 border-t border-line pt-3.5 first-of-type:mt-1.5 first-of-type:border-t-0 first-of-type:pt-0 [&_a]:block [&_a]:px-2 [&_a]:py-0.5 [&_a]:font-display [&_a]:text-sm [&_a]:font-bold [&_a]:tracking-widest [&_a]:text-ink [&_a]:uppercase [&_a]:transition-colors [&_a:hover]:text-coral-dark">
-            {link(group.id, group.title)}
+          <div className="mt-4 mb-0.5 border-t border-line pt-3.5 first-of-type:mt-1.5 first-of-type:border-t-0 first-of-type:pt-0">
+            {link(
+              group.id,
+              group.title,
+              "block px-2 py-0.5 font-display text-sm font-bold tracking-widest uppercase transition-colors hover:text-coral-dark",
+            )}
           </div>
           {group.policies.map((policy) =>
             link(
               policy.id,
               policy.title,
-              "my-px block px-2 py-1.5 font-body text-sm leading-snug font-medium text-ink transition-colors hover:text-coral-dark max-lg:p-2 max-lg:text-base",
+              "my-px block px-2 py-1.5 text-sm leading-snug font-medium transition-colors hover:text-coral-dark max-lg:p-2 max-lg:text-base",
             ),
           )}
         </Fragment>

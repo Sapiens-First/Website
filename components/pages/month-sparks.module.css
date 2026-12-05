@@ -29,38 +29,9 @@
   position: absolute;
   inset: 25%;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff2e0 0%, #ff6a2c 50%, #d8401f 100%);
-  box-shadow:
-    0 0 5px 1px rgb(255 106 44 / 0.8),
-    0 0 12px 3px rgb(224 72 30 / 0.4);
-  opacity: 0.15;
-  animation: catch 8s ease-out infinite;
+  background: var(--ember);
+  box-shadow: var(--ember-glow);
+  --burst-rest: 0.15;
+  animation: var(--animate-burst);
   animation-delay: calc(0.4s + var(--k) * 0.6s);
-}
-@keyframes catch {
-  0% {
-    opacity: 0.15;
-    scale: 0.4;
-  }
-  6% {
-    opacity: 1;
-    scale: 1.5;
-  }
-  12%,
-  55% {
-    opacity: 1;
-    scale: 1;
-  }
-  75%,
-  100% {
-    opacity: 0.15;
-    scale: 0.6;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .month span[data-event]::after {
-    animation: none;
-    opacity: 1;
-  }
 }

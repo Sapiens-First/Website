@@ -20,7 +20,7 @@ const cardTitle =
   "font-display text-xl leading-tight tracking-tight text-balance uppercase sm:text-2xl";
 const cardBody = "text-base leading-normal text-muted-foreground";
 const lift =
-  "transition-[border-color,background-color,translate] duration-300 ease-out-expo motion-safe:hover:-translate-y-0.5";
+  "transition duration-300 ease-out-expo motion-safe:hover:-translate-y-0.5";
 
 export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
   const [view, setView] = useState<View>("map");
@@ -109,7 +109,7 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
       <Card
         ref={windowRef}
         id={windowId}
-        className="mt-4 scroll-mt-20 gap-0 bg-background/70 py-0 shadow-2xl"
+        className="mt-4 gap-0 bg-background/70 py-0 shadow-2xl"
         role="region"
         aria-label={windowTitle}
       >
@@ -119,7 +119,7 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
             <i className="size-2 rounded-full bg-border" />
             <i className="size-2 rounded-full bg-border" />
           </span>
-          <Eyebrow as="span" className="in-data-[theme=ntk]:text-foreground">
+          <Eyebrow as="span" tone="plain">
             {windowTitle}
           </Eyebrow>
           <span className="ml-auto flex flex-wrap gap-x-4.5 gap-y-1 text-base">

@@ -40,13 +40,13 @@ export default function CampaignAccordion({
   }
 
   return (
-    <div className="mt-7 mr-auto mb-0 ml-auto grid max-w-none grid-cols-4 gap-x-2.5 gap-y-0 max-lg:flex max-lg:flex-col max-lg:gap-2.5 max-md:max-w-full">
+    <div className="mx-auto mt-7 grid max-w-none grid-cols-4 gap-x-2.5 gap-y-0 max-lg:flex max-lg:flex-col max-lg:gap-2.5 max-md:max-w-full">
       {campaigns.map((campaign, index) => (
         <Fragment key={campaign.id}>
           <Card
             asChild
             className={cn(
-              "group row-start-1 w-full cursor-pointer flex-row items-center justify-center gap-3.5 border-t-8 px-6 py-5 text-left transition-[background,border-color] duration-220 hover:bg-paper focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-coral/40 max-md:px-5",
+              "group row-start-1 w-full cursor-pointer flex-row items-center justify-center gap-3.5 border-t-8 px-6 py-5 text-left transition-colors duration-200 hover:bg-paper focus-visible:-outline-offset-2 focus-visible:outline-coral/40 max-md:px-5",
               tabColors[index],
               index > 0 && (index === 1 ? "delay-150" : "delay-300"),
               activeId === campaign.id &&
@@ -60,10 +60,10 @@ export default function CampaignAccordion({
               onClick={() => select(campaign.id)}
             >
               <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                <span className="mb-2 font-display text-3xl leading-none font-extrabold tracking-normal text-ink uppercase xl:text-4xl">
+                <span className="mb-2 font-display text-3xl leading-none font-extrabold tracking-normal uppercase xl:text-4xl">
                   {campaign.title}
                 </span>
-                <span className="font-body text-lg font-medium text-ink">
+                <span className="text-lg font-medium">
                   {campaign.objective}
                 </span>
               </span>
@@ -89,11 +89,11 @@ export default function CampaignAccordion({
                     className="px-7 py-6 transition-opacity duration-150 max-md:p-5 starting:opacity-0"
                     key={panel.id}
                   >
-                    <Text className="mt-0 mr-0 mb-4 ml-0">{panel.summary}</Text>
+                    <Text className="mx-0 mt-0 mb-4">{panel.summary}</Text>
                     <span className="mb-2 block font-body text-sm tracking-widest text-coral-dark uppercase">
                       Metrics
                     </span>
-                    <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+                    <ul className="flex list-none flex-col gap-1.5">
                       {panel.metrics.map((metric) => (
                         <li
                           className="relative pl-4 text-lg leading-normal font-medium text-ink before:absolute before:left-0 before:text-coral before:opacity-60 before:content-['–']"

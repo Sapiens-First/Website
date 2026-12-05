@@ -15,7 +15,7 @@ const sectionVariants = cva("border-b-2 border-ink", {
     },
     spacing: {
       default: "py-16 sm:py-24",
-      compact: "py-10 sm:py-14",
+      compact: "py-12 sm:py-16",
       none: "",
       hero: "pt-28 pb-20 md:py-40",
     },

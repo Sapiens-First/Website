@@ -25,14 +25,14 @@ export default async function Page() {
   const { account, unavailable } = await getPublicAccount();
   if (unavailable) {
     return (
-      <main className="mx-auto w-full max-w-160 px-4 pt-16 pb-16 sm:px-6">
+      <main className="mx-auto w-full max-w-160 px-4 py-16 sm:px-6">
         <Badge tone="ink" className="mb-3">
           Atlas
         </Badge>
         <Heading
           as="h1"
-          size="sm"
-          className="text-4xl leading-none normal-case"
+
+          className="normal-case"
         >
           Sign-in is temporarily unavailable
         </Heading>

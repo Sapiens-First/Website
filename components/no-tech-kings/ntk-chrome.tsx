@@ -46,7 +46,7 @@ export function NtkHeader({
     >
       <Logo href={logoHref} />
       <nav
-        className="ml-auto hidden gap-5 text-base font-semibold whitespace-nowrap min-[1000px]:flex"
+        className="ml-auto hidden gap-5 text-base font-semibold whitespace-nowrap lg:flex"
         aria-label="On this page"
       >
         {nav.map((link) => (
@@ -63,7 +63,7 @@ export function NtkHeader({
         asChild
         variant="primary"
         size="sm"
-        className="ml-auto h-10 min-[1000px]:ml-0 sm:text-sm"
+        className="ml-auto h-10 sm:text-sm lg:ml-0"
       >
         <Link href={cta.href}>{cta.label}</Link>
       </Button>

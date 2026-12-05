@@ -24,7 +24,7 @@ export function AtlasBadge({
       className={cn(
         "inline-block rounded-full border border-line bg-white px-2 py-1 text-xs leading-none font-semibold text-ink",
         active &&
-          "border-[color-mix(in_srgb,var(--color-success)_45%,var(--color-line))] bg-[color-mix(in_srgb,var(--color-success)_14%,white)] text-[color-mix(in_srgb,var(--color-success)_70%,var(--color-ink))]",
+          "border-success/45 bg-success/14 text-[color-mix(in_srgb,var(--color-success)_70%,var(--color-ink))]",
         className,
       )}
       {...props}

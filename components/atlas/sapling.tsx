@@ -6,7 +6,7 @@ export function Sapling({ labelled = true }: { labelled?: boolean }) {
       aria-hidden={labelled ? undefined : true}
       title="Assumed in the past two weeks"
       data-sapling=""
-      className="inline-flex h-4 w-4 shrink-0 items-center justify-center text-success"
+      className="inline-flex size-4 shrink-0 items-center justify-center text-success"
     >
       <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
         <path

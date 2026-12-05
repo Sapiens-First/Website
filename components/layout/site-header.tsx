@@ -74,7 +74,7 @@ export default function SiteHeader() {
     <>
       <span
         ref={top}
-        className="pointer-events-none absolute top-2 left-0 h-px w-px"
+        className="pointer-events-none absolute top-2 left-0 size-px"
         aria-hidden="true"
       />
       <header

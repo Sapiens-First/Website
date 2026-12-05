@@ -10,12 +10,8 @@
 }
 
 .movement {
-  animation: turn 80s linear infinite;
-}
-@keyframes turn {
-  to {
-    rotate: 360deg;
-  }
+  animation: var(--animate-turn);
+  animation-duration: 80s;
 }
 .orbit {
   fill: none;
@@ -51,12 +47,9 @@
 }
 .flame {
   transform-origin: 0 28px;
-  animation: flicker 2.4s ease-in-out infinite alternate;
-}
-@keyframes flicker {
-  to {
-    scale: 0.94 1.06;
-  }
+  --breathe: 0.94 1.06;
+  animation: var(--animate-breathe);
+  animation-duration: 4.8s;
 }
 
 .patron {
@@ -76,11 +69,4 @@
     opacity 0.4s ease-out,
     scale 0.6s cubic-bezier(0.34, 1.6, 0.64, 1);
   transition-delay: calc(0.2s + var(--i) * 0.12s);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .movement,
-  .flame {
-    animation: none;
-  }
 }

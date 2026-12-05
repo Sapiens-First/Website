@@ -9,12 +9,12 @@ import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import CycleNodes from "./cycle-nodes";
-import { HeroFlock } from "./hero-flock";
-import { FocusConverge } from "./focus-converge";
-import { PlanSteps } from "./plan-steps";
-import { CycleSpark } from "./cycle-spark";
-import { FounderStack } from "./founder-stack";
+import CycleNodes from "@/components/pages/cycle-nodes";
+import { HeroFlock } from "@/components/pages/hero-flock";
+import { FocusConverge } from "@/components/pages/focus-converge";
+import { PlanSteps } from "@/components/pages/plan-steps";
+import { CycleSpark } from "@/components/pages/cycle-spark";
+import { FounderStack } from "@/components/pages/founder-stack";
 import { Button } from "@/components/ui/button";
 import {
   HeroCollage,
@@ -96,7 +96,7 @@ export default function Page() {
               benefits the common good.
             </HeroLede>
             <a
-              className="relative z-2 mt-4 inline-block w-max border-b-2 border-ink pb-0.5 font-body text-xs font-black tracking-widest uppercase"
+              className="relative z-2 mt-4 inline-block w-max border-b-2 border-ink pb-0.5 text-xs font-black tracking-widest uppercase"
               href="#vision"
             >
               Read more →
@@ -112,10 +112,7 @@ export default function Page() {
         <Section
           tone="clear"
           spacing="none"
-          className={cn(
-            "border-b-2 border-ink max-sm:scroll-mt-20",
-            aboutSection,
-          )}
+          className={cn("border-b-2 border-ink", aboutSection)}
 
           id="vision"
         >
@@ -128,7 +125,7 @@ export default function Page() {
                   common good.
                 </span>
               </Heading>
-              <Text size="lg" className="mx-0 mt-6 mb-0 max-w-md">
+              <Text size="lg" className="mt-6 max-w-md">
                 AI will reshape democracy, prosperity, and security. We&apos;re
                 building the political power to make sure it reshapes them for
                 the better.
@@ -148,7 +145,7 @@ export default function Page() {
             >
               <AccordionItem value="focus">
                 <AccordionTrigger
-                  className="gap-6 py-6 font-display text-2xl leading-tight font-extrabold uppercase focus-visible:outline-offset-4 focus-visible:outline-brand-blue xl:text-3xl"
+                  className="gap-6 py-6 font-display text-2xl leading-tight font-extrabold uppercase focus-visible:outline-brand-blue xl:text-3xl"
                   icon={
                     <span
                       aria-hidden="true"
@@ -161,10 +158,7 @@ export default function Page() {
                 <AccordionContent>
                   {focusAreas.map((area) => (
                     <article
-                      className={cn(
-                        "mt-0 mb-7 border-l-6 pt-0 pr-0 pb-0 pl-5",
-                        area.border,
-                      )}
+                      className={cn("mb-7 border-l-6 pl-5", area.border)}
                       key={area.title}
                     >
                       <Heading
@@ -186,8 +180,7 @@ export default function Page() {
         </Section>
         <Section
           tone="clear"
-          spacing="none"
-          className="border-b-2 border-ink bg-brand-blue-soft py-25 max-sm:scroll-mt-20 max-sm:py-16"
+          className="border-b-2 border-ink bg-brand-blue-soft"
 
           id="roadmap"
         >
@@ -208,8 +201,6 @@ export default function Page() {
         </Section>
         <Section
           tone="white"
-          spacing="none"
-          className="px-0 py-24 max-sm:scroll-mt-20 max-sm:py-16"
 
           id="strategy"
         >
@@ -231,7 +222,7 @@ export default function Page() {
               aria-label="Act, Recruit, Train cycle"
             >
               <svg
-                className="absolute inset-0 h-full w-full overflow-visible [&_path]:fill-none [&_path]:stroke-ink [&_path]:stroke-3"
+                className="absolute inset-0 size-full overflow-visible [&_path]:fill-none [&_path]:stroke-ink [&_path]:stroke-3"
                 viewBox="0 0 380 330"
                 preserveAspectRatio="xMidYMid meet"
                 aria-hidden="true"
@@ -261,7 +252,7 @@ export default function Page() {
                   markerEnd="url(#cycle-arrowhead)"
                 ></path>
               </svg>
-              <div className="absolute top-[62%] left-1/2 z-2 -translate-1/2 -rotate-2 border-2 border-ink bg-white px-4 py-2.5 text-center font-display text-base leading-tight font-extrabold tracking-wider whitespace-nowrap uppercase shadow-[5px_5px_0_var(--color-ink)] max-sm:px-3 max-sm:py-2 max-sm:text-sm">
+              <div className="absolute top-[62%] left-1/2 z-2 -translate-1/2 -rotate-2 border-2 border-ink bg-white px-4 py-2.5 text-center font-display text-base leading-tight font-extrabold tracking-wider whitespace-nowrap uppercase shadow-hard max-sm:px-3 max-sm:py-2 max-sm:text-sm">
                 Movement
                 <br />
                 power
@@ -277,10 +268,7 @@ export default function Page() {
         <Section
           tone="clear"
           spacing="none"
-          className={cn(
-            "border-b-2 border-ink max-sm:scroll-mt-20",
-            aboutSection,
-          )}
+          className={cn("border-b-2 border-ink", aboutSection)}
 
           id="founder"
         >
@@ -304,7 +292,7 @@ export default function Page() {
                   Executive Director.
                 </span>
               </Heading>
-              <Text size="lg" className="mx-0 mt-6 mb-0 max-w-md">
+              <Text size="lg" className="mt-6 max-w-md">
                 Rohan founded Sapiens First because he realized no one was doing
                 anything about the AI Crisis. Previously, Rohan worked at an AI
                 safety research organization, was an English teacher in Taiwan,
@@ -322,7 +310,7 @@ export default function Page() {
               <div className="mt-6 flex gap-2.5">
                 {socials.map((social) => (
                   <a
-                    className="inline-flex size-10.5 items-center justify-center border-2 border-ink bg-white text-ink transition-[background-color,color,translate] duration-150 hover:-translate-y-0.5 hover:bg-coral hover:text-ink"
+                    className="inline-flex size-10.5 items-center justify-center border-2 border-ink bg-white transition duration-150 hover:-translate-y-0.5 hover:bg-coral hover:text-ink"
                     href={social.href}
                     target="_blank"
                     rel="noopener"

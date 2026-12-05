@@ -1,7 +1,7 @@
 import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import ProfileForm from "@/app/(members)/onboarding/profile-form";
+import ProfileForm from "@/components/members/profile-form";
 import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
 

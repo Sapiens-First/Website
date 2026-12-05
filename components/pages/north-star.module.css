@@ -31,7 +31,10 @@
 }
 .star[data-variant="hero"] .glow {
   opacity: 0.7;
-  animation: shine 5s ease-in-out 2.4s infinite alternate;
+  --breathe: 1.2;
+  animation: var(--animate-breathe);
+  animation-duration: 10s;
+  animation-delay: 2.4s;
 }
 .star[data-variant="beacon"] .glow {
   inset: -20%;
@@ -42,17 +45,9 @@
     color-mix(in oklch, var(--color-brand-yellow) 30%, transparent) 45%,
     transparent
   );
-  animation: shine 4s ease-in-out infinite alternate;
-}
-@keyframes shine {
-  from {
-    scale: 0.9;
-    opacity: 0.45;
-  }
-  to {
-    scale: 1.1;
-    opacity: 0.95;
-  }
+  --breathe: 1.2;
+  animation: var(--animate-breathe);
+  animation-duration: 8s;
 }
 
 .left,
@@ -75,12 +70,8 @@
 
 .star[data-variant="hero"] svg,
 .star[data-variant="beacon"] svg {
-  animation: turn 120s linear infinite;
-}
-@keyframes turn {
-  to {
-    rotate: 360deg;
-  }
+  animation: var(--animate-turn);
+  animation-duration: 120s;
 }
 
 .star[data-wait] .ray {
@@ -92,11 +83,4 @@
 .star[data-wait]:not([data-in]) .ray {
   scale: 0.1;
   opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .glow,
-  .star svg {
-    animation: none !important;
-  }
 }

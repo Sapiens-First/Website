@@ -49,11 +49,11 @@ function ChoiceList({
   return (
     <div>
       {title ? (
-        <Eyebrow as="h3" className="mt-4 mb-1 text-muted-foreground">
+        <Eyebrow as="h3" tone="muted" className="mt-4 mb-1">
           {title}
         </Eyebrow>
       ) : null}
-      <ul className="m-0 list-none divide-y divide-border p-0">
+      <ul className="list-none divide-y divide-border">
         {choices.map((choice) => (
           <li key={choice.id}>
             <label className="flex min-h-11 items-center gap-3 py-1.5 text-base leading-snug">
@@ -168,7 +168,7 @@ export function VolunteerForm({
           <p className="mt-1 text-sm text-muted-foreground">
             {volunteerCopy.joinHelp}
           </p>
-          <ul className="m-0 mt-1 list-none p-0">
+          <ul className="m-0 mt-1 list-none">
             {joinOptions.map((option) => (
               <li key={option}>
                 <label className="flex min-h-11 items-center gap-3 text-base">

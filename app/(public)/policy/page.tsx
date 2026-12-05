@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/ui/text";
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
@@ -5,7 +6,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/layout/container";
-import PolicyToc, { PolicyAccordion } from "./policy-toc";
+import PolicyToc, { PolicyAccordion } from "@/components/pages/policy-toc";
 import {
   AccordionContent,
   AccordionItem,
@@ -13,7 +14,7 @@ import {
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
-import { AgendaHouse } from "./agenda-house";
+import { AgendaHouse } from "@/components/pages/agenda-house";
 
 export const metadata: Metadata = pageMetadata({
   title: "Policy",
@@ -96,11 +97,11 @@ const pillarColors = [
   "[--pillar-color:var(--color-brand-blue)]",
   "[--pillar-color:var(--color-brand-purple)]",
 ];
-const pillarClass = "mb-16 scroll-mt-25 last:mb-0";
+const pillarClass = "mb-16 last:mb-0";
 const headingClass =
-  "mb-3.5 border-b-[6px] border-(--pillar-color) pb-4 text-left font-display text-4xl leading-none font-extrabold tracking-normal uppercase text-ink lg:text-5xl xl:text-6xl";
+  "mb-3.5 border-b-6 border-(--pillar-color) pb-4 text-left font-display text-4xl leading-none font-extrabold tracking-normal uppercase lg:text-5xl xl:text-6xl";
 const bodyClass =
-  "mb-4 text-left text-lg leading-normal font-medium text-ink last:mb-0 xl:text-xl [&_strong]:font-[638]";
+  "mb-4 text-left text-lg leading-normal font-medium last:mb-0 xl:text-xl [&_strong]:font-semibold";
 
 export default function Page() {
   return (
@@ -110,11 +111,7 @@ export default function Page() {
           <Badge tone="coral" className="mb-6.5">
             Policy Brief — Sapiens First
           </Badge>
-          <Heading
-            as="h1"
-            size="display"
-            className="relative z-2 m-0 text-left"
-          >
+          <Heading as="h1" size="display" className="relative z-2 text-left">
             A People&apos;s Agenda
             <br />
             for the{" "}
@@ -122,18 +119,14 @@ export default function Page() {
               Age of AI.
             </span>
           </Heading>
-          <p className="mt-7 mr-0 mb-0 ml-0 text-xs font-bold tracking-wider uppercase">
+          <Eyebrow tone="plain" className="mt-7">
             3 Pillars · 12 Policies · Updated July 2026
-          </p>
+          </Eyebrow>
           <AgendaHouse className="absolute right-6 bottom-0 max-md:hidden lg:right-16 xl:right-24" />
         </Container>
       </div>
       <main>
-        <Section
-          tone="white"
-          spacing="none"
-          className="pt-20 pb-24 max-sm:pt-12 max-sm:pb-16"
-        >
+        <Section tone="white">
           <Container>
             <div className="flex items-start gap-14 max-lg:flex-col max-lg:gap-8">
               <aside className="sticky top-24 max-h-180 w-60 shrink-0 scrollbar-thin [scrollbar-color:var(--color-line)_transparent] overflow-y-auto max-lg:static max-lg:max-h-none max-lg:w-full max-lg:overflow-visible">
@@ -162,7 +155,7 @@ export default function Page() {
                     <p className={bodyClass}>
                       Our approach to policy advocacy is:
                     </p>
-                    <ul className="mb-4 flex list-disc flex-col gap-2 pl-[1.3em] [&_li]:font-body [&_li]:text-lg [&_li]:leading-normal [&_li]:text-ink [&_li]:xl:text-xl [&_li::marker]:text-coral-dark">
+                    <ul className="mb-4 flex list-disc flex-col gap-2 pl-5 text-lg leading-normal marker:text-coral-dark xl:text-xl">
                       <li>
                         Run campaigns that are politically feasible and allow us
                         to mobilize a broad coalition.
@@ -200,14 +193,14 @@ export default function Page() {
                         </p>
                         {pillar.policies.map((policy) => (
                           <AccordionItem
-                            className="scroll-mt-25 border-t-2 border-ink transition-colors duration-350 [counter-increment:policy-num] last:border-b-2 data-[state=open]:bg-paper"
+                            className="border-t-2 border-ink transition-colors duration-350 [counter-increment:policy-num] last:border-b-2 data-[state=open]:bg-paper"
                             id={policy.id}
                             key={policy.id}
                             value={policy.id}
                             data-policy-card
                           >
-                            <AccordionTrigger className="w-full border-l-6 border-(--pillar-color) px-6 py-5 focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-coral/40 max-sm:px-4 max-sm:py-4 [&>svg]:opacity-55 aria-expanded:[&>svg]:opacity-100">
-                              <span className="font-display text-2xl leading-tight font-extrabold tracking-normal text-ink uppercase before:mr-3 before:font-bold before:tracking-wide before:content-[counter(policy-num,decimal-leading-zero)] xl:text-3xl">
+                            <AccordionTrigger className="w-full border-l-6 border-(--pillar-color) px-6 py-5 focus-visible:-outline-offset-2 focus-visible:outline-coral/40 max-sm:p-4 [&>svg]:opacity-55 aria-expanded:[&>svg]:opacity-100">
+                              <span className="font-display text-2xl leading-tight font-extrabold tracking-normal uppercase before:mr-3 before:font-bold before:tracking-wide before:content-[counter(policy-num,decimal-leading-zero)] xl:text-3xl">
                                 {policy.title}
                               </span>
                             </AccordionTrigger>
@@ -235,7 +228,7 @@ export default function Page() {
                       </Section>
                     ))}
                   </PolicyAccordion>
-                  <p className="mt-1 text-left font-body text-sm tracking-wider text-ink opacity-60">
+                  <p className="mt-1 text-left text-sm tracking-wider opacity-60">
                     Sapiens First — A People&apos;s Agenda for the Age of AI ·
                     Updated July 2026
                   </p>

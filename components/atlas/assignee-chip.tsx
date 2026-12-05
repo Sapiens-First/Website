@@ -38,7 +38,5 @@ export default function AssigneeChip({ row }: { row: AtlasRow }) {
       </span>
     );
   }
-  return (
-    <span className="text-sm font-semibold text-ink">{names.join(", ")}</span>
-  );
+  return <span className="text-sm font-semibold">{names.join(", ")}</span>;
 }

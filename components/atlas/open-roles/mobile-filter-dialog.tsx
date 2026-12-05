@@ -1,5 +1,6 @@
 "use client";
 
+import { Eyebrow } from "@/components/ui/text";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -62,9 +63,7 @@ export function MobileFilterDialog({
           Filters
         </SheetTitle>
         <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-4">
-          <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase">
-            Region
-          </p>
+          <Eyebrow tone="muted">Region</Eyebrow>
           <div
             className="mt-2 inline-flex rounded-full border border-line bg-soft p-1"
             role="radiogroup"
@@ -103,20 +102,16 @@ export function MobileFilterDialog({
             selected={filters.circles}
             onToggle={(value) => toggle(filters.circles, value, "circles")}
           />
-          <p className="mt-5 text-xs font-bold tracking-widest text-muted-foreground uppercase">
+          <Eyebrow tone="muted" className="mt-5">
             Level
-          </p>
+          </Eyebrow>
           <div className="mt-2 flex flex-wrap gap-2">
             {buildLevelOptions(items).map((option) => {
               const checked = filters.levels.includes(option.value);
               return (
                 <label
                   key={option.value}
-                  className={
-                    checked
-                      ? "inline-flex min-h-11 items-center rounded-full border border-ink bg-brand-yellow px-3 text-sm font-bold"
-                      : "inline-flex min-h-11 items-center rounded-full border border-line bg-white px-3 text-sm font-bold"
-                  }
+                  className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-3 text-sm font-bold has-checked:border-ink has-checked:bg-brand-yellow"
                 >
                   <input
                     className="sr-only"
@@ -137,20 +132,16 @@ export function MobileFilterDialog({
               );
             })}
           </div>
-          <p className="mt-5 text-xs font-bold tracking-widest text-muted-foreground uppercase">
+          <Eyebrow tone="muted" className="mt-5">
             Status
-          </p>
+          </Eyebrow>
           <div className="mt-2 flex flex-wrap gap-2">
             {buildStatusOptions(items).map((option) => {
               const checked = filters.statuses.includes(option.value);
               return (
                 <label
                   key={option.value}
-                  className={
-                    checked
-                      ? "inline-flex min-h-11 items-center rounded-full border border-ink bg-brand-yellow px-3 text-sm font-bold"
-                      : "inline-flex min-h-11 items-center rounded-full border border-line bg-white px-3 text-sm font-bold"
-                  }
+                  className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-3 text-sm font-bold has-checked:border-ink has-checked:bg-brand-yellow"
                 >
                   <input
                     className="sr-only"
@@ -207,9 +198,7 @@ function OptionSearch({
 }) {
   return (
     <div className="mt-5">
-      <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase">
-        {label}
-      </p>
+      <Eyebrow tone="muted">{label}</Eyebrow>
       <Input
         aria-label={label === "City" ? "Search cities" : "Search circles"}
         className="mt-2"

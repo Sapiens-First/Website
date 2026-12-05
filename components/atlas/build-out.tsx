@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/ui/button";
 
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
@@ -78,7 +79,7 @@ export function BuildOut({
         not a live commitment. {draftCounts(rows)}
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0 text-sm font-semibold text-ink">
+        <ul className="flex list-none flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-ink">
           {(Object.keys(LABELS) as FillState[]).map((state) => (
             <li key={state} className="inline-flex min-h-11 items-center gap-2">
               <span
@@ -95,24 +96,27 @@ export function BuildOut({
           </li>
         </ul>
         <div
-          className="ml-auto inline-flex items-center gap-0.5 rounded-lg bg-ink/5 p-0.75 [&_button]:min-h-11 [&_button]:cursor-pointer [&_button]:rounded-[7px] [&_button]:border-0 [&_button]:bg-transparent [&_button]:px-3.5 [&_button]:text-sm [&_button]:font-semibold [&_button]:text-muted-foreground [&_button[aria-pressed=true]]:bg-white [&_button[aria-pressed=true]]:text-ink"
-          role="group"
+          className="ml-auto inline-flex rounded-full border border-line bg-soft p-1"
+          role="radiogroup"
           aria-label="Build-out display"
         >
-          <button
-            type="button"
-            aria-pressed={format === "chart"}
-            onClick={() => onFormat("chart")}
-          >
-            Chart
-          </button>
-          <button
-            type="button"
-            aria-pressed={format === "quiet"}
-            onClick={() => onFormat("quiet")}
-          >
-            Circles
-          </button>
+          {(
+            [
+              ["chart", "Chart"],
+              ["quiet", "Circles"],
+            ] as const
+          ).map(([value, label]) => (
+            <Button
+              key={value}
+              variant="segment"
+              role="radio"
+              aria-checked={format === value}
+              onClick={() => onFormat(value)}
+              className="min-h-11 px-3.5"
+            >
+              {label}
+            </Button>
+          ))}
         </div>
       </div>
       {format === "quiet" ? (
@@ -162,7 +166,7 @@ function RoleNote({ role, state }: { role: BuildOutRow; state: FillState }) {
         {roleDisplayTitle(role.title, role.city)}
         {role.recently_assumed ? <Sapling /> : null}
       </Heading>
-      <p className="mt-1 text-sm text-ink">
+      <p className="mt-1 text-sm">
         {LABELS[state]}
         {role.outgoing ? ` · ${INTERIM_LEAD_STATUS}` : ""} · {role.region}
       </p>

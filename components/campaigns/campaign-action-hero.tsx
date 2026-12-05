@@ -31,8 +31,8 @@ export default function CampaignActionHero({
           </div>
           <Heading
             as="h1"
-            size="sm"
-            className="max-w-xl text-4xl leading-[0.98] sm:text-6xl xl:text-7xl"
+
+            className="max-w-xl leading-none xl:text-7xl"
           >
             {headline}
           </Heading>

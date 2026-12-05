@@ -1,5 +1,6 @@
 "use client";
 
+import { Eyebrow } from "@/components/ui/text";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -447,9 +448,9 @@ function Metric({
 }) {
   return (
     <div className="border-t-2 border-ink py-3">
-      <p className="text-xs font-black tracking-widest text-ink/65 uppercase">
+      <Eyebrow tone="plain" className="text-ink/65">
         {label}
-      </p>
+      </Eyebrow>
       <p className="mt-1 font-display text-3xl leading-none font-bold tabular-nums sm:text-4xl">
         {value}
       </p>
@@ -572,8 +573,8 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
               </Badge>
               <Heading
                 as="h1"
-                size="sm"
-                className="max-w-4xl text-6xl leading-display sm:text-7xl lg:text-8xl"
+                size="display"
+                className="max-w-4xl leading-display"
               >
                 100k active people by September 2027.
               </Heading>
@@ -582,16 +583,16 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
                 recruitment, and training.
               </p>
             </div>
-            <div className="border-2 border-ink bg-ink p-5 text-white shadow-[7px_7px_0_var(--color-coral)] sm:p-7">
+            <div className="border-2 border-ink bg-ink p-5 text-white shadow-hard-lg shadow-coral sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-xs font-black tracking-widest uppercase">
+                <Eyebrow tone="plain">
                   Sep 30, 2027 ·{" "}
                   {preset === "goal"
                     ? "Goal path test"
                     : preset === "custom"
                       ? "Custom case"
                       : presetLabels[preset]}
-                </p>
+                </Eyebrow>
                 <span
                   className={`px-2.5 py-1 text-xs font-black tracking-wider text-ink uppercase ${goalCleared ? "bg-brand-yellow" : "bg-coral"}`}
                 >
@@ -679,7 +680,11 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
               </div>
               <p className="text-xs font-bold text-ink/60">{selected.date}</p>
             </div>
-            <div className="mb-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-black tracking-wider uppercase">
+            <Eyebrow
+              as="div"
+              tone="plain"
+              className="mb-1 flex flex-wrap items-center gap-x-5 gap-y-2"
+            >
               <span className="inline-flex items-center gap-2">
                 <i className="h-1 w-6 bg-brand-blue" aria-hidden="true" />
                 {chartMode === "cumulative"
@@ -698,13 +703,13 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
               {triggerEvents.length > 0 && (
                 <span className="inline-flex items-center gap-2 text-coral-dark">
                   <i
-                    className="h-3 w-3 bg-coral/40 ring-1 ring-coral-dark"
+                    className="size-3 bg-coral/40 ring-1 ring-coral-dark"
                     aria-hidden="true"
                   />
                   Trigger window
                 </span>
               )}
-            </div>
+            </Eyebrow>
             <GrowthChart
               points={monthlyPoints}
               start={assumptions.startingPeople}
@@ -784,7 +789,7 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
                         <label className="block text-sm font-bold">
                           Event label
                           <input
-                            className="mt-1 w-full border-2 border-ink px-2 py-2 font-body font-normal"
+                            className="mt-1 w-full border-2 border-ink p-2 font-body font-normal"
                             type="text"
                             maxLength={48}
                             value={event.name}
@@ -801,7 +806,7 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
                           <label className="block text-sm font-bold">
                             Starts
                             <select
-                              className="mt-1 w-full border-2 border-ink bg-white px-2 py-2"
+                              className="mt-1 w-full border-2 border-ink bg-white p-2"
                               value={event.month}
                               onChange={(input) => {
                                 const month = Number(input.currentTarget.value);
@@ -1043,7 +1048,7 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
                     ["New member roles", finalQuarter.newMembers],
                     ["New organizers", finalQuarter.newlyTrained],
                   ].map(([label, value]) => (
-                    <div className="border-b border-rule px-3 py-3" key={label}>
+                    <div className="border-b border-rule p-3" key={label}>
                       <p className="text-xs font-bold text-ink/65">{label}</p>
                       <p className="mt-1 font-display text-2xl leading-none font-bold tabular-nums">
                         {shortCount(Number(value))}
@@ -1060,7 +1065,7 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
               value="item"
               className="mt-6 border-2 border-ink bg-white data-[state=open]:shadow-[5px_5px_0_var(--color-brand-yellow)]"
             >
-              <AccordionTrigger className="px-4 py-4 font-display text-2xl leading-none font-bold uppercase sm:px-5 [&>svg]:text-brand-blue">
+              <AccordionTrigger className="p-4 font-display text-2xl leading-none font-bold uppercase sm:px-5 [&>svg]:text-brand-blue">
                 <span>Adjust the growth dials </span>
               </AccordionTrigger>
               <AccordionContent>
@@ -1082,7 +1087,7 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
                       ),
                     )}
                     {preset === "custom" && (
-                      <span className="px-2 py-2 text-xs font-bold text-ink/60">
+                      <span className="p-2 text-xs font-bold text-ink/60">
                         Your assumptions
                       </span>
                     )}

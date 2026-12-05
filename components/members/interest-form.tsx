@@ -24,7 +24,7 @@ export default function InterestForm({
   return (
     <div
       id={membership ? "membership-interest" : "signup"}
-      className="relative z-2 scroll-mt-28"
+      className="relative z-2"
     >
       {state.saved ? (
         <p role="status" className="font-bold">

@@ -31,10 +31,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card,
-  .inner {
-    transition: none;
-  }
   .card:hover {
     translate: none;
   }

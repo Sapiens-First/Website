@@ -45,14 +45,10 @@ export default function Page() {
     <>
       <main>
         <Container>
-          <div className="mx-auto my-0 flex max-w-2xl flex-col gap-10 pt-24 pr-0 pb-28 pl-0 max-sm:pt-20 max-sm:pr-0 max-sm:pb-20 max-sm:pl-0">
-            <Heading as="h1" size="sm" className="text-4xl">
-              SapiensOS
-            </Heading>
-            <div className="flex flex-col gap-4 text-lg leading-relaxed text-ink">
-              <Heading size="sm" className="text-3xl">
-                Current version
-              </Heading>
+          <div className="mx-auto flex max-w-2xl flex-col gap-10 pt-24 pb-28 max-sm:py-20">
+            <Heading as="h1">SapiensOS</Heading>
+            <div className="flex flex-col gap-4 text-lg leading-relaxed">
+              <Heading size="md">Current version</Heading>
               <p>SapiensOS {versionLabel(current.version)}</p>
               <p>
                 <a className="text-coral-dark" href={current.href} download>
@@ -78,10 +74,8 @@ export default function Page() {
                 </Link>
               </p>
             </div>
-            <div className="flex flex-col gap-4 text-lg leading-relaxed text-ink">
-              <Heading size="sm" className="text-3xl">
-                Version releases
-              </Heading>
+            <div className="flex flex-col gap-4 text-lg leading-relaxed">
+              <Heading size="md">Version releases</Heading>
               <ul className="flex flex-col gap-6">
                 {releases
                   .slice()

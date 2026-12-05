@@ -1,6 +1,6 @@
 import { InView } from "@/components/story/InView";
 import type { CSSProperties } from "react";
-import { Bird } from "@/components/ui/Doodles";
+import { Bird } from "@/components/ui/doodles";
 import styles from "./hero-flock.module.css";
 
 export function HeroFlock() {

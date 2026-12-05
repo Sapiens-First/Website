@@ -1,6 +1,7 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
 
 @theme static {
   --color-paper: #fffdf5;
@@ -30,6 +31,8 @@
   --color-brick-soft: #f8e8e4;
   --color-sage: #2f6a4f;
   --color-sage-soft: #e6f2ea;
+  --color-discord: #5865f2;
+  --color-discord-dark: #4752c4;
   --color-background: var(--color-paper);
   --color-foreground: var(--color-ink);
   --color-card: #ffffff;
@@ -50,6 +53,40 @@
   --font-display: var(--font-barlow-condensed), sans-serif;
   --font-body: var(--font-dm-sans), sans-serif;
   --font-quote: var(--font-dm-sans), system-ui, sans-serif;
+  --radius: 0px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --shadow-hard-sm: 3px 3px 0 var(--color-ink);
+  --shadow-hard: 4px 4px 0 var(--color-ink);
+  --shadow-hard-lg: 6px 6px 0 var(--color-ink);
+}
+
+[data-theme="ntk"] {
+  --color-paper: #070707;
+  --color-ink: #fffdf5;
+  --color-soft: #121212;
+  --color-line: rgba(255, 253, 245, 0.16);
+  --color-background: #070707;
+  --color-foreground: #fffdf5;
+  --color-card: #121212;
+  --color-card-foreground: #fffdf5;
+  --color-popover: #121212;
+  --color-popover-foreground: #fffdf5;
+  --color-primary: #ffc928;
+  --color-primary-foreground: #18251f;
+  --color-secondary: #fffdf5;
+  --color-secondary-foreground: #18251f;
+  --color-muted: rgba(255, 253, 245, 0.08);
+  --color-muted-foreground: rgba(255, 253, 245, 0.76);
+  --color-accent: rgba(255, 253, 245, 0.12);
+  --color-accent-foreground: #fffdf5;
+  --color-border: rgba(255, 253, 245, 0.16);
+  --color-input: rgba(255, 253, 245, 0.4);
+  --color-ring: #ffc928;
+  --font-display: var(--ntk-display), "Arial Black", sans-serif;
+  --font-body: var(--ntk-sans), system-ui, sans-serif;
 }
 
 @layer base {

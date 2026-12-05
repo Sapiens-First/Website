@@ -13,7 +13,8 @@ import {
   HeroLede,
   SplitHero,
 } from "@/components/sections/SplitSection";
-import { Deck, Kicker, Label } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
+import { Text } from "@/components/ui/text";
 import { Container } from "@/components/layout/Container";
 import Image from "next/image";
 import { cn } from "@/lib/cn";
@@ -67,7 +68,9 @@ export default function Page() {
       <main>
         <SplitHero>
           <HeroCopy>
-            <Kicker>About Sapiens First</Kicker>
+            <Badge tone="ink" className="mb-5">
+              About Sapiens First
+            </Badge>
             <h1 className="relative z-2 max-w-xs font-display text-6xl font-extrabold tracking-tight uppercase max-sm:tracking-tighter sm:max-w-md lg:max-w-xl lg:text-8xl">
               Building the{" "}
               <span className="inline-block -rotate-2 bg-brand-yellow px-[0.08em] leading-none whitespace-nowrap">
@@ -102,18 +105,18 @@ export default function Page() {
         >
           <Container className={aboutGrid}>
             <div>
-              <Label tone="coral">Vision</Label>
+              <Badge tone="coral">Vision</Badge>
               <h2 className={cn(h2, "mt-5")}>
                 We imagine tech for the{" "}
                 <span className="ink-underline ink-underline-brand-blue">
                   common good.
                 </span>
               </h2>
-              <Deck size="compact" className="mx-0 mt-6 mb-0 max-w-md">
+              <Text size="lg" className="mx-0 mt-6 mb-0 max-w-md">
                 AI will reshape democracy, prosperity, and security. We&apos;re
                 building the political power to make sure it reshapes them for
                 the better.
-              </Deck>
+              </Text>
               <TextLink className="mt-4" href="/policy">
                 Read our Recommendations →
               </TextLink>
@@ -156,17 +159,17 @@ export default function Page() {
           id="roadmap"
         >
           <Container>
-            <Label tone="blue">Our Plan</Label>
+            <Badge tone="blue">Our Plan</Badge>
             <h2 className={cn(h2, "mt-4.5")}>
               City by city,{" "}
               <span className="ink-underline ink-underline-brand-blue">
                 state by state.
               </span>
             </h2>
-            <Deck size="compact" className="mt-6 max-w-3xl">
+            <Text size="lg" className="mt-6 max-w-3xl">
               We start local groups in our cities and schools, win state
               campaigns, and build toward federal action.
-            </Deck>
+            </Text>
             <PlanSteps />
           </Container>
         </section>
@@ -175,17 +178,17 @@ export default function Page() {
           id="strategy"
         >
           <Container>
-            <Label tone="purple">Strategy</Label>
+            <Badge tone="purple">Strategy</Badge>
             <h2 className={cn(h2, "mt-5")}>
               We build{" "}
               <span className="ink-underline ink-underline-brand-purple">
                 movement power.
               </span>
             </h2>
-            <Deck size="compact" className="mt-8 max-w-3xl">
+            <Text size="lg" className="mt-8 max-w-3xl">
               We believe power comes from the bottom-up. We build movement power
               through a cycle of civic engagement.
-            </Deck>
+            </Text>
             <div
               className="relative mx-auto mt-12 mb-3 aspect-380/330 w-full max-w-md max-sm:mt-10 max-sm:mb-2 max-sm:max-w-xs"
               role="group"
@@ -255,14 +258,14 @@ export default function Page() {
               </div>
             </FounderStack>
             <div>
-              <Label tone="yellow">Founder</Label>
+              <Badge tone="yellow">Founder</Badge>
               <h2 className={cn(h2, "mt-5")}>
                 Rohan Prasad{" "}
                 <span className="ink-underline ink-underline-brand-yellow after:w-[min(100%,3.5em)]">
                   Executive Director.
                 </span>
               </h2>
-              <Deck size="compact" className="mx-0 mt-6 mb-0 max-w-md">
+              <Text size="lg" className="mx-0 mt-6 mb-0 max-w-md">
                 Rohan founded Sapiens First because he realized no one was doing
                 anything about the AI Crisis. Previously, Rohan worked at an AI
                 safety research organization, was an English teacher in Taiwan,
@@ -276,7 +279,7 @@ export default function Page() {
                   blog
                 </a>
                 , play guitar, and run barefoot.
-              </Deck>
+              </Text>
               <div className="mt-6 flex gap-2.5">
                 {socials.map((social) => (
                   <a

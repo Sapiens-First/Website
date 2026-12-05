@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { Label } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 import { ActionLink } from "@/components/ui/button";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/cn";
@@ -64,9 +64,9 @@ export default function Page() {
         <section className="relative overflow-hidden border-b-2 border-ink bg-ink max-sm:scroll-mt-20">
           <StakesNight />
           <div className="relative z-1 px-7 py-20 font-display text-4xl leading-none tracking-tight text-white sm:px-12 lg:px-20 lg:py-24 xl:text-5xl">
-            <Label className="mb-7 w-max" tone="yellow">
+            <Badge className="mb-7 w-max" tone="yellow">
               The Stakes
-            </Label>
+            </Badge>
             <div className="max-w-sm font-extrabold uppercase">
               A brighter future is not guaranteed. It has to be{" "}
               <em className={cn("text-coral not-italic", stakesNight.glow)}>
@@ -83,7 +83,7 @@ export default function Page() {
           <Container>
             <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
               <div>
-                <Label tone="coral">The Principles</Label>
+                <Badge tone="coral">The Principles</Badge>
                 <h2
                   className="mt-5 font-display text-5xl leading-none font-extrabold tracking-tight uppercase lg:text-6xl xl:text-7xl"
                   id="principles-heading"
@@ -106,7 +106,7 @@ export default function Page() {
           id="sign"
         >
           <div className="relative px-7 py-20 sm:px-12 lg:px-20 lg:py-24">
-            <Label tone="yellow">Sign the Charter</Label>
+            <Badge tone="yellow">Sign the Charter</Badge>
             <h2 className="mt-5 font-display text-5xl leading-none font-extrabold tracking-tight uppercase lg:text-6xl xl:text-7xl">
               Add your name to the{" "}
               <span className="ink-underline">North Star.</span>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { cn } from "@/lib/cn";
-import { Kicker } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 import { pageMetadata } from "@/lib/site";
 import { loadPublicAtlas } from "@/lib/atlas/data";
 import { atlasPreviewExtras } from "@/lib/atlas/fill";
@@ -21,7 +21,9 @@ export default async function Page() {
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_PUBLISHABLE_KEY) {
     return (
       <main className="mx-auto w-full max-w-2xl px-3 pt-20 pb-16 sm:px-6">
-        <Kicker className="mb-4">Atlas</Kicker>
+        <Badge tone="ink" className="mb-4">
+          Atlas
+        </Badge>
         <h1 className="mb-3.5 max-w-xl text-4xl tracking-tight normal-case sm:text-5xl">
           How the movement works.
         </h1>
@@ -42,7 +44,9 @@ export default async function Page() {
             className="pt-10 pb-6"
             aria-labelledby="atlas-title"
           >
-            <Kicker className="mb-3.5">Atlas</Kicker>
+            <Badge tone="ink" className="mb-3.5">
+              Atlas
+            </Badge>
             <h1
               id="atlas-title"
               className="mb-2.5 text-[40px] leading-[0.95] tracking-tight normal-case sm:text-[56px]"

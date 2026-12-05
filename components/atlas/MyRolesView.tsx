@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { signOut } from "@/app/auth/actions";
-import { Kicker } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 import type { MyRole } from "@/lib/atlas/me";
 
 function Duties({
@@ -81,7 +81,9 @@ export default function MyRolesView({
       <div className="flex flex-wrap items-end justify-between gap-6 pb-6">
         <div>
           <div className="mb-3 flex flex-wrap items-center gap-3">
-            <Kicker>Atlas</Kicker>
+            <Badge tone="ink" className="mb-5">
+              Atlas
+            </Badge>
             <p className="m-0 text-[13px] font-semibold text-muted-foreground">
               <Link
                 href="/atlas"

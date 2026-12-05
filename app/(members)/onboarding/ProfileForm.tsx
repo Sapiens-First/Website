@@ -12,9 +12,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { saveProfile } from "@/app/(members)/actions";
 import {
   profileFields,
@@ -101,21 +104,29 @@ export default function ProfileForm({
                   )}
                 </Label>
                 {field === "country_code" ? (
-                  <NativeSelect
-                    {...props}
-                    wrapperClassName="mt-2"
+                  <Select
+                    name={props.name}
+                    autoComplete={props.autoComplete}
+                    required={required}
                     value={country}
-                    onChange={(event) => setCountry(event.target.value)}
+                    onValueChange={setCountry}
                   >
-                    <NativeSelectOption key="placeholder" value="" disabled>
-                      Choose your country
-                    </NativeSelectOption>
-                    {countries.map(({ code, name }) => (
-                      <NativeSelectOption value={code} key={code}>
-                        {name}
-                      </NativeSelectOption>
-                    ))}
-                  </NativeSelect>
+                    <SelectTrigger
+                      id={props.id}
+                      aria-invalid={props["aria-invalid"]}
+                      aria-describedby={props["aria-describedby"]}
+                      className="mt-2 w-full"
+                    >
+                      <SelectValue placeholder="Choose your country" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {countries.map(({ code, name }) => (
+                        <SelectItem value={code} key={code}>
+                          {name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 ) : (
                   <Input
                     {...props}

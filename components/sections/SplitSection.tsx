@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { Bird, Doodle } from "@/components/ui/Doodles";
+import { Bird, Doodle } from "@/components/ui/doodles";
 import { HeroHorizon } from "@/components/sections/HeroHorizon";
 import { cn } from "@/lib/cn";
 

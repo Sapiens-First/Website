@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useState } from "react";
-import { CardText } from "@/components/ui/Card";
+import { Text } from "@/components/ui/text";
 import { AccordionChevron } from "@/components/sections/Faq";
 import { cn } from "@/lib/cn";
 import { TextLink } from "@/components/ui/button";
@@ -80,9 +80,7 @@ export default function CampaignAccordion({
                     className="px-7 py-6 transition-opacity duration-150 max-md:p-5 starting:opacity-0"
                     key={panel.id}
                   >
-                    <CardText className="mt-0 mr-0 mb-4 ml-0">
-                      {panel.summary}
-                    </CardText>
+                    <Text className="mt-0 mr-0 mb-4 ml-0">{panel.summary}</Text>
                     <span className="mb-2 block font-body text-sm tracking-widest text-coral-dark uppercase">
                       Metrics
                     </span>

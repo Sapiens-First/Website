@@ -1,12 +1,14 @@
 import { Container } from "@/components/layout/Container";
-import { Kicker } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 
 export default function Loading() {
   return (
     <main aria-busy="true" className="min-h-[50svh] py-16 sm:py-24">
       <Container width="content">
         <div role="status" aria-live="polite">
-          <Kicker>Please wait</Kicker>
+          <Badge tone="ink" className="mb-5">
+            Please wait
+          </Badge>
           <h1 className="mt-5 font-display text-5xl font-extrabold uppercase sm:text-7xl">
             Loading…
           </h1>

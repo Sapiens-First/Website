@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { signInWithGoogle } from "@/app/auth/actions";
 import { Button } from "@/components/ui/button";
-import { Kicker } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 
 const reasons = [
   "Build a movement that answers to people, not tech kings.",
@@ -25,7 +25,9 @@ export function JoinView({
       aria-labelledby="join-heading"
     >
       <div className="flex flex-col justify-center px-4 py-10 sm:px-10 md:px-10 md:py-14 lg:px-16 xl:px-24">
-        <Kicker>Join Sapiens First</Kicker>
+        <Badge tone="ink" className="mb-5">
+          Join Sapiens First
+        </Badge>
         <h1
           className="font-display text-6xl leading-none font-extrabold tracking-tight uppercase sm:text-7xl md:text-6xl lg:text-7xl xl:text-[5rem]"
           id="join-heading"

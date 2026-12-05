@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
-import { Kicker, Label } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 import {
   growthPresets,
   PARTICIPATION_GOAL,
@@ -558,7 +558,9 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
         <Container className="py-10 sm:py-14 lg:py-16">
           <div className="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-              <Kicker>Sapiens First · movement growth model</Kicker>
+              <Badge tone="ink" className="mb-5">
+                Sapiens First · movement growth model
+              </Badge>
               <h1 className="max-w-4xl font-display text-6xl leading-[0.92] font-extrabold tracking-tight uppercase sm:text-7xl lg:text-8xl">
                 100k active people by September 2027.
               </h1>
@@ -626,7 +628,7 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
         <Container>
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Label tone="blue">Outcomes</Label>
+              <Badge tone="blue">Outcomes</Badge>
               <h2 className="mt-4 font-display text-4xl leading-none font-extrabold uppercase sm:text-5xl">
                 Participation over time
               </h2>
@@ -702,7 +704,7 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="max-w-2xl">
-                  <Label tone="coral">Model a trigger</Label>
+                  <Badge tone="coral">Model a trigger</Badge>
                   <h3
                     id="trigger-events-heading"
                     className="mt-3 font-display text-2xl leading-none font-bold uppercase sm:text-3xl"

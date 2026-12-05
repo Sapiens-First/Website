@@ -12,7 +12,7 @@ import {
   Sprout,
   Wrench,
 } from "lucide-react";
-import { Label } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 import { NorthStar } from "@/components/charter/story/NorthStar";
 import { pillars, type Pillar, type Principle } from "./principles";
 import { cn } from "@/lib/cn";
@@ -66,9 +66,9 @@ export function PrincipleGrid() {
 function PillarLabel({ pillar }: { pillar: Pillar }) {
   return (
     <div className="sm:col-span-3 lg:col-span-1 lg:self-center lg:pr-2">
-      <Label tone={pillar.tone}>
+      <Badge tone={pillar.tone}>
         {pillar.numeral} · {pillar.value}
-      </Label>
+      </Badge>
       <h3 className="mt-3 font-display text-3xl leading-none font-extrabold tracking-tight uppercase lg:text-4xl">
         {pillar.title}
       </h3>

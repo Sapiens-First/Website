@@ -1,0 +1,39 @@
+import type { ComponentProps } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/cn";
+
+const sectionVariants = cva("border-b-2 border-ink", {
+  variants: {
+    tone: {
+      paper: "bg-paper",
+      white: "bg-white",
+      soft: "bg-soft",
+      yellow: "bg-brand-yellow",
+      coral: "bg-coral",
+      ink: "bg-ink text-paper",
+    },
+    spacing: {
+      default: "py-16 sm:py-24",
+      compact: "py-10 sm:py-14",
+      none: "",
+    },
+  },
+  defaultVariants: { tone: "paper", spacing: "default" },
+});
+
+function Section({
+  tone,
+  spacing,
+  className,
+  ...props
+}: ComponentProps<"section"> & VariantProps<typeof sectionVariants>) {
+  return (
+    <section
+      data-slot="section"
+      className={cn(sectionVariants({ tone, spacing }), className)}
+      {...props}
+    />
+  );
+}
+
+export { Section, sectionVariants };

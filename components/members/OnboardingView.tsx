@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import ProfileForm from "@/app/(members)/onboarding/ProfileForm";
 import { Container } from "@/components/layout/Container";
-import { Kicker } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 
 export function OnboardingView({
   signOut,
@@ -13,7 +13,9 @@ export function OnboardingView({
   return (
     <main className="py-12 sm:py-20">
       <Container width="content" className="max-w-3xl">
-        <Kicker>About you</Kicker>
+        <Badge tone="ink" className="mb-5">
+          About you
+        </Badge>
         <h1 className="font-display text-5xl leading-none font-extrabold uppercase sm:text-7xl">
           Let’s get to know you.
         </h1>

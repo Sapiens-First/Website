@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import GrowthJourney from "@/components/journey/GrowthJourney";
 import { Container } from "@/components/layout/Container";
-import { Label } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -49,7 +49,7 @@ export default function Page() {
       >
         <Container>
           <div className="mb-7 max-w-3xl">
-            <Label>Strategy</Label>
+            <Badge>Strategy</Badge>
             <h2 className="mt-4 font-display text-4xl leading-none font-extrabold uppercase sm:text-5xl">
               One movement. One loop.
             </h2>

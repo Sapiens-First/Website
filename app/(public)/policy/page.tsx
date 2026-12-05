@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { Label } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/layout/Container";
 import PolicyToc from "@/components/policy/PolicyToc";
 import { Accordion, AccordionChevron } from "@/components/sections/Faq";
@@ -100,9 +100,9 @@ export default function Page() {
     <>
       <div className="relative flex flex-col justify-center overflow-hidden border-b-2 border-ink bg-paper py-10">
         <Container>
-          <Label tone="coral" className="mb-6.5">
+          <Badge tone="coral" className="mb-6.5">
             Policy Brief — Sapiens First
-          </Label>
+          </Badge>
           <h1 className="relative z-2 m-0 text-left text-6xl lg:text-8xl">
             A People&apos;s Agenda
             <br />

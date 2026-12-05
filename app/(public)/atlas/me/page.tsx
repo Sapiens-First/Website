@@ -7,7 +7,7 @@ import { loadPublicAtlas } from "@/lib/atlas/data";
 import { loadMyRoles } from "@/lib/atlas/me";
 import { circleLayout } from "@/lib/atlas/circles";
 import MyRolesView from "@/components/atlas/MyRolesView";
-import { Kicker } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +25,9 @@ export default async function Page() {
   if (unavailable) {
     return (
       <main className="mx-auto w-full max-w-[640px] px-4 pt-16 pb-16 sm:px-6">
-        <Kicker className="mb-3">Atlas</Kicker>
+        <Badge tone="ink" className="mb-3">
+          Atlas
+        </Badge>
         <h1 className="text-[40px] leading-[0.95] tracking-tight normal-case">
           Sign-in is temporarily unavailable
         </h1>

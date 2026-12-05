@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { ActionLink, TextLink } from "@/components/ui/button";
-import { Label } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 import { MonthSparks } from "@/components/calendar/story/MonthSparks";
 import { publicCalendar } from "@/lib/calendar";
 import { pageMetadata } from "@/lib/site";
@@ -20,7 +20,7 @@ export default function CalendarPage() {
         <Container>
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Label>Make a plan to join us</Label>
+              <Badge>Make a plan to join us</Badge>
               <h1 className="mt-3 font-display text-4xl font-extrabold uppercase sm:text-6xl">
                 Upcoming events
               </h1>

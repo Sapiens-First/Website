@@ -1,0 +1,36 @@
+import type { ComponentProps } from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/cn";
+
+const headingVariants = cva(
+  "font-display leading-none font-extrabold uppercase",
+  {
+    variants: {
+      size: {
+        display: "text-6xl tracking-tight max-sm:tracking-tighter lg:text-8xl",
+        xl: "text-5xl sm:text-7xl",
+        lg: "text-4xl sm:text-5xl",
+        md: "text-3xl sm:text-4xl",
+        sm: "text-2xl",
+      },
+    },
+    defaultVariants: { size: "lg" },
+  },
+);
+
+type HeadingProps = ComponentProps<"h2"> &
+  VariantProps<typeof headingVariants> & {
+    as?: "h1" | "h2" | "h3" | "h4";
+  };
+
+function Heading({ as: Comp = "h2", size, className, ...props }: HeadingProps) {
+  return (
+    <Comp
+      data-slot="heading"
+      className={cn(headingVariants({ size }), className)}
+      {...props}
+    />
+  );
+}
+
+export { Heading, headingVariants };

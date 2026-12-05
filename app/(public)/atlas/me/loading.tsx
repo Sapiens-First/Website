@@ -1,4 +1,4 @@
-import { Kicker } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 
 function Card() {
   return (
@@ -20,7 +20,9 @@ export default function Loading() {
       className="mx-auto w-full max-w-[1200px] px-4 pt-10 pb-16 sm:px-6"
       aria-busy="true"
     >
-      <Kicker className="mb-3">Atlas</Kicker>
+      <Badge tone="ink" className="mb-3">
+        Atlas
+      </Badge>
       <h1 className="text-[40px] leading-[0.95] tracking-tight normal-case sm:text-[56px]">
         Your roles
       </h1>

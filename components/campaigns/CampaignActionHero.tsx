@@ -1,6 +1,6 @@
 import { Container } from "@/components/layout/Container";
 import { ActionLink, TextLink } from "@/components/ui/button";
-import { Label } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 import { campaigns, type CampaignId } from "@/lib/campaigns";
 import CampaignSignatureForm from "./CampaignSignatureForm";
 
@@ -23,7 +23,7 @@ export default function CampaignActionHero({
               ← All campaigns
             </TextLink>
             <div>
-              <Label tone="coral">{title}</Label>
+              <Badge tone="coral">{title}</Badge>
             </div>
           </div>
           <h1 className="max-w-xl text-[2.5rem] leading-[0.98] text-balance sm:text-6xl xl:text-7xl">

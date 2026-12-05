@@ -6,8 +6,9 @@ import {
   SplitHero,
 } from "@/components/sections/SplitSection";
 import { Container } from "@/components/layout/Container";
-import { Deck, Label } from "@/components/ui/Text";
-import { starClip } from "@/components/ui/Doodles";
+import { Badge } from "@/components/ui/badge";
+import { Text } from "@/components/ui/text";
+import { starClip } from "@/components/ui/doodles";
 import { CrisisSky, crisisSky } from "@/components/home/story/CrisisSky";
 import { HeroEmbers } from "@/components/home/story/HeroEmbers";
 import { VisionDaybreak } from "@/components/home/story/VisionDaybreak";
@@ -70,18 +71,10 @@ export default function Page() {
               Stand up to Big Tech and fight for democracy.
             </p>
             <div className="relative z-2 flex flex-wrap gap-3 lg:gap-4">
-              <ActionLink
-                href="/join"
-                variant="primary"
-                className="lg:px-7 lg:py-4 lg:text-base 2xl:text-lg"
-              >
+              <ActionLink href="/join" variant="primary" size="hero">
                 Join as member →
               </ActionLink>
-              <ActionLink
-                href="/donate"
-                variant="donation"
-                className="lg:px-7 lg:py-4 lg:text-base 2xl:text-lg"
-              >
+              <ActionLink href="/donate" variant="secondary" size="hero">
                 Donate →
               </ActionLink>
             </div>
@@ -155,9 +148,9 @@ export default function Page() {
               </g>
             </svg>
             <div className="relative z-2">
-              <Label className="relative z-2 mb-7 w-max" size="section">
+              <Badge className="relative z-2 mb-7 w-max" size="lg">
                 Crisis
-              </Label>
+              </Badge>
               <div className="relative z-2 max-w-xl font-extrabold uppercase">
                 Artificial intelligence is threatening the future of{" "}
                 <em className={cn("text-coral not-italic", crisisSky.glow)}>
@@ -193,19 +186,22 @@ export default function Page() {
           <VisionDaybreak />
           <Container className="relative z-1">
             <div>
-              <Label tone="yellow" size="section">
+              <Badge tone="yellow" size="lg">
                 Vision
-              </Label>
+              </Badge>
               <h2 className={cn(h2)}>
                 Technology for the{" "}
                 <span className="ink-underline ink-underline-brand-blue">
                   common good.
                 </span>
               </h2>
-              <Deck className="mx-0 mt-8 mb-0 leading-normal max-sm:mt-5">
+              <Text
+                size="lead"
+                className="mx-0 mt-8 mb-0 leading-normal max-sm:mt-5"
+              >
                 We imagine a world where technology serves the people, not just
                 a rich few.
-              </Deck>
+              </Text>
             </div>
             <div className="mt-5 max-sm:mt-4">
               <NtkFeature />
@@ -219,9 +215,9 @@ export default function Page() {
         >
           <Container className="grid grid-cols-2 items-center gap-12 max-lg:grid-cols-1 max-lg:gap-8 max-sm:gap-5 max-sm:pb-8">
             <div>
-              <Label tone="coral" size="section">
+              <Badge tone="coral" size="lg">
                 Strategy
-              </Label>
+              </Badge>
               <h2 className={cn(h2, "font-bold tracking-tight")}>
                 We build movement{" "}
                 <span className="relative inline-block -rotate-2 bg-brand-blue-dark px-[0.09em] pt-[0.02em] pb-[0.04em] leading-none text-white shadow-[0.045em_0.045em_0_var(--color-ink)]">
@@ -230,11 +226,11 @@ export default function Page() {
               </h2>
             </div>
             <div>
-              <Deck className="m-0 max-w-md leading-normal">
+              <Text size="lead" className="m-0 max-w-md leading-normal">
                 We fight for revolutionary political change around technology.
                 We start in our cities and schools, building towards state and
                 federal action.
-              </Deck>
+              </Text>
             </div>
           </Container>
           <div className="relative isolate mt-12 grid grid-cols-3 border-t-2 border-ink before:absolute before:inset-0 before:-z-1 before:bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-coral-soft)_91%,transparent),color-mix(in_srgb,var(--color-paper)_84%,transparent),rgba(255,255,255,0.68))] before:content-[''] after:absolute after:inset-0 after:-z-1 after:bg-[radial-gradient(var(--color-ink)_0.8px,transparent_0.8px)] after:bg-size-[5px_5px] after:opacity-15 after:content-[''] max-lg:grid-cols-1 max-sm:mt-0 max-sm:before:bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-coral-soft)_90%,transparent),color-mix(in_srgb,var(--color-paper)_82%,transparent),rgba(255,255,255,0.7))]">
@@ -270,9 +266,9 @@ export default function Page() {
         >
           <div className="relative overflow-hidden bg-[url(/assets/homepage-involved-arcs.svg)] bg-size-[900px_900px] bg-position-[right_-460px_bottom_-470px] bg-no-repeat px-7 py-20 max-sm:bg-position-[right_-520px_bottom_-510px] max-sm:pt-14 max-sm:pr-5 max-sm:pb-11 max-sm:pl-5 sm:px-12 lg:px-20 lg:py-24">
             <InvolvedFire />
-            <Label className="relative z-2" tone="purple">
+            <Badge className="relative z-2" tone="purple">
               Get involved
-            </Label>
+            </Badge>
             <h2 className={cn(h2, "relative z-2 leading-none tracking-tight")}>
               Dare to{" "}
               <em className="relative isolate inline-block text-ink not-italic before:pointer-events-none before:absolute before:inset-[-5%_-0.1em_-7%] before:-z-1 before:-rotate-3 before:bg-coral before:content-[''] before:[clip-path:polygon(0_12%,16%_5%,37%_9%,63%_0,84%_6%,100%_2%,97%_35%,100%_69%,97%_91%,76%_96%,53%_90%,28%_100%,3%_92%,5%_60%)]">
@@ -280,9 +276,12 @@ export default function Page() {
               </em>{" "}
               for a brighter future.
             </h2>
-            <Deck className="relative z-2 mx-0 mt-2 mb-5 leading-normal lg:text-xl xl:text-2xl">
+            <Text
+              size="lead"
+              className="relative z-2 mx-0 mt-2 mb-5 leading-normal lg:text-xl xl:text-2xl"
+            >
               <strong>Connect to your local group today.</strong>
-            </Deck>
+            </Text>
             <InterestForm interest="membership" />
           </div>
           <div className="relative flex min-h-128 flex-col justify-end overflow-hidden border-ink bg-[linear-gradient(180deg,rgba(24,37,31,0.08)_15%,rgba(24,37,31,0.9)_100%),url(/assets/homepage-quote-texture.png)] bg-cover bg-position-[48%_center] bg-no-repeat px-14 py-16 text-white before:absolute before:-top-24 before:left-6 before:font-quote before:text-9xl before:leading-none before:text-[color-mix(in_srgb,var(--color-coral)_92%,transparent)] before:content-['\201C'] before:text-shadow-[0_2px_0_var(--color-ink)] after:absolute after:right-8 after:bottom-9 after:h-2.5 after:w-24 after:-rotate-3 after:rounded-full after:bg-brand-yellow after:content-[''] max-lg:border-t-2 max-sm:min-h-72 max-sm:bg-position-[51%_center] max-sm:px-5 max-sm:py-10 max-sm:before:-top-12 max-sm:before:left-3 max-sm:after:right-5 max-sm:after:bottom-6 max-sm:after:h-1.5 max-sm:after:w-16 sm:max-md:min-h-120 lg:border-l-2">

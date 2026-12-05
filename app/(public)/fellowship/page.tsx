@@ -11,8 +11,9 @@ import {
 } from "@/components/sections/SplitSection";
 import InterestForm from "@/components/members/InterestForm";
 import { TextLink } from "@/components/ui/button";
-import { Deck, FactPill, Kicker, Label } from "@/components/ui/Text";
-import { Bird, Doodle, FunLayer, Moon, Star } from "@/components/ui/Doodles";
+import { Badge } from "@/components/ui/badge";
+import { Text } from "@/components/ui/text";
+import { Bird, Doodle, FunLayer, Moon, Star } from "@/components/ui/doodles";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = pageMetadata({
@@ -96,7 +97,9 @@ export default function Page() {
       <main>
         <SplitHero>
           <HeroCopy>
-            <Kicker>Fellowship · Rolling Cohorts</Kicker>
+            <Badge tone="ink" className="mb-5">
+              Fellowship · Rolling Cohorts
+            </Badge>
             <h1 className="relative z-2 max-w-xs font-display text-6xl font-extrabold tracking-tight uppercase max-sm:tracking-tighter sm:max-w-md lg:max-w-xl lg:text-8xl">
               Become a <span className="marker">Fellow.</span>
             </h1>
@@ -105,10 +108,10 @@ export default function Page() {
               play a key role in our movement.
             </HeroLede>
             <div className="relative z-2 mb-7 flex flex-wrap gap-2">
-              <FactPill>Rolling admissions</FactPill>
-              <FactPill>12 weeks</FactPill>
-              <FactPill>3–5 hrs / week</FactPill>
-              <FactPill>Volunteer</FactPill>
+              <Badge tone="outline">Rolling admissions</Badge>
+              <Badge tone="outline">12 weeks</Badge>
+              <Badge tone="outline">3–5 hrs / week</Badge>
+              <Badge tone="outline">Volunteer</Badge>
             </div>
             <InterestForm interest="fellowship" />
             <HeroLede className="text-ink italic">
@@ -168,17 +171,17 @@ export default function Page() {
         >
           <Container className="grid grid-cols-2 items-start gap-16 max-lg:grid-cols-1">
             <div>
-              <Label tone="coral">About</Label>
+              <Badge tone="coral">About</Badge>
               <h2 className={cn(h2)}>
                 We imagine tech that serves the{" "}
                 <span className="ink-underline ink-underline-brand-blue">
                   common good.
                 </span>
               </h2>
-              <Deck size="compact" className="mx-0 mt-6 mb-0 max-w-md">
+              <Text size="lg" className="mx-0 mt-6 mb-0 max-w-md">
                 Our mission is to achieve revolutionary political change for
                 technology before the arrival of superintelligence.
-              </Deck>
+              </Text>
               <TextLink className="mt-4" href="/learn">
                 Learn more →
               </TextLink>
@@ -218,7 +221,7 @@ export default function Page() {
           </FunLayer>
           <Container className="grid grid-cols-2 items-start gap-16 max-lg:grid-cols-1">
             <div>
-              <Label tone="yellow">About you</Label>
+              <Badge tone="yellow">About you</Badge>
               <h2 className={cn(h2)}>
                 We&apos;re looking for people who{" "}
                 <span className="ink-underline ink-underline-brand-yellow">
@@ -249,7 +252,7 @@ export default function Page() {
           id="roles"
         >
           <Container>
-            <Label tone="coral">Roles</Label>
+            <Badge tone="coral">Roles</Badge>
             <h2 className={cn(h2)}>
               Four{" "}
               <span className="ink-underline ink-underline-brand-purple">
@@ -257,10 +260,10 @@ export default function Page() {
               </span>{" "}
               one movement.
             </h2>
-            <Deck size="compact" className="mt-6 max-w-lg">
+            <Text size="lg" className="mt-6 max-w-lg">
               We are currently looking for people to work on four primary
               workstreams.
-            </Deck>
+            </Text>
             <div className="mt-11 border-t-2 border-ink">
               {roles.map((role, index) => (
                 <details
@@ -332,7 +335,7 @@ export default function Page() {
           </FunLayer>
           <Container className="grid grid-cols-2 items-start gap-16 max-lg:grid-cols-1">
             <div>
-              <Label tone="coral">Benefits</Label>
+              <Badge tone="coral">Benefits</Badge>
               <h2 className={cn(h2)}>
                 What you{" "}
                 <span className="ink-underline ink-underline-brand-blue">
@@ -341,12 +344,12 @@ export default function Page() {
               </h2>
             </div>
             <div>
-              <Deck size="compact" className="mx-0 mt-6 mb-0 max-w-xl">
+              <Text size="lg" className="mx-0 mt-6 mb-0 max-w-xl">
                 This is a volunteer program, but we provide support (travel,
                 meals) for in-person activities, and will reimburse
                 organizational expenses. Strong fellows may be invited to extend
                 after the initial term.
-              </Deck>
+              </Text>
             </div>
           </Container>
         </section>
@@ -359,7 +362,7 @@ export default function Page() {
           id="faq"
         >
           <Container>
-            <Label tone="coral">FAQ</Label>
+            <Badge tone="coral">FAQ</Badge>
             <h2 className={cn(h2)}>
               Questions,{" "}
               <span className="ink-underline ink-underline-brand-purple">

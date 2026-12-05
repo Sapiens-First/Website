@@ -4,7 +4,7 @@ import { campaigns, type CampaignId } from "@/lib/campaigns";
 import { pageMetadata } from "@/lib/site";
 import { Container } from "@/components/layout/Container";
 import { ActionLink } from "@/components/ui/button";
-import { Label } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 import CampaignActionHero from "@/components/campaigns/CampaignActionHero";
 
 export const dynamicParams = false;
@@ -46,7 +46,7 @@ export default async function Page({
       />
       <section className="border-b-2 border-ink bg-paper py-16 sm:py-24">
         <Container>
-          <Label tone="yellow">What we are calling for</Label>
+          <Badge tone="yellow">What we are calling for</Badge>
           <h2 className={heading}>Make it happen.</h2>
           <p className="max-w-3xl text-lg leading-relaxed">{campaign.intro}</p>
           <div className="mt-10 grid gap-8 lg:grid-cols-3">
@@ -70,7 +70,7 @@ export default async function Page({
       >
         <Container className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <div>
-            <Label tone="yellow">The public letter</Label>
+            <Badge tone="yellow">The public letter</Badge>
             <h2 className={heading}>Our open letter.</h2>
           </div>
           <article className="max-w-[65ch] border-2 border-ink bg-white p-6 sm:p-10">

@@ -12,7 +12,8 @@ import {
 } from "@/components/sections/SplitSection";
 import { cn } from "@/lib/cn";
 import InterestForm from "@/components/members/InterestForm";
-import { Deck, FactPill, Kicker, Label } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
+import { Text } from "@/components/ui/text";
 
 export const metadata: Metadata = pageMetadata({
   title: "Start a Local Group",
@@ -66,7 +67,9 @@ export default function Page() {
       <main>
         <SplitHero>
           <HeroCopy>
-            <Kicker>Local people. Shared purpose.</Kicker>
+            <Badge tone="ink" className="mb-5">
+              Local people. Shared purpose.
+            </Badge>
             <h1 className="relative z-2 max-w-xs font-display text-6xl font-extrabold tracking-tight uppercase max-sm:tracking-tighter sm:max-w-md lg:max-w-xl lg:text-8xl">
               Start a local <span className="marker">group.</span>
             </h1>
@@ -77,8 +80,8 @@ export default function Page() {
               className="relative z-2 mb-7 flex flex-wrap gap-2"
               aria-label="Time commitment"
             >
-              <FactPill>3–5 hours a week</FactPill>
-              <FactPill>try for 3 months</FactPill>
+              <Badge tone="outline">3–5 hours a week</Badge>
+              <Badge tone="outline">try for 3 months</Badge>
             </div>
             <InterestForm interest="start-a-circle" />
             <p className="relative z-2 mx-0 mt-3.5 mb-0 max-w-lg text-sm font-medium text-ink italic">
@@ -98,7 +101,7 @@ export default function Page() {
         >
           <Container className={grid}>
             <div>
-              <Label tone="yellow">What you get</Label>
+              <Badge tone="yellow">What you get</Badge>
               <h2 className={cn(h2)}>
                 Find your people.
                 <br />
@@ -106,11 +109,11 @@ export default function Page() {
                   Make a difference.
                 </span>
               </h2>
-              <Deck size="compact" className="mx-0 mt-6 mb-0 max-w-xl">
+              <Text size="lg" className="mx-0 mt-6 mb-0 max-w-xl">
                 A local group is a small team of neighbors with a shared
                 purpose. It’s a place to turn concern about technology into
                 connection, learning, and action.
-              </Deck>
+              </Text>
             </div>
             <FocusList
               items={[
@@ -139,7 +142,7 @@ export default function Page() {
           id="getting-started"
         >
           <Container>
-            <Label tone="blue">Getting started</Label>
+            <Badge tone="blue">Getting started</Badge>
             <h2 className={cn(h2)}>Start small. Build together.</h2>
             <ol className="mx-0 mt-11 mb-0 grid list-none grid-cols-3 gap-8 p-0 max-sm:grid-cols-1 max-sm:gap-7">
               {steps.map((step, index) => (
@@ -166,20 +169,17 @@ export default function Page() {
         >
           <Container className={grid}>
             <div>
-              <Label tone="yellow">Room for everyone to lead</Label>
+              <Badge tone="yellow">Room for everyone to lead</Badge>
               <h2 className={cn(h2)}>
                 Start a group.
                 <br />
                 Grow more leaders.
               </h2>
-              <Deck
-                size="compact"
-                className="mx-0 mt-6 mb-0 max-w-lg text-white"
-              >
+              <Text size="lg" className="mx-0 mt-6 mb-0 max-w-lg text-white">
                 We’re building a movement with abundant leadership. Starting a
                 local group means helping others find their confidence, bring
                 their ideas, and take the lead alongside you.
-              </Deck>
+              </Text>
             </div>
             <ul className="m-0 list-none border-t border-[#777] p-0">
               {leadership.map((item) => (
@@ -205,7 +205,7 @@ export default function Page() {
           id="faq"
         >
           <Container>
-            <Label tone="purple">FAQ</Label>
+            <Badge tone="purple">FAQ</Badge>
             <h2 className={cn(h2)}>
               Before you{" "}
               <span className="ink-underline ink-underline-brand-yellow">

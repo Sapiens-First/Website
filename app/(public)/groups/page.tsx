@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { ActionLink, TextLink } from "@/components/ui/button";
-import { Label } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 import { MapPins } from "@/components/groups/story/MapPins";
 import { links } from "@/lib/no-tech-kings/links";
 import { pageMetadata } from "@/lib/site";
@@ -20,7 +20,7 @@ export default function GroupsPage() {
         <Container>
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Label>Find people near you</Label>
+              <Badge>Find people near you</Badge>
               <h1 className="mt-3 font-display text-4xl font-extrabold uppercase sm:text-6xl">
                 Join a local group
               </h1>

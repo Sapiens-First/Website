@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Kicker } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 
 export default function MyRolesError({
   reset,
@@ -12,7 +12,9 @@ export default function MyRolesError({
   const router = useRouter();
   return (
     <main className="mx-auto w-full max-w-[1200px] px-4 pt-10 pb-16 sm:px-6">
-      <Kicker className="mb-3">Atlas</Kicker>
+      <Badge tone="ink" className="mb-3">
+        Atlas
+      </Badge>
       <h1 className="mb-8 text-[40px] leading-[0.95] tracking-tight normal-case sm:text-[56px]">
         Your roles
       </h1>

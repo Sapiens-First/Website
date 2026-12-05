@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero, PageTitle } from "@/components/sections/SplitSection";
 import { pageMetadata } from "@/lib/site";
 import { TextLink } from "@/components/ui/button";
-import { Label } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/layout/Container";
 import CampaignAccordion from "@/components/campaigns/CampaignAccordion";
 import { campaigns } from "@/lib/campaigns";
@@ -22,9 +22,9 @@ export default function Page() {
     <>
       <PageHero className="px-0 pt-20 pb-20 max-md:pt-20 max-md:pb-20 max-sm:pt-14 max-sm:pb-12">
         <Container>
-          <Label className="mb-6.5" tone="coral">
+          <Badge className="mb-6.5" tone="coral">
             Take action
-          </Label>
+          </Badge>
           <PageTitle className="m-0 max-w-xl text-6xl leading-[0.9] tracking-tight lg:text-8xl">
             Our{" "}
             <span className="ink-underline ink-underline-brand-blue">

@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { Container } from "@/components/layout/Container";
-import { Kicker } from "@/components/ui/Text";
+import { Badge } from "@/components/ui/badge";
 import { AgreementForm } from "./AgreementForm";
 
 export function AgreementView({
@@ -13,7 +13,9 @@ export function AgreementView({
   return (
     <main className="py-12 sm:py-20">
       <Container width="content">
-        <Kicker>Member agreement</Kicker>
+        <Badge tone="ink" className="mb-5">
+          Member agreement
+        </Badge>
         <h1 className="font-display text-5xl leading-none font-extrabold uppercase sm:text-7xl">
           Our shared{" "}
           <span className="ink-underline ink-underline-brand-yellow">

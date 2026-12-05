@@ -93,7 +93,7 @@ export default function Page() {
           <div className="text-center">
             <DonateCircle className="mx-auto hidden h-auto w-full max-w-78 sm:block" />
             <ActionLink
-              variant="donation"
+              variant="secondary"
               className={donateButton + " sm:mt-6"}
               href={site.donationUrl}
               target="_blank"
@@ -131,7 +131,7 @@ export default function Page() {
                 ))}
               </dl>
               <ActionLink
-                variant="donation"
+                variant="secondary"
                 className={donateButton + " mt-6"}
                 href={site.donationUrl}
                 target="_blank"

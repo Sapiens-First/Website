@@ -12,14 +12,17 @@ import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
 import { Text } from "@/components/ui/text";
 import { starClip } from "@/components/ui/doodles";
-import { CrisisSky, crisisSky } from "@/components/pages/crisis-sky";
-import { HeroEmbers } from "@/components/pages/hero-embers";
-import { VisionDaybreak } from "@/components/pages/vision-daybreak";
-import { StepNetwork } from "@/components/pages/step-network";
-import { InvolvedFire } from "@/components/pages/involved-fire";
+import {
+  CrisisSky,
+  crisisSky,
+  HeroEmbers,
+  VisionDaybreak,
+  StepNetwork,
+  InvolvedFire,
+  StatGrid,
+  NtkFeature,
+} from "@/components/pages/home";
 import Image from "next/image";
-import StatGrid from "@/components/pages/stat-grid";
-import NtkFeature from "@/components/pages/ntk-feature";
 import { Button } from "@/components/ui/button";
 import InterestForm from "@/components/members/interest-form";
 import { cn } from "@/lib/cn";

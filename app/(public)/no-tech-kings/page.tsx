@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CampaignPage } from "@/components/no-tech-kings/campaign-page";
+import { CampaignPage } from "@/components/pages/ntk";
 import { campaignMeta } from "@/lib/no-tech-kings/copy";
 import { pageMetadata } from "@/lib/site";
 

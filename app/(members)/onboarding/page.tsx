@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { signOut } from "@/app/auth/actions";
 import { Button } from "@/components/ui/button";
-import { OnboardingView } from "@/components/members/onboarding-view";
+import { OnboardingView } from "@/components/members/profile-form";
 import { requireAccountProfile } from "@/lib/members/access";
 import {
   getProfileCountries,

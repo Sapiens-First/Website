@@ -8,8 +8,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import { cn } from "@/lib/cn";
-import { NorthStar } from "@/components/pages/north-star";
-import { StakesNight, stakesNight } from "@/components/pages/stakes-night";
+import {
+  NorthStar,
+  StakesNight,
+  stakesNight,
+} from "@/components/pages/human-charter";
 import InterestForm from "@/components/members/interest-form";
 import { PrincipleGrid } from "@/components/pages/principle-grid";
 

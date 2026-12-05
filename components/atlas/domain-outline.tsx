@@ -19,7 +19,8 @@ import {
   type AtlasRow,
   type HierarchyNode,
 } from "@/lib/atlas/model";
-import { RecordLink, TypeIcon } from "./record-details";
+import { RecordLink } from "./record-details";
+import { TypeIcon } from "./atlas-ui";
 import { cn } from "@/lib/cn";
 
 const bandClasses = [

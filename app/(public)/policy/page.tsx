@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/layout/container";
-import PolicyToc, { PolicyAccordion } from "@/components/pages/policy-toc";
+import { PolicyToc, PolicyAccordion } from "@/components/pages/toc";
 import {
   AccordionContent,
   AccordionItem,

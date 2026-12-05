@@ -8,22 +8,20 @@ import {
   useSyncExternalStore,
 } from "react";
 import { circleLayout, roleCount, type PackedNode } from "@/lib/atlas/circles";
-import type { FillState } from "@/lib/atlas/fill";
-import SeeAllList from "@/components/atlas/options/see-all-list";
-import { markerColor } from "@/components/atlas/options/markers";
+import type { FillState, AtlasData } from "@/lib/atlas/model";
+import { SeeAllList } from "@/components/atlas/option-search";
 import {
+  markerColor,
   fillLabel,
   marker,
   rowCount,
   rowLink,
   rowList,
-} from "@/components/atlas/options/text";
+  Sapling,
+} from "@/components/atlas/atlas-ui";
 import { Eyebrow } from "@/components/ui/text";
 import { cn } from "@/lib/cn";
-import { useHolders } from "./holders";
-import type { AtlasData } from "@/lib/atlas/model";
-import { Sapling } from "./sapling";
-
+import { useHolders } from "@/components/atlas/holders";
 let measurer: CanvasRenderingContext2D | null | undefined;
 const widths = new Map<string, number>();
 

@@ -18,11 +18,8 @@ import {
   type AtlasRow,
   type Format,
 } from "@/lib/atlas/model";
-import { useAtlasLookups } from "./atlas-lookups-context";
-import AssigneeChip from "./assignee-chip";
-
-export { TypeIcon } from "./type-icon";
-import { TypeIcon } from "./type-icon";
+import { useAtlasLookups, AssigneeChip } from "@/components/atlas/holders";
+import { TypeIcon } from "@/components/atlas/atlas-ui";
 
 export function RecordLink({
   id,

@@ -23,16 +23,19 @@ import RecordDetails, {
   LinkedRecords,
   Ownership,
   RecordLink,
-  TypeIcon,
 } from "./record-details";
-import AtlasViews from "@/components/atlas/options/atlas-views";
+import AtlasViews from "@/components/atlas/atlas-views";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import OptionSearch from "@/components/atlas/options/option-search";
+import { OptionSearch } from "@/components/atlas/option-search";
 import DomainOutline from "./domain-outline";
 import Alignment from "./alignment";
-import { AtlasLookupsProvider } from "./atlas-lookups-context";
-import { useHolders } from "./holders";
-import { AtlasTable, AtlasBadge } from "./atlas-ui";
+import { AtlasLookupsProvider, useHolders } from "@/components/atlas/holders";
+import {
+  searchBox,
+  AtlasTable,
+  AtlasBadge,
+  TypeIcon,
+} from "@/components/atlas/atlas-ui";
 import { cn } from "@/lib/cn";
 import { SearchIcon } from "lucide-react";
 import {
@@ -45,8 +48,6 @@ import { Heading } from "@/components/ui/heading";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Section } from "@/components/ui/section";
-import { searchBox } from "@/components/atlas/options/text";
-
 const AtlasPreviewTabs = dynamic(() => import("./atlas-preview-tabs"));
 
 const getHash = () => window.location.hash;

@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/site";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import CampaignActionHero from "@/components/campaigns/campaign-action-hero";
+import { CampaignActionHero } from "@/components/pages/campaign";
 
 export const dynamicParams = false;
 export function generateStaticParams() {

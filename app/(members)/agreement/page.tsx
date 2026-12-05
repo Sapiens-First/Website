@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { AgreementView } from "@/components/members/agreement-view";
+import { AgreementView } from "@/components/members/agreement";
 import { requireAccountProfile } from "@/lib/members/access";
 import { hasAcceptedAgreement } from "@/lib/members/agreement";
 import { memberReturnPath } from "@/lib/members/interests";

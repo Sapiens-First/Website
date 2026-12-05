@@ -4,17 +4,20 @@ import {
   sortOpenRoles,
   toOpenRoleItems,
   type OpenRoleItem,
-} from "../atlas/open-roles";
-import { readBuildOut } from "../atlas/build-out";
-import type { AtlasRow } from "../atlas/model";
-import { isStructuredField, readEmail, readText } from "../validation";
-import { links } from "./links";
+} from "@/lib/atlas/open-roles";
+import { readBuildOut } from "@/lib/atlas/build-out";
+import type { AtlasRow } from "@/lib/atlas/model";
+import { isStructuredField, readEmail, readText } from "@/lib/validation";
+import { links } from "@/lib/no-tech-kings/config";
 
 const GENERAL_HELP = "general";
+
 export const GENERAL_HELP_LABEL = "Not sure / general help";
 
 export const ROLE_HELP_URL = "https://sapiensfirst.org/atlas#open";
+
 export const ROLE_HELP_LEAD = "You can pick more than one. ";
+
 export const ROLE_LINK_TEXT = "See open roles and what they involve";
 
 export const volunteerCopy = {
@@ -125,6 +128,7 @@ export function selectedRoleIds(
 const phonePattern = /^[0-9+().\-\s]{7,40}$/;
 
 export const HONEYPOT_FIELD = "company";
+
 export const MIN_FILL_MS = 3000;
 
 export const SAVE_FAILED = "We couldn’t save that. Please try again.";
@@ -272,5 +276,21 @@ export function acceptVolunteer(
     stored: volunteerWritesEnabled(),
     roleIds: parsed.payload.roles.map((role) => role.id),
     payload: parsed.payload,
+  };
+}
+
+export const volunteerFallbackLink = {
+  href: links.getInvolvedForm.href,
+  label: "Use the Google Form",
+};
+
+export function volunteerFailureState() {
+  const roleIds: (string | null)[] = [];
+  return {
+    message: SAVE_FAILED,
+    saved: false,
+    stored: false,
+    roleIds,
+    fallback: true,
   };
 }

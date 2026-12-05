@@ -5,15 +5,15 @@ import {
   ipHashForWrite,
   reviewSubmission,
   submissionSecrets,
-} from "@/lib/no-tech-kings/volunteer-guard";
-import type { SubmissionSecrets } from "@/lib/no-tech-kings/volunteer-guard";
+  type SubmissionSecrets,
+  loadRoleInterestChoices,
+} from "@/lib/no-tech-kings/volunteer-server";
 import {
   SAVE_FAILED,
   acceptVolunteer,
   splitRolePicks,
+  type VolunteerPayload,
 } from "@/lib/no-tech-kings/volunteer";
-import type { VolunteerPayload } from "@/lib/no-tech-kings/volunteer";
-import { loadRoleInterestChoices } from "@/lib/no-tech-kings/volunteer-load";
 import { createServiceSupabaseClient } from "@/lib/supabase/server";
 import { logDatabaseError } from "@/lib/validation";
 

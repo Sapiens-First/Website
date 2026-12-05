@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/cn";
-import { cycleSpark } from "@/components/pages/cycle-spark";
+import { cycleSpark } from "@/components/pages/about";
 
 const steps = [
   {

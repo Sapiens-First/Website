@@ -12,6 +12,7 @@ export type AtlasRow = Record<string, string> & {
   Status: string;
   Purpose: string;
 };
+
 export type Relationship = Record<string, string> & {
   ID: string;
   Relationship: string;
@@ -20,25 +21,33 @@ export type Relationship = Record<string, string> & {
   "Valid from": string;
   "Valid until": string;
 };
+
 type Group = "domains" | "governance";
+
 export type View = Group | "people" | "open" | "buildout";
+
 export type Format =
   "circles" | "outline" | "table" | "alignment" | "chart" | "quiet";
+
 export interface AtlasData {
   domains: AtlasRow[];
   governance: AtlasRow[];
   relationships: Relationship[];
   people: { id: string; name: string; level: string; roles: AtlasRow[] }[];
 }
+
 interface Location {
   view: View;
   format: Format;
   selected: string;
 }
+
 export const defaultFormat = (view: View): Format =>
   view === "domains" ? "outline" : "chart";
+
 export const parentField = (group: Group) =>
   group === "domains" ? "Parent ID" : "Parent Circle ID";
+
 export function parseLocation(hash: string, data: AtlasData): Location {
   const parts = hash.replace(/^#/, "").split("/");
   if (parts[0] === "open")
@@ -80,6 +89,7 @@ export function parseLocation(hash: string, data: AtlasData): Location {
     : defaultFormat(view);
   return { view, format, selected };
 }
+
 export function recordHref(id: string, format?: Format) {
   const group = id.startsWith("D-") ? "domains" : "governance";
   const compatible =
@@ -88,25 +98,30 @@ export function recordHref(id: string, format?: Format) {
       : format !== "outline" && format !== "alignment";
   return `#${group}${format && compatible ? `/${format}` : ""}/${id}`;
 }
+
 export const isCurrent = (row: Relationship, today: string) =>
   (!row["Valid from"] || row["Valid from"] <= today) &&
   (!row["Valid until"] || today < row["Valid until"]);
+
 interface Coverage {
   circleId: string;
   reason: "policy" | "anchor" | "assigned" | "unknown";
   note?: string;
   names?: string;
 }
+
 interface Responsibility {
   ids: string[];
   kind: "circle" | "unfilled" | "explicit" | "undelegated" | "unknown";
   coverage?: Coverage;
 }
+
 export interface AtlasLookups {
   rowsById: ReadonlyMap<string, AtlasRow>;
   responsibilityByDomain: ReadonlyMap<string, Responsibility>;
   domainsByOwner: ReadonlyMap<string, readonly string[]>;
 }
+
 function createOwnership(data: AtlasData, today: string) {
   const governance = new Map(data.governance.map((row) => [row.ID, row]));
   function circleCoverage(circleId: string): Coverage {
@@ -156,6 +171,7 @@ function createOwnership(data: AtlasData, today: string) {
       : { ids: [], kind: "unknown" };
   };
 }
+
 export function createAtlasLookups(
   data: AtlasData,
   today: string,
@@ -179,6 +195,7 @@ export function createAtlasLookups(
 
   return { rowsById, responsibilityByDomain, domainsByOwner };
 }
+
 export function alignmentMatrix(data: AtlasData, type: string) {
   const domains = data.domains.filter((row) => row.Status !== "Retired");
   const index = new Map(domains.map((row) => [row.ID, row]));
@@ -200,6 +217,7 @@ export function alignmentMatrix(data: AtlasData, type: string) {
     ),
   };
 }
+
 export interface HierarchyNode {
   row: AtlasRow;
   children: HierarchyNode[];
@@ -208,6 +226,7 @@ export interface HierarchyNode {
   y: number;
   r: number;
 }
+
 export function domainHierarchy(records: AtlasRow[]) {
   const nodes = new Map<string, HierarchyNode>(
     records.map((row) => [row.ID, { row, children: [], x: 0, y: 0, r: 0 }]),
@@ -236,4 +255,37 @@ export function domainHierarchy(records: AtlasRow[]) {
           a.row.ID.localeCompare(b.row.ID),
       );
   return { nodes, root, unplaced };
+}
+
+export type FillState = "filled" | "open" | "roadmap";
+
+export type FillRole = {
+  id: string;
+  status: string;
+  assigned: boolean;
+  parentRoleId: string | null;
+  entry: boolean;
+};
+
+export function deriveFillState(
+  role: FillRole,
+  roles: ReadonlyMap<string, FillRole>,
+): FillState {
+  if (role.assigned && role.status === "Active") return "filled";
+  if (role.entry || parentIsFilled(role, roles)) return "open";
+  return "roadmap";
+}
+
+function parentIsFilled(
+  role: FillRole,
+  roles: ReadonlyMap<string, FillRole>,
+): boolean {
+  if (!role.parentRoleId) return false;
+  const parent = roles.get(role.parentRoleId);
+  if (!parent) return false;
+  return parent.assigned && parent.status === "Active";
+}
+
+export function atlasPreviewExtras(env = process.env.VERCEL_ENV) {
+  return env !== "production";
 }

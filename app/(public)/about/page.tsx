@@ -10,11 +10,13 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import CycleNodes from "@/components/pages/cycle-nodes";
-import { HeroFlock } from "@/components/pages/hero-flock";
-import { FocusConverge } from "@/components/pages/focus-converge";
-import { PlanSteps } from "@/components/pages/plan-steps";
-import { CycleSpark } from "@/components/pages/cycle-spark";
-import { FounderStack } from "@/components/pages/founder-stack";
+import {
+  HeroFlock,
+  FocusConverge,
+  PlanSteps,
+  CycleSpark,
+  FounderStack,
+} from "@/components/pages/about";
 import { Button } from "@/components/ui/button";
 import {
   HeroCollage,

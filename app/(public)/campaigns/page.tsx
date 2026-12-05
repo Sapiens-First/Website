@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/layout/container";
-import CampaignAccordion from "@/components/campaigns/campaign-accordion";
+import { CampaignAccordion } from "@/components/pages/campaign";
 import { campaigns } from "@/lib/campaigns";
 
 export const metadata: Metadata = pageMetadata({

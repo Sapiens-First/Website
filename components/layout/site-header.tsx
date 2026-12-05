@@ -28,7 +28,7 @@ function isCurrent(path: string, href: string) {
   return path === href || path.startsWith(`${href}/`);
 }
 
-export default function SiteHeader() {
+export function SiteHeader() {
   const path = usePathname();
   const isJoinPage = path === "/join";
   const [open, setOpen] = useState(false);
@@ -213,5 +213,16 @@ export default function SiteHeader() {
         </Sheet>
       </header>
     </>
+  );
+}
+
+export function SkipLink() {
+  return (
+    <a
+      href="#main"
+      className="absolute -top-25 left-[clamp(1rem,4vw,2.5rem)] z-10050 bg-ink px-3.5 py-2 text-sm font-bold text-paper focus:top-3 focus:outline-3 focus:outline-offset-3 focus:outline-brand-yellow"
+    >
+      Skip to content
+    </a>
   );
 }

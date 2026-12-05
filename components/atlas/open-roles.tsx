@@ -24,13 +24,16 @@ import {
   type OpenRoleFilters,
   type OpenRoleItem,
 } from "@/lib/atlas/open-roles";
-import { ActiveChips } from "./open-roles/active-chips";
-import { EmptyState } from "./open-roles/empty-state";
-import { MobileFilterDialog } from "./open-roles/mobile-filter-dialog";
-import { OpenRolesToolbar } from "./open-roles/open-roles-toolbar";
-import { RoleDetailDialog } from "./open-roles/role-detail-dialog";
-import { RoleRow } from "./open-roles/role-row";
-
+import {
+  ActiveChips,
+  OpenRolesToolbar,
+} from "@/components/atlas/open-roles-toolbar";
+import {
+  EmptyState,
+  RoleDetailDialog,
+  RoleRow,
+} from "@/components/atlas/role-row";
+import { MobileFilterDialog } from "@/components/atlas/mobile-filter-dialog";
 const getHash = () => window.location.hash;
 const subscribeHash = (notify: () => void) => {
   window.addEventListener("hashchange", notify);

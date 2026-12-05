@@ -8,13 +8,14 @@ import {
   type ReactNode,
 } from "react";
 import { loadHolderNames } from "@/lib/atlas/holders";
-
+import { type AtlasRow, type AtlasLookups } from "@/lib/atlas/model";
 type HolderSession = {
   signedIn: boolean;
   names: Record<string, string[]> | null;
 };
 
 const empty: HolderSession = { signedIn: false, names: null };
+
 const HoldersContext = createContext<HolderSession>(empty);
 
 export function HoldersProvider({ children }: { children: ReactNode }) {
@@ -57,4 +58,64 @@ export function AtlasRolesLink() {
       {signedIn ? "My roles" : "Sign in to see your roles"} →
     </a>
   );
+}
+
+function Lock() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <rect x="2" y="5" width="8" height="6" rx="1.5" fill="currentColor" />
+      <path
+        d="M4 5V3.6a2 2 0 0 1 4 0V5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
+export function AssigneeChip({ row }: { row: AtlasRow }) {
+  const holders = useHolders();
+  if (!holders) {
+    return (
+      <span
+        className="inline-flex items-center gap-1.5 rounded-full bg-ink/6 px-2.5 py-1 text-xs font-semibold text-muted-foreground"
+        title="Names are visible to signed-in members"
+      >
+        <Lock />
+        Redacted
+      </span>
+    );
+  }
+  const names = holders[row.ID] ?? [];
+  if (!names.length) {
+    return (
+      <span className="text-sm font-semibold text-muted-foreground">
+        Unfilled
+      </span>
+    );
+  }
+  return <span className="text-sm font-semibold">{names.join(", ")}</span>;
+}
+
+const AtlasLookupsContext = createContext<AtlasLookups | null>(null);
+
+export function AtlasLookupsProvider({
+  value,
+  children,
+}: {
+  value: AtlasLookups;
+  children: ReactNode;
+}) {
+  return (
+    <AtlasLookupsContext.Provider value={value}>
+      {children}
+    </AtlasLookupsContext.Provider>
+  );
+}
+
+export function useAtlasLookups() {
+  const value = useContext(AtlasLookupsContext);
+  if (!value) throw new Error("Atlas lookup context is missing.");
+  return value;
 }

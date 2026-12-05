@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   type ReactNode,
+  type ComponentProps,
 } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -27,8 +28,12 @@ import {
   type ProfileFormState,
   type ProfileValues,
 } from "@/lib/members/profile";
+import { Heading } from "@/components/ui/heading";
+import Link from "next/link";
+import { Container } from "@/components/layout/container";
+import { Badge } from "@/components/ui/badge";
 
-export default function ProfileForm({
+export function ProfileForm({
   initialValues,
   countries,
   submitLabel = "Save and continue",
@@ -170,5 +175,36 @@ export default function ProfileForm({
         {children}
       </div>
     </>
+  );
+}
+
+export function OnboardingView({
+  signOut,
+  ...form
+}: {
+  signOut: ReactNode;
+} & Omit<ComponentProps<typeof ProfileForm>, "children">) {
+  return (
+    <main className="py-12 sm:py-20">
+      <Container width="content" className="max-w-3xl">
+        <Badge tone="ink" className="mb-5">
+          About you
+        </Badge>
+        <Heading as="h1" size="xl">
+          Let’s get to know you.
+        </Heading>
+        <p className="mt-6 text-lg leading-relaxed">
+          Knowing where you live helps us connect you with members nearby. Your
+          details stay private.{" "}
+          <Link href="/privacy" className="underline underline-offset-4">
+            How we use them
+          </Link>
+          .
+        </p>
+        <ProfileForm {...form} submitLabel="Continue →">
+          {signOut}
+        </ProfileForm>
+      </Container>
+    </main>
   );
 }

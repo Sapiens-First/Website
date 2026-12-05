@@ -6,7 +6,7 @@ import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MapPins } from "@/components/pages/map-pins";
-import { links } from "@/lib/no-tech-kings/links";
+import { links } from "@/lib/no-tech-kings/config";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({

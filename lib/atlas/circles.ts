@@ -1,5 +1,5 @@
 import { packEnclose, packSiblings } from "d3-hierarchy";
-import type { AtlasRow } from "./model";
+import type { AtlasRow } from "@/lib/atlas/model";
 
 const ATLAS_ORGANIZATION_ID = "sapiens-first";
 const ATLAS_ORGANIZATION_NAME = "Sapiens First Movement";

@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { pageMetadata } from "@/lib/site";
 import { loadPublicAtlas } from "@/lib/atlas/data";
-import { atlasPreviewExtras } from "@/lib/atlas/fill";
+import { atlasPreviewExtras } from "@/lib/atlas/model";
 import { volunteerFormLive } from "@/lib/no-tech-kings/volunteer";
 import AtlasExplorer from "@/components/atlas/atlas-explorer";
 import { AtlasRolesLink, HoldersProvider } from "@/components/atlas/holders";

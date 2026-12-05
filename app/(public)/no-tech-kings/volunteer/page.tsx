@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { VolunteerForm } from "@/components/no-tech-kings/volunteer-form";
-import { NtkFooter, NtkHeader } from "@/components/no-tech-kings/ntk-chrome";
-import { NtkStage } from "@/components/no-tech-kings/ntk-stage";
-import { links } from "@/lib/no-tech-kings/links";
-import { currentOpenedToken } from "@/lib/no-tech-kings/volunteer-guard";
+import { VolunteerForm } from "@/components/pages/volunteer-form";
+import { NtkFooter, NtkHeader } from "@/components/pages/ntk";
+import { NtkStage } from "@/components/pages/ntk-parts";
+import { links } from "@/lib/no-tech-kings/config";
+import {
+  currentOpenedToken,
+  loadRoleInterestChoices,
+} from "@/lib/no-tech-kings/volunteer-server";
 import {
   selectedRoleIds,
   volunteerCopy,
   volunteerFormLive,
 } from "@/lib/no-tech-kings/volunteer";
-import { loadRoleInterestChoices } from "@/lib/no-tech-kings/volunteer-load";
 import { pageMetadata } from "@/lib/site";
 
 export const dynamic = "force-dynamic";

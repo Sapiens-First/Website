@@ -13,13 +13,10 @@ import {
   type BuildOutRow,
 } from "@/lib/atlas/build-out";
 import { INTERIM_LEAD_STATUS } from "@/lib/atlas/open-roles";
-import type { FillState } from "@/lib/atlas/fill";
-import type { AtlasRow } from "@/lib/atlas/model";
+import type { FillState, AtlasRow } from "@/lib/atlas/model";
 import Circles from "./circles";
-import AtlasChart from "./options/atlas-chart";
-import { Sapling } from "./sapling";
-import { marker } from "./options/text";
-
+import AtlasChart from "@/components/atlas/atlas-chart";
+import { Sapling, marker } from "@/components/atlas/atlas-ui";
 const LABELS: Record<FillState, string> = {
   filled: "Filled",
   open: "Open",

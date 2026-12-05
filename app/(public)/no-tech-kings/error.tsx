@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import {
   volunteerFailureState,
   volunteerFallbackLink,
-} from "@/lib/no-tech-kings/volunteer-fallback";
+} from "@/lib/no-tech-kings/volunteer";
 
 export default function NoTechKingsError({
   error,

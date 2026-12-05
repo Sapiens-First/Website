@@ -1,0 +1,149 @@
+"use client";
+
+import { Heading } from "@/components/ui/heading";
+import { type ComponentProps, useActionState } from "react";
+import { Container } from "@/components/layout/container";
+import { Badge } from "@/components/ui/badge";
+import { acceptAgreement } from "@/app/(members)/agreement/actions";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  AGREEMENT_VERSION,
+  commitments,
+  RED_LINES_URL,
+  REPORT_EMAIL,
+  VALUES_URL,
+} from "@/lib/members/agreement";
+
+export function AgreementView({
+  next,
+  action,
+}: {
+  next: string;
+  action?: ComponentProps<typeof AgreementForm>["action"];
+}) {
+  return (
+    <main className="py-12 sm:py-20">
+      <Container width="content">
+        <Badge tone="ink" className="mb-5">
+          Member agreement
+        </Badge>
+        <Heading as="h1" size="xl">
+          Our shared{" "}
+          <span className="ink-underline ink-underline-brand-yellow">
+            commitments.
+          </span>
+        </Heading>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed">
+          Sapiens First is a peaceful, people-first movement. These commitments
+          come from our core values, and every member makes them.
+        </p>
+        <AgreementForm next={next} action={action} />
+      </Container>
+    </main>
+  );
+}
+
+type Action = (
+  previous: { error: string | null },
+  form: FormData,
+) => Promise<{ error: string | null }>;
+
+function AgreementForm({
+  next,
+  action = acceptAgreement,
+}: {
+  next: string;
+  action?: Action;
+}) {
+  const [state, formAction, pending] = useActionState(action, { error: null });
+  return (
+    <form action={formAction} className="mt-10">
+      <input type="hidden" name="next" value={next} />
+      <input type="hidden" name="version" value={AGREEMENT_VERSION} />
+      <Heading size="sm">As a member of Sapiens First, I agree to:</Heading>
+      <ol className="mt-5 grid gap-3 sm:grid-cols-2">
+        {commitments.map(({ title, body }, index) => (
+          <li
+            key={title}
+            className="flex gap-4 border-2 border-ink bg-white p-4 sm:p-5"
+          >
+            <span
+              aria-hidden="true"
+              className="grid size-9 shrink-0 place-items-center border-2 border-ink bg-coral font-display text-lg font-extrabold"
+            >
+              {index + 1}
+            </span>
+            <p className="leading-snug">
+              <strong className="block font-display text-xl font-extrabold uppercase">
+                {title}
+              </strong>
+              <span className="mt-1 block">{body}</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+      <aside className="mt-5 border-l-4 border-ink bg-soft p-4 text-sm leading-relaxed sm:p-5">
+        I understand that if I cross these lines I may be asked to leave an
+        event, step down from a role, or stop acting in Sapiens First’s name.
+        Concerns can be reported to{" "}
+        <a href={`mailto:${REPORT_EMAIL}`} className="font-bold underline">
+          {REPORT_EMAIL}
+        </a>
+        .
+      </aside>
+      <p className="mt-4 text-sm">
+        Read more in our handbook:{" "}
+        <a
+          href={VALUES_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="underline underline-offset-4"
+        >
+          core values
+        </a>{" "}
+        and{" "}
+        <a
+          href={RED_LINES_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="underline underline-offset-4"
+        >
+          red lines
+        </a>
+        .
+      </p>
+      <label className="mt-8 flex cursor-pointer items-start gap-4 border-2 border-ink bg-white p-4 has-checked:bg-brand-yellow sm:p-5">
+        <Checkbox
+          name="agree"
+          value="yes"
+          required
+          disabled={pending}
+          aria-describedby={state.error ? "agreement-error" : undefined}
+          className="mt-0.5 size-6"
+        />
+        <span className="leading-snug font-bold">
+          I agree to the Sapiens First member agreement.
+        </span>
+      </label>
+      {state.error && (
+        <Alert
+          id="agreement-error"
+          variant="destructive"
+          className="mt-3 font-semibold"
+        >
+          {state.error}
+        </Alert>
+      )}
+      <Button
+        type="submit"
+        variant="primary"
+        disabled={pending}
+        className="mt-6 min-h-14 px-8 text-base"
+      >
+        {pending ? "Saving…" : "Agree and continue →"}
+      </Button>
+    </form>
+  );
+}

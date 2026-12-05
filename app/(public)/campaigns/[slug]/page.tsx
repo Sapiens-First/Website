@@ -3,10 +3,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { campaigns, type CampaignId } from "@/lib/campaigns";
 import { pageMetadata } from "@/lib/site";
-import { Container } from "@/components/layout/Container";
+import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import CampaignActionHero from "@/components/campaigns/CampaignActionHero";
+import CampaignActionHero from "@/components/campaigns/campaign-action-hero";
 
 export const dynamicParams = false;
 export function generateStaticParams() {

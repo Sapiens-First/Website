@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Container } from "@/components/layout/Container";
+import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MapPins } from "@/components/groups/story/MapPins";
+import { MapPins } from "./map-pins";
 import { links } from "@/lib/no-tech-kings/links";
 import { pageMetadata } from "@/lib/site";
 

@@ -1,8 +1,8 @@
 import { Alert } from "@/components/ui/alert";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { DiscordCard } from "@/components/members/DiscordCard";
-import { MemberWelcome } from "@/components/members/MemberWelcome";
+import { DiscordCard } from "@/components/members/discord-card";
+import { MemberWelcome } from "@/components/members/member-welcome";
 import { getMembershipAccess } from "@/lib/members/access";
 
 export const dynamic = "force-dynamic";

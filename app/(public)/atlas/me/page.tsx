@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/site";
 import { loadPublicAtlas } from "@/lib/atlas/data";
 import { loadMyRoles } from "@/lib/atlas/me";
 import { circleLayout } from "@/lib/atlas/circles";
-import MyRolesView from "@/components/atlas/MyRolesView";
+import MyRolesView from "@/components/atlas/my-roles-view";
 import { Badge } from "@/components/ui/badge";
 
 export const dynamic = "force-dynamic";

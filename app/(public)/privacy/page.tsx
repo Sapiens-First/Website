@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { Container } from "@/components/layout/Container";
+import { Container } from "@/components/layout/container";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy",

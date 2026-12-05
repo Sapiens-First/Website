@@ -2,11 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
-import SiteBackdrop from "@/components/SiteBackdrop";
-import { CampaignChrome } from "@/components/redesign/CampaignChrome";
-import { SkipLink } from "@/components/redesign/SkipLink";
+import SiteHeader from "@/components/layout/site-header";
+import SiteFooter from "@/components/layout/site-footer";
+import SiteBackdrop from "@/components/layout/site-backdrop";
+import { CampaignChrome } from "@/components/layout/campaign-chrome";
+import { SkipLink } from "@/components/layout/skip-link";
 import { site } from "@/lib/site";
 import "./globals.css";
 

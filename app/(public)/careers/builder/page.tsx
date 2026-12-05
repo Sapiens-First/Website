@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
-import BuilderToc from "@/components/careers/BuilderToc";
+import BuilderToc from "./builder-toc";
 
 export const metadata: Metadata = pageMetadata({
   title: "AI-Native Builder (Contract) — Careers",

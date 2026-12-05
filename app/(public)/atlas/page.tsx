@@ -5,8 +5,8 @@ import { pageMetadata } from "@/lib/site";
 import { loadPublicAtlas } from "@/lib/atlas/data";
 import { atlasPreviewExtras } from "@/lib/atlas/fill";
 import { volunteerFormLive } from "@/lib/no-tech-kings/volunteer";
-import AtlasExplorer from "@/components/atlas/AtlasExplorer";
-import { AtlasRolesLink, HoldersProvider } from "@/components/atlas/Holders";
+import AtlasExplorer from "@/components/atlas/atlas-explorer";
+import { AtlasRolesLink, HoldersProvider } from "@/components/atlas/holders";
 
 export const metadata: Metadata = pageMetadata({
   title: "Atlas",

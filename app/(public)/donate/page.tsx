@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { pageMetadata, site } from "@/lib/site";
 import { Button } from "@/components/ui/button";
-import { Container } from "@/components/layout/Container";
+import { Container } from "@/components/layout/container";
 import Link from "next/link";
-import { DonateCircle } from "@/components/donate/story/DonateCircle";
-import { SeedCities } from "@/components/donate/story/SeedCities";
-import { PatronCircle } from "@/components/donate/story/PatronCircle";
-import { CountUp } from "@/components/story/CountUp";
-import { Rise } from "@/components/story/Rise";
+import { DonateCircle } from "./donate-circle";
+import { SeedCities } from "./seed-cities";
+import { PatronCircle } from "./patron-circle";
+import { CountUp } from "./count-up";
+import { Rise } from "./rise";
 
 export const metadata: Metadata = pageMetadata({
   title: "Donate",

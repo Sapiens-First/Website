@@ -1,22 +1,22 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import CycleNodes from "@/components/about/CycleNodes";
-import { HeroFlock } from "@/components/about/story/HeroFlock";
-import { FocusConverge } from "@/components/about/story/FocusConverge";
-import { PlanSteps } from "@/components/about/story/PlanSteps";
-import { CycleSpark } from "@/components/about/story/CycleSpark";
-import { FounderStack } from "@/components/about/story/FounderStack";
+import CycleNodes from "./cycle-nodes";
+import { HeroFlock } from "./hero-flock";
+import { FocusConverge } from "./focus-converge";
+import { PlanSteps } from "./plan-steps";
+import { CycleSpark } from "./cycle-spark";
+import { FounderStack } from "./founder-stack";
 import { Button } from "@/components/ui/button";
 import {
   HeroCollage,
   HeroCopy,
   HeroLede,
   SplitHero,
-} from "@/components/sections/SplitSection";
+} from "@/components/blocks/split-section";
 import { Badge } from "@/components/ui/badge";
 import { Text } from "@/components/ui/text";
-import { Container } from "@/components/layout/Container";
+import { Container } from "@/components/layout/container";
 import Image from "next/image";
 import { cn } from "@/lib/cn";
 

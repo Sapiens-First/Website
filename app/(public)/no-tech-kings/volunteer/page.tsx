@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { VolunteerForm } from "@/components/no-tech-kings/VolunteerForm";
-import { NtkFooter, NtkHeader } from "@/components/no-tech-kings/NtkChrome";
-import { NtkStage } from "@/components/no-tech-kings/NtkStage";
+import { VolunteerForm } from "@/components/no-tech-kings/volunteer-form";
+import { NtkFooter, NtkHeader } from "@/components/no-tech-kings/ntk-chrome";
+import { NtkStage } from "@/components/no-tech-kings/ntk-stage";
 import { ntkFontVars } from "@/lib/no-tech-kings/fonts";
 import { links } from "@/lib/no-tech-kings/links";
 import { currentOpenedToken } from "@/lib/no-tech-kings/volunteer-guard";

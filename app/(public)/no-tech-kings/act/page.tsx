@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ActPage } from "@/components/no-tech-kings/act/ActPage";
+import { ActPage } from "@/components/no-tech-kings/act/act-page";
 import { actCopy } from "@/lib/no-tech-kings/act";
 import { pageMetadata } from "@/lib/site";
 

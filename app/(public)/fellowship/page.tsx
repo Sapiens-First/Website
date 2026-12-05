@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { Container } from "@/components/layout/Container";
+import { Container } from "@/components/layout/container";
 import { Faq, FaqItem } from "@/components/blocks/faq";
 import {
   Table,
@@ -23,8 +23,8 @@ import {
   HeroLede,
   HeroCollage,
   FocusList,
-} from "@/components/sections/SplitSection";
-import InterestForm from "@/components/members/InterestForm";
+} from "@/components/blocks/split-section";
+import InterestForm from "@/components/members/interest-form";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Text } from "@/components/ui/text";

@@ -3,15 +3,12 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Container } from "@/components/layout/Container";
+import { Container } from "@/components/layout/container";
 import { cn } from "@/lib/cn";
-import { NorthStar } from "@/components/charter/story/NorthStar";
-import {
-  StakesNight,
-  stakesNight,
-} from "@/components/charter/story/StakesNight";
-import InterestForm from "@/components/members/InterestForm";
-import { PrincipleGrid } from "@/components/charter/PrincipleGrid";
+import { NorthStar } from "./north-star";
+import { StakesNight, stakesNight } from "./stakes-night";
+import InterestForm from "@/components/members/interest-form";
+import { PrincipleGrid } from "./principle-grid";
 
 export const metadata: Metadata = pageMetadata({
   title: "The Human Charter",

@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
-import CircleHeroArt from "@/components/circle/CircleHeroArt";
-import { Container } from "@/components/layout/Container";
+import CircleHeroArt from "./circle-hero-art";
+import { Container } from "@/components/layout/container";
 import { Faq, FaqItem } from "@/components/blocks/faq";
 import {
   SplitHero,
   HeroCopy,
   HeroLede,
   FocusList,
-} from "@/components/sections/SplitSection";
+} from "@/components/blocks/split-section";
 import { cn } from "@/lib/cn";
-import InterestForm from "@/components/members/InterestForm";
+import InterestForm from "@/components/members/interest-form";
 import { Badge } from "@/components/ui/badge";
 import { Text } from "@/components/ui/text";
 

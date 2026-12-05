@@ -5,21 +5,21 @@ import {
   HeroArt,
   HeroCopy,
   SplitHero,
-} from "@/components/sections/SplitSection";
-import { Container } from "@/components/layout/Container";
+} from "@/components/blocks/split-section";
+import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
 import { Text } from "@/components/ui/text";
 import { starClip } from "@/components/ui/doodles";
-import { CrisisSky, crisisSky } from "@/components/home/story/CrisisSky";
-import { HeroEmbers } from "@/components/home/story/HeroEmbers";
-import { VisionDaybreak } from "@/components/home/story/VisionDaybreak";
-import { StepNetwork } from "@/components/home/story/StepNetwork";
-import { InvolvedFire } from "@/components/home/story/InvolvedFire";
+import { CrisisSky, crisisSky } from "./crisis-sky";
+import { HeroEmbers } from "./hero-embers";
+import { VisionDaybreak } from "./vision-daybreak";
+import { StepNetwork } from "./step-network";
+import { InvolvedFire } from "./involved-fire";
 import Image from "next/image";
-import StatGrid from "@/components/home/StatGrid";
-import NtkFeature from "@/components/home/NtkFeature";
+import StatGrid from "./stat-grid";
+import NtkFeature from "./ntk-feature";
 import { Button } from "@/components/ui/button";
-import InterestForm from "@/components/members/InterestForm";
+import InterestForm from "@/components/members/interest-form";
 import { cn } from "@/lib/cn";
 
 const stars = [

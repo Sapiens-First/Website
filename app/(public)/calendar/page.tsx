@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Container } from "@/components/layout/Container";
+import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MonthSparks } from "@/components/calendar/story/MonthSparks";
+import { MonthSparks } from "./month-sparks";
 import { publicCalendar } from "@/lib/calendar";
 import { pageMetadata } from "@/lib/site";
 

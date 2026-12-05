@@ -2,12 +2,12 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
-import { Container } from "@/components/layout/Container";
-import PolicyToc from "@/components/policy/PolicyToc";
+import { Container } from "@/components/layout/container";
+import PolicyToc from "./policy-toc";
 import { ChevronDownIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
-import { AgendaHouse } from "@/components/policy/story/AgendaHouse";
+import { AgendaHouse } from "./agenda-house";
 
 export const metadata: Metadata = pageMetadata({
   title: "Policy",

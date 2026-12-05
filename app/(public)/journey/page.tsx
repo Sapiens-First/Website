@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import GrowthJourney from "@/components/journey/GrowthJourney";
-import { Container } from "@/components/layout/Container";
+import GrowthJourney from "./growth-journey";
+import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui/badge";
 import { pageMetadata } from "@/lib/site";
 

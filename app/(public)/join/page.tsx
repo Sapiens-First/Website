@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { JoinView } from "@/components/members/JoinView";
+import { JoinView } from "@/components/members/join-view";
 import { getPublicAccount, getMembershipAccess } from "@/lib/members/access";
 import { redirect } from "next/navigation";
 import { memberReturnPath } from "@/lib/members/interests";

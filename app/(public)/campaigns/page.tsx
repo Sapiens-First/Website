@@ -1,11 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { PageHero, PageTitle } from "@/components/sections/SplitSection";
+import { PageHero, PageTitle } from "@/components/blocks/split-section";
 import { pageMetadata } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Container } from "@/components/layout/Container";
-import CampaignAccordion from "@/components/campaigns/CampaignAccordion";
+import { Container } from "@/components/layout/container";
+import CampaignAccordion from "@/components/campaigns/campaign-accordion";
 import { campaigns } from "@/lib/campaigns";
 
 export const metadata: Metadata = pageMetadata({

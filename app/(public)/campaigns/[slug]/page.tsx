@@ -3,22 +3,17 @@ import { notFound } from "next/navigation";
 import { campaigns, type CampaignId } from "@/lib/campaigns";
 import { pageMetadata } from "@/lib/site";
 import { Container } from "@/components/layout/Container";
-import { ActionLink, TextLink } from "@/components/ui/button";
+import { ActionLink } from "@/components/ui/button";
 import { Label } from "@/components/ui/Text";
 import CampaignActionHero from "@/components/campaigns/CampaignActionHero";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return Object.keys(campaigns)
-    .filter((slug) => slug !== "citizens-dividend")
-    .map((slug) => ({ slug }));
+  return Object.keys(campaigns).map((slug) => ({ slug }));
 }
 function getCampaign(slug: string) {
-  if (!Object.hasOwn(campaigns, slug) || slug === "citizens-dividend")
-    notFound();
-  const campaign = campaigns[slug as CampaignId];
-  if (!("headline" in campaign)) notFound();
-  return campaign;
+  if (!Object.hasOwn(campaigns, slug)) notFound();
+  return campaigns[slug as CampaignId];
 }
 export async function generateMetadata({
   params,
@@ -97,37 +92,6 @@ export default async function Page({
           </article>
         </Container>
       </section>
-      {slug === "freeze-ai" && (
-        <section className="border-b-2 border-ink bg-white py-12">
-          <Container>
-            <h2 className="mb-4 font-display text-3xl font-extrabold uppercase">
-              The ideas behind this campaign
-            </h2>
-            <p className="max-w-3xl text-lg leading-relaxed">
-              Our treaty demand draws on{" "}
-              <TextLink
-                className="text-base tracking-normal normal-case"
-                href="https://aitreaty.org/"
-              >
-                AI Treaty’s international proposal
-              </TextLink>
-              . Our organizing approach is informed by{" "}
-              <TextLink
-                className="text-base tracking-normal normal-case"
-                href="https://freezeai.now/"
-              >
-                Freeze AI / Irreplaceable
-              </TextLink>
-              . This is Sapiens First’s own call and signature list.
-            </p>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed">
-              Signing here records your support with Sapiens First. It does not
-              sign another organization’s letter, register you for an event or
-              send a message to an official.
-            </p>
-          </Container>
-        </section>
-      )}
     </main>
   );
 }

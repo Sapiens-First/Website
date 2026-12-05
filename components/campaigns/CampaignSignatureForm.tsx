@@ -29,11 +29,6 @@ export default function CampaignSignatureForm({
         {signature ? "You’ve signed this campaign ✓" : "Sign the open letter."}
       </h2>
       <p className="mb-5 leading-relaxed">{demand}</p>
-      {campaignId === "citizens-dividend" && (
-        <p className="mb-5 text-sm">
-          Campaign proposal. No current payment is offered.
-        </p>
-      )}
       {signature ? (
         <div role="status">
           <h3 className="text-xl font-bold">Your support is recorded.</h3>

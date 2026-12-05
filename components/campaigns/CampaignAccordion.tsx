@@ -10,9 +10,8 @@ type Campaign = {
   id: string;
   title: string;
   objective: string;
-  description: string;
-  metrics: string[];
-  href?: string;
+  summary: string;
+  metrics: readonly string[];
 };
 
 const tabColors = [
@@ -82,7 +81,7 @@ export default function CampaignAccordion({
                     key={panel.id}
                   >
                     <CardText className="mt-0 mr-0 mb-4 ml-0">
-                      {panel.description}
+                      {panel.summary}
                     </CardText>
                     <span className="mb-2 block font-body text-sm tracking-widest text-coral-dark uppercase">
                       Metrics
@@ -97,15 +96,9 @@ export default function CampaignAccordion({
                         </li>
                       ))}
                     </ul>
-                    {panel.href ? (
-                      <TextLink className="mt-5" href={panel.href}>
-                        Explore the campaign →
-                      </TextLink>
-                    ) : (
-                      <CardText className="mt-3.5 mb-0 italic">
-                        Resources: forthcoming
-                      </CardText>
-                    )}
+                    <TextLink className="mt-5" href={`/campaigns/${panel.id}`}>
+                      Explore the campaign →
+                    </TextLink>
                   </div>
                 )}
               </div>

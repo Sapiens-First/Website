@@ -36,7 +36,7 @@ export default function Page() {
           >
             Open roles
           </Heading>
-          <p className="border-t border-t-rule py-7 text-lg leading-relaxed text-ink/70">
+          <p className="border-t border-t-border py-7 text-lg leading-relaxed text-muted-foreground">
             No open roles right now.
           </p>
         </Section>

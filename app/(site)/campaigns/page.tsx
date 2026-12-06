@@ -24,12 +24,12 @@ export default function Page() {
     <>
       <PageHero className="px-0 py-20 max-md:py-20 max-sm:pt-14 max-sm:pb-12">
         <Container>
-          <Badge className="mb-6.5" tone="coral">
+          <Badge className="mb-6.5" tone="accent">
             Take action
           </Badge>
           <PageTitle className="m-0 max-w-xl leading-display">
             Our{" "}
-            <span className="ink-underline ink-underline-brand-blue">
+            <span className="ink-underline ink-underline-blue">
               Campaigns.
             </span>
           </PageTitle>

@@ -122,7 +122,7 @@ export default function Page() {
                 collects information, we&apos;ll update this section before
                 it&apos;s released. Questions:{" "}
                 <a
-                  className="text-coral-dark"
+                  className="text-emphasis"
                   href="mailto:ops@sapiensfirst.org"
                 >
                   ops@sapiensfirst.org
@@ -133,12 +133,12 @@ export default function Page() {
             </div>
             <p className="text-lg leading-relaxed">
               To opt out, change your preferences or request deletion, email{" "}
-              <a className="text-coral-dark" href="mailto:ops@sapiensfirst.org">
+              <a className="text-emphasis" href="mailto:ops@sapiensfirst.org">
                 ops@sapiensfirst.org
               </a>
               .
             </p>
-            <p className="border-t border-t-line pt-4 text-sm leading-relaxed">
+            <p className="border-t border-t-border pt-4 text-sm leading-relaxed">
               We use authentication cookies for account access and Vercel
               Analytics and Speed Insights to understand website usage and
               performance.

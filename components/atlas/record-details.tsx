@@ -51,7 +51,7 @@ export function LinkedRecords({
 }) {
   if (!ids.length) return <span>Not recorded</span>;
   return (
-    <ul className="list-none space-y-1.5 [&_a]:inline-flex [&_a]:items-center [&_a]:gap-1.5 [&_a:hover]:text-coral-dark">
+    <ul className="list-none space-y-1.5 [&_a]:inline-flex [&_a]:items-center [&_a]:gap-1.5 [&_a:hover]:text-emphasis">
       {ids.map((id) => (
         <li key={id}>
           <RecordLink id={id} format={format} />
@@ -244,13 +244,13 @@ export function RecordDetails({
       tone="clear"
       spacing="none"
       className={cn(
-        "mb-5 scroll-mt-36 rounded-lg border border-t-3 border-line border-t-coral-dark bg-white p-6 max-md:p-4 max-sm:rounded-none",
+        "mb-5 scroll-mt-36 rounded-lg border border-t-3 border-border border-t-emphasis bg-card p-6 max-md:p-4 max-sm:rounded-none",
         compact && "max-h-200 overflow-y-auto p-5 max-md:max-h-none",
       )}
       aria-labelledby="record-title"
     >
       <a
-        className="text-xs font-bold tracking-wide text-ink hover:text-coral-dark"
+        className="text-xs font-bold tracking-wide text-foreground hover:text-emphasis"
         href={`#${group}/${format}`}
       >
         {format === "circles"
@@ -328,9 +328,9 @@ export function RecordDetails({
             <Accordion type="single" collapsible>
               <AccordionItem
                 value="item"
-                className="mt-5 border-t border-t-line pt-3.5"
+                className="mt-5 border-t border-t-border pt-3.5"
               >
-                <AccordionTrigger className="flex-none justify-start font-semibold text-ink underline underline-offset-2 hover:text-coral-dark">
+                <AccordionTrigger className="flex-none justify-start font-semibold text-foreground underline underline-offset-2 hover:text-emphasis">
                   History &amp; notes
                 </AccordionTrigger>
                 <AccordionContent>
@@ -353,7 +353,7 @@ export function RecordDetails({
                       return (
                         <li
                           key={relation.ID}
-                          className="mb-2.5 border-l-2 border-l-line pl-3.5"
+                          className="mb-2.5 border-l-2 border-l-border pl-3.5"
                         >
                           {labels[relation.Relationship]?.[outgoing ? 0 : 1]}{" "}
                           <RecordLink

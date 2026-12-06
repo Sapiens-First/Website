@@ -79,7 +79,7 @@ export function AssigneeChip({ row }: { row: AtlasRow }) {
   if (!holders) {
     return (
       <span
-        className="inline-flex items-center gap-1.5 rounded-full bg-ink/6 px-2.5 py-1 text-xs font-semibold text-muted-foreground"
+        className="inline-flex items-center gap-1.5 rounded-full bg-foreground/5 px-2.5 py-1 text-xs font-semibold text-muted-foreground"
         title="Names are visible to signed-in members"
       >
         <Lock />

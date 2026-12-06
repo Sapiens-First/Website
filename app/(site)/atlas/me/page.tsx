@@ -26,7 +26,7 @@ export default async function Page() {
   if (unavailable) {
     return (
       <main className="mx-auto w-full max-w-160 px-4 py-16 sm:px-6">
-        <Badge tone="ink" className="mb-3">
+        <Badge tone="inverse" className="mb-3">
           Atlas
         </Badge>
         <Heading
@@ -36,7 +36,7 @@ export default async function Page() {
         >
           Sign-in is temporarily unavailable
         </Heading>
-        <p className="mt-3 text-lg text-ink">
+        <p className="mt-3 text-lg text-foreground">
           You can still explore the map. Try signing in again in a moment.
         </p>
         <Link
@@ -61,7 +61,7 @@ export default async function Page() {
     const above = circle?.parent;
     return {
       ...role,
-      hue: circle?.hue || node?.hue || "var(--color-brand-pink)",
+      hue: circle?.hue || node?.hue || "var(--color-pink)",
       circleName: role.circleName || circle?.row.Name || "",
       parentName: above && above.kind !== "outer" ? above.row.Name : "",
     };

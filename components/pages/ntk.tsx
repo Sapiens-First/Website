@@ -279,7 +279,7 @@ export function NtkFooter({ logoHref }: { logoHref: string }) {
     <footer
       className={cn(
         gutter,
-        "relative z-1 border-t border-border bg-soft pt-10 pb-7",
+        "relative z-1 border-t border-border bg-muted pt-10 pb-7",
       )}
     >
       <div className="flex flex-wrap justify-between gap-x-12 gap-y-8">

@@ -26,12 +26,12 @@ export function AgreementView({
   return (
     <main className="py-12 sm:py-20">
       <Container width="content">
-        <Badge tone="ink" className="mb-5">
+        <Badge tone="inverse" className="mb-5">
           Member agreement
         </Badge>
         <Heading as="h1" size="xl">
           Our shared{" "}
-          <span className="ink-underline ink-underline-brand-yellow">
+          <span className="ink-underline ink-underline-yellow">
             commitments.
           </span>
         </Heading>
@@ -67,11 +67,11 @@ function AgreementForm({
         {commitments.map(({ title, body }, index) => (
           <li
             key={title}
-            className="flex gap-4 border-2 border-ink bg-white p-4 sm:p-5"
+            className="flex gap-4 border-2 border-border-strong bg-card p-4 sm:p-5"
           >
             <span
               aria-hidden="true"
-              className="grid size-9 shrink-0 place-items-center border-2 border-ink bg-coral font-display text-lg font-extrabold"
+              className="grid size-9 shrink-0 place-items-center border-2 border-border-strong bg-primary font-display text-lg font-extrabold"
             >
               {index + 1}
             </span>
@@ -84,7 +84,7 @@ function AgreementForm({
           </li>
         ))}
       </ol>
-      <aside className="mt-5 border-l-4 border-ink bg-soft p-4 text-sm leading-relaxed sm:p-5">
+      <aside className="mt-5 border-l-4 border-border-strong bg-muted p-4 text-sm leading-relaxed sm:p-5">
         I understand that if I cross these lines I may be asked to leave an
         event, step down from a role, or stop acting in Sapiens First’s name.
         Concerns can be reported to{" "}
@@ -114,7 +114,7 @@ function AgreementForm({
         </a>
         .
       </p>
-      <label className="mt-8 flex cursor-pointer items-start gap-4 border-2 border-ink bg-white p-4 has-checked:bg-brand-yellow sm:p-5">
+      <label className="mt-8 flex cursor-pointer items-start gap-4 border-2 border-border-strong bg-card p-4 has-checked:bg-yellow sm:p-5">
         <Checkbox
           name="agree"
           value="yes"

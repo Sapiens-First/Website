@@ -33,7 +33,7 @@ export default function GroupsPage() {
               <Link href={links.groupsMap.href}>Open map in a new page ↗</Link>
             </Button>
           </div>
-          <div className="border-2 border-ink bg-white">
+          <div className="border-2 border-border-strong bg-card">
             <iframe
               src={links.groupsMap.embedUrl}
               title="Map of local AI safety groups"
@@ -51,7 +51,7 @@ export default function GroupsPage() {
             </a>
             .
           </p>
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-2 border-ink bg-brand-yellow p-6 shadow-hard sm:p-8">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-2 border-border-strong bg-yellow p-6 shadow-hard sm:p-8">
             <div>
               <Heading size="md">No group near you?</Heading>
               <p className="mt-2 text-base sm:text-lg">
@@ -59,7 +59,7 @@ export default function GroupsPage() {
                 your first gathering.
               </p>
             </div>
-            <Button asChild className="bg-paper">
+            <Button asChild className="bg-background">
               <Link href={links.volunteerPage.href}>Start a local group</Link>
             </Button>
           </div>

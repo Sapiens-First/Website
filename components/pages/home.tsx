@@ -406,17 +406,17 @@ const stats = [
   {
     value: "300M",
     text: "Jobs exposed to AI automation",
-    className: "bg-coral-soft text-ink",
+    className: "bg-accent text-foreground",
   },
   {
     value: "73%",
     text: "Of Americans favor stronger AI oversight",
-    className: "bg-brand-blue-soft text-ink",
+    className: "bg-blue-soft text-foreground",
   },
   {
     value: "$100M",
     text: "Raised by industry lobbyists in 2026",
-    className: "bg-brand-purple text-white",
+    className: "bg-purple text-white",
   },
 ];
 
@@ -426,14 +426,14 @@ export function StatGrid() {
       {stats.map((stat, index) => (
         <div
           className={cn(
-            "relative flex min-h-56 flex-col justify-start gap-5 border-ink px-8 py-9 font-body max-lg:min-h-0 max-sm:items-start max-sm:gap-6 max-sm:px-5 max-sm:py-7",
+            "relative flex min-h-56 flex-col justify-start gap-5 border-border-strong px-8 py-9 font-body max-lg:min-h-0 max-sm:items-start max-sm:gap-6 max-sm:px-5 max-sm:py-7",
             index < stats.length - 1 &&
               "border-r-2 max-lg:border-r-0 max-lg:border-b-2",
             stat.className,
           )}
           key={stat.value}
         >
-          <strong className="relative w-max font-display text-7xl leading-none font-extrabold tracking-tight after:absolute after:right-0 after:-bottom-2 after:left-[4%] after:h-1.5 after:-rotate-1 after:rounded-full after:bg-ink after:opacity-70 after:content-[''] max-sm:text-6xl xl:text-8xl">
+          <strong className="relative w-max font-display text-7xl leading-none font-extrabold tracking-tight after:absolute after:right-0 after:-bottom-2 after:left-[4%] after:h-1.5 after:-rotate-1 after:rounded-full after:bg-inverse after:opacity-70 after:content-[''] max-sm:text-6xl xl:text-8xl">
             {stat.value}
           </strong>
           <span className="max-w-sm text-xl leading-normal font-medium tracking-normal max-sm:text-left">
@@ -450,12 +450,12 @@ export function NtkFeature({ className }: { className?: string }) {
     <Link
       href="/no-tech-kings"
       className={cn(
-        "group relative isolate flex flex-col items-center overflow-hidden border-2 border-ink px-6 pt-14 pb-16 text-center text-paper max-sm:px-5 max-sm:pt-10 max-sm:pb-12",
+        "group relative isolate flex flex-col items-center overflow-hidden border-2 border-border-strong px-6 pt-14 pb-16 text-center text-inverse-foreground max-sm:px-5 max-sm:pt-10 max-sm:pb-12",
         className,
       )}
       style={{
         background:
-          "linear-gradient(in oklch to bottom, #070707 0%, var(--color-navy) 34%, color-mix(in oklch, var(--color-brand-purple) 38%, var(--color-navy)) 58%, color-mix(in oklch, var(--color-brand-pink) 62%, var(--color-navy)) 80%, var(--color-coral) 100%)",
+          "linear-gradient(in oklch to bottom, var(--color-black) 0%, var(--color-navy) 34%, color-mix(in oklch, var(--color-purple) 38%, var(--color-navy)) 58%, color-mix(in oklch, var(--color-pink) 62%, var(--color-navy)) 80%, var(--color-coral) 100%)",
       }}
     >
       <span
@@ -463,28 +463,28 @@ export function NtkFeature({ className }: { className?: string }) {
         className="pointer-events-none absolute -bottom-40 left-1/2 -z-1 size-96 -translate-x-1/2 rounded-full opacity-80 blur-2xl transition-transform duration-1000 ease-out group-hover:-translate-y-4"
         style={{
           background:
-            "radial-gradient(circle, #ffd08a 0%, #ffa62b 30%, color-mix(in oklch, var(--color-coral) 50%, transparent) 55%, transparent 72%)",
+            "radial-gradient(circle, var(--color-glow-soft) 0%, var(--color-glow) 30%, color-mix(in oklch, var(--color-coral) 50%, transparent) 55%, transparent 72%)",
         }}
       />
       <Image
         src={crown}
         alt=""
-        className="h-auto w-24 drop-shadow-[0_4px_24px_color-mix(in_oklch,var(--color-brand-yellow)_35%,transparent)] max-sm:w-20"
+        className="h-auto w-24 drop-shadow-[0_4px_24px_color-mix(in_oklch,var(--color-yellow)_35%,transparent)] max-sm:w-20"
       />
-      <p className="mt-5 text-sm font-bold tracking-widest text-brand-yellow uppercase">
+      <p className="mt-5 text-sm font-bold tracking-widest text-yellow uppercase">
         Our campaign
       </p>
       <Heading
         as="h3"
         size="display"
-        className="mt-3 text-brand-yellow [text-shadow:0_2px_28px_rgba(7,7,7,0.45)]"
+        className="mt-3 text-yellow [text-shadow:0_2px_28px_color-mix(in_oklch,var(--color-black)_45%,transparent)]"
       >
         No Tech Kings.
       </Heading>
       <p className="mt-5 max-w-lg text-lg leading-snug font-medium text-balance xl:text-xl">
         We call on Gavin Newsom to stand up to Big Tech.
       </p>
-      <span className="mt-8 inline-flex items-center gap-2 border-2 border-ink bg-brand-yellow px-4 py-3 text-sm font-black text-ink uppercase transition duration-300 group-hover:-translate-y-0.5 group-hover:bg-paper">
+      <span className="mt-8 inline-flex items-center gap-2 border-2 border-border-strong bg-yellow px-4 py-3 text-sm font-black text-foreground uppercase transition duration-300 group-hover:-translate-y-0.5 group-hover:bg-background">
         Learn more <span aria-hidden="true">→</span>
       </span>
     </Link>

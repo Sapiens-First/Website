@@ -7,7 +7,7 @@
 
 .bird {
   position: absolute;
-  color: var(--color-ink);
+  color: var(--color-foreground);
   scale: var(--s);
   --enter-x: var(--fx);
   --enter-y: var(--fy);
@@ -39,8 +39,8 @@
   position: relative;
   min-height: 25rem;
   overflow: hidden;
-  border: 2px solid var(--color-ink);
-  background: var(--color-paper);
+  border: 2px solid var(--color-foreground);
+  background: var(--color-background);
 }
 @media (max-width: 1023px) {
   .art {
@@ -55,7 +55,7 @@
   width: 22rem;
   aspect-ratio: 1;
   translate: -50% -50%;
-  border: 2px dashed var(--color-ink);
+  border: 2px dashed var(--color-foreground);
   border-radius: 50%;
   opacity: 0.18;
   animation: var(--animate-turn);
@@ -110,7 +110,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  border: 2px solid var(--color-ink);
+  border: 2px solid var(--color-foreground);
   background: white;
   padding: 0.625rem 0.8125rem;
   font-size: 0.75rem;
@@ -121,7 +121,7 @@
   content: "";
   width: 0.625rem;
   aspect-ratio: 1;
-  border: 1.5px solid var(--color-ink);
+  border: 1.5px solid var(--color-foreground);
   border-radius: 50%;
   background: var(--c);
 }
@@ -162,10 +162,10 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  border: 2px solid var(--color-ink);
+  border: 2px solid var(--color-foreground);
 }
 .card[data-card="0"] {
-  background: var(--color-brand-yellow);
+  background: var(--color-yellow);
   rotate: -6deg;
   translate: -14px 6px;
 }
@@ -248,7 +248,7 @@
 .ripple {
   position: absolute;
   inset: 0;
-  border: 2px solid var(--color-ink);
+  border: 2px solid var(--color-foreground);
   border-radius: 50%;
   opacity: 0;
   --ripple-from: 0.45;
@@ -303,7 +303,7 @@
   height: 100%;
   overflow: visible;
   pointer-events: none;
-  filter: drop-shadow(0 0 6px var(--color-brand-yellow));
+  filter: drop-shadow(0 0 6px var(--color-yellow));
 }
 
 .node {
@@ -316,8 +316,8 @@
   border-radius: 50%;
   pointer-events: none;
   box-shadow:
-    0 0 0 2px color-mix(in oklch, var(--color-brand-yellow) 90%, transparent),
-    0 0 24px 4px color-mix(in oklch, var(--color-brand-yellow) 70%, transparent);
+    0 0 0 2px color-mix(in oklch, var(--color-yellow) 90%, transparent),
+    0 0 24px 4px color-mix(in oklch, var(--color-yellow) 70%, transparent);
   opacity: 0;
   --ripple-from: 1;
   --ripple-to: 1.2;

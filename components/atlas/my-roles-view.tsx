@@ -30,7 +30,7 @@ function Duties({
         aria-controls={listId}
         variant="text"
         size="sm"
-        className="gap-1.5 text-sm font-semibold text-ink no-underline"
+        className="gap-1.5 text-sm font-semibold text-foreground no-underline"
         onClick={() => setOpen((value) => !value)}
       >
         <span
@@ -46,7 +46,7 @@ function Duties({
         {entries.map((entry) => (
           <li
             key={entry}
-            className="relative mt-2 pl-4.5 text-sm leading-normal text-ink before:absolute before:top-[0.7em] before:left-0.5 before:size-1.5 before:rounded-full before:bg-ink/40"
+            className="relative mt-2 pl-4.5 text-sm leading-normal text-foreground before:absolute before:top-[0.7em] before:left-0.5 before:size-1.5 before:rounded-full before:bg-inverse/40"
           >
             {entry}
           </li>
@@ -89,18 +89,18 @@ export function MyRolesView({
       <div className="flex flex-wrap items-end justify-between gap-6 pb-6">
         <div>
           <div className="mb-3 flex flex-wrap items-center gap-3">
-            <Badge tone="ink" className="mb-5">
+            <Badge tone="inverse" className="mb-5">
               Atlas
             </Badge>
             <p className="text-xs font-semibold text-muted-foreground">
               <Link
                 href="/atlas"
-                className="underline decoration-ink/22 underline-offset-3"
+                className="underline decoration-border underline-offset-3"
               >
                 All circles
               </Link>
               <span aria-hidden="true"> › </span>
-              <span className="text-ink">My roles</span>
+              <span className="text-foreground">My roles</span>
             </p>
           </div>
           <Heading
@@ -111,18 +111,18 @@ export function MyRolesView({
             Your roles{" "}
             <span className="text-muted-foreground">({roles.length})</span>
           </Heading>
-          <p className="mt-2 text-lg text-ink">
+          <p className="mt-2 text-lg text-foreground">
             These are the roles you fill. Select one to read its purpose and
             responsibilities.
           </p>
-          <p className="mt-2 text-lg text-ink">Hi {first}.</p>
+          <p className="mt-2 text-lg text-foreground">Hi {first}.</p>
         </div>
         <div className="flex items-center gap-3">
-          <span className="grid size-9 place-items-center rounded-full bg-ink font-display text-lg font-extrabold text-paper sm:size-11 sm:text-2xl">
+          <span className="grid size-9 place-items-center rounded-full bg-inverse font-display text-lg font-extrabold text-inverse-foreground sm:size-11 sm:text-2xl">
             {initial}
           </span>
           <div>
-            <p className="font-semibold text-ink">{name || email}</p>
+            <p className="font-semibold text-foreground">{name || email}</p>
             <p className="text-sm text-muted-foreground">
               {email} ·{" "}
               <form action="/auth/signout" method="post" className="inline">
@@ -144,33 +144,33 @@ export function MyRolesView({
         <Section
           tone="clear"
           spacing="none"
-          className="mx-auto mt-8 max-w-160 rounded-2xl border border-b-0 border-ink/14 px-8 py-11 text-center"
+          className="mx-auto mt-8 max-w-160 rounded-2xl border border-b-0 border-border px-8 py-11 text-center"
         >
           <div
             className="mx-auto mb-5 grid size-24 place-items-center rounded-full"
             style={{
               background:
-                "color-mix(in srgb, var(--color-brand-pink) 15%, white)",
+                "color-mix(in srgb, var(--color-pink) 15%, white)",
             }}
             aria-hidden="true"
           >
-            <span className="text-3xl font-bold text-coral-dark">+</span>
+            <span className="text-3xl font-bold text-emphasis">+</span>
           </div>
           <Heading>No roles yet</Heading>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-normal text-ink">
+          <p className="mx-auto mt-3 max-w-md text-sm leading-normal text-foreground">
             No roles linked to this account yet. Pick a way to get involved, or
             ask a circle lead what needs doing.
           </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href="/circle"
-              className="border-2 border-ink bg-ink px-4 py-3 text-sm font-black text-paper uppercase no-underline"
+              className="border-2 border-border-strong bg-inverse px-4 py-3 text-sm font-black text-inverse-foreground uppercase no-underline"
             >
               Get involved
             </Link>
             <Link
               href="/atlas"
-              className="border-2 border-ink bg-white px-4 py-3 text-sm font-black text-ink uppercase no-underline"
+              className="border-2 border-border-strong bg-card px-4 py-3 text-sm font-black text-foreground uppercase no-underline"
             >
               Explore the map
             </Link>
@@ -182,7 +182,7 @@ export function MyRolesView({
       ) : (
         <>
           {!single && (
-            <div className="flex min-h-15 flex-wrap items-center gap-2 border-y border-ink/14 py-3">
+            <div className="flex min-h-15 flex-wrap items-center gap-2 border-y border-border py-3">
               <div className="flex min-w-0 flex-1 flex-wrap gap-2">
                 {ordered.map((group) => {
                   const circle = group[0];
@@ -190,7 +190,7 @@ export function MyRolesView({
                     <a
                       key={circle.circleId || circle.governanceId}
                       href={`#circle-${circle.circleId || circle.governanceId}`}
-                      className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-ink/22 bg-white px-4 text-sm font-semibold no-underline"
+                      className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold no-underline"
                     >
                       <span
                         className="size-2.5 rounded-full"
@@ -244,7 +244,7 @@ export function MyRolesView({
                     {group.map((role) => (
                       <article
                         key={role.governanceId}
-                        className="relative flex flex-col gap-2.5 rounded-2xl border border-ink/14 bg-white p-5.5 pb-4.5 before:absolute before:inset-y-4.5 before:left-0 before:w-1 hover:border-ink/22 hover:shadow-[0_2px_10px_rgba(24,37,31,0.06)] has-[a:focus-visible]:outline has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-coral-dark"
+                        className="relative flex flex-col gap-2.5 rounded-2xl border border-border bg-card p-5.5 pb-4.5 before:absolute before:inset-y-4.5 before:left-0 before:w-1 hover:border-border hover:shadow-[0_2px_10px_color-mix(in_oklch,var(--color-foreground)_6%,transparent)] has-[a:focus-visible]:outline has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-emphasis"
                         style={{ ["--bar" as string]: role.hue }}
                       >
                         <span
@@ -265,7 +265,7 @@ export function MyRolesView({
                         <Heading as="h3" size="md" className="tracking-normal">
                           <Link
                             href={`/atlas#governance/circles/${role.governanceId}`}
-                            className="text-ink no-underline after:absolute after:inset-0"
+                            className="text-foreground no-underline after:absolute after:inset-0"
                           >
                             {role.name}
                           </Link>
@@ -273,7 +273,7 @@ export function MyRolesView({
                         <p className="text-sm leading-normal">
                           {role.purpose || "Purpose not documented."}
                         </p>
-                        <div className="relative z-1 mt-1 flex w-full flex-col gap-2 border-t border-ink/14 pt-3 text-xs text-muted-foreground max-sm:justify-between sm:flex-row sm:items-center">
+                        <div className="relative z-1 mt-1 flex w-full flex-col gap-2 border-t border-border pt-3 text-xs text-muted-foreground max-sm:justify-between sm:flex-row sm:items-center">
                           <Duties
                             id={role.governanceId}
                             accountabilities={role.accountabilities}
@@ -282,7 +282,7 @@ export function MyRolesView({
                             <Link
                               href={`/atlas#governance/circles/${role.governanceId}`}
                               aria-label={`Show ${role.name} on the map`}
-                              className="inline-flex min-h-11 items-center text-ink underline underline-offset-2"
+                              className="inline-flex min-h-11 items-center text-foreground underline underline-offset-2"
                             >
                               Show on map
                             </Link>

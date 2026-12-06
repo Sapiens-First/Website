@@ -43,17 +43,17 @@ const birds = [
 const areas = [
   {
     title: "Protect Humanity",
-    color: "var(--color-brand-yellow)",
+    color: "var(--color-yellow)",
     tag: "top-[10%] left-[6%] -rotate-3",
   },
   {
     title: "Strengthen Democracy",
-    color: "var(--color-brand-blue)",
+    color: "var(--color-blue)",
     tag: "top-[20%] right-[6%] rotate-3",
   },
   {
     title: "Build a Shared Future",
-    color: "var(--color-brand-purple)",
+    color: "var(--color-purple)",
     tag: "bottom-[12%] left-[10%] rotate-2",
   },
 ];
@@ -103,7 +103,7 @@ export function FounderStack({
 const steps = [
   {
     title: "Local groups",
-    color: "bg-brand-yellow",
+    color: "bg-yellow",
     icon: (
       <>
         <circle cx="18" cy="9" r="4"></circle>
@@ -113,14 +113,14 @@ const steps = [
   },
   {
     title: "State campaigns",
-    color: "bg-brand-blue-soft",
+    color: "bg-blue-soft",
     icon: (
       <path d="M5 14h8L29 7v22l-16-7H5zM11 22l3 10h6l-3-9M32 15h2M32 21h2"></path>
     ),
   },
   {
     title: "Federal action",
-    color: "bg-coral",
+    color: "bg-primary",
     icon: (
       <path d="M3 13L18 4l15 9zM7 16v13M14 16v13M22 16v13M29 16v13M3 32h30"></path>
     ),
@@ -153,7 +153,7 @@ export function PlanSteps() {
               ))}
               <span
                 className={cn(
-                  "relative grid size-25 place-items-center rounded-full border-2 border-ink shadow-hard-sm",
+                  "relative grid size-25 place-items-center rounded-full border-2 border-border-strong shadow-hard-sm",
                   step.color,
                 )}
               >
@@ -190,8 +190,8 @@ export function CycleSpark() {
     >
       <defs>
         <radialGradient id="cycle-spark-glow">
-          <stop offset="0" stopColor="var(--color-soft)" />
-          <stop offset="0.35" stopColor="var(--color-brand-yellow)" />
+          <stop offset="0" stopColor="var(--color-muted)" />
+          <stop offset="0.35" stopColor="var(--color-yellow)" />
           <stop offset="1" stopColor="var(--color-coral)" stopOpacity="0" />
         </radialGradient>
         <path id="cycle-spark-lap" d={lap} />

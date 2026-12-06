@@ -32,7 +32,7 @@ function draftCounts(rows: readonly BuildOutRow[]) {
 }
 
 const COLORS: Record<FillState, string> = {
-  filled: "var(--color-ink)",
+  filled: "var(--color-foreground)",
   open: "var(--color-coral)",
   roadmap: "var(--color-muted-foreground)",
 };
@@ -76,7 +76,7 @@ export function BuildOut({
         not a live commitment. {draftCounts(rows)}
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <ul className="flex list-none flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-ink">
+        <ul className="flex list-none flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-foreground">
           {(Object.keys(LABELS) as FillState[]).map((state) => (
             <li key={state} className="inline-flex min-h-11 items-center gap-2">
               <span
@@ -93,7 +93,7 @@ export function BuildOut({
           </li>
         </ul>
         <div
-          className="ml-auto inline-flex rounded-full border border-line bg-soft p-1"
+          className="ml-auto inline-flex rounded-full border border-border bg-muted p-1"
           role="radiogroup"
           aria-label="Build-out display"
         >
@@ -151,7 +151,7 @@ function RoleNote({ role, state }: { role: BuildOutRow; state: FillState }) {
     <Section
       tone="clear"
       spacing="none"
-      className="mt-6 max-w-3xl border-t border-b-0 border-rule pt-4"
+      className="mt-6 max-w-3xl border-t border-b-0 border-border pt-4"
 
       aria-label="Selected role"
     >
@@ -167,7 +167,7 @@ function RoleNote({ role, state }: { role: BuildOutRow; state: FillState }) {
         {LABELS[state]}
         {role.outgoing ? ` · ${INTERIM_LEAD_STATUS}` : ""} · {role.region}
       </p>
-      <p className="mt-2 text-sm leading-relaxed text-ink">{role.purpose}</p>
+      <p className="mt-2 text-sm leading-relaxed text-foreground">{role.purpose}</p>
     </Section>
   );
 }

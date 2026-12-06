@@ -23,7 +23,7 @@ const panel = "p-6 max-lg:px-5 max-lg:pt-4 max-lg:pb-7";
 const title = "mt-1.5 mb-3 outline-none";
 const purpose = "mb-4.5 text-lg leading-snug";
 const sub = "mt-5.5 mb-2.5";
-const bullets = "m-0 list-disc pl-5 marker:text-ink/40 *:pb-2.5 *:leading-snug";
+const bullets = "m-0 list-disc pl-5 marker:text-muted-foreground *:pb-2.5 *:leading-snug";
 const quiet = "text-sm text-muted-foreground";
 
 const recordUrl = (id: string, base = "chart") => `#governance/${base}/${id}`;
@@ -161,12 +161,12 @@ export function OptionDetail({
       </Heading>
       <p className={purpose}>{node.row.Purpose || "Purpose not documented."}</p>
       {isRole ? (
-        <div className="mb-5 flex items-center justify-between gap-3 border-y border-rule py-3 text-sm">
+        <div className="mb-5 flex items-center justify-between gap-3 border-y border-border py-3 text-sm">
           <span className="font-semibold text-muted-foreground">Filled by</span>
           <AssigneeChip row={node.row} />
         </div>
       ) : (
-        <div className="mb-5 flex items-center justify-between gap-3 border-y border-rule py-3 text-sm">
+        <div className="mb-5 flex items-center justify-between gap-3 border-y border-border py-3 text-sm">
           <span className="font-semibold text-muted-foreground">Inside</span>
           <span>
             {[

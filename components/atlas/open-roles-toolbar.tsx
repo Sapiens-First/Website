@@ -49,10 +49,10 @@ export function OpenRolesToolbar({
   const hasFilters = filterChips(filters).length > 0;
 
   return (
-    <div className="mb-4 hidden rounded-lg border border-line bg-white p-2.5 sm:block">
+    <div className="mb-4 hidden rounded-lg border border-border bg-card p-2.5 sm:block">
       <div className="flex flex-wrap items-center gap-2">
         <div
-          className="inline-flex shrink-0 rounded-full border border-line bg-soft p-1"
+          className="inline-flex shrink-0 rounded-full border border-border bg-muted p-1"
           role="radiogroup"
           aria-label="Region"
         >
@@ -123,7 +123,7 @@ export function OpenRolesToolbar({
               onClick={onClear}
               variant="text"
               size="sm"
-              className="px-2 text-sm text-coral-dark no-underline"
+              className="px-2 text-sm text-emphasis no-underline"
             >
               <span>Clear all</span>
             </Button>
@@ -131,7 +131,7 @@ export function OpenRolesToolbar({
         </div>
       </div>
       {hasFilters ? (
-        <div className="mt-2 flex flex-wrap gap-2 border-t border-rule pt-2">
+        <div className="mt-2 flex flex-wrap gap-2 border-t border-border pt-2">
           <ActiveChips filters={filters} onChange={onChange} />
         </div>
       ) : null}
@@ -168,10 +168,10 @@ function FilterCombobox({
     <Popover open={open} onOpenChange={onToggle}>
       <PopoverTrigger
         className={cn(
-          "inline-flex min-h-11 items-center gap-2 rounded-full bg-white text-sm font-bold",
+          "inline-flex min-h-11 items-center gap-2 rounded-full bg-card text-sm font-bold",
           open || selected.length
-            ? "border-2 border-ink px-3"
-            : "border border-line px-4",
+            ? "border-2 border-border-strong px-3"
+            : "border border-border px-4",
         )}
       >
         {selected.length ? `${label} · ${selected.length}` : label}
@@ -202,8 +202,8 @@ function FilterCombobox({
                 >
                   <span
                     className={cn(
-                      "grid size-5 place-items-center border-2 border-ink",
-                      checked && "bg-ink text-paper",
+                      "grid size-5 place-items-center border-2 border-border-strong",
+                      checked && "bg-inverse text-inverse-foreground",
                     )}
                   >
                     {checked ? <CheckIcon className="size-3.5" /> : null}
@@ -217,7 +217,7 @@ function FilterCombobox({
             })}
           </CommandList>
         </Command>
-        <div className="flex justify-end border-t border-rule pt-2">
+        <div className="flex justify-end border-t border-border pt-2">
           <Button variant="ghost" size="sm" onClick={() => onToggle(false)}>
             Done
           </Button>
@@ -281,7 +281,7 @@ export function ActiveChips({
           className="min-h-9 shrink-0"
         >
           <span>{chip.label}</span>
-          <span className="text-coral-dark" aria-hidden="true">
+          <span className="text-emphasis" aria-hidden="true">
             ×
           </span>
           <span className="sr-only">Remove {chip.label}</span>

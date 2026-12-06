@@ -21,8 +21,8 @@
 }
 
 .sun {
-  fill: var(--color-brand-yellow);
-  stroke: var(--color-ink);
+  fill: var(--color-yellow);
+  stroke: var(--color-foreground);
   stroke-width: 2.5;
   --enter-opacity: 1;
   --enter-y: 150px;
@@ -32,17 +32,17 @@
 }
 
 .ground {
-  fill: var(--color-paper);
+  fill: var(--color-background);
 }
 .horizon {
   fill: none;
-  stroke: var(--color-ink);
+  stroke: var(--color-foreground);
   stroke-width: 2.5;
 }
 
 .light {
-  fill: var(--color-brand-yellow);
-  stroke: var(--color-ink);
+  fill: var(--color-yellow);
+  stroke: var(--color-foreground);
   stroke-width: 2;
   transform-box: fill-box;
   transform-origin: 50% 50%;

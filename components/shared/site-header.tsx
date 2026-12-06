@@ -22,7 +22,7 @@ import { navGroups } from "@/lib/site";
 type HeaderAccount = { avatar: string | null; initial: string };
 
 const menuLink =
-  "inline-block py-1 font-display text-2xl leading-tight font-extrabold uppercase underline decoration-transparent decoration-3 underline-offset-6 transition-colors hover:decoration-coral aria-[current=page]:decoration-coral sm:text-3xl";
+  "inline-block py-1 font-display text-2xl leading-tight font-extrabold uppercase underline decoration-transparent decoration-3 underline-offset-6 transition-colors hover:decoration-primary aria-[current=page]:decoration-primary sm:text-3xl";
 
 function isCurrent(path: string, href: string) {
   return path === href || path.startsWith(`${href}/`);
@@ -70,7 +70,7 @@ export function SiteHeader() {
     <>
       <header
         data-scrolled={scrolled ? "" : undefined}
-        className="sticky top-0 z-40 flex h-16 items-center gap-2 border-b border-rule bg-background px-4 transition-[background-color,box-shadow] duration-300 data-scrolled:bg-background/85 data-scrolled:shadow-[0_2px_12px_rgb(24_37_31/0.08)] data-scrolled:backdrop-blur-md sm:h-18 sm:gap-3 sm:px-6 lg:px-10"
+        className="sticky top-0 z-40 flex h-16 items-center gap-2 border-b border-border bg-background px-4 transition-[background-color,box-shadow] duration-300 data-scrolled:bg-background/85 data-scrolled:shadow-md data-scrolled:shadow-foreground/8 data-scrolled:backdrop-blur-md sm:h-18 sm:gap-3 sm:px-6 lg:px-10"
       >
         <Link
           href="/"
@@ -88,7 +88,7 @@ export function SiteHeader() {
           Sapiens First
         </Link>
         {!account && (
-          <Button asChild variant="brand" size="nav">
+          <Button asChild variant="primary" size="nav">
             <Link href="/join" aria-current={isJoinPage ? "page" : undefined}>
               Join
             </Link>
@@ -138,7 +138,7 @@ export function SiteHeader() {
             className="max-h-svh gap-0 overflow-y-auto"
           >
             <SheetTitle className="sr-only">Menu</SheetTitle>
-            <div className="flex h-16 items-center border-b border-rule px-4 sm:h-18 sm:px-6 lg:px-10">
+            <div className="flex h-16 items-center border-b border-border px-4 sm:h-18 sm:px-6 lg:px-10">
               <Link
                 href="/"
                 onClick={close}
@@ -216,7 +216,7 @@ export function SiteHeader() {
               ) : (
                 <Button
                   asChild
-                  variant="brand"
+                  variant="primary"
                   size="lg"
                   className="w-full font-display text-2xl font-extrabold"
                 >
@@ -241,7 +241,7 @@ export function SkipLink() {
   return (
     <a
       href="#main"
-      className="absolute -top-25 left-[clamp(1rem,4vw,2.5rem)] z-10050 bg-ink px-3.5 py-2 text-sm font-bold text-paper focus:top-3 focus:outline-3 focus:outline-offset-3 focus:outline-brand-yellow"
+      className="absolute -top-25 left-[clamp(1rem,4vw,2.5rem)] z-10050 bg-inverse px-3.5 py-2 text-sm font-bold text-inverse-foreground focus:top-3 focus:outline-3 focus:outline-offset-3 focus:outline-yellow"
     >
       Skip to content
     </a>

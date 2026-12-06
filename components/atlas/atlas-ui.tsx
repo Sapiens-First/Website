@@ -7,7 +7,7 @@ export function AtlasTable({ className, ...props }: ComponentProps<"table">) {
   return (
     <Table
       className={cn(
-        "[&_:is(th,td)]:max-w-sm [&_:is(th,td)]:min-w-36 [&_:is(th,td)]:px-3.5 [&_:is(th,td)]:py-3 [&_:is(th,td)]:align-middle [&_:is(th,td)]:leading-normal [&_:is(th,td)]:wrap-anywhere max-md:[&_:is(th,td):nth-child(3)]:hidden max-md:[&_:is(th,td):nth-child(4)]:hidden [&_tbody_:is(th,td)]:border-b [&_tbody_:is(th,td)]:border-rule [&_tbody_th]:min-w-56 [&_tbody_th]:text-sm [&_tbody_th]:font-semibold [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-surface [&_tbody_tr:last-child>*]:border-b-0 [&_thead_th]:bg-soft [&_thead_th]:py-2.5 [&_thead_th]:text-xs [&_thead_th]:font-bold [&_thead_th]:tracking-wider [&_thead_th]:whitespace-nowrap [&_thead_th]:uppercase",
+        "[&_:is(th,td)]:max-w-sm [&_:is(th,td)]:min-w-36 [&_:is(th,td)]:px-3.5 [&_:is(th,td)]:py-3 [&_:is(th,td)]:align-middle [&_:is(th,td)]:leading-normal [&_:is(th,td)]:wrap-anywhere max-md:[&_:is(th,td):nth-child(3)]:hidden max-md:[&_:is(th,td):nth-child(4)]:hidden [&_tbody_:is(th,td)]:border-b [&_tbody_:is(th,td)]:border-border [&_tbody_th]:min-w-56 [&_tbody_th]:text-sm [&_tbody_th]:font-semibold [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-foreground/5 [&_tbody_tr:last-child>*]:border-b-0 [&_thead_th]:bg-muted [&_thead_th]:py-2.5 [&_thead_th]:text-xs [&_thead_th]:font-bold [&_thead_th]:tracking-wider [&_thead_th]:whitespace-nowrap [&_thead_th]:uppercase",
         className,
       )}
       {...props}
@@ -23,9 +23,9 @@ export function AtlasBadge({
   return (
     <span
       className={cn(
-        "inline-block rounded-full border border-line bg-white px-2 py-1 text-xs leading-none font-semibold text-ink",
+        "inline-block rounded-full border border-border bg-card px-2 py-1 text-xs leading-none font-semibold text-foreground",
         active &&
-          "border-success/45 bg-success/14 text-[color-mix(in_srgb,var(--color-success)_70%,var(--color-ink))]",
+          "border-success/45 bg-success/14 text-[color-mix(in_srgb,var(--color-success)_70%,var(--color-foreground))]",
         className,
       )}
       {...props}
@@ -105,10 +105,10 @@ export function TypeIcon({ type }: { type: string }) {
 
 export function markerColor(node: PackedNode): string {
   const source = node.kind === "role" ? node.parent : node;
-  if (!source || source.kind === "outer") return "var(--color-ink)";
+  if (!source || source.kind === "outer") return "var(--color-foreground)";
   if (source.kind === "anchor" || source.row.Name === "Sapiens First Global")
-    return "var(--color-brand-yellow)";
-  return source.hue || "var(--color-ink)";
+    return "var(--color-yellow)";
+  return source.hue || "var(--color-foreground)";
 }
 
 export function circlesOf(node: PackedNode) {
@@ -149,19 +149,19 @@ export function lines(value: string) {
 }
 
 export const searchBox =
-  "relative min-w-0 max-w-95 flex-[1_1_13.75rem] max-sm:sticky max-sm:top-15 max-sm:z-20 max-sm:-mx-4 max-sm:mb-5 max-sm:max-w-none max-sm:border-b max-sm:border-line max-sm:bg-background max-sm:px-4 max-sm:py-2.5";
+  "relative min-w-0 max-w-95 flex-[1_1_13.75rem] max-sm:sticky max-sm:top-16 max-sm:z-20 max-sm:-mx-4 max-sm:mb-5 max-sm:max-w-none max-sm:border-b max-sm:border-border max-sm:bg-background max-sm:px-4 max-sm:py-2.5";
 
 export const marker = "inline-block size-2.5 flex-none rounded-xs";
 
-export const rowList = "m-0 list-none border-t border-rule p-0";
+export const rowList = "m-0 list-none border-t border-border p-0";
 
 export const rowLink =
-  "flex min-h-11 items-center gap-2.5 border-b border-rule px-1 text-base hover:text-coral-dark aria-[current=true]:border-l-3 aria-[current=true]:border-l-coral aria-[current=true]:pl-3 aria-[current=true]:font-bold";
+  "flex min-h-11 items-center gap-2.5 border-b border-border px-1 text-base hover:text-emphasis aria-[current=true]:border-l-3 aria-[current=true]:border-l-primary aria-[current=true]:pl-3 aria-[current=true]:font-bold";
 
 export const rowCount = "ml-auto text-xs text-muted-foreground";
 
 export const fillLabel =
-  "ml-auto text-xs font-bold tracking-wide text-muted-foreground uppercase data-[fill=filled]:text-ink data-[fill=open]:text-coral-dark";
+  "ml-auto text-xs font-bold tracking-wide text-muted-foreground uppercase data-[fill=filled]:text-foreground data-[fill=open]:text-emphasis";
 
 export const selectedName =
-  "aria-[current=true]:underline aria-[current=true]:decoration-coral aria-[current=true]:decoration-3 aria-[current=true]:underline-offset-4";
+  "aria-[current=true]:underline aria-[current=true]:decoration-primary aria-[current=true]:decoration-3 aria-[current=true]:underline-offset-4";

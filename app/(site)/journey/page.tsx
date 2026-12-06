@@ -34,7 +34,7 @@ function QuarterCard({
   action: string;
 }) {
   return (
-    <article className="border-2 border-ink bg-white p-4 shadow-hard shadow-brand-yellow">
+    <article className="border-2 border-border-strong bg-card p-4 shadow-hard shadow-yellow">
       <Eyebrow>
         {quarter} · {date}
       </Eyebrow>
@@ -42,7 +42,7 @@ function QuarterCard({
         {target}
       </p>
       <p className="mt-2 text-sm leading-snug">{action}</p>
-      <p className="mt-3 border-t border-rule pt-2 text-xs font-bold text-ink/60">
+      <p className="mt-3 border-t border-border pt-2 text-xs font-bold text-muted-foreground">
         {status}
       </p>
     </article>
@@ -59,13 +59,13 @@ export default function Page() {
             <Heading size="lg" className="mt-4">
               One movement. One loop.
             </Heading>
-            <p className="mt-4 text-base leading-relaxed text-ink/75">
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
               Each horizon answers a different question: why, what mission,
               where, what result, and which projects get us there.
             </p>
           </div>
 
-          <div className="divide-y-2 divide-ink border-y-2 border-ink">
+          <div className="divide-y-2 divide-border-strong border-y-2 border-border-strong">
             {[
               ["H5", "Purpose", "Technology that serves the common good."],
               [
@@ -99,7 +99,7 @@ export default function Page() {
                 key={horizon}
               >
                 <p className="font-display text-2xl leading-none font-bold uppercase">
-                  <span className="mr-2 text-coral-dark">{horizon}</span>
+                  <span className="mr-2 text-emphasis">{horizon}</span>
                   {label}
                 </p>
                 <p
@@ -134,7 +134,7 @@ export default function Page() {
                 ],
               ].map(([number, title, description], index) => (
                 <article
-                  className={`border-2 border-ink p-4 ${index === 0 ? "bg-brand-blue text-white" : index === 1 ? "bg-coral" : "bg-brand-yellow"}`}
+                  className={`border-2 border-border-strong p-4 ${index === 0 ? "bg-blue text-white" : index === 1 ? "bg-primary" : "bg-yellow"}`}
                   key={number}
                 >
                   <p className="text-xs font-black tracking-widest">{number}</p>
@@ -151,7 +151,7 @@ export default function Page() {
                 </article>
               ))}
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-ink/70">
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Trained organizers lead the next action. Growth is only useful if
               people return, take responsibility, and can lead together.
             </p>
@@ -160,13 +160,13 @@ export default function Page() {
           <Accordion type="single" collapsible>
             <AccordionItem
               value="item"
-              className="mt-8 border-t-2 border-ink pt-4"
+              className="mt-8 border-t-2 border-border-strong pt-4"
             >
               <AccordionTrigger className="flex-initial justify-start font-display text-2xl font-bold uppercase">
                 Quarterly checkpoints · proposed
               </AccordionTrigger>
               <AccordionContent>
-                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink/70">
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
                   Ambitious targets to test, not adopted commitments or measured
                   results.
                 </p>
@@ -207,14 +207,14 @@ export default function Page() {
           <Accordion type="single" collapsible>
             <AccordionItem
               value="item"
-              className="mt-8 border-t-2 border-ink pt-4"
+              className="mt-8 border-t-2 border-border-strong pt-4"
             >
               <AccordionTrigger className="flex-initial justify-start font-display text-2xl font-bold uppercase">
                 History to date · expand quarters
               </AccordionTrigger>
               <AccordionContent>
                 <div className="mt-4 grid gap-3 md:grid-cols-2">
-                  <article className="border-2 border-ink bg-paper p-4">
+                  <article className="border-2 border-border-strong bg-background p-4">
                     <Eyebrow>March–May 2026 · reconstructed</Eyebrow>
                     <Heading
                       as="h4"
@@ -231,7 +231,7 @@ export default function Page() {
                       not established.
                     </p>
                   </article>
-                  <article className="border-2 border-ink bg-paper p-4">
+                  <article className="border-2 border-border-strong bg-background p-4">
                     <Eyebrow>Q2 2026 · inferred from notes</Eyebrow>
                     <Heading
                       as="h4"
@@ -247,7 +247,7 @@ export default function Page() {
                       were held back.
                     </p>
                   </article>
-                  <article className="border-2 border-ink bg-paper p-4">
+                  <article className="border-2 border-border-strong bg-background p-4">
                     <Eyebrow>Q3 2026 · formal OKRs</Eyebrow>
                     <Heading
                       as="h4"
@@ -264,7 +264,7 @@ export default function Page() {
                       reconciled.
                     </p>
                   </article>
-                  <article className="border-2 border-ink bg-paper p-4">
+                  <article className="border-2 border-border-strong bg-background p-4">
                     <Eyebrow>Q4 2026 · underway at Oct 16</Eyebrow>
                     <Heading
                       as="h4"
@@ -288,7 +288,7 @@ export default function Page() {
           <Accordion type="single" collapsible>
             <AccordionItem
               value="item"
-              className="mt-5 border-t border-rule pt-4"
+              className="mt-5 border-t border-border pt-4"
             >
               <AccordionTrigger className="flex-none justify-start text-sm font-bold">
                 Planning lenses & open alignment question
@@ -297,7 +297,7 @@ export default function Page() {
                 <div className="mt-3 grid gap-3 text-sm leading-relaxed sm:grid-cols-3">
                   <p>
                     <a
-                      className="font-bold underline decoration-coral underline-offset-4"
+                      className="font-bold underline decoration-primary underline-offset-4"
                       href="https://www.jimcollins.com/concepts/the-flywheel.html"
                       target="_blank"
                       rel="noreferrer"
@@ -308,7 +308,7 @@ export default function Page() {
                   </p>
                   <p>
                     <a
-                      className="font-bold underline decoration-coral underline-offset-4"
+                      className="font-bold underline decoration-primary underline-offset-4"
                       href="https://www.washingtonpost.com/archive/business/1983/10/06/an-insider-looks-at-management/0005629c-42c1-41e5-b4d5-28eeab030a0a/"
                       target="_blank"
                       rel="noreferrer"
@@ -320,7 +320,7 @@ export default function Page() {
                   </p>
                   <p>
                     <a
-                      className="font-bold underline decoration-coral underline-offset-4"
+                      className="font-bold underline decoration-primary underline-offset-4"
                       href="https://commonslibrary.org/resistance-guide/"
                       target="_blank"
                       rel="noreferrer"
@@ -331,7 +331,7 @@ export default function Page() {
                     practice.
                   </p>
                 </div>
-                <p className="mt-4 border-l-4 border-brand-yellow pl-3 text-sm leading-relaxed text-ink/70">
+                <p className="mt-4 border-l-4 border-yellow pl-3 text-sm leading-relaxed text-muted-foreground">
                   An earlier strategy memo named “landmark legislation for
                   democratic AI by 2030.” This draft keeps the AI Treaty as the
                   current mission and California as the campaign focus without
@@ -353,9 +353,9 @@ export default function Page() {
           <Accordion type="single" collapsible>
             <AccordionItem
               value="item"
-              className="border-2 border-ink bg-white data-[state=open]:shadow-[5px_5px_0_var(--color-brand-blue)]"
+              className="border-2 border-border-strong bg-card data-[state=open]:shadow-[5px_5px_0_var(--color-blue)]"
             >
-              <AccordionTrigger className="p-4 font-display text-3xl leading-none font-bold uppercase sm:px-5 [&>svg]:text-brand-blue">
+              <AccordionTrigger className="p-4 font-display text-3xl leading-none font-bold uppercase sm:px-5 [&>svg]:text-blue">
                 <span>
                   Scorecard{" "}
                   <span className="font-body text-sm font-bold normal-case">
@@ -364,8 +364,8 @@ export default function Page() {
                 </span>
               </AccordionTrigger>
               <AccordionContent>
-                <div className="border-t-2 border-ink px-4 py-5 sm:px-5">
-                  <p className="mb-4 max-w-3xl text-sm leading-relaxed text-ink/75">
+                <div className="border-t-2 border-border-strong px-4 py-5 sm:px-5">
+                  <p className="mb-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
                     Review monthly by cohort. Pick the weakest step to improve
                     each quarter. Report participation separately from
                     California policy milestones.
@@ -406,7 +406,7 @@ export default function Page() {
                       ],
                     ].map(([label, description]) => (
                       <article
-                        className="border-t border-rule py-3 sm:pr-5"
+                        className="border-t border-border py-3 sm:pr-5"
                         key={label}
                       >
                         <Heading
@@ -416,13 +416,13 @@ export default function Page() {
                         >
                           {label}
                         </Heading>
-                        <p className="mt-1 text-xs leading-relaxed text-ink/70">
+                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                           {description}
                         </p>
                       </article>
                     ))}
                   </div>
-                  <p className="mt-4 text-xs leading-relaxed text-ink/60">
+                  <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
                     Public reporting uses aggregate counts only. Do not publish
                     personal assignments or details that could identify
                     individual participants.

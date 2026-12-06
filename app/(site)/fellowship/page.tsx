@@ -47,13 +47,13 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const artTag =
-  "absolute border-2 border-ink bg-white px-3 py-2.5 text-xs font-black uppercase";
+  "absolute border-2 border-border-strong bg-card px-3 py-2.5 text-xs font-black uppercase";
 
 const facts = [
-  { value: "Rolling", label: "Program dates", color: "text-coral" },
-  { value: "12 weeks", label: "Program length", color: "text-brand-yellow" },
-  { value: "3–5 hrs", label: "Time per week", color: "text-brand-blue-light" },
-  { value: "Ongoing", label: "Applications", color: "text-brand-purple" },
+  { value: "Rolling", label: "Program dates", color: "text-primary" },
+  { value: "12 weeks", label: "Program length", color: "text-yellow" },
+  { value: "3–5 hrs", label: "Time per week", color: "text-blue-light" },
+  { value: "Ongoing", label: "Applications", color: "text-purple" },
 ];
 const factBorders = [
   "border-r-2 max-lg:border-b-2 max-sm:border-r-0",
@@ -105,10 +105,10 @@ const roles = [
   },
 ];
 const roleColors = [
-  "before:bg-coral",
-  "before:bg-brand-blue",
-  "before:bg-brand-purple",
-  "before:bg-brand-pink",
+  "before:bg-primary",
+  "before:bg-blue",
+  "before:bg-purple",
+  "before:bg-pink",
 ];
 
 export default function Page() {
@@ -117,7 +117,7 @@ export default function Page() {
       <main>
         <SplitHero>
           <HeroCopy>
-            <Badge tone="ink" className="mb-5">
+            <Badge tone="inverse" className="mb-5">
               Fellowship · Rolling Cohorts
             </Badge>
             <Heading
@@ -138,7 +138,7 @@ export default function Page() {
               <Badge tone="outline">Volunteer</Badge>
             </div>
             <InterestForm interest="fellowship" />
-            <HeroLede className="text-ink italic">
+            <HeroLede className="text-foreground italic">
               You&apos;ll work directly with the founder and a growing team of
               Fellows from across the country.
             </HeroLede>
@@ -158,7 +158,7 @@ export default function Page() {
             ]}
           />
         </SplitHero>
-        <Section tone="clear" spacing="none" className="bg-ink p-0">
+        <Section tone="clear" spacing="none" className="bg-inverse p-0">
           <div className="grid grid-cols-4 max-lg:grid-cols-2 max-sm:grid-cols-1">
             {facts.map((fact, index) => (
               <div
@@ -192,10 +192,10 @@ export default function Page() {
         >
           <Container className="grid grid-cols-2 items-start gap-16 max-lg:grid-cols-1">
             <div>
-              <Badge tone="coral">About</Badge>
+              <Badge tone="accent">About</Badge>
               <Heading size="section" className="mt-5">
                 We imagine tech that serves the{" "}
-                <span className="ink-underline ink-underline-brand-blue">
+                <span className="ink-underline ink-underline-blue">
                   common good.
                 </span>
               </Heading>
@@ -207,8 +207,8 @@ export default function Page() {
                 <Link href="/learn">Learn more →</Link>
               </Button>
             </div>
-            <div className="relative min-h-100 overflow-hidden border-2 border-ink bg-paper max-lg:min-h-80">
-              <div className="absolute top-1/2 left-1/2 size-55 -translate-1/2 rounded-full bg-coral shadow-[14px_-12px_0_var(--color-brand-yellow),-14px_14px_0_var(--color-brand-blue)]"></div>
+            <div className="relative min-h-100 overflow-hidden border-2 border-border-strong bg-background max-lg:min-h-80">
+              <div className="absolute top-1/2 left-1/2 size-55 -translate-1/2 rounded-full bg-primary shadow-[14px_-12px_0_var(--color-yellow),-14px_14px_0_var(--color-blue)]"></div>
               <div className={cn(artTag, "top-[10%] left-[6%] -rotate-3")}>
                 Political change
               </div>
@@ -235,7 +235,7 @@ export default function Page() {
             <Doodle className="top-[16%] left-[13%] scale-70 rotate-6">
               <Bird />
             </Doodle>
-            <Doodle className="right-[6%] bottom-[12%] w-14 text-brand-yellow">
+            <Doodle className="right-[6%] bottom-[12%] w-14 text-yellow">
               <Moon size={56} />
             </Doodle>
           </FunLayer>
@@ -244,7 +244,7 @@ export default function Page() {
               <Badge tone="yellow">About you</Badge>
               <Heading size="section" className="mt-5">
                 We&apos;re looking for people who{" "}
-                <span className="ink-underline ink-underline-brand-yellow">
+                <span className="ink-underline ink-underline-yellow">
                   care deeply.
                 </span>
               </Heading>
@@ -271,10 +271,10 @@ export default function Page() {
           id="roles"
         >
           <Container>
-            <Badge tone="coral">Roles</Badge>
+            <Badge tone="accent">Roles</Badge>
             <Heading size="section" className="mt-5">
               Four{" "}
-              <span className="ink-underline ink-underline-brand-purple">
+              <span className="ink-underline ink-underline-purple">
                 workstreams,
               </span>{" "}
               one movement.
@@ -286,18 +286,18 @@ export default function Page() {
             <Accordion
               type="multiple"
               defaultValue={[roles[0].title]}
-              className="mt-11 border-t-2 border-ink"
+              className="mt-11 border-t-2 border-border-strong"
             >
               {roles.map((role, index) => (
                 <AccordionItem
-                  className="relative border-b-2 border-ink"
+                  className="relative border-b-2 border-border-strong"
                   key={role.title}
                   value={role.title}
                 >
                   <AccordionTrigger
                     icon={
                       <span
-                        className="absolute top-7 right-5.5 grid size-5.5 place-items-center border-2 border-ink text-sm font-black after:content-['+'] group-aria-expanded/accordion-trigger:after:content-['–'] max-sm:top-5.5 max-sm:right-4.5"
+                        className="absolute top-7 right-5.5 grid size-5.5 place-items-center border-2 border-border-strong text-sm font-black after:content-['+'] group-aria-expanded/accordion-trigger:after:content-['–'] max-sm:top-5.5 max-sm:right-4.5"
                         aria-hidden="true"
                       />
                     }
@@ -313,7 +313,7 @@ export default function Page() {
                     <Eyebrow
                       as="span"
                       tone="plain"
-                      className="border-2 border-ink px-2 py-1 whitespace-nowrap"
+                      className="border-2 border-border-strong px-2 py-1 whitespace-nowrap"
                     >
                       Remote-friendly
                     </Eyebrow>
@@ -328,7 +328,7 @@ export default function Page() {
                     <ul className="flex list-none flex-col gap-2">
                       {role.activities.map((activity) => (
                         <li
-                          className="relative pl-4 text-base leading-normal font-semibold before:absolute before:left-0 before:text-ink before:opacity-50 before:content-['–']"
+                          className="relative pl-4 text-base leading-normal font-semibold before:absolute before:left-0 before:text-foreground before:opacity-50 before:content-['–']"
                           key={activity}
                         >
                           {activity}
@@ -357,16 +357,16 @@ export default function Page() {
             <Doodle className="top-[20%] right-[10%] rotate-8">
               <Bird />
             </Doodle>
-            <Doodle className="right-[4%] bottom-[16%] w-3.5 -rotate-10 text-coral">
+            <Doodle className="right-[4%] bottom-[16%] w-3.5 -rotate-10 text-primary">
               <Star size={14} />
             </Doodle>
           </FunLayer>
           <Container className="grid grid-cols-2 items-start gap-16 max-lg:grid-cols-1">
             <div>
-              <Badge tone="coral">Benefits</Badge>
+              <Badge tone="accent">Benefits</Badge>
               <Heading size="section" className="mt-5">
                 What you{" "}
-                <span className="ink-underline ink-underline-brand-blue">
+                <span className="ink-underline ink-underline-blue">
                   receive.
                 </span>
               </Heading>
@@ -389,10 +389,10 @@ export default function Page() {
           id="faq"
         >
           <Container>
-            <Badge tone="coral">FAQ</Badge>
+            <Badge tone="accent">FAQ</Badge>
             <Heading size="section" className="mt-5">
               Questions,{" "}
-              <span className="ink-underline ink-underline-brand-purple">
+              <span className="ink-underline ink-underline-purple">
                 answered.
               </span>
             </Heading>

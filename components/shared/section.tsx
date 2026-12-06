@@ -2,15 +2,15 @@ import type { ComponentProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/cn";
 
-const sectionVariants = cva("border-b-2 border-ink", {
+const sectionVariants = cva("border-b-2 border-border-strong", {
   variants: {
     tone: {
-      paper: "bg-paper",
-      white: "bg-white",
-      soft: "bg-soft",
-      yellow: "bg-brand-yellow",
-      coral: "bg-coral",
-      ink: "bg-ink text-paper",
+      background: "bg-background",
+      card: "bg-card",
+      muted: "bg-muted",
+      yellow: "bg-yellow",
+      primary: "bg-primary",
+      inverse: "bg-inverse text-inverse-foreground",
       clear: "bg-transparent",
     },
     spacing: {
@@ -21,7 +21,7 @@ const sectionVariants = cva("border-b-2 border-ink", {
       hero: "pt-28 pb-20 md:py-40",
     },
   },
-  defaultVariants: { tone: "paper", spacing: "default" },
+  defaultVariants: { tone: "background", spacing: "default" },
 });
 
 function Section({

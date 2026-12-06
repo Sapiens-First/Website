@@ -72,35 +72,35 @@
 }
 .orbit {
   fill: none;
-  stroke: var(--color-ink);
+  stroke: var(--color-foreground);
   stroke-width: 1.5;
   stroke-dasharray: 4 7;
   opacity: 0.35;
 }
 .member {
   fill: var(--color-coral);
-  stroke: var(--color-ink);
+  stroke: var(--color-foreground);
   stroke-width: 1.2;
 }
 
 .ring {
-  fill: var(--color-paper);
-  stroke: var(--color-ink);
+  fill: var(--color-background);
+  stroke: var(--color-foreground);
   stroke-width: 2;
 }
 
 .warmth {
-  fill: var(--color-brand-yellow);
+  fill: var(--color-yellow);
   opacity: 0.3;
 }
 .outerFlame {
   fill: var(--color-coral);
-  stroke: var(--color-ink);
+  stroke: var(--color-foreground);
   stroke-width: 2;
   stroke-linejoin: round;
 }
 .innerFlame {
-  fill: var(--color-brand-yellow);
+  fill: var(--color-yellow);
 }
 .flame {
   transform-origin: 0 28px;
@@ -111,7 +111,7 @@
 
 .patron {
   fill: var(--c);
-  stroke: var(--color-ink);
+  stroke: var(--color-foreground);
   stroke-width: 2;
   stroke-linejoin: round;
 }
@@ -160,9 +160,9 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle, rgb(24 37 31 / 0.55) 1px, transparent 1.3px) 0 0 /
+    radial-gradient(circle, color-mix(in oklch, var(--color-foreground) 55%, transparent) 1px, transparent 1.3px) 0 0 /
       6px 6px,
-    rgb(24 37 31 / 0.1);
+    color-mix(in oklch, var(--color-foreground) 10%, transparent);
   mask: url(/assets/usa-ca.svg) center / contain no-repeat;
 }
 

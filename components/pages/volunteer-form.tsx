@@ -133,7 +133,7 @@ export function VolunteerForm({
         ).map(([name, label, type, autoComplete, maxLength, help]) => (
           <div key={name} className="mt-4">
             <Label htmlFor={name}>
-              {label} <span className="text-coral-dark">*</span>
+              {label} <span className="text-emphasis">*</span>
             </Label>
             <Input
               id={name}
@@ -159,7 +159,7 @@ export function VolunteerForm({
 
         <fieldset className="mt-4">
           <legend className="font-bold">
-            {volunteerCopy.join} <span className="text-coral-dark">*</span>
+            {volunteerCopy.join} <span className="text-emphasis">*</span>
           </legend>
           <p className="mt-1 text-sm text-muted-foreground">
             {volunteerCopy.joinHelp}

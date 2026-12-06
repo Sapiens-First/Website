@@ -187,7 +187,7 @@ export function OnboardingView({
   return (
     <main className="py-12 sm:py-20">
       <Container width="content" className="max-w-3xl">
-        <Badge tone="ink" className="mb-5">
+        <Badge tone="inverse" className="mb-5">
           About you
         </Badge>
         <Heading as="h1" size="xl">

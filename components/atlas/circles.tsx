@@ -121,30 +121,30 @@ function kindOf(node: PackedNode, focus: PackedNode): DrawKind | null {
 }
 
 function quietStyle(node: PackedNode, focus: PackedNode) {
-  const ink = (alpha: number) =>
-    `color-mix(in srgb, var(--color-ink) ${alpha * 100}%, transparent)`;
-  const hue = node.kind === "anchor" ? "var(--color-brand-yellow)" : node.hue;
+  const tint = (alpha: number) =>
+    `color-mix(in srgb, var(--color-foreground) ${alpha * 100}%, transparent)`;
+  const hue = node.kind === "anchor" ? "var(--color-yellow)" : node.hue;
   switch (kindOf(node, focus)) {
     case "outer":
-      return { fill: "none", stroke: ink(0.12), width: 1 };
+      return { fill: "none", stroke: tint(0.12), width: 1 };
     case "context":
-      return { fill: "none", stroke: ink(0.1), width: 1 };
+      return { fill: "none", stroke: tint(0.1), width: 1 };
     case "focus":
       return {
-        fill: `color-mix(in srgb, ${hue} 4%, var(--color-paper))`,
-        stroke: ink(0.22),
+        fill: `color-mix(in srgb, ${hue} 4%, var(--color-background))`,
+        stroke: tint(0.22),
         width: 1,
       };
     case "circle":
       return {
-        fill: `color-mix(in srgb, ${hue} ${node.kind === "anchor" ? 10 : 8}%, var(--color-paper))`,
-        stroke: ink(0.38),
+        fill: `color-mix(in srgb, ${hue} ${node.kind === "anchor" ? 10 : 8}%, var(--color-background))`,
+        stroke: tint(0.38),
         width: 1,
       };
     case "role":
-      return { fill: "var(--color-card)", stroke: ink(0.28), width: 1 };
+      return { fill: "var(--color-card)", stroke: tint(0.28), width: 1 };
     default:
-      return { fill: "none", stroke: ink(0.16), width: 1 };
+      return { fill: "none", stroke: tint(0.16), width: 1 };
   }
 }
 
@@ -365,7 +365,7 @@ export function Circles({
               ) : (
                 <a
                   href={node.depth === 0 ? hashBase : url(node.row.ID)}
-                  className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline decoration-ink/22 underline-offset-3 hover:text-coral-dark"
+                  className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline decoration-border underline-offset-3 hover:text-emphasis"
                 >
                   {label}
                 </a>
@@ -375,10 +375,10 @@ export function Circles({
         })}
       </nav>
       {queryText && (
-        <div className="mt-3 rounded-xl border border-ink/14 bg-white px-4 py-3">
+        <div className="mt-3 rounded-xl border border-border bg-card px-4 py-3">
           {searchHits.length > 0 ? (
             <>
-              <p className="text-sm font-semibold text-ink">
+              <p className="text-sm font-semibold text-foreground">
                 {searchHits.length}{" "}
                 {searchHits.length === 1 ? "match" : "matches"}
               </p>
@@ -387,7 +387,7 @@ export function Circles({
                   <li key={node.row.ID}>
                     <a
                       href={url(node.row.ID)}
-                      className="flex min-h-11 items-center gap-2 text-base text-ink no-underline"
+                      className="flex min-h-11 items-center gap-2 text-base text-foreground no-underline"
                     >
                       <span
                         className="size-2.5 shrink-0 rounded-full"
@@ -403,7 +403,7 @@ export function Circles({
               </ul>
             </>
           ) : (
-            <p className="text-sm text-ink">
+            <p className="text-sm text-foreground">
               No circles or roles match &quot;{query}&quot;. Try another word,
               or use the list below.
             </p>
@@ -521,15 +521,15 @@ export function Circles({
                         fill="transparent"
                       />
                       <circle
-                        className="group-hover:stroke-ink/60"
+                        className="group-hover:stroke-muted-foreground"
                         cx={point.x}
                         cy={point.y}
                         r={point.r}
                         fill={
-                          showRing && role ? "var(--color-soft)" : look.fill
+                          showRing && role ? "var(--color-muted)" : look.fill
                         }
                         stroke={
-                          showRing ? "var(--color-coral-dark)" : look.stroke
+                          showRing ? "var(--color-emphasis)" : look.stroke
                         }
                         strokeWidth={showRing ? 1.5 : look.width}
                         vectorEffect="non-scaling-stroke"
@@ -539,7 +539,7 @@ export function Circles({
                         cy={point.y}
                         r={point.r + 3}
                         fill="none"
-                        stroke="var(--color-coral-dark)"
+                        stroke="var(--color-emphasis)"
                         strokeWidth={2}
                         opacity={0}
                         className="pointer-events-none ring"
@@ -560,7 +560,7 @@ export function Circles({
                   )}
                   {role && lines && (
                     <text
-                      className="pointer-events-none fill-ink font-body font-semibold"
+                      className="pointer-events-none fill-foreground font-body font-semibold"
                       fontSize={labelSize}
                       textAnchor="middle"
                     >
@@ -580,10 +580,10 @@ export function Circles({
                   )}
                   {circleText && (
                     <text
-                      className="pointer-events-none fill-ink font-display font-bold uppercase"
+                      className="pointer-events-none fill-foreground font-display font-bold uppercase"
                       fontSize={circleText.size}
                       textAnchor="middle"
-                      stroke="var(--color-paper)"
+                      stroke="var(--color-background)"
                       strokeWidth={4}
                       paintOrder="stroke"
                     >
@@ -629,11 +629,11 @@ export function Circles({
         <div
           ref={tipRef}
           hidden
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-md bg-ink px-2 py-1 text-xs font-semibold text-paper"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-md bg-inverse px-2 py-1 text-xs font-semibold text-inverse-foreground"
         />
       </div>
       {showing.length > 0 && (
-        <div className="mt-4.5 border-t border-rule pt-3.5">
+        <div className="mt-4.5 border-t border-border pt-3.5">
           <Eyebrow tone="muted">
             Inside{" "}
             {focus.kind === "outer" ? "Sapiens First Movement" : focus.row.Name}{" "}

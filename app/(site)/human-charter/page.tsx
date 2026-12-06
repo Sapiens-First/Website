@@ -39,7 +39,7 @@ export default function Page() {
             <Eyebrow
               as="div"
               tone="plain"
-              className="mx-auto mb-6 inline-block w-max bg-ink px-2.5 py-2 text-white"
+              className="mx-auto mb-6 inline-block w-max bg-inverse px-2.5 py-2 text-white"
             >
               The Human Charter · V0.1
             </Eyebrow>
@@ -68,7 +68,7 @@ export default function Page() {
             </div>
           </Container>
         </Section>
-        <Section tone="ink" spacing="none" className="relative overflow-hidden">
+        <Section tone="inverse" spacing="none" className="relative overflow-hidden">
           <StakesNight />
           <div className="relative z-1 px-7 py-20 font-display text-4xl leading-none tracking-tight text-white sm:px-12 lg:px-20 lg:py-24 xl:text-5xl">
             <Badge className="mb-7 w-max" tone="yellow">
@@ -76,7 +76,7 @@ export default function Page() {
             </Badge>
             <div className="max-w-sm font-extrabold uppercase">
               A brighter future is not guaranteed. It has to be{" "}
-              <em className={cn("text-coral not-italic", stakesNight.glow)}>
+              <em className={cn("text-primary not-italic", stakesNight.glow)}>
                 fought for.
               </em>
             </div>
@@ -90,7 +90,7 @@ export default function Page() {
           <Container>
             <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
               <div>
-                <Badge tone="coral">The Principles</Badge>
+                <Badge tone="accent">The Principles</Badge>
                 <Heading
                   size="xl"
                   className="mt-5"
@@ -98,7 +98,7 @@ export default function Page() {
                   id="principles-heading"
                 >
                   Eight principles.{" "}
-                  <span className="ink-underline ink-underline-brand-yellow">
+                  <span className="ink-underline ink-underline-yellow">
                     Three pillars.
                   </span>
                 </Heading>
@@ -128,7 +128,7 @@ export default function Page() {
             </p>
             <InterestForm interest="membership" submitLabel="Add my name →" />
           </div>
-          <div className="relative flex min-h-112 flex-col justify-end overflow-hidden border-l-2 border-l-ink bg-ink px-14 py-16 text-white before:absolute before:-top-24 before:left-6 before:font-quote before:text-9xl before:leading-none before:text-coral before:content-['\201C'] max-lg:border-t-2 max-lg:border-l-0 max-lg:border-t-ink">
+          <div className="relative flex min-h-112 flex-col justify-end overflow-hidden border-l-2 border-l-border-strong bg-inverse px-14 py-16 text-white before:absolute before:-top-24 before:left-6 before:font-quote before:text-9xl before:leading-none before:text-primary before:content-['\201C'] max-lg:border-t-2 max-lg:border-l-0 max-lg:border-t-border-strong">
             <NorthStar
               variant="beacon"
               className="absolute top-10 right-10 w-36 max-sm:top-6 max-sm:right-6 max-sm:w-24 lg:w-48"
@@ -137,7 +137,7 @@ export default function Page() {
               We offer these as a North Star — a vision that empowers us to
               fight for our Rights for the decades ahead.
             </blockquote>
-            <cite className="relative z-2 mt-5 block text-sm font-bold tracking-wider text-brand-yellow uppercase not-italic">
+            <cite className="relative z-2 mt-5 block text-sm font-bold tracking-wider text-yellow uppercase not-italic">
               The Human Charter, v0.1
             </cite>
           </div>

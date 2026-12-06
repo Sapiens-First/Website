@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/cn";
 
-const textVariants = cva("font-body text-ink", {
+const textVariants = cva("font-body text-foreground", {
   variants: {
     size: {
       lead: "text-xl leading-snug lg:text-2xl xl:text-3xl",
@@ -32,12 +32,12 @@ const eyebrowVariants = cva(
   {
     variants: {
       tone: {
-        coral: "text-coral-dark in-data-[theme=ntk]:text-primary",
+        emphasis: "text-emphasis",
         muted: "text-muted-foreground",
         plain: "",
       },
     },
-    defaultVariants: { tone: "coral" },
+    defaultVariants: { tone: "emphasis" },
   },
 );
 

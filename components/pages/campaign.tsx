@@ -26,10 +26,10 @@ type Campaign = {
 };
 
 const tabColors = [
-  "col-start-1 border-t-coral",
-  "col-start-2 border-t-brand-purple",
-  "col-start-3 border-t-brand-blue",
-  "col-start-4 border-t-brand-yellow",
+  "col-start-1 border-t-primary",
+  "col-start-2 border-t-purple",
+  "col-start-3 border-t-blue",
+  "col-start-4 border-t-yellow",
 ];
 
 export function CampaignAccordion({ campaigns }: { campaigns: Campaign[] }) {
@@ -51,11 +51,11 @@ export function CampaignAccordion({ campaigns }: { campaigns: Campaign[] }) {
           <Card
             asChild
             className={cn(
-              "group row-start-1 w-full cursor-pointer flex-row items-center justify-center gap-3.5 border-t-8 px-6 py-5 text-left transition-colors duration-200 hover:bg-paper focus-visible:-outline-offset-2 focus-visible:outline-coral/40 max-md:px-5",
+              "group row-start-1 w-full cursor-pointer flex-row items-center justify-center gap-3.5 border-t-8 px-6 py-5 text-left transition-colors duration-200 hover:bg-background focus-visible:-outline-offset-2 focus-visible:outline-primary/40 max-md:px-5",
               tabColors[index],
               index > 0 && (index === 1 ? "delay-150" : "delay-300"),
               activeId === campaign.id &&
-                "border-b-card hover:bg-card max-lg:border-b-ink",
+                "border-b-card hover:bg-card max-lg:border-b-border-strong",
             )}
           >
             <button
@@ -81,7 +81,7 @@ export function CampaignAccordion({ campaigns }: { campaigns: Campaign[] }) {
           {panelPosition === campaign.id && (
             <div
               className={cn(
-                "col-span-full row-start-2 grid border-2 border-t-0 border-ink bg-white transition-[grid-template-rows,opacity] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] max-lg:border-t-2",
+                "col-span-full row-start-2 grid border-2 border-t-0 border-border-strong bg-card transition-[grid-template-rows,opacity] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] max-lg:border-t-2",
                 activeId
                   ? "grid-rows-[1fr] opacity-100"
                   : "grid-rows-[0fr] opacity-0",
@@ -95,13 +95,13 @@ export function CampaignAccordion({ campaigns }: { campaigns: Campaign[] }) {
                     key={panel.id}
                   >
                     <Text className="mx-0 mt-0 mb-4">{panel.summary}</Text>
-                    <span className="mb-2 block font-body text-sm tracking-widest text-coral-dark uppercase">
+                    <span className="mb-2 block font-body text-sm tracking-widest text-emphasis uppercase">
                       Metrics
                     </span>
                     <ul className="flex list-none flex-col gap-1.5">
                       {panel.metrics.map((metric) => (
                         <li
-                          className="relative pl-4 text-lg leading-normal font-medium text-ink before:absolute before:left-0 before:text-coral before:opacity-60 before:content-['–']"
+                          className="relative pl-4 text-lg leading-normal font-medium text-foreground before:absolute before:left-0 before:text-primary before:opacity-60 before:content-['–']"
                           key={metric}
                         >
                           {metric}
@@ -143,7 +143,7 @@ export function CampaignActionHero({
               <Link href="/campaigns">← All campaigns</Link>
             </Button>
             <div>
-              <Badge tone="coral">{title}</Badge>
+              <Badge tone="accent">{title}</Badge>
             </div>
           </div>
           <Heading
@@ -168,7 +168,7 @@ export function CampaignActionHero({
               <Link href="#the-call">Read the letter ↓</Link>
             </Button>
           </div>
-          <p className="mt-6 hidden max-w-sm border-t-2 border-ink pt-4 text-sm leading-relaxed lg:block">
+          <p className="mt-6 hidden max-w-sm border-t-2 border-border-strong pt-4 text-sm leading-relaxed lg:block">
             Your voice belongs in the debate. Add your support for the call, or
             read the full letter below.
           </p>
@@ -199,7 +199,7 @@ function CampaignSignatureForm({
   return (
     <div
       id="sign"
-      className="border-2 border-ink bg-white p-5 shadow-hard-lg sm:p-7"
+      className="border-2 border-border-strong bg-card p-5 shadow-hard-lg sm:p-7"
     >
       <Heading size="md" className="mb-3">
         {signature ? "You’ve signed this campaign ✓" : "Sign the open letter."}

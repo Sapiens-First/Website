@@ -5,7 +5,7 @@ const ATLAS_ORGANIZATION_ID = "sapiens-first";
 const ATLAS_ORGANIZATION_NAME = "Sapiens First Movement";
 const ANCHOR_NAME = "Sapiens First Global";
 
-const HUES = ["#ED3B91", "#1678EE", "#00A878", "#8B4DFF", "#FF7870", "#16344A"];
+const HUES = ["var(--color-pink)", "var(--color-blue)", "var(--color-success)", "var(--color-purple)", "var(--color-coral)", "var(--color-navy)"];
 
 type CircleKind = "outer" | "anchor" | "branch" | "nested" | "role";
 
@@ -38,7 +38,7 @@ function make(row: AtlasRow, kind: CircleKind = "nested"): PackedNode {
     y: 0,
     r: 0,
     depth: 0,
-    hue: "#18251F",
+    hue: "var(--color-foreground)",
     band: 21,
     kind: row.Type === "Role" ? "role" : kind,
   };
@@ -149,7 +149,7 @@ export function circleLayout(records: AtlasRow[]): CircleModel {
   });
   if (anchor) {
     anchor.kind = "anchor";
-    anchor.hue = "#FFC928";
+    anchor.hue = "var(--color-yellow)";
   }
   function kinds(node: PackedNode) {
     if (

@@ -50,7 +50,7 @@ export default function CalendarPage() {
             your own calendar’s time zone.
           </p>
           <div
-            className="overflow-x-auto border-2 border-ink bg-white"
+            className="overflow-x-auto border-2 border-border-strong bg-card"
             tabIndex={0}
             role="region"
             aria-label="Public calendar; scroll horizontally on smaller screens"
@@ -73,7 +73,7 @@ export default function CalendarPage() {
             .
           </p>
 
-          <div className="mt-10 border-t-2 border-ink pt-8">
+          <div className="mt-10 border-t-2 border-border-strong pt-8">
             <Heading size="md">Keep us on your calendar</Heading>
             <p className="mt-3 max-w-2xl leading-relaxed">
               Subscribe for future events and schedule updates. Google Calendar
@@ -94,7 +94,7 @@ export default function CalendarPage() {
             <Accordion type="single" collapsible>
               <AccordionItem
                 value="item"
-                className="mt-6 max-w-3xl border-2 border-ink p-5"
+                className="mt-6 max-w-3xl border-2 border-border-strong p-5"
               >
                 <AccordionTrigger className="flex-initial justify-start font-bold">
                   Need a calendar subscription URL?

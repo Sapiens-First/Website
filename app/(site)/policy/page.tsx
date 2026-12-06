@@ -93,9 +93,9 @@ const pillars = [
 ];
 
 const pillarColors = [
-  "[--pillar-color:var(--color-brand-yellow)]",
-  "[--pillar-color:var(--color-brand-blue)]",
-  "[--pillar-color:var(--color-brand-purple)]",
+  "[--pillar-color:var(--color-yellow)]",
+  "[--pillar-color:var(--color-blue)]",
+  "[--pillar-color:var(--color-purple)]",
 ];
 const pillarClass = "mb-16 border-b-0 last:mb-0";
 const headingClass =
@@ -106,16 +106,16 @@ const bodyClass =
 export default function Page() {
   return (
     <>
-      <div className="relative flex flex-col justify-center overflow-hidden border-b-2 border-ink bg-paper py-10">
+      <div className="relative flex flex-col justify-center overflow-hidden border-b-2 border-border-strong bg-background py-10">
         <Container>
-          <Badge tone="coral" className="mb-6.5">
+          <Badge tone="accent" className="mb-6.5">
             Policy Brief — Sapiens First
           </Badge>
           <Heading as="h1" size="display" className="relative z-2 text-left">
             A People&apos;s Agenda
             <br />
             for the{" "}
-            <span className="ink-underline whitespace-normal ink-underline-brand-blue">
+            <span className="ink-underline whitespace-normal ink-underline-blue">
               Age of AI.
             </span>
           </Heading>
@@ -129,7 +129,7 @@ export default function Page() {
         <Section tone="clear">
           <Container>
             <div className="flex items-start gap-14 max-lg:flex-col max-lg:gap-8">
-              <aside className="sticky top-24 max-h-180 w-60 shrink-0 scrollbar-thin [scrollbar-color:var(--color-line)_transparent] overflow-y-auto max-lg:static max-lg:max-h-none max-lg:w-full max-lg:overflow-visible">
+              <aside className="sticky top-24 max-h-180 w-60 shrink-0 scrollbar-thin [scrollbar-color:var(--color-border)_transparent] overflow-y-auto max-lg:static max-lg:max-h-none max-lg:w-full max-lg:overflow-visible">
                 <PolicyToc pillars={pillars} />
               </aside>
               <div className="min-w-0 flex-1">
@@ -145,7 +145,7 @@ export default function Page() {
                     id="overview"
                   >
                     <div className={headingClass}>
-                      <span className="text-ink">Overview</span>
+                      <span className="text-foreground">Overview</span>
                     </div>
                     <p className={bodyClass}>
                       Broadly, Sapiens First advocates to protect humanity,
@@ -155,7 +155,7 @@ export default function Page() {
                     <p className={bodyClass}>
                       Our approach to policy advocacy is:
                     </p>
-                    <ul className="mb-4 flex list-disc flex-col gap-2 pl-5 text-lg leading-normal marker:text-coral-dark xl:text-xl">
+                    <ul className="mb-4 flex list-disc flex-col gap-2 pl-5 text-lg leading-normal marker:text-emphasis xl:text-xl">
                       <li>
                         Run campaigns that are politically feasible and allow us
                         to mobilize a broad coalition.
@@ -186,25 +186,25 @@ export default function Page() {
                         key={pillar.id}
                       >
                         <div className={headingClass}>
-                          <span className="text-ink">{pillar.title}</span>
+                          <span className="text-foreground">{pillar.title}</span>
                         </div>
                         <p className={cn(bodyClass, "mt-4 mb-8")}>
                           {pillar.lead}
                         </p>
                         {pillar.policies.map((policy) => (
                           <AccordionItem
-                            className="border-t-2 border-ink transition-colors duration-350 [counter-increment:policy-num] last:border-b-2 data-[state=open]:bg-paper"
+                            className="border-t-2 border-border-strong transition-colors duration-350 [counter-increment:policy-num] last:border-b-2 data-[state=open]:bg-background"
                             id={policy.id}
                             key={policy.id}
                             value={policy.id}
                             data-policy-card
                           >
-                            <AccordionTrigger className="w-full border-l-6 border-(--pillar-color) px-6 py-5 focus-visible:-outline-offset-2 focus-visible:outline-coral/40 max-sm:p-4 [&>svg]:opacity-55 aria-expanded:[&>svg]:opacity-100">
+                            <AccordionTrigger className="w-full border-l-6 border-(--pillar-color) px-6 py-5 focus-visible:-outline-offset-2 focus-visible:outline-primary/40 max-sm:p-4 [&>svg]:opacity-55 aria-expanded:[&>svg]:opacity-100">
                               <span className="font-display text-2xl leading-tight font-extrabold tracking-normal uppercase before:mr-3 before:font-bold before:tracking-wide before:content-[counter(policy-num,decimal-leading-zero)] xl:text-3xl">
                                 {policy.title}
                               </span>
                             </AccordionTrigger>
-                            <AccordionContent className="border-t border-coral/20 px-6 pt-1 pb-7 max-sm:px-4 max-sm:pb-5">
+                            <AccordionContent className="border-t border-primary/20 px-6 pt-1 pb-7 max-sm:px-4 max-sm:pb-5">
                               {policy.id === "citizens-dividend" && (
                                 <div className="pt-5">
                                   <p className={bodyClass}>

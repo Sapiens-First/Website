@@ -47,8 +47,8 @@ export function Moon({
   return (
     <svg className="block" viewBox="0 0 40 40" width={size} height={size}>
       <mask id={mask}>
-        <rect width="40" height="40" fill="#fff" />
-        <circle cx={cutX} cy={cutY} r="14" fill="#000" />
+        <rect width="40" height="40" fill="white" />
+        <circle cx={cutX} cy={cutY} r="14" fill="black" />
       </mask>
       <circle
         cx="20"

@@ -8,10 +8,10 @@ import {
 import { cn } from "@/lib/cn";
 
 const numberColors = [
-  "text-coral-dark",
-  "text-brand-blue",
-  "text-brand-purple",
-  "text-brand-pink",
+  "text-emphasis",
+  "text-blue",
+  "text-purple",
+  "text-pink",
 ];
 
 export function Faq({
@@ -30,7 +30,7 @@ export function Faq({
       type="single"
       collapsible
       defaultValue={open ? String(open) : undefined}
-      className={cn("mt-11 border-t-2 border-border", className)}
+      className={cn("mt-11 border-t-2 border-border-strong in-data-[theme=ntk]:border-border", className)}
       {...props}
     >
       {children}
@@ -50,14 +50,14 @@ export function FaqItem({
   return (
     <AccordionItem
       value={String(number)}
-      className={cn("border-b-2 border-border last:border-b-0", className)}
+      className={cn("border-b-2 border-border-strong in-data-[theme=ntk]:border-border last:border-b-0", className)}
     >
       <AccordionTrigger
         className="group py-6 hover:text-primary"
         icon={
           <span
             aria-hidden="true"
-            className="grid size-6 shrink-0 place-items-center border-2 border-border text-sm font-black after:content-['+'] group-aria-expanded:after:content-['−']"
+            className="grid size-6 shrink-0 place-items-center border-2 border-border-strong in-data-[theme=ntk]:border-border text-sm font-black after:content-['+'] group-aria-expanded:after:content-['−']"
           />
         }
       >

@@ -81,7 +81,7 @@ function RangeDial({
 }) {
   const id = idOverride ?? label.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-");
   return (
-    <div className="border-t border-rule py-3">
+    <div className="border-t border-border py-3">
       <div className="mb-2 flex items-baseline justify-between gap-3">
         <label htmlFor={id} className="text-sm leading-snug font-bold">
           {label}
@@ -95,7 +95,7 @@ function RangeDial({
       </div>
       <input
         id={id}
-        className="h-2 w-full cursor-pointer accent-brand-blue"
+        className="h-2 w-full cursor-pointer accent-blue"
         type="range"
         min={min}
         max={max}
@@ -128,10 +128,10 @@ function CountDial({
   onChange: (value: number) => void;
 }) {
   return (
-    <label className="flex items-center justify-between gap-3 border-t border-rule py-3 text-sm leading-snug font-bold">
+    <label className="flex items-center justify-between gap-3 border-t border-border py-3 text-sm leading-snug font-bold">
       <span>{label}</span>
       <input
-        className="w-24 border-2 border-ink bg-white px-2 py-1.5 text-right tabular-nums"
+        className="w-24 border-2 border-border-strong bg-card px-2 py-1.5 text-right tabular-nums"
         type="number"
         min={min}
         max={max}
@@ -279,7 +279,7 @@ function GrowthChart({
                 y1={top}
                 x2={x(event.month)}
                 y2={height - bottom}
-                stroke="var(--color-coral-dark)"
+                stroke="var(--color-emphasis)"
                 strokeWidth="2"
                 strokeDasharray="4 4"
               />
@@ -287,7 +287,7 @@ function GrowthChart({
                 cx={x(event.month)}
                 cy={top + 9 + (index % 2) * 19}
                 r="9"
-                fill="var(--color-coral-dark)"
+                fill="var(--color-emphasis)"
               />
               <text
                 x={x(event.month)}
@@ -320,14 +320,14 @@ function GrowthChart({
                 y1={yy}
                 x2={width - right}
                 y2={yy}
-                stroke="var(--color-rule)"
+                stroke="var(--color-border)"
                 strokeWidth="1"
               />
               <text
                 x={left - 10}
                 y={yy + 4}
                 textAnchor="end"
-                fill="var(--color-ink)"
+                fill="var(--color-foreground)"
                 fontSize="12"
               >
                 {shortCount(value)}
@@ -342,14 +342,14 @@ function GrowthChart({
               y1={y(PARTICIPATION_GOAL)}
               x2={width - right}
               y2={y(PARTICIPATION_GOAL)}
-              stroke="var(--color-coral-dark)"
+              stroke="var(--color-emphasis)"
               strokeWidth="2"
               strokeDasharray="7 6"
             />
             <text
               x={left + 8}
               y={y(PARTICIPATION_GOAL) - 8}
-              fill="var(--color-coral-dark)"
+              fill="var(--color-emphasis)"
               fontSize="12"
               fontWeight="700"
             >
@@ -360,7 +360,7 @@ function GrowthChart({
         <path
           d={targetPath}
           fill="none"
-          stroke="var(--color-ink)"
+          stroke="var(--color-foreground)"
           strokeWidth="2"
           strokeDasharray="5 6"
           opacity="0.65"
@@ -368,7 +368,7 @@ function GrowthChart({
         <path
           d={modelPath}
           fill="none"
-          stroke="var(--color-brand-blue)"
+          stroke="var(--color-blue)"
           strokeWidth="4"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -388,10 +388,10 @@ function GrowthChart({
                 r={active ? 8 : point.monthIndex % 3 === 0 ? 5 : 3}
                 fill={
                   active
-                    ? "var(--color-brand-yellow)"
-                    : "var(--color-brand-blue)"
+                    ? "var(--color-yellow)"
+                    : "var(--color-blue)"
                 }
-                stroke={active ? "var(--color-ink)" : "white"}
+                stroke={active ? "var(--color-foreground)" : "white"}
                 strokeWidth="2"
               />
             </g>
@@ -402,7 +402,7 @@ function GrowthChart({
           y1={top}
           x2={x(selected.monthIndex)}
           y2={height - bottom}
-          stroke="var(--color-ink)"
+          stroke="var(--color-foreground)"
           strokeWidth="1.5"
           strokeDasharray="3 5"
           opacity="0.7"
@@ -411,8 +411,8 @@ function GrowthChart({
           cx={x(selected.monthIndex)}
           cy={y(selectedValue)}
           r="8"
-          fill="var(--color-brand-yellow)"
-          stroke="var(--color-ink)"
+          fill="var(--color-yellow)"
+          stroke="var(--color-foreground)"
           strokeWidth="2"
         />
         {(mode === "cumulative" ? [0, 3, 6, 9, 12] : [1, 3, 6, 9, 12]).map(
@@ -422,7 +422,7 @@ function GrowthChart({
               x={x(month)}
               y={height - 12}
               textAnchor="middle"
-              fill="var(--color-ink)"
+              fill="var(--color-foreground)"
               fontSize="12"
               fontWeight={month === selectedMonth ? "700" : "400"}
             >
@@ -447,14 +447,14 @@ function Metric({
   detail: string;
 }) {
   return (
-    <div className="border-t-2 border-ink py-3">
-      <Eyebrow tone="plain" className="text-ink/65">
+    <div className="border-t-2 border-border-strong py-3">
+      <Eyebrow tone="plain" className="text-muted-foreground">
         {label}
       </Eyebrow>
       <p className="mt-1 font-display text-3xl leading-none font-bold tabular-nums sm:text-4xl">
         {value}
       </p>
-      <p className="mt-1 text-xs leading-snug text-ink/70">{detail}</p>
+      <p className="mt-1 text-xs leading-snug text-muted-foreground">{detail}</p>
     </div>
   );
 }
@@ -563,12 +563,12 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
   }
 
   return (
-    <main className="bg-paper pb-16">
+    <main className="bg-background pb-16">
       <Section tone="yellow" spacing="none" id="outcomes">
         <Container className="py-10 sm:py-14 lg:py-16">
           <div className="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-              <Badge tone="ink" className="mb-5">
+              <Badge tone="inverse" className="mb-5">
                 Sapiens First · movement growth model
               </Badge>
               <Heading
@@ -583,7 +583,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                 recruitment, and training.
               </p>
             </div>
-            <div className="border-2 border-ink bg-ink p-5 text-white shadow-hard-lg shadow-coral sm:p-7">
+            <div className="border-2 border-border-strong bg-inverse p-5 text-white shadow-hard-lg shadow-primary sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <Eyebrow tone="plain">
                   Sep 30, 2027 ·{" "}
@@ -594,12 +594,12 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                       : presetLabels[preset]}
                 </Eyebrow>
                 <span
-                  className={`px-2.5 py-1 text-xs font-black tracking-wider text-ink uppercase ${goalCleared ? "bg-brand-yellow" : "bg-coral"}`}
+                  className={`px-2.5 py-1 text-xs font-black tracking-wider text-foreground uppercase ${goalCleared ? "bg-yellow" : "bg-primary"}`}
                 >
                   {goalCleared ? "Goal cleared" : "Goal not reached"}
                 </span>
               </div>
-              <p className="mt-5 font-display text-6xl leading-none font-extrabold text-brand-yellow tabular-nums sm:text-7xl">
+              <p className="mt-5 font-display text-6xl leading-none font-extrabold text-yellow tabular-nums sm:text-7xl">
                 {shortCount(ending.participants)}
               </p>
               <p className="mt-2 text-sm font-bold text-white/80">
@@ -614,22 +614,22 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
 
           <nav
             aria-label="Page sections"
-            className="mt-9 flex flex-wrap gap-2 border-t-2 border-ink pt-4"
+            className="mt-9 flex flex-wrap gap-2 border-t-2 border-border-strong pt-4"
           >
             <a
-              className="bg-ink px-3 py-2 text-xs font-black tracking-widest text-white uppercase"
+              className="bg-inverse px-3 py-2 text-xs font-black tracking-widest text-white uppercase"
               href="#outcomes"
             >
               Outcomes
             </a>
             <a
-              className="border-2 border-ink bg-white px-3 py-1.5 text-xs font-black tracking-widest uppercase"
+              className="border-2 border-border-strong bg-card px-3 py-1.5 text-xs font-black tracking-widest uppercase"
               href="#strategy"
             >
               Strategy
             </a>
             <a
-              className="border-2 border-ink bg-white px-3 py-1.5 text-xs font-black tracking-widest uppercase"
+              className="border-2 border-border-strong bg-card px-3 py-1.5 text-xs font-black tracking-widest uppercase"
               href="#scorecard"
             >
               Scorecard
@@ -647,13 +647,13 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                 Participation over time
               </Heading>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-ink/75">
+            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
               Choose a month to inspect the model. Switch between total active
               people and the number gained or lost each month.
             </p>
           </div>
 
-          <div className="border-2 border-ink bg-white p-3 sm:p-5">
+          <div className="border-2 border-border-strong bg-card p-3 sm:p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div
                 className="flex flex-wrap items-center gap-2"
@@ -678,7 +678,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                   </Button>
                 ))}
               </div>
-              <p className="text-xs font-bold text-ink/60">{selected.date}</p>
+              <p className="text-xs font-bold text-muted-foreground">{selected.date}</p>
             </div>
             <Eyebrow
               as="div"
@@ -686,14 +686,14 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
               className="mb-1 flex flex-wrap items-center gap-x-5 gap-y-2"
             >
               <span className="inline-flex items-center gap-2">
-                <i className="h-1 w-6 bg-brand-blue" aria-hidden="true" />
+                <i className="h-1 w-6 bg-blue" aria-hidden="true" />
                 {chartMode === "cumulative"
                   ? "Active total"
                   : "Net change / month"}
               </span>
               <span className="inline-flex items-center gap-2">
                 <i
-                  className="h-0 w-6 border-t-2 border-dashed border-ink"
+                  className="h-0 w-6 border-t-2 border-dashed border-border-strong"
                   aria-hidden="true"
                 />
                 {chartMode === "cumulative"
@@ -701,9 +701,9 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                   : "Change required / month"}
               </span>
               {triggerEvents.length > 0 && (
-                <span className="inline-flex items-center gap-2 text-coral-dark">
+                <span className="inline-flex items-center gap-2 text-emphasis">
                   <i
-                    className="size-3 bg-coral/40 ring-1 ring-coral-dark"
+                    className="size-3 bg-primary/40 ring-1 ring-emphasis"
                     aria-hidden="true"
                   />
                   Trigger window
@@ -721,12 +721,12 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
             <Section
               tone="clear"
               spacing="none"
-              className="mt-5 border-2 border-b-0 border-ink p-4 sm:p-5"
+              className="mt-5 border-2 border-b-0 border-border-strong p-4 sm:p-5"
               aria-labelledby="trigger-events-heading"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="max-w-2xl">
-                  <Badge tone="coral">Model a trigger</Badge>
+                  <Badge tone="accent">Model a trigger</Badge>
                   <Heading
                     as="h3"
                     size="sm"
@@ -735,7 +735,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                   >
                     Add a trigger event to the model
                   </Heading>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/75">
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     A public event can bring a short burst of attention. Add a
                     hypothetical one to test how timing, readiness, and
                     follow-up affect participation.
@@ -756,7 +756,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
               </div>
 
               {triggerEvents.length === 0 ? (
-                <p className="mt-4 border-t border-rule pt-3 text-sm leading-relaxed text-ink/70">
+                <p className="mt-4 border-t border-border pt-3 text-sm leading-relaxed text-muted-foreground">
                   No event is modeled. The example starts in Mar ’27 for two
                   months; you can change every assumption.
                 </p>
@@ -765,7 +765,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                   <div className="mt-5 grid gap-3 lg:grid-cols-2">
                     {triggerEvents.map((event, index) => (
                       <fieldset
-                        className="border-2 border-ink bg-white p-4"
+                        className="border-2 border-border-strong bg-card p-4"
                         key={event.id}
                       >
                         <legend className="font-display text-xl font-bold uppercase">
@@ -775,7 +775,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                           <Button
                             variant="text"
                             size="sm"
-                            className="text-coral-dark"
+                            className="text-emphasis"
                             type="button"
                             aria-label={`Remove ${event.name}`}
                             onClick={() =>
@@ -790,7 +790,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                         <label className="block text-sm font-bold">
                           Event label
                           <input
-                            className="mt-1 w-full border-2 border-ink p-2 font-body font-normal"
+                            className="mt-1 w-full border-2 border-border-strong p-2 font-body font-normal"
                             type="text"
                             maxLength={48}
                             value={event.name}
@@ -807,7 +807,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                           <label className="block text-sm font-bold">
                             Starts
                             <select
-                              className="mt-1 w-full border-2 border-ink bg-white p-2"
+                              className="mt-1 w-full border-2 border-border-strong bg-card p-2"
                               value={event.month}
                               onChange={(input) => {
                                 const month = Number(input.currentTarget.value);
@@ -888,7 +888,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                       output={percent(triggerReadiness)}
                       onChange={setTriggerReadiness}
                     />
-                    <p className="text-xs leading-relaxed text-ink/70">
+                    <p className="text-xs leading-relaxed text-muted-foreground">
                       Readiness scales action and organizer-training rates; it
                       does not increase reach. Raise it when local leaders,
                       clear actions, and follow-up are ready.
@@ -896,7 +896,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                   </div>
 
                   {noTriggerEnd && (
-                    <p className="mt-4 border-t-2 border-ink pt-3 text-sm font-bold">
+                    <p className="mt-4 border-t-2 border-border-strong pt-3 text-sm font-bold">
                       Modeled effect by Sep ’27 versus the same assumptions
                       without a trigger: {signedCount(triggerLift)} active
                       people, {signedCount(triggerMemberLift)} members, and{" "}
@@ -906,14 +906,14 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                 </>
               )}
 
-              <p className="mt-4 border-t border-rule pt-3 text-xs leading-relaxed text-ink/65">
+              <p className="mt-4 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">
                 Coral bands show the months when a trigger lifts the model. This
                 draws on Bill Moyer’s Movement Action Plan, Stage 4 (take-off).
                 A trigger is a scenario assumption, not a scheduled event or a
                 prediction. MAP stages can overlap; the model does not predict
                 public opinion or policy wins. Read the{" "}
                 <a
-                  className="font-bold underline decoration-coral underline-offset-2"
+                  className="font-bold underline decoration-primary underline-offset-2"
                   href="https://www.indybay.org/olduploads/movement_action_plan.pdf"
                   target="_blank"
                   rel="noreferrer"
@@ -924,14 +924,14 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
               </p>
             </Section>
             <label
-              className="mt-2 block text-xs font-bold text-ink/70"
+              className="mt-2 block text-xs font-bold text-muted-foreground"
               htmlFor="journey-month"
             >
               Use the slider to choose a month
             </label>
             <input
               id="journey-month"
-              className="mt-2 h-2 w-full cursor-pointer accent-brand-blue"
+              className="mt-2 h-2 w-full cursor-pointer accent-blue"
               type="range"
               min={0}
               max={12}
@@ -942,7 +942,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                 setSelectedMonth(Number(event.currentTarget.value))
               }
             />
-            <p className="mt-4 border-l-4 border-coral bg-paper px-3 py-2 text-sm leading-snug">
+            <p className="mt-4 border-l-4 border-primary bg-background px-3 py-2 text-sm leading-snug">
               {selected.activeTriggerNames.length > 0 ? (
                 <>
                   <strong>{selected.activeTriggerNames.join(", ")}</strong> is
@@ -959,7 +959,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                 "No trigger is modeled yet. Add a hypothetical event in the panel above to see how it changes the curve."
               )}
             </p>
-            <p className="mt-3 text-xs leading-relaxed text-ink/65">
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
               Trigger attention is temporary. If people return and become
               organizers, their work continues after the attention spike ends.
             </p>
@@ -987,13 +987,13 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
             <Accordion type="single" collapsible>
               <AccordionItem
                 value="item"
-                className="mt-4 border-t-2 border-ink pt-3"
+                className="mt-4 border-t-2 border-border-strong pt-3"
               >
                 <AccordionTrigger className="flex-none justify-start text-sm font-bold">
                   See this month’s activity details
                 </AccordionTrigger>
                 <AccordionContent>
-                  <div className="mt-3 grid grid-cols-2 border-t border-rule sm:grid-cols-4">
+                  <div className="mt-3 grid grid-cols-2 border-t border-border sm:grid-cols-4">
                     {[
                       ["Invitations", selected.invitations],
                       ["First actions", selected.actions],
@@ -1005,10 +1005,10 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                       ["Local circles", selected.circles],
                     ].map(([label, value]) => (
                       <div
-                        className="border-b border-rule px-2 py-3"
+                        className="border-b border-border px-2 py-3"
                         key={label}
                       >
-                        <p className="text-xs font-bold text-ink/65">{label}</p>
+                        <p className="text-xs font-bold text-muted-foreground">{label}</p>
                         <p className="mt-1 font-display text-xl leading-none font-bold tabular-nums">
                           {count(Number(value))}
                         </p>
@@ -1018,7 +1018,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
-            <p className="mt-3 text-xs leading-relaxed text-ink/65">
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
               {chartMode === "cumulative"
                 ? "The total view uses a logarithmic scale: equal vertical gaps mean 10× growth. "
                 : "Monthly change is linear; below zero means the active group shrank. "}
@@ -1026,7 +1026,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
             </p>
           </div>
 
-          <p className="mt-4 text-xs leading-relaxed text-ink/65">
+          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
             Capacity assumes local circles handle follow-up; no central
             direct-support staff are included.
           </p>
@@ -1034,13 +1034,13 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
           <Accordion type="single" collapsible>
             <AccordionItem
               value="item"
-              className="mt-5 border-t-2 border-ink pt-3"
+              className="mt-5 border-t-2 border-border-strong pt-3"
             >
               <AccordionTrigger className="flex-none justify-start text-sm font-bold">
                 See Q3 activity totals
               </AccordionTrigger>
               <AccordionContent>
-                <div className="mt-3 grid grid-cols-2 border-t border-rule sm:grid-cols-3">
+                <div className="mt-3 grid grid-cols-2 border-t border-border sm:grid-cols-3">
                   {[
                     ["Invitations", finalQuarter.invitations],
                     ["First actions", finalQuarter.actions],
@@ -1049,8 +1049,8 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                     ["New member roles", finalQuarter.newMembers],
                     ["New organizers", finalQuarter.newlyTrained],
                   ].map(([label, value]) => (
-                    <div className="border-b border-rule p-3" key={label}>
-                      <p className="text-xs font-bold text-ink/65">{label}</p>
+                    <div className="border-b border-border p-3" key={label}>
+                      <p className="text-xs font-bold text-muted-foreground">{label}</p>
                       <p className="mt-1 font-display text-2xl leading-none font-bold tabular-nums">
                         {shortCount(Number(value))}
                       </p>
@@ -1064,13 +1064,13 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
           <Accordion type="single" collapsible>
             <AccordionItem
               value="item"
-              className="mt-6 border-2 border-ink bg-white data-[state=open]:shadow-[5px_5px_0_var(--color-brand-yellow)]"
+              className="mt-6 border-2 border-border-strong bg-card data-[state=open]:shadow-[5px_5px_0_var(--color-yellow)]"
             >
-              <AccordionTrigger className="p-4 font-display text-2xl leading-none font-bold uppercase sm:px-5 [&>svg]:text-brand-blue">
+              <AccordionTrigger className="p-4 font-display text-2xl leading-none font-bold uppercase sm:px-5 [&>svg]:text-blue">
                 <span>Adjust the growth dials </span>
               </AccordionTrigger>
               <AccordionContent>
-                <div className="border-t-2 border-ink px-4 py-5 sm:px-5">
+                <div className="border-t-2 border-border-strong px-4 py-5 sm:px-5">
                   <div className="mb-5 flex flex-wrap items-center gap-2">
                     {(Object.keys(growthPresets) as GrowthPreset[]).map(
                       (key) => (
@@ -1088,7 +1088,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                       ),
                     )}
                     {preset === "custom" && (
-                      <span className="p-2 text-xs font-bold text-ink/60">
+                      <span className="p-2 text-xs font-bold text-muted-foreground">
                         Your assumptions
                       </span>
                     )}
@@ -1217,7 +1217,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                     </fieldset>
                   </div>
 
-                  <p className="mt-5 max-w-3xl border-l-4 border-brand-yellow pl-3 text-xs leading-relaxed text-ink/70">
+                  <p className="mt-5 max-w-3xl border-l-4 border-yellow pl-3 text-xs leading-relaxed text-muted-foreground">
                     The goal case is intentionally demanding: 500 invitations
                     per organizer each quarter, 15.5% of eligible members
                     becoming organizers each quarter, and 40 repeat participants
@@ -1229,7 +1229,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
             </AccordionItem>
           </Accordion>
 
-          <p className="mt-4 max-w-4xl text-xs leading-relaxed text-ink/65">
+          <p className="mt-4 max-w-4xl text-xs leading-relaxed text-muted-foreground">
             <strong>Active participant:</strong> a distinct person completing at
             least two meaningful campaign actions in a rolling 12 months. A
             sign-up, impression, or RSVP by itself does not count. Starting

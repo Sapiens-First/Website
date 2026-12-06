@@ -39,21 +39,21 @@ export const metadata: Metadata = pageMetadata({
 
 const aboutGrid = "grid grid-cols-2 items-start gap-16 max-lg:grid-cols-1";
 const aboutArt =
-  "relative min-h-100 overflow-hidden border-2 border-ink bg-paper max-lg:min-h-80";
+  "relative min-h-100 overflow-hidden border-2 border-border-strong bg-background max-lg:min-h-80";
 const focusAreas = [
   {
     title: "Protect Humanity",
-    border: "border-brand-yellow",
+    border: "border-yellow",
     text: "Cutting-edge artificial intelligence has the potential to cause mass devastation if left unchecked. To combat this, major powers must cooperate to lead the development of safe superintelligence. Frontier AI must be developed transparently, and we should have the best scientists working to ensure AI remains under human control. Additionally, we must have civil society input on AI governance, so that the power of superintelligence benefits all of humanity.",
   },
   {
     title: "Strengthen Democracy",
-    border: "border-brand-blue",
+    border: "border-blue",
     text: "AI will have profound impacts on our democratic institutions. Done wrong, AI could empower authoritarians to violate our civil liberties; corrupt politicians through rampant wealth inequality; sully public discourse with deepfakes, addictive technology, and sensationalist media. We believe that instead, AI should enhance democratic institutions, and empower ordinary citizens to have greater participation in public life.",
   },
   {
     title: "Build a Shared Future",
-    border: "border-brand-purple",
+    border: "border-purple",
     text: "The gains from AI will be vast, and must be shared broadly across society. Currently, wealth gains from AI have concentrated in the hands of the rich few. We believe that it should be instead used to uplift all people in society through redistribution and a reinvestment in public institutions. We also believe that AI should reduce dysfunction in government, and should be used to accelerate advances in science and technology.",
   },
 ];
@@ -77,7 +77,7 @@ export default function Page() {
       <main>
         <SplitHero>
           <HeroCopy>
-            <Badge tone="ink" className="mb-5">
+            <Badge tone="inverse" className="mb-5">
               About Sapiens First
             </Badge>
             <Heading
@@ -86,7 +86,7 @@ export default function Page() {
               className="relative z-2 max-w-xs sm:max-w-md lg:max-w-xl"
             >
               Building the{" "}
-              <span className="inline-block -rotate-2 bg-brand-yellow px-[0.08em] leading-none whitespace-nowrap">
+              <span className="inline-block -rotate-2 bg-yellow px-[0.08em] leading-none whitespace-nowrap">
                 pro-human
               </span>{" "}
               movement.
@@ -96,12 +96,12 @@ export default function Page() {
               benefits the common good.
             </HeroLede>
             <a
-              className="relative z-2 mt-4 inline-block w-max border-b-2 border-ink pb-0.5 text-xs font-black tracking-widest uppercase"
+              className="relative z-2 mt-4 inline-block w-max border-b-2 border-border-strong pb-0.5 text-xs font-black tracking-widest uppercase"
               href="#vision"
             >
               Read more →
             </a>
-            <HeroLede className="text-ink italic">
+            <HeroLede className="text-foreground italic">
               Non-profit · Founded 2026 · Volunteer-powered
             </HeroLede>
           </HeroCopy>
@@ -117,10 +117,10 @@ export default function Page() {
         >
           <Container className={aboutGrid}>
             <div>
-              <Badge tone="coral">Vision</Badge>
+              <Badge tone="accent">Vision</Badge>
               <Heading size="section" className="mt-5">
                 We imagine tech for the{" "}
-                <span className="ink-underline ink-underline-brand-blue">
+                <span className="ink-underline ink-underline-blue">
                   common good.
                 </span>
               </Heading>
@@ -139,12 +139,12 @@ export default function Page() {
             <Accordion
               type="single"
               collapsible
-              className="mt-11 border-y-2 border-ink"
+              className="mt-11 border-y-2 border-border-strong"
               id="focus-areas"
             >
               <AccordionItem value="focus">
                 <AccordionTrigger
-                  className="gap-6 py-6 font-display text-2xl leading-tight font-extrabold uppercase focus-visible:outline-brand-blue xl:text-3xl"
+                  className="gap-6 py-6 font-display text-2xl leading-tight font-extrabold uppercase focus-visible:outline-blue xl:text-3xl"
                   icon={
                     <span
                       aria-hidden="true"
@@ -179,7 +179,7 @@ export default function Page() {
         </Section>
         <Section
           tone="clear"
-          className="bg-brand-blue-soft"
+          className="bg-blue-soft"
 
           id="roadmap"
         >
@@ -187,7 +187,7 @@ export default function Page() {
             <Badge tone="blue">Our Plan</Badge>
             <Heading size="section" className="mt-4.5">
               City by city,{" "}
-              <span className="ink-underline ink-underline-brand-blue">
+              <span className="ink-underline ink-underline-blue">
                 state by state.
               </span>
             </Heading>
@@ -207,7 +207,7 @@ export default function Page() {
             <Badge tone="purple">Strategy</Badge>
             <Heading size="section" className="mt-5">
               We build{" "}
-              <span className="ink-underline ink-underline-brand-purple">
+              <span className="ink-underline ink-underline-purple">
                 movement power.
               </span>
             </Heading>
@@ -221,7 +221,7 @@ export default function Page() {
               aria-label="Act, Recruit, Train cycle"
             >
               <svg
-                className="absolute inset-0 size-full overflow-visible [&_path]:fill-none [&_path]:stroke-ink [&_path]:stroke-3"
+                className="absolute inset-0 size-full overflow-visible [&_path]:fill-none [&_path]:stroke-foreground [&_path]:stroke-3"
                 viewBox="0 0 380 330"
                 preserveAspectRatio="xMidYMid meet"
                 aria-hidden="true"
@@ -235,7 +235,7 @@ export default function Page() {
                     refY="3.5"
                     orient="auto"
                   >
-                    <path d="M0,0 L7,3.5 L0,7 Z" fill="var(--color-ink)"></path>
+                    <path d="M0,0 L7,3.5 L0,7 Z" fill="var(--color-foreground)"></path>
                   </marker>
                 </defs>
                 <path
@@ -251,7 +251,7 @@ export default function Page() {
                   markerEnd="url(#cycle-arrowhead)"
                 ></path>
               </svg>
-              <div className="absolute top-[62%] left-1/2 z-2 -translate-1/2 -rotate-2 border-2 border-ink bg-white px-4 py-2.5 text-center font-display text-base leading-tight font-extrabold tracking-wider whitespace-nowrap uppercase shadow-hard max-sm:px-3 max-sm:py-2 max-sm:text-sm">
+              <div className="absolute top-[62%] left-1/2 z-2 -translate-1/2 -rotate-2 border-2 border-border-strong bg-card px-4 py-2.5 text-center font-display text-base leading-tight font-extrabold tracking-wider whitespace-nowrap uppercase shadow-hard max-sm:px-3 max-sm:py-2 max-sm:text-sm">
                 Movement
                 <br />
                 power
@@ -286,7 +286,7 @@ export default function Page() {
               <Badge tone="yellow">Founder</Badge>
               <Heading size="section" className="mt-5">
                 Rohan Prasad{" "}
-                <span className="ink-underline ink-underline-brand-yellow after:w-[min(100%,3.5em)]">
+                <span className="ink-underline ink-underline-yellow after:w-[min(100%,3.5em)]">
                   Executive Director.
                 </span>
               </Heading>
@@ -308,7 +308,7 @@ export default function Page() {
               <div className="mt-6 flex gap-2.5">
                 {socials.map((social) => (
                   <a
-                    className="inline-flex size-10.5 items-center justify-center border-2 border-ink bg-white transition duration-150 hover:-translate-y-0.5 hover:bg-coral hover:text-ink"
+                    className="inline-flex size-10.5 items-center justify-center border-2 border-border-strong bg-card transition duration-150 hover:-translate-y-0.5 hover:bg-primary hover:text-foreground"
                     href={social.href}
                     target="_blank"
                     rel="noopener"

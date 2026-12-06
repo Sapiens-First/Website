@@ -20,13 +20,13 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const donateButton =
-  "min-h-14 min-w-56 bg-brand-yellow text-base shadow-hard-sm max-sm:w-full";
-const copyLink = "underline underline-offset-4 hover:text-coral-dark";
+  "min-h-14 min-w-56 bg-yellow text-base shadow-hard-sm max-sm:w-full";
+const copyLink = "underline underline-offset-4 hover:text-emphasis";
 
 const progress = [
   {
     number: "300–400",
-    border: "border-ink",
+    border: "border-border-strong",
     text: (
       <>
         People at the{" "}
@@ -42,12 +42,12 @@ const progress = [
   },
   {
     number: "50+",
-    border: "border-brand-blue",
+    border: "border-blue",
     text: "In-depth voter interviews to shape our first campaign.",
   },
   {
     number: "8",
-    border: "border-coral",
+    border: "border-primary",
     text: (
       <>
         Volunteer Fellows, with an{" "}
@@ -87,7 +87,7 @@ export default function Page() {
               id="donate-heading"
             >
               Help keep the future{" "}
-              <span className="ink-underline ink-underline-brand-yellow">
+              <span className="ink-underline ink-underline-yellow">
                 human.
               </span>
             </Heading>
@@ -116,7 +116,7 @@ export default function Page() {
 
         aria-labelledby="funding-heading"
       >
-        <Container className="border-2 border-ink bg-brand-yellow p-6 shadow-hard sm:p-10">
+        <Container className="border-2 border-border-strong bg-yellow p-6 shadow-hard sm:p-10">
           <Heading
             size="md"
             className="leading-tight"
@@ -128,7 +128,7 @@ export default function Page() {
           <div className="mt-8 grid items-center gap-8 sm:grid-cols-2 sm:gap-12">
             <SeedCities className="mx-auto w-32 -rotate-4 sm:w-48" />
             <div>
-              <dl className="divide-y divide-ink/25">
+              <dl className="divide-y divide-border">
                 {giftTiers.map((tier) => (
                   <div className="py-4 first:pt-0" key={tier.amount}>
                     <dt className="font-display text-4xl leading-tight font-extrabold">
@@ -189,7 +189,7 @@ export default function Page() {
       <Section
         tone="clear"
         spacing="compact"
-        className="relative overflow-hidden bg-coral-soft"
+        className="relative overflow-hidden bg-accent"
 
         aria-labelledby="giving-heading"
       >
@@ -223,7 +223,7 @@ export default function Page() {
               </a>{" "}
               to start a conversation.
             </p>
-            <p className="border-t border-ink/25 pt-5 text-base">
+            <p className="border-t border-border pt-5 text-base">
               Sapiens First / Guardrail Project, Inc.
               <br />
               U.S. 501(c)(3) nonprofit · EIN 41-4917212.

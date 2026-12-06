@@ -30,17 +30,17 @@ const grid =
 const steps = [
   {
     title: "Register your interest",
-    color: "text-coral-dark",
+    color: "text-emphasis",
     text: "Leave your email and we’ll follow up about starting a local group and getting support from the team.",
   },
   {
     title: "Invite your friends",
-    color: "text-brand-blue",
+    color: "text-blue",
     text: "Start with people who care about the issue and can share the work. Two friends is a good starting point, not a requirement. You can find your people along the way.",
   },
   {
     title: "Plan your first gathering",
-    color: "text-brand-purple",
+    color: "text-purple",
     text: "Pick a time and a welcoming place: a library, park, classroom, or someone’s home. Make space to connect, then choose one thing you’d like to do together.",
   },
 ];
@@ -66,7 +66,7 @@ export default function Page() {
       <main>
         <SplitHero>
           <HeroCopy>
-            <Badge tone="ink" className="mb-5">
+            <Badge tone="inverse" className="mb-5">
               Local people. Shared purpose.
             </Badge>
             <Heading
@@ -107,7 +107,7 @@ export default function Page() {
               <Heading size="section" className="mt-5">
                 Find your people.
                 <br />
-                <span className="ink-underline ink-underline-brand-yellow">
+                <span className="ink-underline ink-underline-yellow">
                   Make a difference.
                 </span>
               </Heading>
@@ -149,7 +149,7 @@ export default function Page() {
             </Heading>
             <ol className="mt-11 grid list-none grid-cols-3 gap-8 max-sm:grid-cols-1 max-sm:gap-7">
               {steps.map((step, index) => (
-                <li className="border-t-3 border-ink pt-6" key={step.title}>
+                <li className="border-t-3 border-border-strong pt-6" key={step.title}>
                   <span
                     className={cn(
                       "font-display text-5xl leading-none font-extrabold",
@@ -169,7 +169,7 @@ export default function Page() {
           </Container>
         </Section>
         <Section
-          tone="ink"
+          tone="inverse"
           className="text-white"
 
           id="shared-leadership"
@@ -188,10 +188,10 @@ export default function Page() {
                 their ideas, and take the lead alongside you.
               </Text>
             </div>
-            <ul className="list-none border-t border-paper/40">
+            <ul className="list-none border-t border-inverse-foreground/40">
               {leadership.map((item) => (
-                <li className="border-b border-paper/40 py-5" key={item.title}>
-                  <strong className="mb-1.5 block text-lg text-brand-yellow">
+                <li className="border-b border-inverse-foreground/40 py-5" key={item.title}>
+                  <strong className="mb-1.5 block text-lg text-yellow">
                     {item.title}
                   </strong>
                   <span className="text-base leading-relaxed">{item.text}</span>
@@ -211,7 +211,7 @@ export default function Page() {
             <Badge tone="purple">FAQ</Badge>
             <Heading size="section" className="mt-5">
               Before you{" "}
-              <span className="ink-underline ink-underline-brand-yellow">
+              <span className="ink-underline ink-underline-yellow">
                 begin.
               </span>
             </Heading>

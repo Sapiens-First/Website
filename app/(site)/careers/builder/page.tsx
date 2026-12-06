@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const prose =
-  "[&_:is(p,li)]:text-lg [&_:is(p,li)]:leading-relaxed [&_:is(ul,ol)]:mb-5 [&_:is(ul,ol)]:pl-6 [&_a:hover]:text-coral-dark [&_li]:mb-3 [&_li]:pl-0.5 [&_p]:mb-4";
+  "[&_:is(p,li)]:text-lg [&_:is(p,li)]:leading-relaxed [&_:is(ul,ol)]:mb-5 [&_:is(ul,ol)]:pl-6 [&_a:hover]:text-emphasis [&_li]:mb-3 [&_li]:pl-0.5 [&_p]:mb-4";
 
 export default function Page() {
   return (
@@ -34,7 +34,7 @@ export default function Page() {
           <span className="underline underline-offset-4">All careers</span>
         </Link>
         <article>
-          <header className="mb-8 ml-72 max-w-3xl border-b border-b-rule pb-8 max-lg:ml-0 print:ml-0">
+          <header className="mb-8 ml-72 max-w-3xl border-b border-b-border pb-8 max-lg:ml-0 print:ml-0">
             <Heading
               as="h1"
               size="sm"
@@ -176,7 +176,7 @@ export default function Page() {
                   Benefits
                 </Heading>
                 <Table
-                  className="mb-7 text-lg leading-relaxed [&_:is(th,td)]:border-b [&_:is(th,td)]:border-rule [&_:is(th,td)]:px-0 [&_:is(th,td)]:py-3.5 [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top max-sm:[&_td]:pt-0 max-sm:[&_td]:pb-4 [&_td_li]:mb-2 [&_td_li]:p-0 [&_td_li:last-child]:mb-0 [&_td_ul]:mb-0 [&_td_ul]:list-none [&_td_ul]:p-0 [&_th]:w-40 [&_th]:pr-5 max-sm:[&_th]:border-b-0 max-sm:[&_th]:pt-4 max-sm:[&_th]:pr-0 max-sm:[&_th]:pb-1 print:[&_tr]:break-inside-avoid max-sm:[&,&_:is(tbody,tr,th,td)]:block max-sm:[&,&_:is(tbody,tr,th,td)]:w-full"
+                  className="mb-7 text-lg leading-relaxed [&_:is(th,td)]:border-b [&_:is(th,td)]:border-border [&_:is(th,td)]:px-0 [&_:is(th,td)]:py-3.5 [&_:is(th,td)]:text-left [&_:is(th,td)]:align-top max-sm:[&_td]:pt-0 max-sm:[&_td]:pb-4 [&_td_li]:mb-2 [&_td_li]:p-0 [&_td_li:last-child]:mb-0 [&_td_ul]:mb-0 [&_td_ul]:list-none [&_td_ul]:p-0 [&_th]:w-40 [&_th]:pr-5 max-sm:[&_th]:border-b-0 max-sm:[&_th]:pt-4 max-sm:[&_th]:pr-0 max-sm:[&_th]:pb-1 print:[&_tr]:break-inside-avoid max-sm:[&,&_:is(tbody,tr,th,td)]:block max-sm:[&,&_:is(tbody,tr,th,td)]:w-full"
                   aria-labelledby="benefits"
                 >
                   <tbody>
@@ -239,7 +239,7 @@ export default function Page() {
                   with the subject <strong>“AI-Native Builder”</strong> and
                   answers to these four questions:
                 </p>
-                <ol className="marker:font-bold marker:text-coral-dark">
+                <ol className="marker:font-bold marker:text-emphasis">
                   <li>
                     <strong>What are 2–3 things you’ve built?</strong> Include
                     links, demos, GitHub repositories, screenshots, or short
@@ -259,7 +259,7 @@ export default function Page() {
                     <strong>Are you applying for 20 or 40 hours/week?</strong>
                   </li>
                 </ol>
-                <div className="mt-6 mb-4 border-l-3 border-coral-dark bg-soft px-5 py-4">
+                <div className="mt-6 mb-4 border-l-3 border-emphasis bg-muted px-5 py-4">
                   <Heading as="h3" size="label" className="mb-2">
                     Hiring process
                   </Heading>

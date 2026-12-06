@@ -143,7 +143,7 @@ export function OpenRoles({
           <div className="flex min-w-0 items-center gap-3">
             <Heading
               size="md"
-              className="scroll-mt-30 normal-case outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-coral-dark"
+              className="scroll-mt-30 normal-case outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emphasis"
               id="openRolesHeading"
               tabIndex={-1}
             >
@@ -166,7 +166,7 @@ export function OpenRoles({
               onClick={() => setHelpOpen((current) => !current)}
             >
               <span
-                className="grid size-7 place-items-center rounded-full border border-line text-xs"
+                className="grid size-7 place-items-center rounded-full border border-border text-xs"
                 aria-hidden="true"
               >
                 i
@@ -177,7 +177,7 @@ export function OpenRoles({
               <div
                 id="how-roles-open"
                 role="note"
-                className="absolute right-0 z-30 mt-2 w-70 rounded-lg border border-line bg-white p-4 text-sm leading-6 shadow-xl"
+                className="absolute right-0 z-30 mt-2 w-70 rounded-lg border border-border bg-card p-4 text-sm leading-6 shadow-xl"
               >
                 <p>
                   Roles open top-down: a role opens once the role above it is
@@ -196,7 +196,7 @@ export function OpenRoles({
             type="button"
             variant="text"
             size="sm"
-            className="mt-2 gap-1 text-sm decoration-coral"
+            className="mt-2 gap-1 text-sm decoration-primary"
             aria-expanded={true}
             aria-controls={OPEN_ROLES_LIST_ID}
             onClick={() => reveal(false)}
@@ -236,7 +236,7 @@ export function OpenRoles({
             value={localQuery}
             onChange={(event) => setLocalQuery(event.target.value)}
             placeholder="Search open roles…"
-            className="h-11 w-full rounded-lg border border-ink/22 bg-white pr-3 pl-8 text-sm text-ink outline-none placeholder:text-muted-foreground focus:border-coral-dark focus:ring-3 focus:ring-coral/22"
+            className="h-11 w-full rounded-lg border border-border bg-card pr-3 pl-8 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-emphasis focus:ring-3 focus:ring-primary/22"
           />
         </label>
       )}
@@ -259,7 +259,7 @@ export function OpenRoles({
               type="button"
               variant="pill"
               size="sm"
-              className="min-h-11 gap-2 border-2 border-ink px-4 text-sm"
+              className="min-h-11 gap-2 border-2 border-border-strong px-4 text-sm"
               onClick={() => setFiltersOpen(true)}
             >
               <span aria-hidden="true">☰</span>
@@ -281,10 +281,10 @@ export function OpenRoles({
       ) : (
         <div
           id={OPEN_ROLES_LIST_ID}
-          className="overflow-visible sm:overflow-hidden sm:rounded-lg sm:border sm:border-line sm:bg-white"
+          className="overflow-visible sm:overflow-hidden sm:rounded-lg sm:border sm:border-border sm:bg-card"
         >
           <div
-            className={`hidden gap-4 bg-soft px-4 py-3 text-xs font-bold tracking-widest text-muted-foreground uppercase lg:grid ${apply ? "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_248px_8.5rem]" : "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_248px_24px]"}`}
+            className={`hidden gap-4 bg-muted px-4 py-3 text-xs font-bold tracking-widest text-muted-foreground uppercase lg:grid ${apply ? "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_248px_8.5rem]" : "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_248px_24px]"}`}
           >
             <div>Role</div>
             <div>Where</div>
@@ -295,8 +295,8 @@ export function OpenRoles({
           <div
             className={
               showingPriority
-                ? "sm:divide-y sm:divide-rule max-sm:[&_[data-role]:last-child]:mb-0 max-sm:[&_[data-role]:last-child]:rounded-b-none"
-                : "sm:divide-y sm:divide-rule"
+                ? "sm:divide-y sm:divide-border max-sm:[&_[data-role]:last-child]:mb-0 max-sm:[&_[data-role]:last-child]:rounded-b-none"
+                : "sm:divide-y sm:divide-border"
             }
           >
             {(showingPriority ? priority : visible).map((item) => (
@@ -315,7 +315,7 @@ export function OpenRoles({
             <Button
               type="button"
               variant="ghost"
-              className="min-h-11 w-full justify-between border-0 border-t border-rule bg-card px-4 py-0 text-left font-bold normal-case max-sm:rounded-b-xl max-sm:border max-sm:border-line"
+              className="min-h-11 w-full justify-between border-0 border-t border-border bg-card px-4 py-0 text-left font-bold normal-case max-sm:rounded-b-xl max-sm:border max-sm:border-border"
               aria-expanded={false}
               aria-controls={OPEN_ROLES_LIST_ID}
               onClick={() => reveal(true)}

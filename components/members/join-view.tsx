@@ -22,11 +22,11 @@ export function JoinView({
 }) {
   return (
     <main
-      className="grid border-b-2 border-ink md:min-h-[calc(100svh-112px)] md:grid-cols-2"
+      className="grid border-b-2 border-border-strong md:min-h-[calc(100svh-112px)] md:grid-cols-2"
       aria-labelledby="join-heading"
     >
       <div className="flex flex-col justify-center px-4 py-10 sm:px-10 md:px-10 md:py-14 lg:px-16 xl:px-24">
-        <Badge tone="ink" className="mb-5">
+        <Badge tone="inverse" className="mb-5">
           Join Sapiens First
         </Badge>
         <Heading
@@ -38,7 +38,7 @@ export function JoinView({
           Build power.
           <br />
           Put people{" "}
-          <span className="ink-underline ink-underline-brand-yellow">
+          <span className="ink-underline ink-underline-yellow">
             first.
           </span>
         </Heading>
@@ -68,7 +68,7 @@ export function JoinView({
             <Button
               type="submit"
               variant="outline"
-              className="min-h-14 w-full gap-3 bg-white text-base normal-case hover:bg-white hover:text-ink"
+              className="min-h-14 w-full gap-3 bg-card text-base normal-case hover:bg-card hover:text-foreground"
             >
               <GoogleMark />
               Continue with Google
@@ -86,14 +86,14 @@ export function JoinView({
         <p className="mt-6 text-sm text-muted-foreground">
           Takes about three minutes.{" "}
           <Link
-            className="text-ink underline underline-offset-4"
+            className="text-foreground underline underline-offset-4"
             href="/privacy"
           >
             Privacy policy
           </Link>
         </p>
       </div>
-      <div className="relative min-h-72 border-t-2 border-ink sm:min-h-96 md:min-h-0 md:border-t-0 md:border-l-2">
+      <div className="relative min-h-72 border-t-2 border-border-strong sm:min-h-96 md:min-h-0 md:border-t-0 md:border-l-2">
         <Image
           src="/assets/join-raised-hands.jpg"
           alt="People raising clasped hands together at a demonstration"

@@ -11,7 +11,7 @@
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: var(--color-paper);
+  background: var(--color-background);
 }
 @supports (animation-timeline: scroll()) {
   .backdrop {
@@ -48,7 +48,7 @@
   translate: calc(var(--p) * -10vw) calc(var(--p) * 18vh);
   background: radial-gradient(
     ellipse 34% 30% at 82% 18%,
-    color-mix(in oklch, var(--color-brand-yellow) 30%, transparent),
+    color-mix(in oklch, var(--color-yellow) 30%, transparent),
     transparent 82%
   );
   animation-duration: 30s;
@@ -60,7 +60,7 @@
   translate: 0 calc(var(--p) * -10vh);
   background: radial-gradient(
     ellipse 45% 35% at 40% 55%,
-    color-mix(in oklch, var(--color-brand-peach) 70%, transparent),
+    color-mix(in oklch, var(--color-peach) 70%, transparent),
     transparent 82%
   );
   animation-duration: 34s;
@@ -71,7 +71,7 @@
   translate: calc(var(--p) * -8vw) calc(var(--p) * -24vh);
   background: radial-gradient(
     ellipse 36% 34% at 88% 78%,
-    color-mix(in oklch, var(--color-brand-blue) 18%, transparent),
+    color-mix(in oklch, var(--color-blue) 18%, transparent),
     transparent 82%
   );
   animation-duration: 28s;
@@ -83,7 +83,7 @@
   translate: 0 calc(var(--p) * -18vh);
   background: radial-gradient(
     ellipse 34% 30% at 12% 88%,
-    color-mix(in oklch, var(--color-brand-purple) 14%, transparent),
+    color-mix(in oklch, var(--color-purple) 14%, transparent),
     transparent 82%
   );
   animation-duration: 32s;
@@ -94,7 +94,7 @@
   translate: calc(-20vw + var(--p) * 45vw) 0;
   background: radial-gradient(
     ellipse 24% 20% at 50% 42%,
-    color-mix(in oklch, var(--color-brand-pink) 12%, transparent),
+    color-mix(in oklch, var(--color-pink) 12%, transparent),
     transparent 82%
   );
   animation-duration: 22s;

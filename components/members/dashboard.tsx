@@ -24,21 +24,21 @@ const nextSteps = [
     body: "Meet organizers and other members at an open event.",
     href: "/calendar",
     cta: "See events",
-    tone: "bg-coral-soft",
+    tone: "bg-accent",
   },
   {
     title: "Learn the basics",
     body: "Our story, strategy and how we organize.",
     href: "/learn",
     cta: "Start learning",
-    tone: "bg-brand-blue-soft",
+    tone: "bg-blue-soft",
   },
   {
     title: "Go further",
     body: "Fellows lead a project for 5–10 hours a week.",
     href: "/fellowship",
     cta: "About the Fellowship",
-    tone: "bg-soft",
+    tone: "bg-muted",
   },
 ] as const;
 
@@ -76,7 +76,7 @@ export function MemberWelcome({
               <li
                 key={step.href}
                 className={cn(
-                  "flex flex-col border-2 border-ink p-5",
+                  "flex flex-col border-2 border-border-strong p-5",
                   step.tone,
                 )}
               >
@@ -93,7 +93,7 @@ export function MemberWelcome({
                 <p className="mt-2 flex-1 leading-snug">{step.body}</p>
                 <Link
                   href={step.href}
-                  className="mt-4 w-fit border-b-2 border-ink pb-0.5 text-xs font-black tracking-wider uppercase hover:border-coral-dark hover:text-coral-dark"
+                  className="mt-4 w-fit border-b-2 border-border-strong pb-0.5 text-xs font-black tracking-wider uppercase hover:border-emphasis hover:text-emphasis"
                 >
                   {step.cta} →
                 </Link>
@@ -154,7 +154,7 @@ export async function DiscordCard({ notice }: { notice?: string }) {
     <Section
       tone="clear"
       spacing="none"
-      className="mt-8 flex flex-col gap-5 border-2 border-b-0 border-ink p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+      className="mt-8 flex flex-col gap-5 border-2 border-b-0 border-border-strong p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
       aria-labelledby="discord-community"
     >
       <div>

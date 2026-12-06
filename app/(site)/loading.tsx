@@ -7,7 +7,7 @@ export default function Loading() {
     <main aria-busy="true" className="min-h-[50svh] py-16 sm:py-24">
       <Container width="content">
         <div role="status" aria-live="polite">
-          <Badge tone="ink" className="mb-5">
+          <Badge tone="inverse" className="mb-5">
             Please wait
           </Badge>
           <Heading as="h1" size="xl" className="mt-5">

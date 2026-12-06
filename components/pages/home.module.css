@@ -14,12 +14,12 @@
   background:
     radial-gradient(
       ellipse 45% 55% at 82% 30%,
-      color-mix(in oklch, var(--color-brand-blue) 16%, transparent),
+      color-mix(in oklch, var(--color-blue) 16%, transparent),
       transparent 70%
     ),
     radial-gradient(
       ellipse 40% 45% at 8% 85%,
-      color-mix(in oklch, var(--color-brand-purple) 12%, transparent),
+      color-mix(in oklch, var(--color-purple) 12%, transparent),
       transparent 70%
     );
 }
@@ -32,8 +32,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle closest-side,
-    color-mix(in oklch, var(--color-brand-blue) 34%, transparent) 55%,
-    color-mix(in oklch, var(--color-brand-blue-light) 22%, transparent) 82%,
+    color-mix(in oklch, var(--color-blue) 34%, transparent) 55%,
+    color-mix(in oklch, var(--color-blue-light) 22%, transparent) 82%,
     transparent 100%
   );
   filter: blur(28px);
@@ -52,8 +52,8 @@
   width: var(--s);
   height: var(--s);
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 calc(var(--s) * 3) rgb(255 255 255 / 0.7);
+  background: var(--color-white);
+  box-shadow: 0 0 calc(var(--s) * 3) color-mix(in oklch, var(--color-white) 70%, transparent);
   opacity: 0.9;
   animation: var(--animate-twinkle);
   animation-duration: 4.2s;
@@ -61,9 +61,9 @@
 }
 
 .stars {
-  filter: drop-shadow(0 0 5px var(--color-brand-yellow))
+  filter: drop-shadow(0 0 5px var(--color-yellow))
     drop-shadow(
-      0 0 14px color-mix(in oklch, var(--color-brand-yellow) 50%, transparent)
+      0 0 14px color-mix(in oklch, var(--color-yellow) 50%, transparent)
     );
 }
 .stars > i {
@@ -89,14 +89,14 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 62% 38%, rgb(0 0 0 / 0.08) 0 9%, transparent 10%),
+    radial-gradient(circle at 62% 38%, color-mix(in oklch, var(--color-black) 8%, transparent) 0 9%, transparent 10%),
     radial-gradient(
       circle at 38% 62%,
-      rgb(0 0 0 / 0.07) 0 13%,
+      color-mix(in oklch, var(--color-black) 7%, transparent) 0 13%,
       transparent 14%
     ),
-    radial-gradient(circle at 70% 70%, rgb(0 0 0 / 0.06) 0 6%, transparent 7%),
-    radial-gradient(circle at 36% 32%, #fffdf3, #f6ecd2 55%, #ddcfae);
+    radial-gradient(circle at 70% 70%, color-mix(in oklch, var(--color-black) 6%, transparent) 0 6%, transparent 7%),
+    radial-gradient(circle at 36% 32%, var(--color-background), var(--color-muted) 55%, var(--color-border));
 }
 .moon::after {
   content: "";
@@ -104,9 +104,9 @@
   inset: 0;
   border-radius: inherit;
   box-shadow:
-    0 0 22px rgb(255 246 220 / 0.85),
-    0 0 80px rgb(255 232 180 / 0.55),
-    0 0 180px rgb(255 214 150 / 0.3);
+    0 0 22px color-mix(in oklch, var(--color-muted) 85%, transparent),
+    0 0 80px color-mix(in oklch, var(--color-glow-soft) 55%, transparent),
+    0 0 180px color-mix(in oklch, var(--color-glow-soft) 30%, transparent);
   --twinkle: 1;
   opacity: 0.85;
   animation: var(--animate-twinkle);
@@ -118,7 +118,7 @@
   top: var(--y);
   width: var(--w);
   opacity: var(--o);
-  fill: #6a625d;
+  fill: var(--color-muted-foreground);
   stroke: #8f867f;
   stroke-width: 1.2;
   filter: blur(0.3px);
@@ -146,10 +146,10 @@
   background: linear-gradient(
     90deg,
     transparent,
-    color-mix(in oklch, var(--color-brand-blue-light) 50%, white) 70%,
-    #fff
+    color-mix(in oklch, var(--color-blue-light) 50%, white) 70%,
+    var(--color-white)
   );
-  filter: drop-shadow(0 0 3px #fff);
+  filter: drop-shadow(0 0 3px var(--color-white));
   rotate: var(--angle);
   opacity: 0;
   animation: shoot var(--t) ease-in var(--delay) infinite;
@@ -237,8 +237,8 @@
   width: 2px;
   height: 2px;
   border-radius: 50%;
-  background: #ff9a4a;
-  box-shadow: 0 0 4px #ff5a26;
+  background: var(--color-glow);
+  box-shadow: 0 0 4px var(--color-ember);
   opacity: 0;
   --ember-x: 6px;
   --ember-y: -34px;
@@ -261,9 +261,9 @@
   height: 95%;
   background: radial-gradient(
     ellipse 60% 70% at 40% 100%,
-    color-mix(in oklch, var(--color-brand-yellow) 75%, transparent) 0%,
+    color-mix(in oklch, var(--color-yellow) 75%, transparent) 0%,
     color-mix(in oklch, var(--color-coral) 55%, transparent) 35%,
-    color-mix(in oklch, var(--color-brand-peach) 35%, transparent) 62%,
+    color-mix(in oklch, var(--color-peach) 35%, transparent) 62%,
     transparent 80%
   );
   transform-origin: 40% 100%;
@@ -278,9 +278,9 @@
   width: calc(var(--s) + 2px);
   height: calc(var(--s) + 2px);
   border-radius: 50%;
-  background: radial-gradient(circle, #fff3cc, var(--color-brand-yellow) 60%);
+  background: radial-gradient(circle, var(--color-muted), var(--color-yellow) 60%);
   box-shadow:
-    0 0 calc(var(--s) * 2) var(--color-brand-yellow),
+    0 0 calc(var(--s) * 2) var(--color-yellow),
     0 0 calc(var(--s) * 4) var(--color-coral);
   opacity: 0;
   --ember-x: var(--drift);
@@ -300,10 +300,10 @@
   --start: calc(var(--step) * 0.9s);
 }
 .network[data-step="1"] {
-  --c: var(--color-brand-blue);
+  --c: var(--color-blue);
 }
 .network[data-step="2"] {
-  --c: var(--color-brand-purple);
+  --c: var(--color-purple);
 }
 @media (max-width: 1023px) {
   .network {
@@ -396,8 +396,8 @@
   border-radius: 50%;
   background: radial-gradient(
     circle closest-side,
-    color-mix(in oklch, #ffe2a8 95%, transparent) 0%,
-    color-mix(in oklch, var(--color-brand-yellow) 55%, transparent) 30%,
+    color-mix(in oklch, var(--color-glow-soft) 95%, transparent) 0%,
+    color-mix(in oklch, var(--color-yellow) 55%, transparent) 30%,
     color-mix(in oklch, var(--color-coral) 30%, transparent) 55%,
     transparent 100%
   );
@@ -409,13 +409,13 @@
   width: min(1700px, 220vw);
   aspect-ratio: 1;
   translate: -50% 17%;
-  --ray: color-mix(in oklch, var(--color-brand-yellow) 45%, transparent);
+  --ray: color-mix(in oklch, var(--color-yellow) 45%, transparent);
   background: repeating-conic-gradient(
     from 0deg,
     var(--ray) 0deg 2.5deg,
     transparent 2.5deg 14deg
   );
-  mask: radial-gradient(circle closest-side, #000 25%, transparent 75%);
+  mask: radial-gradient(circle closest-side, black 25%, transparent 75%);
   filter: blur(5px);
   animation: var(--animate-turn);
   animation-duration: 200s;
@@ -427,7 +427,7 @@
   height: 45%;
   background: linear-gradient(
     0deg,
-    color-mix(in oklch, var(--color-brand-peach) 55%, transparent),
+    color-mix(in oklch, var(--color-peach) 55%, transparent),
     transparent
   );
 }

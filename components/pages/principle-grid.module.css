@@ -24,7 +24,7 @@
   transition: box-shadow 0.15s ease-out;
 }
 .card:hover .face {
-  box-shadow: 5px 5px 0 var(--color-ink);
+  box-shadow: 5px 5px 0 var(--color-foreground);
 }
 .back {
   transform: rotateY(180deg);

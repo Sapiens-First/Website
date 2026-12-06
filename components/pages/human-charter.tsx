@@ -4,9 +4,9 @@ import { cn } from "@/lib/cn";
 import styles from "./human-charter.module.css";
 
 const pillarColors = [
-  "var(--color-brand-yellow)",
-  "var(--color-brand-blue)",
-  "var(--color-brand-purple)",
+  "var(--color-yellow)",
+  "var(--color-blue)",
+  "var(--color-purple)",
 ];
 
 const rayPillar = [0, 0, 1, 1, 1, 2, 2, 2];

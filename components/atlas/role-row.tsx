@@ -13,8 +13,8 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 
 function OpenPill() {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-sage-soft px-2.5 py-1 text-xs font-bold text-success-dark">
-      <span className="size-2 rounded-full bg-success-dark" />
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-success-muted px-2.5 py-1 text-xs font-bold text-success-foreground">
+      <span className="size-2 rounded-full bg-success-foreground" />
       Open
     </span>
   );
@@ -22,7 +22,7 @@ function OpenPill() {
 
 function LevelChip({ level }: { level: OpenRoleItem["level"] }) {
   return (
-    <Badge tone="chip" className="bg-soft">
+    <Badge tone="chip" className="bg-muted">
       {level}
     </Badge>
   );
@@ -30,9 +30,9 @@ function LevelChip({ level }: { level: OpenRoleItem["level"] }) {
 
 function ReplacementPill() {
   return (
-    <span className="inline-flex max-w-50 items-center gap-1.5 rounded-full bg-coral-soft px-2.5 py-1 text-left text-xs font-bold whitespace-normal text-coral-dark sm:max-w-none sm:whitespace-nowrap">
+    <span className="inline-flex max-w-50 items-center gap-1.5 rounded-full bg-accent px-2.5 py-1 text-left text-xs font-bold whitespace-normal text-emphasis sm:max-w-none sm:whitespace-nowrap">
       <span
-        className="size-2 shrink-0 rounded-full bg-coral-dark"
+        className="size-2 shrink-0 rounded-full bg-emphasis"
         aria-hidden="true"
       />
       {INTERIM_LEAD_STATUS}
@@ -68,7 +68,7 @@ export function RoleRow({
     <div
       data-role={item.id}
       className={cn(
-        "group relative mb-3 grid w-full grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-0.5 rounded-xl border border-line bg-card p-4 text-left focus-within:shadow-[inset_3px_0_0_var(--color-coral)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-coral-dark hover:shadow-[inset_3px_0_0_var(--color-coral)] sm:mb-0 sm:items-center sm:rounded-none sm:border-0 sm:bg-transparent sm:px-4 sm:py-2.5 [&>button]:absolute [&>button]:inset-0 [&>button]:z-0 [&>span]:pointer-events-none [&>span]:relative [&>span]:z-1",
+        "group relative mb-3 grid w-full grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-0.5 rounded-xl border border-border bg-card p-4 text-left focus-within:shadow-[inset_3px_0_0_var(--color-coral)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-emphasis hover:shadow-[inset_3px_0_0_var(--color-coral)] sm:mb-0 sm:items-center sm:rounded-none sm:border-0 sm:bg-transparent sm:px-4 sm:py-2.5 [&>button]:absolute [&>button]:inset-0 [&>button]:z-0 [&>span]:pointer-events-none [&>span]:relative [&>span]:z-1",
         apply
           ? "sm:grid-cols-[minmax(0,1fr)_8.25rem_15.5rem_auto] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_8.25rem_15.5rem_auto]"
           : "sm:grid-cols-[minmax(0,1fr)_8.25rem_15.5rem_1.5rem] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_8.25rem_15.5rem_1.5rem]",
@@ -111,13 +111,13 @@ export function RoleRow({
           id={item.id}
           className={cn(
             end,
-            "relative z-2 inline-flex min-h-11 items-center self-center pl-2 text-sm leading-tight font-bold whitespace-nowrap text-ink underline underline-offset-3",
+            "relative z-2 inline-flex min-h-11 items-center self-center pl-2 text-sm leading-tight font-bold whitespace-nowrap text-foreground underline underline-offset-3",
           )}
         />
       ) : (
         <span className={cn(end, "block")}>
           <ChevronRightIcon
-            className="size-5 text-muted-foreground group-focus-within:text-ink group-hover:text-ink"
+            className="size-5 text-muted-foreground group-focus-within:text-foreground group-hover:text-foreground"
             aria-hidden="true"
           />
         </span>
@@ -152,7 +152,7 @@ export function RoleDetailDialog({
             <Eyebrow as="span" tone="muted" className="pr-12">
               {item.place} · {item.circleTitle}
             </Eyebrow>
-            <div className="mt-2 border-b border-rule pb-5">
+            <div className="mt-2 border-b border-border pb-5">
               <SheetTitle className="text-4xl normal-case">
                 {item.title}
               </SheetTitle>
@@ -206,7 +206,7 @@ export function EmptyState({
 }) {
   if (kind === "none") {
     return (
-      <div className="rounded-lg border border-line bg-white p-10 text-center">
+      <div className="rounded-lg border border-border bg-card p-10 text-center">
         <Heading
           as="h3"
           size="md"
@@ -221,7 +221,7 @@ export function EmptyState({
     );
   }
   return (
-    <div className="rounded-lg border border-line bg-white p-10 text-center">
+    <div className="rounded-lg border border-border bg-card p-10 text-center">
       <Heading
         as="h3"
         size="md"

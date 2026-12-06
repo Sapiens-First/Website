@@ -94,7 +94,7 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
                 as="span"
                 className={cn(
                   "mt-auto pt-2",
-                  view !== card.key && "in-data-[theme=ntk]:text-foreground",
+                  view !== card.key && "text-foreground",
                 )}
                 aria-hidden="true"
               >
@@ -176,7 +176,7 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
           )}
         </div>
 
-        <div className="bg-white" hidden={view !== "calendar"}>
+        <div className="bg-card" hidden={view !== "calendar"}>
           {seen.has("calendar") ? (
             <iframe
               className="block h-[clamp(24rem,60vh,34rem)] w-full"
@@ -187,7 +187,7 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
           ) : null}
         </div>
 
-        <div id="volunteer" className="bg-paper" hidden={view !== "volunteer"}>
+        <div id="volunteer" className="bg-background" hidden={view !== "volunteer"}>
           {volunteer ? (
             <div className="p-3 sm:p-5">{volunteer}</div>
           ) : seen.has("volunteer") ? (

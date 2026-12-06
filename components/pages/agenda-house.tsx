@@ -3,9 +3,9 @@ import { cn } from "@/lib/cn";
 import styles from "./agenda-house.module.css";
 
 const pillarColors = [
-  "var(--color-brand-yellow)",
-  "var(--color-brand-blue)",
-  "var(--color-brand-purple)",
+  "var(--color-yellow)",
+  "var(--color-blue)",
+  "var(--color-purple)",
 ];
 
 export function AgendaHouse({ className }: { className?: string }) {

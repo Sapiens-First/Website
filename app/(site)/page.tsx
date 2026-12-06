@@ -43,9 +43,9 @@ const stars = [
 ] as const;
 
 const steps = [
-  { title: "Local groups", underline: "after:bg-coral" },
-  { title: "State campaigns", underline: "after:bg-brand-blue" },
-  { title: "Federal action", underline: "after:bg-brand-purple" },
+  { title: "Local groups", underline: "after:bg-primary" },
+  { title: "State campaigns", underline: "after:bg-blue" },
+  { title: "Federal action", underline: "after:bg-purple" },
 ];
 
 export const metadata: Metadata = pageMetadata({
@@ -71,7 +71,7 @@ export default function Page() {
               className="relative z-2 lg:text-[clamp(4.5rem,calc((50vw-10rem)*0.2),9rem)] lg:leading-display"
             >
               Revolt for{" "}
-              <span className="inline-block -rotate-2 bg-brand-yellow px-[0.08em] leading-none">
+              <span className="inline-block -rotate-2 bg-yellow px-[0.08em] leading-none">
                 our future.
               </span>
             </Heading>
@@ -88,12 +88,12 @@ export default function Page() {
             </div>
             <a
               href="#involved"
-              className="relative z-2 mt-3 inline-block w-max text-sm underline underline-offset-4 hover:text-coral-dark lg:mt-5 lg:text-base"
+              className="relative z-2 mt-3 inline-block w-max text-sm underline underline-offset-4 hover:text-emphasis lg:mt-5 lg:text-base"
             >
               Or register to get email updates ↓
             </a>
           </HeroCopy>
-          <HeroArt className="bg-coral after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(180deg,rgba(255,255,255,0.18),transparent_38%),linear-gradient(0deg,color-mix(in_srgb,var(--color-coral)_18%,transparent),transparent_48%)] after:mix-blend-screen after:content-[''] max-lg:min-h-130 max-sm:min-h-97.5 sm:max-md:min-h-115">
+          <HeroArt className="bg-primary after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(180deg,color-mix(in_oklch,var(--color-white)_18%,transparent),transparent_38%),linear-gradient(0deg,color-mix(in_srgb,var(--color-coral)_18%,transparent),transparent_48%)] after:mix-blend-screen after:content-[''] max-lg:min-h-130 max-sm:min-h-97.5 sm:max-md:min-h-115">
             <Image
               className="absolute inset-0 size-full object-cover object-[55%_68%] brightness-108 contrast-93 saturate-108 max-sm:object-[54%_72%]"
               src="/assets/homepage-hero-photo.jpg"
@@ -109,7 +109,7 @@ export default function Page() {
           <div className="relative overflow-hidden bg-black px-7 py-20 font-display text-4xl leading-none tracking-tighter text-white max-sm:px-5 max-sm:py-11 max-sm:text-4xl sm:px-12 lg:px-20 lg:py-24 lg:text-5xl xl:text-6xl">
             <CrisisSky />
             <svg
-              className="pointer-events-none absolute top-25 right-[5%] z-0 h-auto w-[clamp(300px,39vw,560px)] -rotate-12 text-brand-blue opacity-42 max-sm:top-17 max-sm:-right-27.5 max-sm:w-80 max-sm:opacity-18"
+              className="pointer-events-none absolute top-25 right-[5%] z-0 h-auto w-[clamp(300px,39vw,560px)] -rotate-12 text-blue opacity-42 max-sm:top-17 max-sm:-right-27.5 max-sm:w-80 max-sm:opacity-18"
               viewBox="0 0 400 400"
               aria-hidden="true"
               focusable="false"
@@ -161,8 +161,8 @@ export default function Page() {
               </Badge>
               <div className="relative z-2 max-w-xl font-extrabold uppercase">
                 Artificial intelligence is threatening the future of{" "}
-                <em className={cn("text-coral not-italic", crisisSky.glow)}>
-                  <span className="relative inline-block after:absolute after:right-[-0.02em] after:bottom-[-0.07em] after:left-0 after:h-[0.12em] after:-rotate-2 after:bg-coral after:content-[''] after:[clip-path:polygon(0_25%,96%_0,100%_65%,4%_100%)]">
+                <em className={cn("text-primary not-italic", crisisSky.glow)}>
+                  <span className="relative inline-block after:absolute after:right-[-0.02em] after:bottom-[-0.07em] after:left-0 after:h-[0.12em] after:-rotate-2 after:bg-primary after:content-[''] after:[clip-path:polygon(0_25%,96%_0,100%_65%,4%_100%)]">
                     humanity.
                   </span>
                 </em>
@@ -176,7 +176,7 @@ export default function Page() {
               >
                 {stars.map(([left, top, size]) => (
                   <i
-                    className={cn("absolute block bg-brand-yellow", starClip)}
+                    className={cn("absolute block bg-yellow", starClip)}
                     key={top}
                     style={{ left, top, width: size, height: size }}
                   />
@@ -201,7 +201,7 @@ export default function Page() {
               </Badge>
               <Heading size="xl" className="mt-5">
                 Technology for the{" "}
-                <span className="ink-underline ink-underline-brand-blue">
+                <span className="ink-underline ink-underline-blue">
                   common good.
                 </span>
               </Heading>
@@ -225,12 +225,12 @@ export default function Page() {
         >
           <Container className="grid grid-cols-2 items-center gap-12 max-lg:grid-cols-1 max-lg:gap-8 max-sm:gap-5 max-sm:pb-8">
             <div>
-              <Badge tone="coral" size="lg">
+              <Badge tone="accent" size="lg">
                 Strategy
               </Badge>
               <Heading size="xl" className="mt-5 font-bold">
                 We build movement{" "}
-                <span className="relative inline-block -rotate-2 bg-brand-blue-dark px-[0.09em] pt-[0.02em] pb-[0.04em] leading-none text-white shadow-[0.045em_0.045em_0_var(--color-ink)]">
+                <span className="relative inline-block -rotate-2 bg-blue-dark px-[0.09em] pt-[0.02em] pb-[0.04em] leading-none text-white shadow-[0.045em_0.045em_0_var(--color-foreground)]">
                   power.
                 </span>
               </Heading>
@@ -243,18 +243,18 @@ export default function Page() {
               </Text>
             </div>
           </Container>
-          <div className="relative isolate mt-12 grid grid-cols-3 border-t-2 border-ink before:absolute before:inset-0 before:-z-1 before:bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-coral-soft)_91%,transparent),color-mix(in_srgb,var(--color-paper)_84%,transparent),rgba(255,255,255,0.68))] before:content-[''] after:absolute after:inset-0 after:-z-1 after:bg-[radial-gradient(var(--color-ink)_0.8px,transparent_0.8px)] after:bg-size-[5px_5px] after:opacity-15 after:content-[''] max-lg:grid-cols-1 max-sm:mt-0 max-sm:before:bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-coral-soft)_90%,transparent),color-mix(in_srgb,var(--color-paper)_82%,transparent),rgba(255,255,255,0.7))]">
+          <div className="relative isolate mt-12 grid grid-cols-3 border-t-2 border-border-strong before:absolute before:inset-0 before:-z-1 before:bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-accent)_91%,transparent),color-mix(in_srgb,var(--color-background)_84%,transparent),color-mix(in_oklch,var(--color-white)_68%,transparent))] before:content-[''] after:absolute after:inset-0 after:-z-1 after:bg-[radial-gradient(var(--color-foreground)_0.8px,transparent_0.8px)] after:bg-size-[5px_5px] after:opacity-15 after:content-[''] max-lg:grid-cols-1 max-sm:mt-0 max-sm:before:bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-accent)_90%,transparent),color-mix(in_srgb,var(--color-background)_82%,transparent),color-mix(in_oklch,var(--color-white)_70%,transparent))]">
             {steps.map((step, index) => (
               <div
                 className={cn(
-                  "relative border-ink px-9 pt-11 pb-12 max-lg:flex max-lg:items-start max-lg:gap-6 max-lg:pt-9 max-lg:pb-11 max-sm:gap-5 max-sm:px-6 max-sm:pt-8 max-sm:pb-9",
+                  "relative border-border-strong px-9 pt-11 pb-12 max-lg:flex max-lg:items-start max-lg:gap-6 max-lg:pt-9 max-lg:pb-11 max-sm:gap-5 max-sm:px-6 max-sm:pt-8 max-sm:pb-9",
                   index < steps.length - 1 &&
                     "border-r-2 max-lg:border-r-0 max-lg:border-b-2",
                 )}
                 key={step.title}
               >
                 <StepNetwork step={index as 0 | 1 | 2} />
-                <small className="mb-7 block font-display text-5xl leading-none font-extrabold tracking-tighter text-coral-dark uppercase max-lg:mb-0 xl:text-6xl">
+                <small className="mb-7 block font-display text-5xl leading-none font-extrabold tracking-tighter text-emphasis uppercase max-lg:mb-0 xl:text-6xl">
                   {String(index + 1).padStart(2, "0")}
                 </small>
                 <Heading
@@ -286,7 +286,7 @@ export default function Page() {
             </Badge>
             <Heading size="xl" className="relative z-2 mt-5">
               Dare to{" "}
-              <em className="relative isolate inline-block not-italic before:pointer-events-none before:absolute before:inset-[-5%_-0.1em_-7%] before:-z-1 before:-rotate-3 before:bg-coral before:content-[''] before:[clip-path:polygon(0_12%,16%_5%,37%_9%,63%_0,84%_6%,100%_2%,97%_35%,100%_69%,97%_91%,76%_96%,53%_90%,28%_100%,3%_92%,5%_60%)]">
+              <em className="relative isolate inline-block not-italic before:pointer-events-none before:absolute before:inset-[-5%_-0.1em_-7%] before:-z-1 before:-rotate-3 before:bg-primary before:content-[''] before:[clip-path:polygon(0_12%,16%_5%,37%_9%,63%_0,84%_6%,100%_2%,97%_35%,100%_69%,97%_91%,76%_96%,53%_90%,28%_100%,3%_92%,5%_60%)]">
                 fight
               </em>{" "}
               for a brighter future.
@@ -299,8 +299,8 @@ export default function Page() {
             </Text>
             <InterestForm interest="membership" />
           </div>
-          <div className="relative flex min-h-128 flex-col justify-end overflow-hidden border-ink bg-[linear-gradient(180deg,rgba(24,37,31,0.08)_15%,rgba(24,37,31,0.9)_100%),url(/assets/homepage-quote-texture.webp)] bg-cover bg-position-[48%_center] bg-no-repeat px-14 py-16 text-white before:absolute before:-top-24 before:left-6 before:font-quote before:text-9xl before:leading-none before:text-coral/92 before:content-['\201C'] before:text-shadow-[0_2px_0_var(--color-ink)] after:absolute after:right-8 after:bottom-9 after:h-2.5 after:w-24 after:-rotate-3 after:rounded-full after:bg-brand-yellow after:content-[''] max-lg:border-t-2 max-sm:min-h-72 max-sm:bg-position-[51%_center] max-sm:px-5 max-sm:py-10 max-sm:before:-top-12 max-sm:before:left-3 max-sm:after:right-5 max-sm:after:bottom-6 max-sm:after:h-1.5 max-sm:after:w-16 sm:max-md:min-h-120 lg:border-l-2">
-            <blockquote className="relative z-2 border-l-8 border-coral bg-ink/76 p-6 font-quote text-3xl leading-tight font-medium tracking-tight shadow-[14px_14px_0_color-mix(in_srgb,var(--color-coral)_24%,transparent)] text-shadow-[0_2px_18px_rgba(0,0,0,0.75)] max-sm:border-l-6 max-sm:p-4 max-sm:text-3xl max-sm:shadow-[9px_9px_0_color-mix(in_srgb,var(--color-coral)_24%,transparent)] lg:text-4xl xl:text-5xl">
+          <div className="relative flex min-h-128 flex-col justify-end overflow-hidden border-border-strong bg-[linear-gradient(180deg,color-mix(in_oklch,var(--color-foreground)_8%,transparent)_15%,color-mix(in_oklch,var(--color-foreground)_90%,transparent)_100%),url(/assets/homepage-quote-texture.webp)] bg-cover bg-position-[48%_center] bg-no-repeat px-14 py-16 text-white before:absolute before:-top-24 before:left-6 before:font-quote before:text-9xl before:leading-none before:text-primary/92 before:content-['\201C'] before:text-shadow-[0_2px_0_var(--color-foreground)] after:absolute after:right-8 after:bottom-9 after:h-2.5 after:w-24 after:-rotate-3 after:rounded-full after:bg-yellow after:content-[''] max-lg:border-t-2 max-sm:min-h-72 max-sm:bg-position-[51%_center] max-sm:px-5 max-sm:py-10 max-sm:before:-top-12 max-sm:before:left-3 max-sm:after:right-5 max-sm:after:bottom-6 max-sm:after:h-1.5 max-sm:after:w-16 sm:max-md:min-h-120 lg:border-l-2">
+            <blockquote className="relative z-2 border-l-8 border-primary bg-inverse/75 p-6 font-quote text-3xl leading-tight font-medium tracking-tight shadow-[14px_14px_0_color-mix(in_srgb,var(--color-coral)_24%,transparent)] text-shadow-[0_2px_18px_color-mix(in_oklch,var(--color-black)_75%,transparent)] max-sm:border-l-6 max-sm:p-4 max-sm:text-3xl max-sm:shadow-[9px_9px_0_color-mix(in_srgb,var(--color-coral)_24%,transparent)] lg:text-4xl xl:text-5xl">
               “It always seems impossible until it is done.”
               <cite className="mt-6 block font-body text-base leading-normal font-bold tracking-wider text-white uppercase not-italic">
                 Nelson Mandela

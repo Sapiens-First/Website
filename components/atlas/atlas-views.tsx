@@ -129,7 +129,7 @@ export function AtlasViews({
         )}
         {mode === "quiet" ? (
           <aside
-            className="sticky top-36.5 hidden max-h-[calc(100vh-10.375rem)] overflow-auto rounded-2xl border border-line bg-card shadow-xs lg:block"
+            className="sticky top-39.5 hidden max-h-[calc(100vh-11.125rem)] overflow-auto rounded-2xl border border-border bg-card shadow-xs lg:block"
             aria-label="Details"
           >
             {wide && recordOpen && node ? (

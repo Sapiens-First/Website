@@ -113,9 +113,9 @@ const icons = {
 } as const;
 
 const tileColors = {
-  yellow: "bg-brand-yellow text-ink",
-  blue: "bg-brand-blue-dark text-white",
-  purple: "bg-brand-purple text-white",
+  yellow: "bg-yellow text-foreground",
+  blue: "bg-blue-dark text-white",
+  purple: "bg-purple text-white",
 } as const;
 
 const starts = pillars.map((_, p) =>
@@ -155,7 +155,7 @@ function PillarLabel({ pillar }: { pillar: Pillar }) {
       <Heading as="h3" size="md" className="mt-3">
         {pillar.title}
       </Heading>
-      <p className="mt-2 max-w-md text-base leading-snug text-ink/80">
+      <p className="mt-2 max-w-md text-base leading-snug text-muted-foreground">
         {pillar.deck}
       </p>
     </div>
@@ -165,14 +165,14 @@ function PillarLabel({ pillar }: { pillar: Pillar }) {
 function CharterTile() {
   return (
     <div
-      className="relative flex flex-col items-center justify-center overflow-hidden border-2 border-ink bg-ink p-5 text-center text-white max-sm:hidden lg:aspect-square"
+      className="relative flex flex-col items-center justify-center overflow-hidden border-2 border-border-strong bg-inverse p-5 text-center text-white max-sm:hidden lg:aspect-square"
       aria-hidden="true"
     >
       <NorthStar variant="beacon" className="w-24 lg:w-28" />
       <p className="mt-4 font-display text-2xl leading-none font-extrabold tracking-tight uppercase lg:text-3xl">
         The Human Charter
       </p>
-      <Eyebrow tone="plain" className="mt-2 text-brand-yellow">
+      <Eyebrow tone="plain" className="mt-2 text-yellow">
         8 principles · 3 pillars
       </Eyebrow>
     </div>
@@ -207,7 +207,7 @@ function PrincipleCard({
         <span
           className={cn(
             styles.face,
-            "flex min-h-48 flex-col border-2 border-ink p-5 sm:min-h-64 lg:p-6",
+            "flex min-h-48 flex-col border-2 border-border-strong p-5 sm:min-h-64 lg:p-6",
             tile,
           )}
           aria-hidden={flipped}
@@ -241,7 +241,7 @@ function PrincipleCard({
           className={cn(
             styles.face,
             styles.back,
-            "flex flex-col border-2 border-ink bg-paper p-5 lg:p-6",
+            "flex flex-col border-2 border-border-strong bg-background p-5 lg:p-6",
           )}
           aria-hidden={!flipped}
         >
@@ -249,7 +249,7 @@ function PrincipleCard({
             <Eyebrow as="span" tone="plain">
               {number} · {pillar.value}
             </Eyebrow>
-            <span className={cn("size-4 shrink-0 border-2 border-ink", tile)} />
+            <span className={cn("size-4 shrink-0 border-2 border-border-strong", tile)} />
           </span>
           <span className="mt-4 font-display text-2xl leading-none font-extrabold tracking-tight uppercase lg:text-3xl">
             {principle.title}

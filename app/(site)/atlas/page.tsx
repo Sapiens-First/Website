@@ -28,7 +28,7 @@ export default async function Page() {
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_PUBLISHABLE_KEY) {
     return (
       <main className="mx-auto w-full max-w-2xl px-3 pt-20 pb-16 sm:px-6">
-        <Badge tone="ink" className="mb-4">
+        <Badge tone="inverse" className="mb-4">
           Atlas
         </Badge>
         <Heading as="h1" size="lg" className="mb-3.5 max-w-xl normal-case">
@@ -44,7 +44,7 @@ export default async function Page() {
   const mission = data.domains.find((row) => row.Type === "Mission")?.Purpose;
   return (
     <>
-      <main className="mx-auto w-full max-w-300 px-4 pb-8 **:focus-visible:outline-coral-dark sm:px-6 [&_#record-title]:focus-visible:outline-none [&_a]:underline-offset-2">
+      <main className="mx-auto w-full max-w-300 px-4 pb-8 **:focus-visible:outline-emphasis sm:px-6 [&_#record-title]:focus-visible:outline-none [&_a]:underline-offset-2">
         <HoldersProvider>
           <Section
             tone="clear"
@@ -53,7 +53,7 @@ export default async function Page() {
             id="atlas-hero"
             aria-labelledby="atlas-title"
           >
-            <Badge tone="ink" className="mb-3.5">
+            <Badge tone="inverse" className="mb-3.5">
               Atlas
             </Badge>
             <Heading
@@ -76,8 +76,8 @@ export default async function Page() {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3.5">
               <Accordion type="single" collapsible>
                 <AccordionItem value="item" className="group border-0">
-                  <AccordionTrigger className="group/how inline-flex min-h-11 w-max flex-none items-center justify-start text-xs font-bold tracking-wide text-coral-dark group-data-[state=open]:mb-4">
-                    <span className="border-b border-coral/55 pb-0.5 underline underline-offset-2 group-hover/how:border-current">
+                  <AccordionTrigger className="group/how inline-flex min-h-11 w-max flex-none items-center justify-start text-xs font-bold tracking-wide text-emphasis group-data-[state=open]:mb-4">
+                    <span className="border-b border-primary/55 pb-0.5 underline underline-offset-2 group-hover/how:border-current">
                       How Atlas works
                     </span>
                   </AccordionTrigger>

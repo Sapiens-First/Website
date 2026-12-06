@@ -51,7 +51,7 @@ export default function Page() {
               <Heading size="md">Current version</Heading>
               <p>SapiensOS {versionLabel(current.version)}</p>
               <p>
-                <a className="text-coral-dark" href={current.href} download>
+                <a className="text-emphasis" href={current.href} download>
                   Download for Android ({current.size}, Android 7.0+)
                 </a>
               </p>
@@ -69,7 +69,7 @@ export default function Page() {
                 won&apos;t carry over.
               </p>
               <p>
-                <Link className="text-coral-dark" href="/privacy#sapiensos">
+                <Link className="text-emphasis" href="/privacy#sapiensos">
                   SapiensOS privacy
                 </Link>
               </p>
@@ -91,7 +91,7 @@ export default function Page() {
                       <p>{release.notes}</p>
                       <p>
                         <a
-                          className="text-coral-dark"
+                          className="text-emphasis"
                           href={release.href}
                           download
                         >

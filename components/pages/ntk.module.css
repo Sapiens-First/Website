@@ -7,7 +7,7 @@
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: #070707;
+  background: var(--color-background);
 }
 .sky > * {
   will-change: opacity, transform;
@@ -18,11 +18,11 @@
   opacity: var(--rise);
   background: linear-gradient(
     in oklch to bottom,
-    #16344a 0%,
-    color-mix(in oklch, #8b4dff 38%, #16344a) 42%,
-    color-mix(in oklch, #ed3b91 62%, #16344a) 68%,
-    color-mix(in oklch, #ff7870 85%, #ed3b91) 86%,
-    #f5a12a 100%
+    var(--color-navy) 0%,
+    color-mix(in oklch, var(--color-purple) 38%, var(--color-navy)) 42%,
+    color-mix(in oklch, var(--color-pink) 62%, var(--color-navy)) 68%,
+    color-mix(in oklch, var(--color-coral) 85%, var(--color-pink)) 86%,
+    var(--color-glow) 100%
   );
 }
 .zenith {
@@ -34,25 +34,25 @@
     radial-gradient(
       in oklch,
       ellipse 50% 44% at 0% 20%,
-      color-mix(in oklch, #1678ee 26%, transparent) 0%,
+      color-mix(in oklch, var(--color-blue) 26%, transparent) 0%,
       transparent 72%
     ),
     radial-gradient(
       in oklch,
       ellipse 50% 44% at 100% 20%,
-      color-mix(in oklch, #79b7ff 20%, transparent) 0%,
+      color-mix(in oklch, var(--color-blue-light) 20%, transparent) 0%,
       transparent 72%
     ),
     radial-gradient(
       in oklch,
       ellipse 40% 34% at 8% 82%,
-      color-mix(in oklch, #00a878 14%, transparent) 0%,
+      color-mix(in oklch, var(--color-success) 14%, transparent) 0%,
       transparent 70%
     ),
     radial-gradient(
       in oklch,
       ellipse 40% 34% at 92% 82%,
-      color-mix(in oklch, #8b4dff 22%, transparent) 0%,
+      color-mix(in oklch, var(--color-purple) 22%, transparent) 0%,
       transparent 70%
     );
 }
@@ -68,10 +68,10 @@
   opacity: var(--rise);
   background: linear-gradient(
     in oklch to top,
-    color-mix(in oklch, #ffa62b 60%, transparent) 0%,
-    color-mix(in oklch, #ffbf80 42%, transparent) 18%,
-    color-mix(in oklch, #ff7870 45%, transparent) 36%,
-    color-mix(in oklch, #ed3b91 33%, transparent) 56%,
+    color-mix(in oklch, var(--color-glow) 60%, transparent) 0%,
+    color-mix(in oklch, var(--color-glow-soft) 42%, transparent) 18%,
+    color-mix(in oklch, var(--color-coral) 45%, transparent) 36%,
+    color-mix(in oklch, var(--color-pink) 33%, transparent) 56%,
     transparent 100%
   );
 }
@@ -88,10 +88,10 @@
   opacity: calc(var(--rise) * 0.85);
   background: radial-gradient(
     in oklch,
-    color-mix(in oklch, #ffd08a 48%, transparent) 0%,
-    color-mix(in oklch, #ffa62b 40%, transparent) 26%,
-    color-mix(in oklch, #ff7870 26%, transparent) 50%,
-    color-mix(in oklch, #ed3b91 12%, transparent) 70%,
+    color-mix(in oklch, var(--color-glow-soft) 48%, transparent) 0%,
+    color-mix(in oklch, var(--color-glow) 40%, transparent) 26%,
+    color-mix(in oklch, var(--color-coral) 26%, transparent) 50%,
+    color-mix(in oklch, var(--color-pink) 12%, transparent) 70%,
     transparent 80%
   );
   --breathe: 1.06;
@@ -111,14 +111,14 @@
   opacity: clamp(0, calc((var(--rise) - 0.25) * 1.3), 0.9);
   background: radial-gradient(
     in oklch at 50% 46%,
-    #ffe3a6 0%,
-    #ffb23f 36%,
-    #ff9a4d 58%,
-    #f2704f 74%,
-    color-mix(in oklch, #f2704f 40%, transparent) 84%,
+    var(--color-glow-soft) 0%,
+    var(--color-glow) 36%,
+    var(--color-glow) 58%,
+    var(--color-coral) 74%,
+    color-mix(in oklch, var(--color-coral) 40%, transparent) 84%,
     transparent 91%
   );
-  box-shadow: 0 0 4rem color-mix(in oklch, #ff9f2e 38%, transparent);
+  box-shadow: 0 0 4rem color-mix(in oklch, var(--color-glow) 38%, transparent);
 }
 .rays {
   position: absolute;
@@ -132,7 +132,7 @@
   opacity: calc(var(--rise) * var(--rise) * 0.5);
   filter: blur(7px);
   mix-blend-mode: screen;
-  color: #ffc77a;
+  color: var(--color-glow-soft);
 }
 .rays svg {
   width: 100%;
@@ -153,14 +153,14 @@
       in oklch,
       ellipse 68% 62% at 50% 40%,
       transparent 18%,
-      rgba(7, 7, 7, 0.6) 100%
+      color-mix(in oklch, var(--color-background) 60%, transparent) 100%
     ),
-    linear-gradient(in oklch to bottom, rgba(7, 7, 7, 0.55) 0%, transparent 26%);
+    linear-gradient(in oklch to bottom, color-mix(in oklch, var(--color-background) 55%, transparent) 0%, transparent 26%);
 }
 
 .bar {
   --rise: 0;
-  --sky-top: color-mix(in oklch, #16344a calc(var(--rise) * 100%), #070707);
+  --sky-top: color-mix(in oklch, var(--color-navy) calc(var(--rise) * 100%), var(--color-background));
   background: color-mix(in oklch, var(--sky-top) 78%, transparent);
   backdrop-filter: blur(14px) saturate(1.3);
   -webkit-backdrop-filter: blur(14px) saturate(1.3);
@@ -185,12 +185,12 @@
   background:
     radial-gradient(
       ellipse at 50% 120%,
-      rgba(255, 201, 40, 0.16),
+      color-mix(in oklch, var(--color-yellow) 16%, transparent),
       transparent 60%
     ),
-    linear-gradient(rgba(255, 253, 245, 0.07) 1px, transparent 1px) 0 0 / 2.5rem
+    linear-gradient(color-mix(in oklch, var(--color-foreground) 7%, transparent) 1px, transparent 1px) 0 0 / 2.5rem
       2.5rem,
-    linear-gradient(90deg, rgba(255, 253, 245, 0.07) 1px, transparent 1px) 0 0 /
+    linear-gradient(90deg, color-mix(in oklch, var(--color-foreground) 7%, transparent) 1px, transparent 1px) 0 0 /
       2.5rem 2.5rem;
 }
 .pin {
@@ -200,7 +200,7 @@
   margin: -0.3rem 0 0 -0.3rem;
   border-radius: 50%;
   background: var(--color-primary);
-  box-shadow: 0 0 0 0.45rem rgba(255, 201, 40, 0.16);
+  box-shadow: 0 0 0 0.45rem color-mix(in oklch, var(--color-yellow) 16%, transparent);
   --twinkle: 0.35;
   animation: var(--animate-twinkle);
   animation-duration: 3.2s;

@@ -32,7 +32,7 @@ export function HeroCopy({
       className={cn(
         "relative flex flex-col justify-center overflow-hidden px-7 py-20 max-sm:px-5 max-sm:pt-14 max-sm:pb-12 sm:px-12 sm:max-md:px-8 sm:max-md:py-16 lg:px-20 lg:py-24",
         circle &&
-          "before:absolute before:top-[31%] before:-right-28 before:size-48 before:rounded-full before:border-2 before:border-dashed before:border-ink before:opacity-20 before:content-['']",
+          "before:absolute before:top-[31%] before:-right-28 before:size-48 before:rounded-full before:border-2 before:border-dashed before:border-border-strong before:opacity-20 before:content-['']",
         className,
       )}
       {...props}
@@ -57,7 +57,7 @@ export function HeroArt({ className = "", ...props }: ComponentProps<"div">) {
     <div
       aria-hidden="true"
       className={cn(
-        "relative overflow-hidden border-ink bg-coral max-lg:min-h-105 max-lg:border-t-2 max-sm:min-h-80 lg:border-l-2",
+        "relative overflow-hidden border-border-strong bg-primary max-lg:min-h-105 max-lg:border-t-2 max-sm:min-h-80 lg:border-l-2",
         className,
       )}
       {...props}
@@ -73,21 +73,21 @@ export function HeroCollage({
   children?: React.ReactNode;
 }) {
   const poster =
-    "absolute z-2 -rotate-5 border-2 border-ink px-4 py-3 text-[clamp(0.95rem,1.7vw,1.4rem)] leading-none font-black uppercase max-sm:px-3 max-sm:py-2 max-sm:text-sm";
+    "absolute z-2 -rotate-5 border-2 border-border-strong px-4 py-3 text-[clamp(0.95rem,1.7vw,1.4rem)] leading-none font-black uppercase max-sm:px-3 max-sm:py-2 max-sm:text-sm";
   return (
-    <HeroArt className="bg-brand-peach">
+    <HeroArt className="bg-peach">
       <HeroHorizon />
       {posters && (
         <>
           <div
-            className={cn(poster, "right-[6%] bottom-[8%] bg-ink text-white")}
+            className={cn(poster, "right-[6%] bottom-[8%] bg-inverse text-white")}
           >
             {posters[0]}
           </div>
           <div
             className={cn(
               poster,
-              "top-[34%] left-[7%] rotate-4 bg-paper max-sm:left-[5%]",
+              "top-[34%] left-[7%] rotate-4 bg-background max-sm:left-[5%]",
             )}
           >
             {posters[1]}
@@ -106,9 +106,9 @@ export function HeroCollage({
 }
 
 const focusNumberColors = [
-  "text-coral-dark",
-  "text-brand-blue-dark",
-  "text-brand-purple-dark",
+  "text-emphasis",
+  "text-blue-dark",
+  "text-purple",
 ];
 
 export function FocusList({
@@ -117,10 +117,10 @@ export function FocusList({
   items: { title: React.ReactNode; text?: React.ReactNode }[];
 }) {
   return (
-    <div className="border-t-2 border-ink">
+    <div className="border-t-2 border-border-strong">
       {items.map((item, index) => (
         <div
-          className="flex items-start gap-4 border-b border-rule py-6 max-sm:gap-3"
+          className="flex items-start gap-4 border-b border-border py-6 max-sm:gap-3"
           key={index}
         >
           <span
@@ -149,7 +149,7 @@ export function PageHero({ className = "", ...props }: ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "relative flex flex-col justify-center overflow-hidden border-b-2 border-ink bg-paper px-0 py-40 max-md:pt-28 max-md:pb-20",
+        "relative flex flex-col justify-center overflow-hidden border-b-2 border-border-strong bg-background px-0 py-40 max-md:pt-28 max-md:pb-20",
         className,
       )}
       {...props}
@@ -217,9 +217,9 @@ function HeroHorizon() {
 }
 
 const halos = [
-  [420, "color-mix(in oklch, var(--color-coral) 78%, var(--color-paper))"],
-  [320, "color-mix(in oklch, var(--color-coral) 52%, var(--color-paper))"],
-  [228, "var(--color-brand-peach)"],
+  [420, "color-mix(in oklch, var(--color-coral) 78%, var(--color-background))"],
+  [320, "color-mix(in oklch, var(--color-coral) 52%, var(--color-background))"],
+  [228, "var(--color-peach)"],
 ] as const;
 
 const light = [

@@ -150,9 +150,9 @@ export function DomainOutline({
       >
         <div
           className={cn(
-            "flex cursor-default items-baseline gap-2 rounded-md px-2 py-1.5 transition-colors duration-150 hover:bg-surface focus-visible:-outline-offset-1 focus-visible:outline-coral-dark",
+            "flex cursor-default items-baseline gap-2 rounded-md px-2 py-1.5 transition-colors duration-150 hover:bg-foreground/5 focus-visible:-outline-offset-1 focus-visible:outline-emphasis",
             selected === node.row.ID &&
-              "bg-coral/8 shadow-[inset_3px_0_0_var(--color-coral-dark)]",
+              "bg-primary/8 shadow-[inset_3px_0_0_var(--color-emphasis)]",
           )}
           data-outline-row
           data-id={node.row.ID}
@@ -167,7 +167,7 @@ export function DomainOutline({
               variant="ghost"
               size="icon"
               className={cn(
-                "size-4.5 flex-none border-0 text-ink transition-transform duration-150 before:text-base before:leading-none before:content-['›'] hover:bg-transparent sm:size-4.5",
+                "size-4.5 flex-none border-0 text-foreground transition-transform duration-150 before:text-base before:leading-none before:content-['›'] hover:bg-transparent sm:size-4.5",
                 open && "rotate-90",
               )}
               type="button"
@@ -179,21 +179,21 @@ export function DomainOutline({
             />
           ) : (
             <span
-              className="inline-flex size-4 flex-none items-center justify-center before:size-1 before:rounded-full before:content-[''] before:[background:color-mix(in_srgb,var(--color-ink)_40%,transparent)]"
+              className="inline-flex size-4 flex-none items-center justify-center before:size-1 before:rounded-full before:content-[''] before:[background:color-mix(in_srgb,var(--color-foreground)_40%,transparent)]"
               aria-hidden="true"
             />
           )}
           <a
             href={recordHref(node.row.ID, "outline")}
             className={cn(
-              "inline-flex min-w-0 items-center wrap-anywhere no-underline hover:text-coral-dark",
+              "inline-flex min-w-0 items-center wrap-anywhere no-underline hover:text-emphasis",
               bandClasses[bands[node.row.Type] ?? 3],
             )}
           >
             <TypeIcon type={node.row.Type} />
             {highlighted(node.row.Name)}
           </a>
-          <span className="ml-auto flex-none pl-2.5 text-xs font-semibold tracking-wide whitespace-nowrap text-ink">
+          <span className="ml-auto flex-none pl-2.5 text-xs font-semibold tracking-wide whitespace-nowrap text-foreground">
             {labels[node.row.Type] || node.row.Type}
             {!open && node.children.length ? ` · ${node.children.length}` : ""}
           </span>
@@ -202,7 +202,7 @@ export function DomainOutline({
           <ul
             role="group"
             className={cn(
-              "ml-2 list-none border-l border-l-rule pl-5",
+              "ml-2 list-none border-l border-l-border pl-5",
               depth === 0 && "space-y-0.5",
             )}
           >
@@ -213,16 +213,16 @@ export function DomainOutline({
     );
   }
   return (
-    <div className="min-w-0 rounded-lg border border-line bg-white px-2.5 py-1.5">
+    <div className="min-w-0 rounded-lg border border-border bg-card px-2.5 py-1.5">
       {chain.length > 0 && (
         <nav
-          className="mx-1 mt-1 mb-0.5 font-body text-xs leading-loose font-bold tracking-normal wrap-anywhere text-ink [&_a]:text-inherit [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-coral-dark"
+          className="mx-1 mt-1 mb-0.5 font-body text-xs leading-loose font-bold tracking-normal wrap-anywhere text-foreground [&_a]:text-inherit [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-emphasis"
           aria-label="Domain hierarchy"
         >
           {chain.map((node, i) => (
             <Fragment key={node.row.ID}>
               {i > 0 && (
-                <span className={"mx-2 my-0 font-normal text-ink"}>›</span>
+                <span className={"mx-2 my-0 font-normal text-foreground"}>›</span>
               )}
               {i === chain.length - 1 ? (
                 <span className={"font-extrabold"} aria-current="page">
@@ -278,7 +278,7 @@ export function DomainOutline({
       ) : (
         <>
           {query && (
-            <p className="mx-1 mt-2.5 mb-1 text-xs leading-relaxed text-ink">
+            <p className="mx-1 mt-2.5 mb-1 text-xs leading-relaxed text-foreground">
               {matches.length} search{" "}
               {matches.length === 1 ? "result" : "results"}
             </p>
@@ -305,7 +305,7 @@ export function DomainOutline({
             </ul>
           )}
           {!query && (
-            <p className="mx-1 mt-2.5 mb-1 text-xs leading-relaxed text-ink">
+            <p className="mx-1 mt-2.5 mb-1 text-xs leading-relaxed text-foreground">
               Select the chevron to expand a branch, or a name to read its
               purpose and responsibilities.
             </p>
@@ -316,16 +316,16 @@ export function DomainOutline({
         <Accordion
           type="single"
           collapsible
-          className="border-t border-rule py-3.5"
+          className="border-t border-border py-3.5"
         >
           <AccordionItem value="unplaced">
             <AccordionTrigger className="flex-none justify-start gap-2 text-xs font-bold">
               Uncategorized
-              <Badge tone="chip" className="bg-soft leading-none">
+              <Badge tone="chip" className="bg-muted leading-none">
                 {unplaced.length}
               </Badge>
             </AccordionTrigger>
-            <AccordionContent className="[&_a]:flex [&_a]:items-center [&_a]:gap-2 [&_a]:rounded-md [&_a]:p-1.5 [&_a:hover]:bg-surface [&_a:hover]:text-coral-dark">
+            <AccordionContent className="[&_a]:flex [&_a]:items-center [&_a]:gap-2 [&_a]:rounded-md [&_a]:p-1.5 [&_a:hover]:bg-foreground/5 [&_a:hover]:text-emphasis">
               <p className="mt-2.5 text-xs leading-relaxed">
                 These records have no Parent ID chain that resolves back to the
                 Mission record. They are shown here rather than silently

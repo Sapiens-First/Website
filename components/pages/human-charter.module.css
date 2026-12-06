@@ -5,7 +5,7 @@
 }
 .star {
   pointer-events: none;
-  --stroke: var(--color-ink);
+  --stroke: var(--color-foreground);
 }
 .star svg {
   position: relative;
@@ -14,7 +14,7 @@
   overflow: visible;
 }
 .star[data-variant="beacon"] {
-  --stroke: var(--color-paper);
+  --stroke: var(--color-background);
 }
 
 .northStarGlow {
@@ -23,7 +23,7 @@
   border-radius: 50%;
   background: radial-gradient(
     circle closest-side,
-    color-mix(in oklch, var(--color-brand-yellow) 55%, transparent),
+    color-mix(in oklch, var(--color-yellow) 55%, transparent),
     transparent
   );
   filter: blur(14px);
@@ -41,8 +41,8 @@
   opacity: 0.9;
   background: radial-gradient(
     circle closest-side,
-    color-mix(in oklch, #fff3cc 60%, transparent),
-    color-mix(in oklch, var(--color-brand-yellow) 30%, transparent) 45%,
+    color-mix(in oklch, var(--color-muted) 60%, transparent),
+    color-mix(in oklch, var(--color-yellow) 30%, transparent) 45%,
     transparent
   );
   --breathe: 1.2;
@@ -63,7 +63,7 @@
   fill: var(--c);
 }
 .core {
-  fill: var(--color-paper);
+  fill: var(--color-background);
   stroke: var(--stroke);
   stroke-width: 2;
 }
@@ -93,7 +93,7 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse 50% 60% at 85% 20%,
-    color-mix(in oklch, var(--color-brand-blue) 14%, transparent),
+    color-mix(in oklch, var(--color-blue) 14%, transparent),
     transparent 70%
   );
 }
@@ -102,8 +102,8 @@
   width: var(--s);
   height: var(--s);
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 calc(var(--s) * 3) rgb(255 255 255 / 0.7);
+  background: var(--color-white);
+  box-shadow: 0 0 calc(var(--s) * 3) color-mix(in oklch, var(--color-white) 70%, transparent);
   animation: var(--animate-twinkle);
   animation-duration: 4.4s;
   animation-delay: var(--d);
@@ -115,7 +115,7 @@
   right: 12%;
   width: 26px;
   aspect-ratio: 1;
-  background: #fff6dc;
+  background: var(--color-muted);
   clip-path: polygon(
     50% 0,
     58% 42%,
@@ -126,7 +126,7 @@
     0 50%,
     42% 42%
   );
-  filter: drop-shadow(0 0 6px var(--color-brand-yellow));
+  filter: drop-shadow(0 0 6px var(--color-yellow));
   --breathe: 1.45;
   --breathe-rotate: 45deg;
   animation: var(--animate-breathe);

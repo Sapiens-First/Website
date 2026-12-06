@@ -15,7 +15,7 @@ export default function MyRolesError({
   const router = useRouter();
   return (
     <main className="mx-auto w-full max-w-300 px-4 pt-10 pb-16 sm:px-6">
-      <Badge tone="ink" className="mb-3">
+      <Badge tone="inverse" className="mb-3">
         Atlas
       </Badge>
       <Heading
@@ -27,12 +27,12 @@ export default function MyRolesError({
       </Heading>
       <Alert
         variant="destructive"
-        className="max-w-2xl border-l-4 bg-coral-soft p-6"
+        className="max-w-2xl border-l-4 bg-accent p-6"
       >
-        <p className="font-semibold text-ink">
+        <p className="font-semibold text-foreground">
           We couldn&apos;t load your roles.
         </p>
-        <p className="mt-2 mb-4 text-sm text-ink">
+        <p className="mt-2 mb-4 text-sm text-foreground">
           Something went wrong on our side. Your roles haven&apos;t changed.
         </p>
         <Button

@@ -236,7 +236,7 @@ export function AtlasExplorer({
       >
         <div
           id="atlas-toolbar"
-          className="sticky top-15 z-20 -mx-4 mb-6 flex flex-wrap items-center gap-3 border-y border-rule bg-background px-4 py-2 max-sm:contents sm:-mx-6 sm:px-6"
+          className="sticky top-16 z-20 -mx-4 sm:top-18 mb-6 flex flex-wrap items-center gap-3 border-y border-border bg-background px-4 py-2 max-sm:contents sm:-mx-6 sm:px-6"
         >
           <Tabs
             value={view}
@@ -343,7 +343,7 @@ export function AtlasExplorer({
           />
         ) : view === "people" ? (
           <>
-            <div className="flex flex-col overflow-hidden rounded-lg border border-line bg-white">
+            <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card">
               {!matchingPeople.length && (
                 <p>
                   {people.length
@@ -354,7 +354,7 @@ export function AtlasExplorer({
               {matchingPeople.map((person) => (
                 <article
                   key={person.id}
-                  className="border-b border-rule p-4 transition-colors duration-150 last:border-b-0 hover:bg-surface"
+                  className="border-b border-border p-4 transition-colors duration-150 last:border-b-0 hover:bg-foreground/5"
                   aria-labelledby={`person-${person.id}`}
                 >
                   <Heading
@@ -373,11 +373,11 @@ export function AtlasExplorer({
                   ) : null}
                   {people.filter((other) => other.name === person.name).length >
                     1 && (
-                    <p className={"mt-1.5 text-xs leading-normal text-ink"}>
+                    <p className={"mt-1.5 text-xs leading-normal text-foreground"}>
                       {person.roles[0]?.Name}
                     </p>
                   )}
-                  <p className={"mt-1.5 text-xs leading-normal text-ink"}>
+                  <p className={"mt-1.5 text-xs leading-normal text-foreground"}>
                     {person.roles.length}{" "}
                     {person.roles.length === 1 ? "assignment" : "assignments"}
                   </p>
@@ -385,7 +385,7 @@ export function AtlasExplorer({
                     {person.roles.map((role) => (
                       <li key={role.ID}>
                         <a
-                          className="inline-flex items-center gap-1.5 hover:text-coral-dark"
+                          className="inline-flex items-center gap-1.5 hover:text-emphasis"
                           href={`#governance/circles/${role.ID}`}
                         >
                           <TypeIcon type={role.Type} />
@@ -400,7 +400,7 @@ export function AtlasExplorer({
                 </article>
               ))}
             </div>
-            <p className={"mt-5 max-w-4xl text-xs leading-relaxed text-ink"}>
+            <p className={"mt-5 max-w-4xl text-xs leading-relaxed text-foreground"}>
               Fellows can become Stewards after three months and graduation. The
               role title &quot;Steward&quot; is not the same as this engagement
               level.
@@ -451,7 +451,7 @@ export function AtlasExplorer({
           </div>
         ) : (
           <div
-            className="overflow-x-auto rounded-lg border border-line"
+            className="overflow-x-auto rounded-lg border border-border"
             hidden={!matches.length}
             tabIndex={0}
             role="region"
@@ -493,7 +493,7 @@ export function AtlasExplorer({
                       >
                         <AccordionItem value="more">
                           <AccordionTrigger
-                            className="min-h-11 flex-none justify-start gap-1 underline underline-offset-2 hover:text-coral-dark [&>svg]:size-3.5"
+                            className="min-h-11 flex-none justify-start gap-1 underline underline-offset-2 hover:text-emphasis [&>svg]:size-3.5"
                             aria-label={`${group === "domains" ? "More details" : "Responsibilities"}: ${row.Name}`}
                           >
                             {group === "domains"

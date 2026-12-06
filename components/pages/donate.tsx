@@ -4,8 +4,8 @@ import { cn } from "@/lib/cn";
 import styles from "./donate.module.css";
 
 const people = [
-  { x: 68, y: 70, fill: "var(--color-brand-yellow)" },
-  { x: 210, y: 82, fill: "var(--color-brand-blue-soft)" },
+  { x: 68, y: 70, fill: "var(--color-yellow)" },
+  { x: 210, y: 82, fill: "var(--color-blue-soft)" },
   { x: 135, y: 206, fill: "var(--color-coral)" },
 ];
 
@@ -38,7 +38,7 @@ export function DonateCircle({ className }: { className?: string }) {
       <g className={styles.bubble}>
         <path
           d="M118 119L164 119L164 148L146 148L139 157L132 148L118 148Z"
-          fill="var(--color-paper)"
+          fill="var(--color-background)"
         />
         <path className={styles.words} d="M128 133H154" />
       </g>
@@ -51,11 +51,11 @@ const R_INNER = 74;
 const R_OUTER = 128;
 
 const patronColors = [
-  "var(--color-brand-yellow)",
+  "var(--color-yellow)",
   "var(--color-coral)",
-  "var(--color-brand-blue)",
-  "var(--color-brand-purple)",
-  "var(--color-brand-yellow)",
+  "var(--color-blue)",
+  "var(--color-purple)",
+  "var(--color-yellow)",
   "var(--color-coral)",
 ];
 

@@ -12,7 +12,7 @@ function Avatar({
     <AvatarPrimitive.Root
       data-slot="avatar"
       className={cn(
-        "relative flex size-10 shrink-0 overflow-hidden rounded-full border-2 border-ink select-none",
+        "relative flex size-10 shrink-0 overflow-hidden rounded-full border-2 border-border-strong select-none",
         className,
       )}
       {...props}
@@ -41,7 +41,7 @@ function AvatarFallback({
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center bg-paper font-extrabold text-ink",
+        "flex size-full items-center justify-center bg-background font-extrabold text-foreground",
         className,
       )}
       {...props}

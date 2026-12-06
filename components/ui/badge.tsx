@@ -8,13 +8,13 @@ const badgeVariants = cva(
   {
     variants: {
       tone: {
-        coral: "bg-coral-soft text-coral-dark",
-        yellow: "bg-brand-yellow text-ink",
-        blue: "bg-brand-blue-dark text-white",
-        purple: "bg-brand-purple text-white",
-        ink: "bg-ink text-paper",
-        outline: "border-2 border-ink bg-card text-ink",
-        chip: "rounded-full border border-line bg-card font-bold tracking-normal normal-case text-ink",
+        accent: "bg-accent text-emphasis",
+        yellow: "bg-yellow text-foreground",
+        blue: "bg-blue-dark text-white",
+        purple: "bg-purple text-white",
+        inverse: "bg-inverse text-inverse-foreground",
+        outline: "border-2 border-border-strong bg-card text-foreground",
+        chip: "rounded-full border border-border bg-card font-bold tracking-normal normal-case text-foreground",
       },
       size: {
         default: "px-2.5 py-1.5 text-xs",
@@ -29,7 +29,7 @@ const badgeVariants = cva(
         className: "px-3 py-2 font-extrabold tracking-wider",
       },
     ],
-    defaultVariants: { tone: "coral", size: "default" },
+    defaultVariants: { tone: "accent", size: "default" },
   },
 );
 

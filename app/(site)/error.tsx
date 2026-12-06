@@ -20,9 +20,9 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <main className="border-b-2 border-ink bg-paper py-32 max-sm:py-20">
+    <main className="border-b-2 border-border-strong bg-background py-32 max-sm:py-20">
       <Container width="content">
-        <Badge tone="ink" className="mb-5">
+        <Badge tone="inverse" className="mb-5">
           Error
         </Badge>
         <Heading as="h1" size="display">

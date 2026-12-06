@@ -6,19 +6,19 @@ import { ExternalLink } from "@/components/shared/external-link";
 import { navGroups } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
-const focusRing = "focus-visible:outline-brand-blue";
-const footerLink = `${focusRing} text-[0.9375rem] font-[650] text-ink no-underline hover:underline`;
+const focusRing = "focus-visible:outline-blue";
+const footerLink = `${focusRing} text-[0.9375rem] font-[650] text-foreground no-underline hover:underline`;
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-rule bg-soft pt-10 pb-6">
+    <footer className="border-t border-border bg-muted pt-10 pb-6">
       <div className="mx-auto w-full max-w-[calc(72rem+2*clamp(1rem,4vw,2.5rem))] px-[clamp(1rem,4vw,2.5rem)]">
         <div className="flex flex-wrap justify-between gap-x-12 gap-y-8">
           <Link
             href="/"
             className={cn(
               focusRing,
-              "inline-flex items-center gap-2 font-display text-xl leading-none font-extrabold text-ink",
+              "inline-flex items-center gap-2 font-display text-xl leading-none font-extrabold text-foreground",
             )}
           >
             <Image
@@ -59,7 +59,7 @@ export function SiteFooter() {
             ))}
           </div>
         </div>
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-4">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
           <span className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} Sapiens First. All rights reserved.
           </span>
@@ -67,7 +67,7 @@ export function SiteFooter() {
             <a
               href="https://www.instagram.com/sapiensfirst.global/"
               aria-label="Sapiens First on Instagram"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-ink focus-visible:outline-brand-blue"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-border-strong focus-visible:outline-blue"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -91,7 +91,7 @@ export function SiteFooter() {
             <a
               href="https://www.linkedin.com/company/sapiens-first/"
               aria-label="Sapiens First on LinkedIn"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-ink focus-visible:outline-brand-blue"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-border-strong focus-visible:outline-blue"
             >
               <svg
                 viewBox="0 0 24 24"

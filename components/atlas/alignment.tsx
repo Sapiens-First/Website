@@ -4,7 +4,7 @@ import { RecordLink } from "./record-details";
 import { cn } from "@/lib/cn";
 
 const head =
-  "sticky top-0 z-2 max-w-sm border-b border-line bg-white px-3.5 py-3 align-bottom text-xs leading-normal font-bold tracking-wider wrap-anywhere uppercase";
+  "sticky top-0 z-2 max-w-sm border-b border-border bg-card px-3.5 py-3 align-bottom text-xs leading-normal font-bold tracking-wider wrap-anywhere uppercase";
 
 export function Alignment({
   data,
@@ -25,7 +25,7 @@ export function Alignment({
   return (
     <div>
       <div
-        className="mb-3 inline-flex rounded-full border border-line bg-soft p-1"
+        className="mb-3 inline-flex rounded-full border border-border bg-muted p-1"
         role="radiogroup"
         aria-label="Alignment rows"
       >
@@ -56,7 +56,7 @@ export function Alignment({
       ) : (
         <>
           <div
-            className="max-h-180 overflow-auto rounded-lg border border-line"
+            className="max-h-180 overflow-auto rounded-lg border border-border"
             tabIndex={0}
             role="region"
             aria-label="Alignment matrix"
@@ -74,13 +74,13 @@ export function Alignment({
                       key={col.ID}
                       className={cn(
                         head,
-                        col.ID === highlighted && "bg-coral/6",
+                        col.ID === highlighted && "bg-primary/6",
                       )}
                     >
                       <Button
                         variant="text"
                         size="sm"
-                        className="tracking-wide whitespace-nowrap uppercase no-underline aria-pressed:text-coral-dark"
+                        className="tracking-wide whitespace-nowrap uppercase no-underline aria-pressed:text-emphasis"
                         type="button"
                         aria-pressed={col.ID === highlighted}
                         onClick={() =>
@@ -103,9 +103,9 @@ export function Alignment({
                       <th
                         scope="row"
                         className={cn(
-                          "sticky left-0 z-1 max-w-sm min-w-44 border-b border-rule bg-white p-3.5 text-left leading-normal font-semibold wrap-anywhere",
+                          "sticky left-0 z-1 max-w-sm min-w-44 border-b border-border bg-card p-3.5 text-left leading-normal font-semibold wrap-anywhere",
                           selected === row.ID &&
-                            "shadow-[inset_3px_0_0_var(--color-coral-dark)]",
+                            "shadow-[inset_3px_0_0_var(--color-emphasis)]",
                         )}
                       >
                         <RecordLink id={row.ID} format="alignment" />
@@ -115,11 +115,11 @@ export function Alignment({
                         return (
                           <td
                             key={col.ID}
-                            className="max-w-sm min-w-24 border-b border-rule p-3.5 text-center leading-normal"
+                            className="max-w-sm min-w-24 border-b border-border p-3.5 text-center leading-normal"
                           >
                             {relation && (
                               <span
-                                className="text-coral-dark"
+                                className="text-emphasis"
                                 role="img"
                                 aria-label={`${row.Name} supports ${col.Name}`}
                                 title={relation.Notes || undefined}

@@ -50,7 +50,7 @@ export function PolicyToc({ pillars }: { pillars: Pillar[] }) {
       href={`#${id}`}
       className={cn(
         className,
-        activeId === id && "bg-brand-yellow font-semibold",
+        activeId === id && "bg-yellow font-semibold",
       )}
       onClick={() => {
         if (window.location.hash === `#${id}`)
@@ -62,24 +62,24 @@ export function PolicyToc({ pillars }: { pillars: Pillar[] }) {
   );
 
   return (
-    <nav className="max-lg:mb-2 max-lg:border max-lg:border-line max-lg:px-5 max-lg:pt-4 max-lg:pb-3.5">
-      <span className="mb-1 block border-b border-line pb-2.5 text-sm font-extrabold tracking-widest uppercase max-lg:mb-2">
+    <nav className="max-lg:mb-2 max-lg:border max-lg:border-border max-lg:px-5 max-lg:pt-4 max-lg:pb-3.5">
+      <span className="mb-1 block border-b border-border pb-2.5 text-sm font-extrabold tracking-widest uppercase max-lg:mb-2">
         Contents
       </span>
       {groups.map((group) => (
         <Fragment key={group.id}>
-          <div className="mt-4 mb-0.5 border-t border-line pt-3.5 first-of-type:mt-1.5 first-of-type:border-t-0 first-of-type:pt-0">
+          <div className="mt-4 mb-0.5 border-t border-border pt-3.5 first-of-type:mt-1.5 first-of-type:border-t-0 first-of-type:pt-0">
             {link(
               group.id,
               group.title,
-              "block px-2 py-0.5 font-display text-sm font-bold tracking-widest uppercase transition-colors hover:text-coral-dark",
+              "block px-2 py-0.5 font-display text-sm font-bold tracking-widest uppercase transition-colors hover:text-emphasis",
             )}
           </div>
           {group.policies.map((policy) =>
             link(
               policy.id,
               policy.title,
-              "my-px block px-2 py-1.5 text-sm leading-snug font-medium transition-colors hover:text-coral-dark max-lg:p-2 max-lg:text-base",
+              "my-px block px-2 py-1.5 text-sm leading-snug font-medium transition-colors hover:text-emphasis max-lg:p-2 max-lg:text-base",
             ),
           )}
         </Fragment>
@@ -152,7 +152,7 @@ export function BuilderToc() {
       collapsible
       value={desktop || open ? "toc" : ""}
       onValueChange={(value) => setOpen(value === "toc")}
-      className="max-lg:border-y max-lg:border-rule max-lg:py-1"
+      className="max-lg:border-y max-lg:border-border max-lg:py-1"
     >
       <AccordionItem value="toc">
         <AccordionTrigger
@@ -168,7 +168,7 @@ export function BuilderToc() {
                 <li className="text-base" key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="block border-l-2 border-rule px-3 py-2 font-semibold transition-colors duration-200 hover:bg-soft aria-[current=location]:border-coral-dark aria-[current=location]:bg-soft"
+                    className="block border-l-2 border-border px-3 py-2 font-semibold transition-colors duration-200 hover:bg-muted aria-[current=location]:border-emphasis aria-[current=location]:bg-muted"
                     aria-current={
                       activeId === section.id ? "location" : undefined
                     }

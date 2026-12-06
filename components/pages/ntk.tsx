@@ -13,14 +13,13 @@ import {
   NtkSignup,
   NtkScene,
   NtkStage,
-  ntkLede,
   NtkMenu,
   type BarLink,
 } from "@/components/pages/ntk-parts";
 import { ntkCopy, ntkFaq, redesignCopy } from "@/lib/no-tech-kings/copy";
 import { Button } from "@/components/ui/button";
 import { Heading } from "@/components/shared/heading";
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import { cn } from "@/lib/cn";
 import styles from "./ntk.module.css";
 import { navGroups, socialLinks } from "@/lib/site";
@@ -67,7 +66,7 @@ export async function NtkPage() {
               size="display"
               className={cn(
                 styles.rise,
-                "mx-auto text-primary in-data-[theme=ntk]:leading-display in-data-[theme=ntk]:tracking-tighter",
+                "mx-auto tracking-tighter text-primary",
               )}
               style={{ "--d": ".16s" } as React.CSSProperties}
             >
@@ -78,12 +77,13 @@ export async function NtkPage() {
                 Freeze AI.
               </span>
             </Heading>
-            <p
-              className={cn(styles.rise, ntkLede, "mx-auto mt-5")}
+            <Text
+              size="lg"
+              className={cn(styles.rise, "mx-auto mt-5 max-w-136 text-balance")}
               style={{ "--d": ".28s" } as React.CSSProperties}
             >
               {ntkCopy.lede}
-            </p>
+            </Text>
             <div
               className={styles.rise}
               style={{ "--d": ".4s" } as React.CSSProperties}
@@ -97,15 +97,19 @@ export async function NtkPage() {
               >
                 <Link href="/no-tech-kings/volunteer">Volunteer →</Link>
               </Button>
-              <p className="mx-auto mt-3.5 max-w-96 text-sm text-balance text-muted-foreground">
+              <Text
+                size="sm"
+                tone="muted"
+                className="mx-auto mt-3.5 max-w-96 text-balance"
+              >
                 {ntkCopy.heroNote}{" "}
                 <a
                   href="#involved"
-                  className="font-semibold text-foreground underline underline-offset-4"
+                  className="font-bold text-foreground underline underline-offset-4"
                 >
                   {ntkCopy.heroMore} ↓
                 </a>
-              </p>
+              </Text>
             </div>
           </div>
         </NtkScene>
@@ -119,7 +123,12 @@ export async function NtkPage() {
               {ntkCopy.demands.map((demand) => (
                 <article key={demand.title}>
                   <Heading as="h3">{demand.title}</Heading>
-                  <p className={cn(ntkLede, "mt-4 max-w-104")}>{demand.body}</p>
+                  <Text
+                    size="lg"
+                    className="mt-4 max-w-104 max-w-136 text-balance"
+                  >
+                    {demand.body}
+                  </Text>
                 </article>
               ))}
             </div>
@@ -137,7 +146,9 @@ export async function NtkPage() {
         <NtkScene left className="flex-col items-center pb-20" id="involved">
           <div className="w-full max-w-6xl" data-inview>
             <Heading size="xl">{ntkCopy.involvedTitle}</Heading>
-            <p className={cn(ntkLede, "mt-4")}>{ntkCopy.involvedLede}</p>
+            <Text size="lg" className="mt-4 max-w-136 text-balance">
+              {ntkCopy.involvedLede}
+            </Text>
             <NtkInvolved
               volunteer={
                 live ? (
@@ -148,8 +159,10 @@ export async function NtkPage() {
           </div>
           <div className="mt-24 w-full max-w-6xl sm:mt-40" id="faq" data-inview>
             <Heading size="xl">{ntkFaq.title}</Heading>
-            <p className={cn(ntkLede, "mt-4")}>{ntkFaq.lede}</p>
-            <Faq className="mt-9 max-w-4xl rounded-2xl border-2 border-t-2 bg-background/60 px-4 backdrop-blur-sm sm:px-7">
+            <Text size="lg" className="mt-4 max-w-136 text-balance">
+              {ntkFaq.lede}
+            </Text>
+            <Faq className="mt-9 max-w-4xl border-2 bg-card px-4 backdrop-blur-card sm:px-7">
               {ntkFaq.items.map((item, i) => (
                 <FaqItem
                   key={item.question}
@@ -160,7 +173,7 @@ export async function NtkPage() {
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                   {"links" in item && item.links ? (
-                    <p className="flex flex-wrap gap-x-5 gap-y-1.5 font-semibold text-primary *:hover:underline">
+                    <p className="flex flex-wrap gap-x-5 gap-y-1.5 font-bold text-primary *:hover:underline">
                       {item.links.map((link) =>
                         "external" in link && link.external ? (
                           <ExternalLink key={link.href} href={link.href}>
@@ -200,9 +213,9 @@ export async function NtkPage() {
             <Heading size="sm" className="mt-14 sm:text-3xl">
               {ntkCopy.stayTitle}
             </Heading>
-            <p className="mt-2 text-base text-muted-foreground">
+            <Text size="base" tone="muted" className="mt-2">
               {ntkCopy.stayBody}
-            </p>
+            </Text>
             <NtkSignup />
             <NtkShare />
           </div>
@@ -248,7 +261,7 @@ export function NtkHeader({
     >
       <Logo href={logoHref} />
       <nav
-        className="ml-auto hidden gap-5 text-base font-semibold whitespace-nowrap lg:flex"
+        className="ml-auto hidden gap-5 text-base font-bold whitespace-nowrap lg:flex"
         aria-label="On this page"
       >
         {nav.map((link) => (
@@ -285,7 +298,7 @@ export function NtkFooter({ logoHref }: { logoHref: string }) {
       <div className="flex flex-wrap justify-between gap-x-12 gap-y-8">
         <div>
           <Logo href={logoHref} />
-          <p className="mt-2.5 max-w-88 text-sm text-muted-foreground">
+          <Text size="sm" tone="muted" className="mt-2.5 max-w-88">
             {redesignCopy.campaignBefore}
             <Link
               href="/"
@@ -294,7 +307,7 @@ export function NtkFooter({ logoHref }: { logoHref: string }) {
               {redesignCopy.campaignName}
             </Link>
             .
-          </p>
+          </Text>
         </div>
         <div className="flex flex-wrap gap-x-12 gap-y-8">
           {navGroups.map((group) => (
@@ -304,7 +317,7 @@ export function NtkFooter({ logoHref }: { logoHref: string }) {
               </Eyebrow>
               {group.links.map((link) => {
                 const className =
-                  "text-sm font-semibold text-muted-foreground hover:text-foreground";
+                  "text-sm font-bold text-muted-foreground hover:text-foreground";
                 return link.external ? (
                   <ExternalLink
                     key={link.href}
@@ -332,7 +345,7 @@ export function NtkFooter({ logoHref }: { logoHref: string }) {
             <ExternalLink
               key={link.href}
               href={link.href}
-              className="font-semibold text-primary"
+              className="font-bold text-primary"
             >
               {link.label}
             </ExternalLink>

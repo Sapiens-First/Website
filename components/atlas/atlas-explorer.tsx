@@ -49,6 +49,7 @@ import { Heading } from "@/components/shared/heading";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Section } from "@/components/shared/section";
+import { Text } from "@/components/shared/text";
 const AtlasPreviewTabs = dynamic(() =>
   import("./atlas-preview-tabs").then((m) => m.AtlasPreviewTabs),
 );
@@ -236,7 +237,7 @@ export function AtlasExplorer({
       >
         <div
           id="atlas-toolbar"
-          className="sticky top-16 z-20 -mx-4 sm:top-18 mb-6 flex flex-wrap items-center gap-3 border-y border-border bg-background px-4 py-2 max-sm:contents sm:-mx-6 sm:px-6"
+          className="sticky top-16 z-20 -mx-4 mb-6 flex flex-wrap items-center gap-3 border-y border-border bg-background px-4 py-2 max-sm:contents sm:top-18 sm:-mx-6 sm:px-6"
         >
           <Tabs
             value={view}
@@ -343,7 +344,7 @@ export function AtlasExplorer({
           />
         ) : view === "people" ? (
           <>
-            <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-card">
+            <div className="flex flex-col overflow-hidden border border-border bg-card">
               {!matchingPeople.length && (
                 <p>
                   {people.length
@@ -354,7 +355,7 @@ export function AtlasExplorer({
               {matchingPeople.map((person) => (
                 <article
                   key={person.id}
-                  className="border-b border-border p-4 transition-colors duration-150 last:border-b-0 hover:bg-foreground/5"
+                  className="border-b border-border p-4 transition-colors duration-150 last:border-b-0 hover:bg-subtle"
                   aria-labelledby={`person-${person.id}`}
                 >
                   <Heading
@@ -373,14 +374,14 @@ export function AtlasExplorer({
                   ) : null}
                   {people.filter((other) => other.name === person.name).length >
                     1 && (
-                    <p className={"mt-1.5 text-xs leading-normal text-foreground"}>
+                    <Text size="caption" className="mt-1.5">
                       {person.roles[0]?.Name}
-                    </p>
+                    </Text>
                   )}
-                  <p className={"mt-1.5 text-xs leading-normal text-foreground"}>
+                  <Text size="caption" className="mt-1.5">
                     {person.roles.length}{" "}
                     {person.roles.length === 1 ? "assignment" : "assignments"}
-                  </p>
+                  </Text>
                   <ul className="list-none space-y-1.5">
                     {person.roles.map((role) => (
                       <li key={role.ID}>
@@ -400,11 +401,11 @@ export function AtlasExplorer({
                 </article>
               ))}
             </div>
-            <p className={"mt-5 max-w-4xl text-xs leading-relaxed text-foreground"}>
+            <Text size="caption" className="mt-5 max-w-4xl">
               Fellows can become Stewards after three months and graduation. The
               role title &quot;Steward&quot; is not the same as this engagement
               level.
-            </p>
+            </Text>
           </>
         ) : format === "chart" || format === "circles" || format === "quiet" ? (
           <AtlasViews
@@ -451,7 +452,7 @@ export function AtlasExplorer({
           </div>
         ) : (
           <div
-            className="overflow-x-auto rounded-lg border border-border"
+            className="overflow-x-auto border border-border"
             hidden={!matches.length}
             tabIndex={0}
             role="region"

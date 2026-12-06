@@ -7,7 +7,7 @@ export function AtlasTable({ className, ...props }: ComponentProps<"table">) {
   return (
     <Table
       className={cn(
-        "[&_:is(th,td)]:max-w-sm [&_:is(th,td)]:min-w-36 [&_:is(th,td)]:px-3.5 [&_:is(th,td)]:py-3 [&_:is(th,td)]:align-middle [&_:is(th,td)]:leading-normal [&_:is(th,td)]:wrap-anywhere max-md:[&_:is(th,td):nth-child(3)]:hidden max-md:[&_:is(th,td):nth-child(4)]:hidden [&_tbody_:is(th,td)]:border-b [&_tbody_:is(th,td)]:border-border [&_tbody_th]:min-w-56 [&_tbody_th]:text-sm [&_tbody_th]:font-semibold [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-foreground/5 [&_tbody_tr:last-child>*]:border-b-0 [&_thead_th]:bg-muted [&_thead_th]:py-2.5 [&_thead_th]:text-xs [&_thead_th]:font-bold [&_thead_th]:tracking-wider [&_thead_th]:whitespace-nowrap [&_thead_th]:uppercase",
+        "[&_:is(th,td)]:max-w-sm [&_:is(th,td)]:min-w-36 [&_:is(th,td)]:px-3.5 [&_:is(th,td)]:py-3 [&_:is(th,td)]:align-middle [&_:is(th,td)]:leading-normal [&_:is(th,td)]:wrap-anywhere max-md:[&_:is(th,td):nth-child(3)]:hidden max-md:[&_:is(th,td):nth-child(4)]:hidden [&_tbody_:is(th,td)]:border-b [&_tbody_:is(th,td)]:border-border [&_tbody_th]:min-w-56 [&_tbody_th]:text-sm [&_tbody_th]:font-bold [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-subtle [&_tbody_tr:last-child>*]:border-b-0 [&_thead_th]:bg-muted [&_thead_th]:py-2.5 [&_thead_th]:text-xs [&_thead_th]:font-bold [&_thead_th]:tracking-wider [&_thead_th]:whitespace-nowrap [&_thead_th]:uppercase",
         className,
       )}
       {...props}
@@ -23,7 +23,7 @@ export function AtlasBadge({
   return (
     <span
       className={cn(
-        "inline-block rounded-full border border-border bg-card px-2 py-1 text-xs leading-none font-semibold text-foreground",
+        "inline-block border border-border bg-card px-2 py-1 text-xs leading-none font-bold text-foreground",
         active &&
           "border-success/45 bg-success/14 text-[color-mix(in_srgb,var(--color-success)_70%,var(--color-foreground))]",
         className,
@@ -151,7 +151,7 @@ export function lines(value: string) {
 export const searchBox =
   "relative min-w-0 max-w-95 flex-[1_1_13.75rem] max-sm:sticky max-sm:top-16 max-sm:z-20 max-sm:-mx-4 max-sm:mb-5 max-sm:max-w-none max-sm:border-b max-sm:border-border max-sm:bg-background max-sm:px-4 max-sm:py-2.5";
 
-export const marker = "inline-block size-2.5 flex-none rounded-xs";
+export const marker = "inline-block size-2.5 flex-none";
 
 export const rowList = "m-0 list-none border-t border-border p-0";
 

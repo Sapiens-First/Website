@@ -6,6 +6,7 @@ import { pageMetadata } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/shared/container";
+import { Text } from "@/components/shared/text";
 import { CampaignAccordion } from "@/components/pages/campaign";
 import { campaigns } from "@/lib/campaigns";
 
@@ -15,9 +16,6 @@ export const metadata: Metadata = pageMetadata({
     "Explore Sapiens First’s campaigns for AI accountability, civil liberties and shared prosperity, including a Citizens’ Dividend.",
   path: "/campaigns",
 });
-
-const bodyLarge =
-  "mb-5 max-w-4xl text-left text-lg leading-normal font-medium last:mb-0 xl:text-xl";
 
 export default function Page() {
   return (
@@ -29,21 +27,19 @@ export default function Page() {
           </Badge>
           <PageTitle className="m-0 max-w-xl leading-display">
             Our{" "}
-            <span className="ink-underline ink-underline-blue">
-              Campaigns.
-            </span>
+            <span className="ink-underline ink-underline-blue">Campaigns.</span>
           </PageTitle>
         </Container>
       </PageHero>
       <main>
         <Section tone="clear" spacing="compact" className="relative">
-          <Container>
-            <p className={bodyLarge}>
+          <Container className="space-y-5">
+            <Text size="lg" className="max-w-4xl">
               Our long-term goal is to build movement power. Having intermediary
               objectives helps structure activities, allowing us to build
               leaders and expand movement participation.
-            </p>
-            <p className={bodyLarge}>
+            </Text>
+            <Text size="lg" className="max-w-4xl">
               These campaigns are drawn from our{" "}
               <Button
                 asChild
@@ -55,13 +51,13 @@ export default function Page() {
               . They are intended to be achievable, so that we have momentum in
               the movement. Therefore, they are chosen to be either incremental
               or symbolic.
-            </p>
-            <p className={bodyLarge}>
+            </Text>
+            <Text size="lg" className="max-w-4xl">
               Campaigns also help us win the support of institutions, like
               politicians, other advocacy organizations, and the media. This,
               however, is secondary to the objective of getting lots of people
               involved in the fight for democracy.
-            </p>
+            </Text>
           </Container>
         </Section>
 

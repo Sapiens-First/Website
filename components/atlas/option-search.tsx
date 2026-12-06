@@ -62,7 +62,7 @@ export function OptionSearch({
         placeholder="Search roles and circles…"
       />
       {text ? (
-        <CommandList className="absolute inset-x-0 top-[calc(100%+0.375rem)] z-30 max-h-[min(60vh,26rem)] rounded-xl border border-border bg-popover p-1.5 shadow-lg max-sm:inset-x-4">
+        <CommandList className="absolute inset-x-0 top-[calc(100%+0.375rem)] z-30 max-h-[min(60vh,26rem)] border border-border bg-popover p-1.5 shadow-hard max-sm:inset-x-4">
           <Eyebrow tone="muted" className="px-2.5 pt-2 pb-1.5">
             {plural(hits.length, "match")}
           </Eyebrow>
@@ -80,14 +80,14 @@ export function OptionSearch({
               <CommandItem
                 key={row.ID}
                 value={row.ID}
-                className="gap-2.5 rounded-lg px-2.5 text-base"
+                className="gap-2.5 px-2.5 text-base"
                 onSelect={() => {
                   setQuery("");
                   openHit(row.ID);
                 }}
               >
                 <Marker node={node} />
-                <span className="font-semibold">{row.Name}</span>
+                <span className="font-bold">{row.Name}</span>
                 <span className="ml-auto text-right text-xs text-muted-foreground">
                   {row.Type} · {parentName}
                 </span>
@@ -109,7 +109,9 @@ function Marker({ node }: { node: PackedNode | undefined }) {
   return (
     <span
       className={marker}
-      style={{ background: node ? markerColor(node) : "var(--color-foreground)" }}
+      style={{
+        background: node ? markerColor(node) : "var(--color-foreground)",
+      }}
       aria-hidden="true"
     />
   );
@@ -164,9 +166,9 @@ export function SeeAllList<T>({
       </ul>
       {long ? (
         <Button
-          variant="text"
+          variant="link"
           size="sm"
-          className="decoration-primary decoration-2 hover:decoration-foreground"
+          className="decoration-primary hover:decoration-foreground"
           aria-expanded={open}
           aria-controls={listId}
           onClick={() => {

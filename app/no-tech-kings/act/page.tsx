@@ -7,10 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ExternalLink } from "@/components/shared/external-link";
 import { Heading } from "@/components/shared/heading";
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import { EmailGovernor } from "@/components/pages/email-governor";
 import { NtkFooter, NtkHeader, NtkSky } from "@/components/pages/ntk";
-import { NtkScene, NtkStage, ntkLede } from "@/components/pages/ntk-parts";
+import { NtkScene, NtkStage } from "@/components/pages/ntk-parts";
 import { cn } from "@/lib/cn";
 import ntk from "@/components/pages/ntk.module.css";
 
@@ -26,9 +26,7 @@ export const metadata: Metadata = {
     description: actCopy.description,
   },
   icons: {
-    icon: [
-      { url: "/assets/three-point-crown.svg", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/assets/three-point-crown.svg", type: "image/svg+xml" }],
   },
 };
 
@@ -69,7 +67,7 @@ export default function Page() {
               size="display"
               className={cn(
                 ntk.rise,
-                "mx-auto text-primary in-data-[theme=ntk]:leading-display in-data-[theme=ntk]:tracking-tighter max-sm:text-5xl",
+                "mx-auto tracking-tighter text-primary max-sm:text-5xl",
               )}
               style={d(".16s")}
             >
@@ -78,12 +76,13 @@ export default function Page() {
                 Governor {governor.lastName}.
               </span>
             </Heading>
-            <p
-              className={cn(ntk.rise, ntkLede, "mx-auto mt-5")}
+            <Text
+              size="lg"
+              className={cn(ntk.rise, "mx-auto mt-5 max-w-136 text-balance")}
               style={d(".28s")}
             >
               {actCopy.heroLede}
-            </p>
+            </Text>
             <div className={ntk.rise} style={d(".4s")}>
               <Button
                 asChild
@@ -93,9 +92,13 @@ export default function Page() {
               >
                 <a href="#write">{actCopy.heroCta} ↓</a>
               </Button>
-              <p className="mx-auto mt-3.5 max-w-96 text-sm text-balance text-muted-foreground">
+              <Text
+                size="sm"
+                tone="muted"
+                className="mx-auto mt-3.5 max-w-96 text-balance"
+              >
                 {actCopy.heroNote}
-              </p>
+              </Text>
             </div>
           </div>
         </NtkScene>
@@ -108,7 +111,9 @@ export default function Page() {
             <Heading size="xl" className="max-sm:text-3xl max-sm:hyphens-auto">
               {actCopy.whyTitle}
             </Heading>
-            <p className={cn(ntkLede, "mt-5 max-w-160")}>{actCopy.whyLede}</p>
+            <Text size="lg" className="mt-5 max-w-136 max-w-160 text-balance">
+              {actCopy.whyLede}
+            </Text>
             <ol className="mt-10 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
               {actCopy.points.map((point, i) => (
                 <Card key={point.title} asChild className="gap-2.5 px-5">
@@ -136,10 +141,10 @@ export default function Page() {
         <NtkScene className="flex-col pb-20" id="write">
           <div className="w-full max-w-3xl" data-inview>
             <Heading size="xl">{actCopy.writeTitle}</Heading>
-            <p className="mt-4 text-lg text-muted-foreground sm:text-xl">
+            <Text tone="muted" className="mt-4 sm:text-xl">
               Three steps. Your email goes from your own inbox to{" "}
               {governor.email}.
-            </p>
+            </Text>
             <EmailGovernor />
           </div>
         </NtkScene>

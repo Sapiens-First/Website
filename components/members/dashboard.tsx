@@ -93,7 +93,7 @@ export function MemberWelcome({
                 <p className="mt-2 flex-1 leading-snug">{step.body}</p>
                 <Link
                   href={step.href}
-                  className="mt-4 w-fit border-b-2 border-border-strong pb-0.5 text-xs font-black tracking-wider uppercase hover:border-emphasis hover:text-emphasis"
+                  className="mt-4 w-fit border-b-2 border-border-strong pb-0.5 text-xs font-extrabold tracking-wider uppercase hover:border-emphasis hover:text-emphasis"
                 >
                   {step.cta} →
                 </Link>

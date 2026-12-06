@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/site";
 import { Container } from "@/components/shared/container";
+import { Text } from "@/components/shared/text";
 
 type Release = {
   date: string;
@@ -44,64 +45,61 @@ export default function Page() {
   return (
     <>
       <main>
-        <Container>
-          <div className="mx-auto flex max-w-2xl flex-col gap-10 pt-24 pb-28 max-sm:py-20">
-            <Heading as="h1">SapiensOS</Heading>
-            <div className="flex flex-col gap-4 text-lg leading-relaxed">
-              <Heading size="md">Current version</Heading>
-              <p>SapiensOS {versionLabel(current.version)}</p>
-              <p>
-                <a className="text-emphasis" href={current.href} download>
-                  Download for Android ({current.size}, Android 7.0+)
-                </a>
-              </p>
-              <p className="font-mono text-sm leading-relaxed break-all">
-                SHA-256 {current.sha256}
-              </p>
-              <p>
-                If Android asks, allow installs from this source. That&apos;s
-                installing from unknown sources.
-              </p>
-              <p>Play Store version coming soon.</p>
-              <p>
-                Uninstall this copy before installing SapiensOS from Google
-                Play. They&apos;re signed differently, and progress on this copy
-                won&apos;t carry over.
-              </p>
-              <p>
-                <Link className="text-emphasis" href="/privacy#sapiensos">
-                  SapiensOS privacy
-                </Link>
-              </p>
-            </div>
-            <div className="flex flex-col gap-4 text-lg leading-relaxed">
-              <Heading size="md">Version releases</Heading>
-              <ul className="flex flex-col gap-6">
-                {releases
-                  .slice()
-                  .reverse()
-                  .map((release) => (
-                    <li
-                      key={`${release.date}-${release.version}`}
-                      className="flex flex-col gap-2"
-                    >
-                      <p>
-                        {release.date}, {release.version}
-                      </p>
-                      <p>{release.notes}</p>
-                      <p>
-                        <a
-                          className="text-emphasis"
-                          href={release.href}
-                          download
-                        >
-                          Download
-                        </a>
-                      </p>
-                    </li>
-                  ))}
-              </ul>
-            </div>
+        <Container
+          width="narrow"
+          className="flex flex-col gap-10 pt-24 pb-28 max-sm:py-20"
+        >
+          <Heading as="h1">SapiensOS</Heading>
+          <div className="flex flex-col gap-4 text-lg leading-relaxed">
+            <Heading size="md">Current version</Heading>
+            <p>SapiensOS {versionLabel(current.version)}</p>
+            <p>
+              <a className="text-emphasis" href={current.href} download>
+                Download for Android ({current.size}, Android 7.0+)
+              </a>
+            </p>
+            <Text size="sm" className="font-mono break-all">
+              SHA-256 {current.sha256}
+            </Text>
+            <p>
+              If Android asks, allow installs from this source. That&apos;s
+              installing from unknown sources.
+            </p>
+            <p>Play Store version coming soon.</p>
+            <p>
+              Uninstall this copy before installing SapiensOS from Google Play.
+              They&apos;re signed differently, and progress on this copy
+              won&apos;t carry over.
+            </p>
+            <p>
+              <Link className="text-emphasis" href="/privacy#sapiensos">
+                SapiensOS privacy
+              </Link>
+            </p>
+          </div>
+          <div className="flex flex-col gap-4 text-lg leading-relaxed">
+            <Heading size="md">Version releases</Heading>
+            <ul className="flex flex-col gap-6">
+              {releases
+                .slice()
+                .reverse()
+                .map((release) => (
+                  <li
+                    key={`${release.date}-${release.version}`}
+                    className="flex flex-col gap-2"
+                  >
+                    <p>
+                      {release.date}, {release.version}
+                    </p>
+                    <p>{release.notes}</p>
+                    <p>
+                      <a className="text-emphasis" href={release.href} download>
+                        Download
+                      </a>
+                    </p>
+                  </li>
+                ))}
+            </ul>
           </div>
         </Container>
       </main>

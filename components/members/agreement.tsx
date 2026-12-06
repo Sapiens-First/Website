@@ -15,6 +15,7 @@ import {
   REPORT_EMAIL,
   VALUES_URL,
 } from "@/lib/members/profile";
+import { Text } from "@/components/shared/text";
 
 export function AgreementView({
   next,
@@ -35,10 +36,10 @@ export function AgreementView({
             commitments.
           </span>
         </Heading>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed">
+        <Text className="mt-6 max-w-2xl">
           Sapiens First is a peaceful, people-first movement. These commitments
           come from our core values, and every member makes them.
-        </p>
+        </Text>
         <AgreementForm next={next} action={action} />
       </Container>
     </main>
@@ -93,7 +94,7 @@ function AgreementForm({
         </a>
         .
       </aside>
-      <p className="mt-4 text-sm">
+      <Text size="sm" className="mt-4">
         Read more in our handbook:{" "}
         <a
           href={VALUES_URL}
@@ -113,7 +114,7 @@ function AgreementForm({
           red lines
         </a>
         .
-      </p>
+      </Text>
       <label className="mt-8 flex cursor-pointer items-start gap-4 border-2 border-border-strong bg-card p-4 has-checked:bg-yellow sm:p-5">
         <Checkbox
           name="agree"
@@ -131,7 +132,7 @@ function AgreementForm({
         <Alert
           id="agreement-error"
           variant="destructive"
-          className="mt-3 font-semibold"
+          className="mt-3 font-bold"
         >
           {state.error}
         </Alert>

@@ -47,7 +47,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const artTag =
-  "absolute border-2 border-border-strong bg-card px-3 py-2.5 text-xs font-black uppercase";
+  "absolute border-2 border-border-strong bg-card px-3 py-2.5 text-xs font-extrabold uppercase";
 
 const facts = [
   { value: "Rolling", label: "Program dates", color: "text-primary" },
@@ -190,7 +190,7 @@ export default function Page() {
 
           id="about"
         >
-          <Container className="grid grid-cols-2 items-start gap-16 max-lg:grid-cols-1">
+          <Container layout="split">
             <div>
               <Badge tone="accent">About</Badge>
               <Heading size="section" className="mt-5">
@@ -239,7 +239,7 @@ export default function Page() {
               <Moon size={56} />
             </Doodle>
           </FunLayer>
-          <Container className="grid grid-cols-2 items-start gap-16 max-lg:grid-cols-1">
+          <Container layout="split">
             <div>
               <Badge tone="yellow">About you</Badge>
               <Heading size="section" className="mt-5">
@@ -248,7 +248,7 @@ export default function Page() {
                   care deeply.
                 </span>
               </Heading>
-              <p className="mt-6 font-semibold italic">
+              <p className="mt-6 font-bold italic">
                 We look for enthusiasm, dedication, and a desire to grow.
               </p>
             </div>
@@ -297,7 +297,7 @@ export default function Page() {
                   <AccordionTrigger
                     icon={
                       <span
-                        className="absolute top-7 right-5.5 grid size-5.5 place-items-center border-2 border-border-strong text-sm font-black after:content-['+'] group-aria-expanded/accordion-trigger:after:content-['–'] max-sm:top-5.5 max-sm:right-4.5"
+                        className="absolute top-7 right-5.5 grid size-5.5 place-items-center border-2 border-border-strong text-sm font-extrabold after:content-['+'] group-aria-expanded/accordion-trigger:after:content-['–'] max-sm:top-5.5 max-sm:right-4.5"
                         aria-hidden="true"
                       />
                     }
@@ -319,16 +319,16 @@ export default function Page() {
                     </Eyebrow>
                   </AccordionTrigger>
                   <AccordionContent className="pr-5 pb-8 pl-11 max-sm:pr-4 max-sm:pb-6 max-sm:pl-8">
-                    <p className="max-w-3xl text-base leading-normal font-medium">
+                    <Text size="base" className="max-w-3xl font-medium">
                       {role.description}
-                    </p>
+                    </Text>
                     <Eyebrow as="span" className="mt-5 mb-2.5 block">
                       Example activities
                     </Eyebrow>
                     <ul className="flex list-none flex-col gap-2">
                       {role.activities.map((activity) => (
                         <li
-                          className="relative pl-4 text-base leading-normal font-semibold before:absolute before:left-0 before:text-foreground before:opacity-50 before:content-['–']"
+                          className="relative pl-4 text-base leading-normal font-bold before:absolute before:left-0 before:text-foreground before:opacity-50 before:content-['–']"
                           key={activity}
                         >
                           {activity}
@@ -336,7 +336,7 @@ export default function Page() {
                       ))}
                     </ul>
                     {role.note && (
-                      <p className="mt-4 max-w-3xl font-semibold italic">
+                      <p className="mt-4 max-w-3xl font-bold italic">
                         {role.note}
                       </p>
                     )}
@@ -361,7 +361,7 @@ export default function Page() {
               <Star size={14} />
             </Doodle>
           </FunLayer>
-          <Container className="grid grid-cols-2 items-start gap-16 max-lg:grid-cols-1">
+          <Container layout="split">
             <div>
               <Badge tone="accent">Benefits</Badge>
               <Heading size="section" className="mt-5">

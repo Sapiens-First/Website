@@ -7,31 +7,23 @@ import {
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/cn";
 
-const numberColors = [
-  "text-emphasis",
-  "text-blue",
-  "text-purple",
-  "text-pink",
-];
+const numberColors = ["text-emphasis", "text-blue", "text-purple", "text-pink"];
 
 export function Faq({
   className,
   open,
   children,
-  ...props
 }: {
   className?: string;
   open?: number;
   children: ReactNode;
-  "data-theme"?: string;
 }) {
   return (
     <Accordion
       type="single"
       collapsible
       defaultValue={open ? String(open) : undefined}
-      className={cn("mt-11 border-t-2 border-border-strong in-data-[theme=ntk]:border-border", className)}
-      {...props}
+      className={cn("mt-11 border-t-2 border-frame", className)}
     >
       {children}
     </Accordion>
@@ -50,21 +42,21 @@ export function FaqItem({
   return (
     <AccordionItem
       value={String(number)}
-      className={cn("border-b-2 border-border-strong in-data-[theme=ntk]:border-border last:border-b-0", className)}
+      className={cn("border-b-2 border-frame last:border-b-0", className)}
     >
       <AccordionTrigger
         className="group py-6 hover:text-primary"
         icon={
           <span
             aria-hidden="true"
-            className="grid size-6 shrink-0 place-items-center border-2 border-border-strong in-data-[theme=ntk]:border-border text-sm font-black after:content-['+'] group-aria-expanded:after:content-['−']"
+            className="grid size-6 shrink-0 place-items-center border-2 border-frame text-sm font-extrabold after:content-['+'] group-aria-expanded:after:content-['−']"
           />
         }
       >
         <span className="flex min-w-0 items-baseline gap-4">
           <span
             className={cn(
-              "shrink-0 font-display text-xl font-extrabold in-data-[theme=ntk]:font-body in-data-[theme=ntk]:text-sm in-data-[theme=ntk]:tracking-widest in-data-[theme=ntk]:text-primary",
+              "shrink-0 font-display text-xl font-extrabold",
               numberColors[(number - 1) % numberColors.length],
             )}
           >

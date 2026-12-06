@@ -2,6 +2,8 @@ import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
+import { Text } from "@/components/shared/text";
+import { Container } from "@/components/shared/container";
 
 export const metadata: Metadata = pageMetadata({
   title: "Careers",
@@ -13,15 +15,19 @@ export const metadata: Metadata = pageMetadata({
 export default function Page() {
   return (
     <>
-      <main className="mx-auto w-full max-w-4xl px-5 pt-16 pb-24 max-sm:pt-10 max-sm:pb-16">
+      <Container
+        as="main"
+        width="content"
+        className="pt-16 pb-24 max-sm:pt-10 max-sm:pb-16"
+      >
         <Heading as="h1" size="xl" className="relative z-2 max-w-none">
           Careers
         </Heading>
-        <p className="mt-6 mb-14 max-w-2xl text-lg leading-relaxed max-sm:mb-10">
+        <Text className="mt-6 mb-14 max-w-2xl max-sm:mb-10">
           Help build political power to ensure technology serves the common
           good. Join a small team with high ownership, fast iteration, and a
           strong bias toward shipping.
-        </p>
+        </Text>
         <Section
           tone="clear"
           spacing="none"
@@ -36,11 +42,11 @@ export default function Page() {
           >
             Open roles
           </Heading>
-          <p className="border-t border-t-border py-7 text-lg leading-relaxed text-muted-foreground">
+          <Text tone="muted" className="border-t border-t-border py-7">
             No open roles right now.
-          </p>
+          </Text>
         </Section>
-      </main>
+      </Container>
     </>
   );
 }

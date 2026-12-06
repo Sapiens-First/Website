@@ -35,6 +35,7 @@ import {
   RoleRow,
 } from "@/components/atlas/role-row";
 import { MobileFilterDialog } from "@/components/atlas/mobile-filter-dialog";
+import { Text } from "@/components/shared/text";
 const getHash = () => window.location.hash;
 const subscribeHash = (notify: () => void) => {
   window.addEventListener("hashchange", notify);
@@ -51,9 +52,9 @@ const DEFAULT_FILTERS: OpenRoleFilters = {
 
 function DraftNote() {
   return (
-    <p className="mt-2 text-sm text-muted-foreground">
+    <Text size="sm" tone="muted" className="mt-2">
       Q1 2027 draft · cities and neighborhoods not final
-    </p>
+    </Text>
   );
 }
 
@@ -160,13 +161,13 @@ export function OpenRoles({
               type="button"
               variant="ghost"
               size="sm"
-              className="min-h-11 gap-2 rounded-full px-2 text-sm normal-case"
+              className="min-h-11 gap-2 px-2 text-sm normal-case"
               aria-expanded={helpOpen}
               aria-controls="how-roles-open"
               onClick={() => setHelpOpen((current) => !current)}
             >
               <span
-                className="grid size-7 place-items-center rounded-full border border-border text-xs"
+                className="grid size-7 place-items-center border border-border text-xs"
                 aria-hidden="true"
               >
                 i
@@ -177,7 +178,7 @@ export function OpenRoles({
               <div
                 id="how-roles-open"
                 role="note"
-                className="absolute right-0 z-30 mt-2 w-70 rounded-lg border border-border bg-card p-4 text-sm leading-6 shadow-xl"
+                className="absolute right-0 z-30 mt-2 w-70 border border-border bg-card p-4 text-sm leading-6 shadow-hard"
               >
                 <p>
                   Roles open top-down: a role opens once the role above it is
@@ -194,9 +195,9 @@ export function OpenRoles({
         {showAll ? (
           <Button
             type="button"
-            variant="text"
+            variant="link"
             size="sm"
-            className="mt-2 gap-1 text-sm decoration-primary"
+            className="mt-2 gap-1 decoration-primary"
             aria-expanded={true}
             aria-controls={OPEN_ROLES_LIST_ID}
             onClick={() => reveal(false)}
@@ -236,7 +237,7 @@ export function OpenRoles({
             value={localQuery}
             onChange={(event) => setLocalQuery(event.target.value)}
             placeholder="Search open roles…"
-            className="h-11 w-full rounded-lg border border-border bg-card pr-3 pl-8 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-emphasis focus:ring-3 focus:ring-primary/22"
+            className="h-11 w-full border border-border bg-card pr-3 pl-8 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-emphasis focus:ring-3 focus:ring-primary/22"
           />
         </label>
       )}
@@ -281,7 +282,7 @@ export function OpenRoles({
       ) : (
         <div
           id={OPEN_ROLES_LIST_ID}
-          className="overflow-visible sm:overflow-hidden sm:rounded-lg sm:border sm:border-border sm:bg-card"
+          className="overflow-visible sm:overflow-hidden sm:border sm:border-border sm:bg-card"
         >
           <div
             className={`hidden gap-4 bg-muted px-4 py-3 text-xs font-bold tracking-widest text-muted-foreground uppercase lg:grid ${apply ? "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_248px_8.5rem]" : "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_248px_24px]"}`}
@@ -295,7 +296,7 @@ export function OpenRoles({
           <div
             className={
               showingPriority
-                ? "sm:divide-y sm:divide-border max-sm:[&_[data-role]:last-child]:mb-0 max-sm:[&_[data-role]:last-child]:rounded-b-none"
+                ? "sm:divide-y sm:divide-border max-sm:[&_[data-role]:last-child]:mb-0"
                 : "sm:divide-y sm:divide-border"
             }
           >
@@ -315,7 +316,7 @@ export function OpenRoles({
             <Button
               type="button"
               variant="ghost"
-              className="min-h-11 w-full justify-between border-0 border-t border-border bg-card px-4 py-0 text-left font-bold normal-case max-sm:rounded-b-xl max-sm:border max-sm:border-border"
+              className="min-h-11 w-full justify-between border-0 border-t border-border bg-card px-4 py-0 text-left font-bold normal-case max-sm:border max-sm:border-border"
               aria-expanded={false}
               aria-controls={OPEN_ROLES_LIST_ID}
               onClick={() => reveal(true)}
@@ -339,7 +340,7 @@ export function OpenRoles({
         <Button
           type="button"
           variant="secondary"
-          className="mt-4 min-h-11 rounded-full px-5 py-0 font-bold normal-case"
+          className="mt-4 min-h-11 px-5 py-0 font-bold normal-case"
           onClick={() => setVisibleLimit((current) => current + 30)}
         >
           <span>Show 30 more</span>

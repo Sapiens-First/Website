@@ -52,7 +52,7 @@ export function CycleNodes() {
       <span>{step.label}</span>
       <span
         className={cn(
-          "pointer-events-none invisible absolute bottom-[calc(100%+14px)] z-4 w-[min(220px,64vw)] translate-y-1.5 border-2 border-border-strong bg-card px-3 py-2.5 font-body text-xs leading-snug font-semibold tracking-normal text-foreground normal-case opacity-0 shadow-hard transition-[opacity,translate,visibility] duration-150",
+          "pointer-events-none invisible absolute bottom-[calc(100%+14px)] z-4 w-[min(220px,64vw)] translate-y-1.5 border-2 border-border-strong bg-card px-3 py-2.5 font-body text-xs leading-snug font-bold tracking-normal text-foreground normal-case opacity-0 shadow-hard transition-[opacity,translate,visibility] duration-150",
           "group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:visible group-focus-visible:translate-y-0 group-focus-visible:opacity-100 group-aria-pressed:visible group-aria-pressed:translate-y-0 group-aria-pressed:opacity-100",
           step.tip,
         )}

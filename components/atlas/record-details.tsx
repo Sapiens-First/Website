@@ -1,4 +1,4 @@
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import {
   Accordion,
   AccordionContent,
@@ -77,24 +77,24 @@ export function Ownership({ row, format }: { row: AtlasRow; format?: Format }) {
         ) : null;
       })}
       {result.kind === "undelegated" && (
-        <p className={"mt-2 text-xs leading-relaxed"}>
+        <Text size="caption" className="mt-2">
           Held by this circle; not delegated to a role.
-        </p>
+        </Text>
       )}
       {result.kind === "unfilled" && (
-        <p className={"mt-2 text-xs leading-relaxed"}>
+        <Text size="caption" className="mt-2">
           The role retains responsibility for this work. Circle Lead coverage
           applies while the role is unfilled.
-        </p>
+        </Text>
       )}
       {result.kind === "unknown" && (
-        <p className={"mt-2 text-xs leading-relaxed"}>
+        <Text size="caption" className="mt-2">
           Containing circle not recorded; default responsibility cannot be
           resolved.
-        </p>
+        </Text>
       )}
       {coverage && (
-        <p className={"mt-2 text-xs leading-relaxed"}>
+        <Text size="caption" className="mt-2">
           {coverage.circleId && (
             <>
               Coverage through <RecordLink id={coverage.circleId} />:{" "}
@@ -112,7 +112,7 @@ export function Ownership({ row, format }: { row: AtlasRow; format?: Format }) {
           ) : (
             "Circle Lead assignment is not recorded."
           )}
-        </p>
+        </Text>
       )}
     </>
   );
@@ -244,7 +244,7 @@ export function RecordDetails({
       tone="clear"
       spacing="none"
       className={cn(
-        "mb-5 scroll-mt-36 rounded-lg border border-t-3 border-border border-t-emphasis bg-card p-6 max-md:p-4 max-sm:rounded-none",
+        "mb-5 scroll-mt-36 border border-t-3 border-border border-t-emphasis bg-card p-6 max-md:p-4",
         compact && "max-h-200 overflow-y-auto p-5 max-md:max-h-none",
       )}
       aria-labelledby="record-title"
@@ -274,9 +274,9 @@ export function RecordDetails({
         <p>No record exists for {id}.</p>
       ) : (
         <>
-          <p className={"text-xs tracking-wide"}>
+          <Text size="caption" className="tracking-wide">
             {row.ID} · {row.Type} · {row.Status}
-          </p>
+          </Text>
           {parents.length > 0 && (
             <>
               <Eyebrow as="h3" tone="plain" className={sub}>
@@ -285,9 +285,9 @@ export function RecordDetails({
               <LinkedRecords ids={parents} format={format} />
             </>
           )}
-          <p className={"mt-4 text-base leading-relaxed"}>
+          <Text size="base" className="mt-4">
             {row.Purpose || "Purpose not documented."}
-          </p>
+          </Text>
           {group === "domains" ? (
             <>
               <Eyebrow as="h3" tone="plain" className={sub}>
@@ -330,7 +330,7 @@ export function RecordDetails({
                 value="item"
                 className="mt-5 border-t border-t-border pt-3.5"
               >
-                <AccordionTrigger className="flex-none justify-start font-semibold text-foreground underline underline-offset-2 hover:text-emphasis">
+                <AccordionTrigger className="flex-none justify-start font-bold text-foreground underline underline-offset-2 hover:text-emphasis">
                   History &amp; notes
                 </AccordionTrigger>
                 <AccordionContent>

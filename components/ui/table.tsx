@@ -39,7 +39,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "py-2.5 pr-4 text-left align-top text-xs font-black tracking-wider text-emphasis uppercase",
+        "py-2.5 pr-4 text-left align-top text-xs font-extrabold tracking-wider text-emphasis uppercase",
         className,
       )}
       {...props}

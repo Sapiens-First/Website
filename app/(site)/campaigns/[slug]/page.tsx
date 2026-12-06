@@ -9,6 +9,7 @@ import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CampaignActionHero } from "@/components/pages/campaign";
+import { Text } from "@/components/shared/text";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -53,17 +54,20 @@ export default async function Page({
           <Heading size="sm" className={heading}>
             Make it happen.
           </Heading>
-          <p className="max-w-3xl text-lg leading-relaxed">{campaign.intro}</p>
+          <Text className="max-w-3xl">{campaign.intro}</Text>
           <div className="mt-10 grid gap-8 lg:grid-cols-3">
             {campaign.points.map((point, index) => (
-              <article className="border-t-8 border-border-strong pt-6" key={point.title}>
+              <article
+                className="border-t-8 border-border-strong pt-6"
+                key={point.title}
+              >
                 <span className="font-display text-3xl font-extrabold text-emphasis">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <Heading as="h3" size="md" className="my-4 tracking-normal">
                   {point.title}
                 </Heading>
-                <p className="text-lg leading-relaxed">{point.text}</p>
+                <Text>{point.text}</Text>
               </article>
             ))}
           </div>
@@ -75,7 +79,7 @@ export default async function Page({
 
         id="the-call"
       >
-        <Container className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <Container layout="split" className="lg:grid-cols-[1fr_2fr]">
           <div>
             <Badge tone="yellow">The public letter</Badge>
             <Heading size="sm" className={heading}>

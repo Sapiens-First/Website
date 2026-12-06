@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { MapPins } from "@/components/pages/map-pins";
 import { links } from "@/lib/no-tech-kings/config";
 import { pageMetadata } from "@/lib/site";
+import { Text } from "@/components/shared/text";
 
 export const metadata: Metadata = pageMetadata({
   title: "Join a Local Group",
@@ -41,7 +42,7 @@ export default function GroupsPage() {
               className="block h-150 w-full border-0 sm:h-200"
             />
           </div>
-          <p className="mt-4 text-sm leading-relaxed">
+          <Text size="sm" className="mt-4">
             Map not loading?{" "}
             <a
               className="underline underline-offset-4"
@@ -50,14 +51,14 @@ export default function GroupsPage() {
               Open it on Padlet
             </a>
             .
-          </p>
+          </Text>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-2 border-border-strong bg-yellow p-6 shadow-hard sm:p-8">
             <div>
               <Heading size="md">No group near you?</Heading>
-              <p className="mt-2 text-base sm:text-lg">
+              <Text size="base" className="mt-2 sm:text-lg">
                 Start one. We&apos;ll help you find your first members and plan
                 your first gathering.
-              </p>
+              </Text>
             </div>
             <Button asChild className="bg-background">
               <Link href={links.volunteerPage.href}>Start a local group</Link>

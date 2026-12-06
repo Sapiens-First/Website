@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { DiscordCard, MemberWelcome } from "@/components/members/dashboard";
 import { getMembershipAccess } from "@/lib/members/access";
+import { Text } from "@/components/shared/text";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -26,7 +27,11 @@ export default async function DashboardPage({
       name={profile.full_name}
       community={
         <Suspense
-          fallback={<p className="mt-8 text-sm">Loading Discord access…</p>}
+          fallback={
+            <Text size="sm" className="mt-8">
+              Loading Discord access…
+            </Text>
+          }
         >
           <DiscordCard notice={discord} />
         </Suspense>

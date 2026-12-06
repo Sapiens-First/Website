@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { BuilderToc } from "@/components/pages/toc";
+import { Text } from "@/components/shared/text";
+import { Container } from "@/components/shared/container";
 
 export const metadata: Metadata = pageMetadata({
   title: "AI-Native Builder (Contract) — Careers",
@@ -20,9 +22,11 @@ const prose =
 export default function Page() {
   return (
     <>
-      <main
+      <Container
+        as="main"
+        width="wide"
         className={cn(
-          "mx-auto w-full max-w-6xl px-5 pt-12 pb-20 max-lg:max-w-3xl max-sm:pt-7 max-sm:pb-14 print:w-full print:p-0",
+          "pt-12 pb-20 max-lg:max-w-3xl max-sm:pt-7 max-sm:pb-14 print:p-0",
           prose,
         )}
       >
@@ -42,11 +46,11 @@ export default function Page() {
             >
               AI-Native Builder (Contract)
             </Heading>
-            <p className="mt-4 mb-6 text-lg [&_strong]:font-medium">
+            <Text className="mt-4 mb-6 [&_strong]:font-medium">
               <strong>
                 Remote · India preferred · 20 or 40 hours/week · 3 months
               </strong>
-            </p>
+            </Text>
             <p>
               <strong>₹50–70k/month for full-time</strong>
             </p>
@@ -278,7 +282,7 @@ export default function Page() {
             </div>
           </div>
         </article>
-      </main>
+      </Container>
     </>
   );
 }

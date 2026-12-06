@@ -12,7 +12,9 @@ import {
   type OpenRoleItem,
   type RoleLevel,
   type FilterOption,
+  type RegionFilter,
 } from "@/lib/atlas/open-roles";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import {
   Command,
@@ -49,28 +51,13 @@ export function OpenRolesToolbar({
   const hasFilters = filterChips(filters).length > 0;
 
   return (
-    <div className="mb-4 hidden rounded-lg border border-border bg-card p-2.5 sm:block">
+    <div className="mb-4 hidden border border-border bg-card p-2.5 sm:block">
       <div className="flex flex-wrap items-center gap-2">
-        <div
-          className="inline-flex shrink-0 rounded-full border border-border bg-muted p-1"
-          role="radiogroup"
-          aria-label="Region"
-        >
-          {(["All", "NorCal", "SoCal"] as const).map((region) => (
-            <Button
-              key={region}
-              type="button"
-              role="radio"
-              aria-checked={filters.region === region}
-              onClick={() => onChange({ region })}
-              variant="segment"
-              size="sm"
-              className="min-h-11 px-4 text-sm"
-            >
-              <span>{region}</span>
-            </Button>
-          ))}
-        </div>
+        <RegionToggle
+          className="shrink-0"
+          value={filters.region}
+          onChange={(region) => onChange({ region })}
+        />
         <FilterCombobox
           label="City"
           searchable
@@ -121,9 +108,9 @@ export function OpenRolesToolbar({
             <Button
               type="button"
               onClick={onClear}
-              variant="text"
+              variant="link"
               size="sm"
-              className="px-2 text-sm text-emphasis no-underline"
+              className="px-2 text-emphasis no-underline"
             >
               <span>Clear all</span>
             </Button>
@@ -168,7 +155,7 @@ function FilterCombobox({
     <Popover open={open} onOpenChange={onToggle}>
       <PopoverTrigger
         className={cn(
-          "inline-flex min-h-11 items-center gap-2 rounded-full bg-card text-sm font-bold",
+          "inline-flex min-h-11 items-center gap-2 bg-card text-sm font-bold",
           open || selected.length
             ? "border-2 border-border-strong px-3"
             : "border border-border px-4",
@@ -224,6 +211,32 @@ function FilterCombobox({
         </div>
       </PopoverContent>
     </Popover>
+  );
+}
+
+export function RegionToggle({
+  value,
+  onChange,
+  className,
+}: {
+  value: RegionFilter;
+  onChange: (region: RegionFilter) => void;
+  className?: string;
+}) {
+  return (
+    <ToggleGroup
+      type="single"
+      aria-label="Region"
+      className={className}
+      value={value}
+      onValueChange={(region) => region && onChange(region as RegionFilter)}
+    >
+      {(["All", "NorCal", "SoCal"] as const).map((region) => (
+        <ToggleGroupItem key={region} value={region}>
+          {region}
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
   );
 }
 

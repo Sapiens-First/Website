@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import crown from "@/public/assets/three-point-crown.svg";
 import styles from "./home.module.css";
+import { Text } from "@/components/shared/text";
 
 export function CrisisSky() {
   return (
@@ -481,10 +482,10 @@ export function NtkFeature({ className }: { className?: string }) {
       >
         No Tech Kings.
       </Heading>
-      <p className="mt-5 max-w-lg text-lg leading-snug font-medium text-balance xl:text-xl">
+      <Text className="mt-5 max-w-lg text-balance xl:text-xl">
         We call on Gavin Newsom to stand up to Big Tech.
-      </p>
-      <span className="mt-8 inline-flex items-center gap-2 border-2 border-border-strong bg-yellow px-4 py-3 text-sm font-black text-foreground uppercase transition duration-300 group-hover:-translate-y-0.5 group-hover:bg-background">
+      </Text>
+      <span className="mt-8 inline-flex items-center gap-2 border-2 border-border-strong bg-yellow px-4 py-3 text-sm font-extrabold text-foreground uppercase transition duration-300 group-hover:-translate-y-0.5 group-hover:bg-background">
         Learn more <span aria-hidden="true">→</span>
       </span>
     </Link>

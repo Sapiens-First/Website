@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MonthSparks } from "@/components/pages/month-sparks";
 import { publicCalendar, pageMetadata } from "@/lib/site";
+import { Text } from "@/components/shared/text";
 export const metadata: Metadata = pageMetadata({
   title: "Public Calendar",
   description:
@@ -62,7 +63,7 @@ export default function CalendarPage() {
               className="block h-150 w-full min-w-125 border-0 sm:h-175"
             />
           </div>
-          <p className="mt-4 text-sm leading-relaxed">
+          <Text size="sm" className="mt-4">
             On phones, swipe across the calendar. Calendar not loading?{" "}
             <a
               className="underline underline-offset-4"
@@ -71,7 +72,7 @@ export default function CalendarPage() {
               Open the public calendar directly
             </a>
             .
-          </p>
+          </Text>
 
           <div className="mt-10 border-t-2 border-border-strong pt-8">
             <Heading size="md">Keep us on your calendar</Heading>

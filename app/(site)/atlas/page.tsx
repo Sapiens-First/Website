@@ -14,6 +14,8 @@ import { atlasPreviewExtras } from "@/lib/atlas/model";
 import { volunteerFormLive } from "@/lib/no-tech-kings/volunteer";
 import { AtlasExplorer } from "@/components/atlas/atlas-explorer";
 import { AtlasRolesLink, HoldersProvider } from "@/components/atlas/holders";
+import { Text } from "@/components/shared/text";
+import { Container } from "@/components/shared/container";
 
 export const metadata: Metadata = pageMetadata({
   title: "Atlas",
@@ -27,24 +29,27 @@ export const revalidate = 60;
 export default async function Page() {
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_PUBLISHABLE_KEY) {
     return (
-      <main className="mx-auto w-full max-w-2xl px-3 pt-20 pb-16 sm:px-6">
+      <Container as="main" width="narrow" className="pt-20 pb-16">
         <Badge tone="inverse" className="mb-4">
           Atlas
         </Badge>
         <Heading as="h1" size="lg" className="mb-3.5 max-w-xl normal-case">
           How the movement works.
         </Heading>
-        <p className="max-w-xl text-lg leading-normal">
+        <Text className="max-w-xl">
           Atlas is not available in this environment.
-        </p>
-      </main>
+        </Text>
+      </Container>
     );
   }
   const data = await loadPublicAtlas();
   const mission = data.domains.find((row) => row.Type === "Mission")?.Purpose;
   return (
     <>
-      <main className="mx-auto w-full max-w-300 px-4 pb-8 **:focus-visible:outline-emphasis sm:px-6 [&_#record-title]:focus-visible:outline-none [&_a]:underline-offset-2">
+      <Container
+        as="main"
+        className="pb-8 **:focus-visible:outline-emphasis [&_#record-title]:focus-visible:outline-none [&_a]:underline-offset-2"
+      >
         <HoldersProvider>
           <Section
             tone="clear"
@@ -64,7 +69,7 @@ export default async function Page() {
             >
               How the movement works.
             </Heading>
-            <p className="max-w-[56ch] text-lg">
+            <Text className="max-w-[56ch]">
               Our circles and roles, and what each one is for. Signed-in members
               can also see who fills each role.
               {mission ? (
@@ -72,7 +77,7 @@ export default async function Page() {
                   Our mission: {mission}
                 </span>
               ) : null}
-            </p>
+            </Text>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3.5">
               <Accordion type="single" collapsible>
                 <AccordionItem value="item" className="group border-0">
@@ -82,12 +87,12 @@ export default async function Page() {
                     </span>
                   </AccordionTrigger>
                   <AccordionContent>
-                    <p className="my-3.5 max-w-3xl text-sm leading-relaxed">
+                    <Text size="sm" className="my-3.5 max-w-3xl">
                       <strong>Roles</strong> lists responsibilities and access.
                       Circles group roles that share a purpose.{" "}
                       <strong>Domains</strong> maps our work.{" "}
                       <strong>People</strong> shows who fills each role.
-                    </p>
+                    </Text>
                     <Heading
                       as="h3"
                       size="xs"
@@ -95,12 +100,12 @@ export default async function Page() {
                     >
                       From mission to projects
                     </Heading>
-                    <p className="my-3.5 max-w-3xl text-sm leading-relaxed">
+                    <Text size="sm" className="my-3.5 max-w-3xl">
                       Mission leads to pillars, then programs, then projects and
                       products. Planning windows run from three years for the
                       mission to three months for projects. These are planning
                       guides, not deadlines.
-                    </p>
+                    </Text>
                     <Heading
                       as="h3"
                       size="xs"
@@ -108,17 +113,17 @@ export default async function Page() {
                     >
                       Reading a role
                     </Heading>
-                    <p className="my-3.5 max-w-3xl text-sm leading-relaxed">
+                    <Text size="sm" className="my-3.5 max-w-3xl">
                       <strong>Purpose</strong> says why the role exists.{" "}
                       <strong>Accountabilities</strong> lists its ongoing work.{" "}
                       <strong>Privileges</strong> records what access it has. If
                       access details are missing, they have not been written
                       down yet.
-                    </p>
-                    <p className="my-3.5 max-w-3xl text-sm leading-relaxed">
+                    </Text>
+                    <Text size="sm" className="my-3.5 max-w-3xl">
                       Linked work shows who is responsible. It does not by
                       itself grant formal Holacracy authority or system access.
-                    </p>
+                    </Text>
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
@@ -133,7 +138,7 @@ export default async function Page() {
             apply={volunteerFormLive()}
           />
         </HoldersProvider>
-      </main>
+      </Container>
     </>
   );
 }

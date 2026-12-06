@@ -1,4 +1,4 @@
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
@@ -50,14 +50,14 @@ export default function Page() {
             >
               The Human Charter
             </Heading>
-            <p className="mx-auto mt-7 max-w-md text-xl leading-snug font-bold lg:text-2xl xl:text-3xl">
+            <Text size="lead" className="mx-auto mt-7 max-w-md font-bold">
               Eight Principles for the Future of Humanity.
-            </p>
-            <p className="mx-auto mt-5 max-w-3xl text-lg leading-normal">
+            </Text>
+            <Text className="mx-auto mt-5 max-w-3xl">
               Artificial intelligence holds great promise, but also poses grave
               threats to our future. As we confront this historic challenge, we
               offer the Human Charter — eight principles for a brighter future.
-            </p>
+            </Text>
             <div className="mt-9 flex flex-wrap justify-center gap-3 max-sm:gap-2">
               <Button asChild variant="primary" className="tracking-wide">
                 <Link href="#sign">Add Your Name →</Link>
@@ -68,7 +68,11 @@ export default function Page() {
             </div>
           </Container>
         </Section>
-        <Section tone="inverse" spacing="none" className="relative overflow-hidden">
+        <Section
+          tone="inverse"
+          spacing="none"
+          className="relative overflow-hidden"
+        >
           <StakesNight />
           <div className="relative z-1 px-7 py-20 font-display text-4xl leading-none tracking-tight text-white sm:px-12 lg:px-20 lg:py-24 xl:text-5xl">
             <Badge className="mb-7 w-max" tone="yellow">
@@ -103,9 +107,9 @@ export default function Page() {
                   </span>
                 </Heading>
               </div>
-              <p className="max-w-xs text-base leading-snug font-semibold">
+              <Text size="base" className="max-w-xs font-bold">
                 Tap a card to read the principle.
-              </p>
+              </Text>
             </div>
             <PrincipleGrid />
           </Container>
@@ -113,7 +117,7 @@ export default function Page() {
         <Section
           tone="clear"
           spacing="none"
-          className="grid grid-cols-2 max-lg:grid-cols-1"
+          className="grid lg:grid-cols-2"
 
           id="sign"
         >
@@ -123,9 +127,9 @@ export default function Page() {
               Add your name to the{" "}
               <span className="ink-underline">North Star.</span>
             </Heading>
-            <p className="mt-6 mb-7 max-w-sm text-xl leading-snug lg:text-2xl xl:text-3xl">
+            <Text size="lead" className="mt-6 mb-7 max-w-sm">
               <strong>Join the movement fighting for these principles.</strong>
-            </p>
+            </Text>
             <InterestForm interest="membership" submitLabel="Add my name →" />
           </div>
           <div className="relative flex min-h-112 flex-col justify-end overflow-hidden border-l-2 border-l-border-strong bg-inverse px-14 py-16 text-white before:absolute before:-top-24 before:left-6 before:font-quote before:text-9xl before:leading-none before:text-primary before:content-['\201C'] max-lg:border-t-2 max-lg:border-l-0 max-lg:border-t-border-strong">

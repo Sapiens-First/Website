@@ -1,4 +1,4 @@
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import {
   Accordion,
   AccordionContent,
@@ -41,10 +41,16 @@ function QuarterCard({
       <p className="mt-2 font-display text-3xl leading-none font-bold uppercase">
         {target}
       </p>
-      <p className="mt-2 text-sm leading-snug">{action}</p>
-      <p className="mt-3 border-t border-border pt-2 text-xs font-bold text-muted-foreground">
+      <Text size="sm" className="mt-2">
+        {action}
+      </Text>
+      <Text
+        size="caption"
+        tone="muted"
+        className="mt-3 border-t border-border pt-2 font-bold"
+      >
         {status}
-      </p>
+      </Text>
     </article>
   );
 }
@@ -59,10 +65,10 @@ export default function Page() {
             <Heading size="lg" className="mt-4">
               One movement. One loop.
             </Heading>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+            <Text size="base" tone="muted" className="mt-4">
               Each horizon answers a different question: why, what mission,
               where, what result, and which projects get us there.
-            </p>
+            </Text>
           </div>
 
           <div className="divide-y-2 divide-border-strong border-y-2 border-border-strong">
@@ -137,7 +143,12 @@ export default function Page() {
                   className={`border-2 border-border-strong p-4 ${index === 0 ? "bg-blue text-white" : index === 1 ? "bg-primary" : "bg-yellow"}`}
                   key={number}
                 >
-                  <p className="text-xs font-black tracking-widest">{number}</p>
+                  <Text
+                    size="caption"
+                    className="font-extrabold tracking-widest"
+                  >
+                    {number}
+                  </Text>
                   <Heading
                     as="h3"
                     size="md"
@@ -145,16 +156,16 @@ export default function Page() {
                   >
                     {title}
                   </Heading>
-                  <p className="mt-2 max-w-sm text-sm leading-snug">
+                  <Text size="sm" className="mt-2 max-w-sm">
                     {description}
-                  </p>
+                  </Text>
                 </article>
               ))}
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            <Text size="sm" tone="muted" className="mt-3">
               Trained organizers lead the next action. Growth is only useful if
               people return, take responsibility, and can lead together.
-            </p>
+            </Text>
           </div>
 
           <Accordion type="single" collapsible>
@@ -166,10 +177,10 @@ export default function Page() {
                 Quarterly checkpoints · proposed
               </AccordionTrigger>
               <AccordionContent>
-                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                <Text size="sm" tone="muted" className="mt-3 max-w-3xl">
                   Ambitious targets to test, not adopted commitments or measured
                   results.
-                </p>
+                </Text>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                   <QuarterCard
                     quarter="Q4 2026"
@@ -223,13 +234,13 @@ export default function Page() {
                     >
                       Establish a public starting point
                     </Heading>
-                    <p className="mt-2 text-sm leading-relaxed">
+                    <Text size="sm" className="mt-2">
                       Public activity began in March; the brand launched April
                       30. The website, organization email, LinkedIn presence,
                       and initial nonprofit paperwork were started. Berkeley
                       campaign exploration began; the exact inception date is
                       not established.
-                    </p>
+                    </Text>
                   </article>
                   <article className="border-2 border-border-strong bg-background p-4">
                     <Eyebrow>Q2 2026 · inferred from notes</Eyebrow>
@@ -240,12 +251,12 @@ export default function Page() {
                     >
                       Learn locally; build the funding path
                     </Heading>
-                    <p className="mt-2 text-sm leading-relaxed">
+                    <Text size="sm" className="mt-2">
                       Notes point to grant work, warm-network follow-up, local
                       listening, and campaign research. No standalone quarterly
                       OKR was found; broad cold outreach and a second entity
                       were held back.
-                    </p>
+                    </Text>
                   </article>
                   <article className="border-2 border-border-strong bg-background p-4">
                     <Eyebrow>Q3 2026 · formal OKRs</Eyebrow>
@@ -256,13 +267,13 @@ export default function Page() {
                     >
                       Test campaigns and organizer pathways
                     </Heading>
-                    <p className="mt-2 text-sm leading-relaxed">
+                    <Text size="sm" className="mt-2">
                       Formal objectives covered fundraising, participation
                       pathways, and recruitment actions. The Fellowship launched
                       and eight volunteer contributors were reported by
                       September. Progress against every target was not
                       reconciled.
-                    </p>
+                    </Text>
                   </article>
                   <article className="border-2 border-border-strong bg-background p-4">
                     <Eyebrow>Q4 2026 · underway at Oct 16</Eyebrow>
@@ -273,12 +284,12 @@ export default function Page() {
                     >
                       Test Berkeley organizing
                     </Heading>
-                    <p className="mt-2 text-sm leading-relaxed">
+                    <Text size="sm" className="mt-2">
                       October direction centers on a Berkeley local-organizing
                       pilot, member and organizer workflows, and practical
                       learning. No formal Q4 re-baseline was found; the year-end
                       update remains open.
-                    </p>
+                    </Text>
                   </article>
                 </div>
               </AccordionContent>
@@ -331,12 +342,16 @@ export default function Page() {
                     practice.
                   </p>
                 </div>
-                <p className="mt-4 border-l-4 border-yellow pl-3 text-sm leading-relaxed text-muted-foreground">
+                <Text
+                  size="sm"
+                  tone="muted"
+                  className="mt-4 border-l-4 border-yellow pl-3"
+                >
                   An earlier strategy memo named “landmark legislation for
                   democratic AI by 2030.” This draft keeps the AI Treaty as the
                   current mission and California as the campaign focus without
                   claiming those directions have been formally reconciled.
-                </p>
+                </Text>
               </AccordionContent>
             </AccordionItem>
           </Accordion>
@@ -353,7 +368,7 @@ export default function Page() {
           <Accordion type="single" collapsible>
             <AccordionItem
               value="item"
-              className="border-2 border-border-strong bg-card data-[state=open]:shadow-[5px_5px_0_var(--color-blue)]"
+              className="border-2 border-border-strong bg-card data-[state=open]:shadow-hard data-[state=open]:shadow-blue"
             >
               <AccordionTrigger className="p-4 font-display text-3xl leading-none font-bold uppercase sm:px-5 [&>svg]:text-blue">
                 <span>
@@ -365,11 +380,11 @@ export default function Page() {
               </AccordionTrigger>
               <AccordionContent>
                 <div className="border-t-2 border-border-strong px-4 py-5 sm:px-5">
-                  <p className="mb-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                  <Text size="sm" tone="muted" className="mb-4 max-w-3xl">
                     Review monthly by cohort. Pick the weakest step to improve
                     each quarter. Report participation separately from
                     California policy milestones.
-                  </p>
+                  </Text>
                   <div className="grid gap-0 sm:grid-cols-2 lg:grid-cols-4">
                     {[
                       [
@@ -416,17 +431,17 @@ export default function Page() {
                         >
                           {label}
                         </Heading>
-                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                        <Text size="caption" tone="muted" className="mt-1">
                           {description}
-                        </p>
+                        </Text>
                       </article>
                     ))}
                   </div>
-                  <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+                  <Text size="caption" tone="muted" className="mt-4">
                     Public reporting uses aggregate counts only. Do not publish
                     personal assignments or details that could identify
                     individual participants.
-                  </p>
+                  </Text>
                 </div>
               </AccordionContent>
             </AccordionItem>

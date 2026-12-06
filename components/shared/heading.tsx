@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/cn";
 
 const headingVariants = cva(
-  "font-display leading-none font-extrabold tracking-tight text-balance wrap-break-word uppercase in-data-[theme=ntk]:leading-display in-data-[theme=ntk]:font-normal in-data-[theme=ntk]:text-shadow-lg",
+  "text-balance wrap-break-word",
   {
     variants: {
       size: {

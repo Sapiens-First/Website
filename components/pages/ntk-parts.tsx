@@ -1,6 +1,6 @@
 "use client";
 
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import { ntkFontVars, campaignConfig } from "@/lib/no-tech-kings/config";
 import {
   useState,
@@ -212,12 +212,16 @@ export function NtkSignup() {
           {state.message}
         </Alert>
       ) : null}
-      <p className="mx-auto mt-3.5 max-w-md text-sm text-muted-foreground text-shadow-md">
+      <Text
+        size="sm"
+        tone="muted"
+        className="mx-auto mt-3.5 max-w-md text-shadow-md"
+      >
         {redesignCopy.signupPrivacy}{" "}
         <Link href="/privacy" className="font-bold underline">
           Privacy
         </Link>
-      </p>
+      </Text>
     </div>
   );
 }
@@ -332,9 +336,6 @@ export function NtkStage({
     </div>
   );
 }
-
-export const ntkLede =
-  "max-w-136 text-lg leading-snug font-medium text-balance sm:text-xl";
 
 export function NtkScene({
   left = false,

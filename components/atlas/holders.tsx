@@ -53,7 +53,7 @@ export function AtlasRolesLink() {
   return (
     <a
       href="/atlas/me"
-      className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-2"
+      className="inline-flex min-h-11 items-center text-sm font-bold underline underline-offset-2"
     >
       {signedIn ? "My roles" : "Sign in to see your roles"} →
     </a>
@@ -79,7 +79,7 @@ export function AssigneeChip({ row }: { row: AtlasRow }) {
   if (!holders) {
     return (
       <span
-        className="inline-flex items-center gap-1.5 rounded-full bg-foreground/5 px-2.5 py-1 text-xs font-semibold text-muted-foreground"
+        className="inline-flex items-center gap-1.5 bg-subtle px-2.5 py-1 text-xs font-bold text-muted-foreground"
         title="Names are visible to signed-in members"
       >
         <Lock />
@@ -90,12 +90,10 @@ export function AssigneeChip({ row }: { row: AtlasRow }) {
   const names = holders[row.ID] ?? [];
   if (!names.length) {
     return (
-      <span className="text-sm font-semibold text-muted-foreground">
-        Unfilled
-      </span>
+      <span className="text-sm font-bold text-muted-foreground">Unfilled</span>
     );
   }
-  return <span className="text-sm font-semibold">{names.join(", ")}</span>;
+  return <span className="text-sm font-bold">{names.join(", ")}</span>;
 }
 
 const AtlasLookupsContext = createContext<AtlasLookups | null>(null);

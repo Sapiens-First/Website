@@ -15,7 +15,7 @@ import {
   selectedName,
 } from "@/components/atlas/atlas-ui";
 import { SeeAllList } from "@/components/atlas/option-search";
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import { cn } from "@/lib/cn";
 type Layout = { list: string; item: string; node: string; root: string };
 
@@ -29,13 +29,13 @@ const stack: Layout = {
 const treeAt: Record<"lg" | "xl", Layout> = {
   lg: {
     list: "lg:ml-0 lg:w-full lg:flex lg:justify-center lg:pt-7 lg:before:absolute lg:before:top-0 lg:before:left-1/2 lg:before:h-7 lg:before:border-l lg:before:border-border",
-    item: "lg:flex lg:min-w-0 lg:flex-[var(--g)_1_0] lg:flex-col lg:items-center lg:px-2 lg:pt-7 lg:before:top-0 lg:before:right-1/2 lg:before:left-auto lg:before:h-7 lg:before:w-1/2 lg:after:bottom-auto lg:after:left-1/2 lg:after:h-7 lg:after:w-1/2 lg:after:border-t lg:first:before:border-t-0 lg:first:after:rounded-tl-lg lg:last:before:rounded-tr-lg lg:last:before:border-r lg:last:after:h-7 lg:last:after:border-t-0",
+    item: "lg:flex lg:min-w-0 lg:flex-[var(--g)_1_0] lg:flex-col lg:items-center lg:px-2 lg:pt-7 lg:before:top-0 lg:before:right-1/2 lg:before:left-auto lg:before:h-7 lg:before:w-1/2 lg:after:bottom-auto lg:after:left-1/2 lg:after:h-7 lg:after:w-1/2 lg:after:border-t lg:first:before:border-t-0 lg:last:before:border-r lg:last:after:h-7 lg:last:after:border-t-0",
     node: "lg:max-w-75 lg:data-hub:max-w-85",
     root: "lg:text-center",
   },
   xl: {
     list: "xl:ml-0 xl:w-full xl:flex xl:justify-center xl:pt-7 xl:before:absolute xl:before:top-0 xl:before:left-1/2 xl:before:h-7 xl:before:border-l xl:before:border-border",
-    item: "xl:flex xl:min-w-0 xl:flex-[var(--g)_1_0] xl:flex-col xl:items-center xl:px-2 xl:pt-7 xl:before:top-0 xl:before:right-1/2 xl:before:left-auto xl:before:h-7 xl:before:w-1/2 xl:after:bottom-auto xl:after:left-1/2 xl:after:h-7 xl:after:w-1/2 xl:after:border-t xl:first:before:border-t-0 xl:first:after:rounded-tl-lg xl:last:before:rounded-tr-lg xl:last:before:border-r xl:last:after:h-7 xl:last:after:border-t-0",
+    item: "xl:flex xl:min-w-0 xl:flex-[var(--g)_1_0] xl:flex-col xl:items-center xl:px-2 xl:pt-7 xl:before:top-0 xl:before:right-1/2 xl:before:left-auto xl:before:h-7 xl:before:w-1/2 xl:after:bottom-auto xl:after:left-1/2 xl:after:h-7 xl:after:w-1/2 xl:after:border-t xl:first:before:border-t-0 xl:last:before:border-r xl:last:after:h-7 xl:last:after:border-t-0",
     node: "xl:max-w-75 xl:data-hub:max-w-85",
     root: "xl:text-center",
   },
@@ -79,7 +79,7 @@ function Node({
     >
       <div
         className={cn(
-          "relative w-full rounded-md border border-border bg-card px-3.5 pt-3 pb-1.5 text-left shadow-xs data-hub:pb-3",
+          "relative w-full border border-border bg-card px-3.5 pt-3 pb-1.5 text-left shadow-xs data-hub:pb-3",
           tree?.node,
         )}
         data-hub={hub ? "" : undefined}
@@ -111,9 +111,9 @@ function Node({
           </span>
         </header>
         {hub && node.row.Purpose ? (
-          <p className="mb-1 text-xs leading-snug text-muted-foreground">
+          <Text size="caption" tone="muted" className="mb-1">
             {node.row.Purpose}
-          </p>
+          </Text>
         ) : null}
         {roles.length ? (
           <SeeAllList

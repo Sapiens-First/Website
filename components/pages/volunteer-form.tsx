@@ -22,7 +22,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Heading } from "@/components/shared/heading";
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -89,12 +89,12 @@ export function VolunteerForm({
           {volunteerCopy.thanks}
         </p>
         {state.stored ? null : (
-          <p className="mt-3 text-sm leading-snug" data-dry-run>
+          <Text size="sm" className="mt-3" data-dry-run>
             Preview only: this was not saved. Role interest:{" "}
             {roles.length
               ? roles.map((id) => id ?? GENERAL_HELP_LABEL).join(", ")
               : "none"}
-          </p>
+          </Text>
         )}
       </Card>
     );
@@ -161,9 +161,9 @@ export function VolunteerForm({
           <legend className="font-bold">
             {volunteerCopy.join} <span className="text-emphasis">*</span>
           </legend>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <Text size="sm" tone="muted" className="mt-1">
             {volunteerCopy.joinHelp}
-          </p>
+          </Text>
           <ul className="m-0 mt-1 list-none">
             {joinOptions.map((option) => (
               <li key={option}>
@@ -192,13 +192,13 @@ export function VolunteerForm({
               (optional)
             </span>
           </legend>
-          <p className="mt-1 text-sm leading-snug text-muted-foreground">
+          <Text size="sm" tone="muted" className="mt-1">
             {ROLE_HELP_LEAD}
             <a href={ROLE_HELP_URL} className="underline">
               {ROLE_LINK_TEXT}
             </a>
             .
-          </p>
+          </Text>
           <Accordion
             type="single"
             collapsible

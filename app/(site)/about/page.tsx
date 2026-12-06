@@ -37,7 +37,6 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
 });
 
-const aboutGrid = "grid grid-cols-2 items-start gap-16 max-lg:grid-cols-1";
 const aboutArt =
   "relative min-h-100 overflow-hidden border-2 border-border-strong bg-background max-lg:min-h-80";
 const focusAreas = [
@@ -96,7 +95,7 @@ export default function Page() {
               benefits the common good.
             </HeroLede>
             <a
-              className="relative z-2 mt-4 inline-block w-max border-b-2 border-border-strong pb-0.5 text-xs font-black tracking-widest uppercase"
+              className="relative z-2 mt-4 inline-block w-max border-b-2 border-border-strong pb-0.5 text-xs font-extrabold tracking-widest uppercase"
               href="#vision"
             >
               Read more →
@@ -115,7 +114,7 @@ export default function Page() {
 
           id="vision"
         >
-          <Container className={aboutGrid}>
+          <Container layout="split">
             <div>
               <Badge tone="accent">Vision</Badge>
               <Heading size="section" className="mt-5">
@@ -167,9 +166,9 @@ export default function Page() {
                       >
                         {area.title}
                       </Heading>
-                      <p className="max-w-4xl text-base leading-normal">
+                      <Text size="base" className="max-w-4xl">
                         {area.text}
-                      </p>
+                      </Text>
                     </article>
                   ))}
                 </AccordionContent>
@@ -235,7 +234,10 @@ export default function Page() {
                     refY="3.5"
                     orient="auto"
                   >
-                    <path d="M0,0 L7,3.5 L0,7 Z" fill="var(--color-foreground)"></path>
+                    <path
+                      d="M0,0 L7,3.5 L0,7 Z"
+                      fill="var(--color-foreground)"
+                    ></path>
                   </marker>
                 </defs>
                 <path
@@ -270,7 +272,7 @@ export default function Page() {
 
           id="founder"
         >
-          <Container className={aboutGrid}>
+          <Container layout="split">
             <FounderStack className="aspect-4/5 w-[min(100%,320px)] justify-self-center max-sm:aspect-square">
               <div className={cn(aboutArt, "h-full min-h-0 max-lg:min-h-0")}>
                 <Image

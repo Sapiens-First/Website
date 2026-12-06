@@ -9,6 +9,8 @@ import { loadMyRoles } from "@/lib/atlas/me";
 import { circleLayout } from "@/lib/atlas/circles";
 import { MyRolesView } from "@/components/atlas/my-roles-view";
 import { Badge } from "@/components/ui/badge";
+import { Text } from "@/components/shared/text";
+import { Container } from "@/components/shared/container";
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +27,7 @@ export default async function Page() {
   const { account, unavailable } = await getPublicAccount();
   if (unavailable) {
     return (
-      <main className="mx-auto w-full max-w-160 px-4 py-16 sm:px-6">
+      <Container as="main" width="narrow" className="py-16">
         <Badge tone="inverse" className="mb-3">
           Atlas
         </Badge>
@@ -36,16 +38,16 @@ export default async function Page() {
         >
           Sign-in is temporarily unavailable
         </Heading>
-        <p className="mt-3 text-lg text-foreground">
+        <Text className="mt-3">
           You can still explore the map. Try signing in again in a moment.
-        </p>
+        </Text>
         <Link
           href="/atlas"
-          className="mt-6 inline-flex min-h-11 items-center font-semibold underline underline-offset-2"
+          className="mt-6 inline-flex min-h-11 items-center font-bold underline underline-offset-2"
         >
           Back to Atlas
         </Link>
-      </main>
+      </Container>
     );
   }
   if (!account) redirect("/join?next=/atlas/me");

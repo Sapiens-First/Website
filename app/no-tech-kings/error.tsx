@@ -7,6 +7,7 @@ import {
   volunteerFailureState,
   volunteerFallbackLink,
 } from "@/lib/no-tech-kings/volunteer";
+import { Container } from "@/components/shared/container";
 
 export default function NoTechKingsError({
   error,
@@ -24,10 +25,12 @@ export default function NoTechKingsError({
   const failure = volunteerFailureState();
   const again = retry ?? reset;
   return (
-    <main
+    <Container
+      as="main"
+      width="narrow"
       id="main"
       tabIndex={-1}
-      className="mx-auto w-full max-w-xl px-4 py-10 focus:outline-none"
+      className="py-10 focus:outline-none"
     >
       <Alert variant="destructive">
         {failure.message}{" "}
@@ -42,6 +45,6 @@ export default function NoTechKingsError({
       <Button variant="secondary" className="mt-4" onClick={() => again()}>
         Try again
       </Button>
-    </main>
+    </Container>
   );
 }

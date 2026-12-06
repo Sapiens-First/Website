@@ -4,7 +4,7 @@ import { Slot } from "radix-ui";
 import { cn } from "@/lib/cn";
 
 const badgeVariants = cva(
-  "inline-block w-max font-body font-black tracking-widest uppercase [&>svg]:pointer-events-none [&>svg]:size-3",
+  "inline-block w-max font-body font-extrabold tracking-widest uppercase [&>svg]:pointer-events-none [&>svg]:size-3",
   {
     variants: {
       tone: {
@@ -14,7 +14,7 @@ const badgeVariants = cva(
         purple: "bg-purple text-white",
         inverse: "bg-inverse text-inverse-foreground",
         outline: "border-2 border-border-strong bg-card text-foreground",
-        chip: "rounded-full border border-border bg-card font-bold tracking-normal normal-case text-foreground",
+        chip: "border border-border bg-card font-bold tracking-normal normal-case text-foreground",
       },
       size: {
         default: "px-2.5 py-1.5 text-xs",

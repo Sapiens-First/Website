@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: site.themeColor };
 
 const barlow = Barlow_Condensed({
-  weight: ["400", "600", "700", "800"],
+  weight: ["400", "700", "800"],
   subsets: ["latin"],
   variable: "--font-barlow-condensed",
   fallback: ["Impact", "sans-serif"],

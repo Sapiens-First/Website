@@ -17,7 +17,7 @@ type BuildOutLikeRow = {
   priority?: number;
 };
 
-type RegionFilter = "All" | "NorCal" | "SoCal";
+export type RegionFilter = "All" | "NorCal" | "SoCal";
 
 export type RoleLevel =
   "State" | "Regional" | "Chapter lead" | "Chapter team" | "Neighborhood";

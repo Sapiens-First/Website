@@ -1,5 +1,4 @@
 "use client";
-import { Button } from "@/components/ui/button";
 
 import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
@@ -17,6 +16,8 @@ import type { FillState, AtlasRow } from "@/lib/atlas/model";
 import { Circles } from "./circles";
 import { AtlasChart } from "@/components/atlas/atlas-chart";
 import { Sapling, marker } from "@/components/atlas/atlas-ui";
+import { Text } from "@/components/shared/text";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 const LABELS: Record<FillState, string> = {
   filled: "Filled",
   open: "Open",
@@ -71,12 +72,12 @@ export function BuildOut({
 
   return (
     <div className="min-w-0">
-      <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
+      <Text size="sm" tone="muted" className="max-w-3xl">
         Draft: city list and neighborhoods not final. This is a Q1 2027 draft,
         not a live commitment. {draftCounts(rows)}
-      </p>
+      </Text>
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <ul className="flex list-none flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-foreground">
+        <ul className="flex list-none flex-wrap gap-x-4 gap-y-2 text-sm font-bold text-foreground">
           {(Object.keys(LABELS) as FillState[]).map((state) => (
             <li key={state} className="inline-flex min-h-11 items-center gap-2">
               <span
@@ -92,29 +93,18 @@ export function BuildOut({
             Assumed in the past two weeks
           </li>
         </ul>
-        <div
-          className="ml-auto inline-flex rounded-full border border-border bg-muted p-1"
-          role="radiogroup"
+        <ToggleGroup
+          type="single"
+          className="ml-auto"
           aria-label="Build-out display"
+          value={format}
+          onValueChange={(value) =>
+            value && onFormat(value as "chart" | "quiet")
+          }
         >
-          {(
-            [
-              ["chart", "Chart"],
-              ["quiet", "Circles"],
-            ] as const
-          ).map(([value, label]) => (
-            <Button
-              key={value}
-              variant="segment"
-              role="radio"
-              aria-checked={format === value}
-              onClick={() => onFormat(value)}
-              className="min-h-11 px-3.5"
-            >
-              {label}
-            </Button>
-          ))}
-        </div>
+          <ToggleGroupItem value="chart">Chart</ToggleGroupItem>
+          <ToggleGroupItem value="quiet">Circles</ToggleGroupItem>
+        </ToggleGroup>
       </div>
       {format === "quiet" ? (
         <div className="mt-4">
@@ -163,11 +153,13 @@ function RoleNote({ role, state }: { role: BuildOutRow; state: FillState }) {
         {roleDisplayTitle(role.title, role.city)}
         {role.recently_assumed ? <Sapling /> : null}
       </Heading>
-      <p className="mt-1 text-sm">
+      <Text size="sm" className="mt-1">
         {LABELS[state]}
         {role.outgoing ? ` · ${INTERIM_LEAD_STATUS}` : ""} · {role.region}
-      </p>
-      <p className="mt-2 text-sm leading-relaxed text-foreground">{role.purpose}</p>
+      </Text>
+      <Text size="sm" className="mt-2">
+        {role.purpose}
+      </Text>
     </Section>
   );
 }

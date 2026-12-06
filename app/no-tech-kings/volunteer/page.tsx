@@ -11,6 +11,7 @@ import {
   volunteerFormLive,
 } from "@/lib/no-tech-kings/volunteer";
 import { pageMetadata } from "@/lib/site";
+import { Container } from "@/components/shared/container";
 
 export const dynamic = "force-dynamic";
 
@@ -40,16 +41,18 @@ export default async function Page({
         ]}
         cta={{ label: "Get involved", href: "#main" }}
       />
-      <main
+      <Container
+        as="main"
+        width="narrow"
         id="main"
         tabIndex={-1}
-        className="mx-auto w-full max-w-xl px-4 py-10 focus:outline-none"
+        className="py-10 focus:outline-none"
       >
         <VolunteerForm
           choices={choices}
           selected={selectedRoleIds(role, choices)}
         />
-      </main>
+      </Container>
       <NtkFooter logoHref="/no-tech-kings" />
     </NtkStage>
   );

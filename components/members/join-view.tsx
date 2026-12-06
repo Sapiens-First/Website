@@ -4,6 +4,7 @@ import Link from "next/link";
 import { signInWithGoogle } from "@/app/auth/actions";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Text } from "@/components/shared/text";
 
 const reasons = [
   "Build a movement that answers to people, not tech kings.",
@@ -38,20 +39,18 @@ export function JoinView({
           Build power.
           <br />
           Put people{" "}
-          <span className="ink-underline ink-underline-yellow">
-            first.
-          </span>
+          <span className="ink-underline ink-underline-yellow">first.</span>
         </Heading>
-        <p className="mt-6 max-w-lg text-lg leading-relaxed sm:text-xl">
+        <Text className="mt-6 max-w-lg sm:text-xl">
           Members are the backbone of the pro-human movement. Together we stand
           up to Big Tech and fight for democracy.
-        </p>
+        </Text>
         <ul className="mt-6 max-w-lg space-y-2.5">
           {reasons.map((reason) => (
             <li key={reason} className="flex gap-3 leading-snug">
               <span
                 aria-hidden="true"
-                className="mt-0.5 grid size-5 shrink-0 place-items-center bg-success text-xs font-black text-white"
+                className="mt-0.5 grid size-5 shrink-0 place-items-center bg-success text-xs font-extrabold text-white"
               >
                 ✓
               </span>
@@ -83,7 +82,7 @@ export function JoinView({
             {message}
           </p>
         )}
-        <p className="mt-6 text-sm text-muted-foreground">
+        <Text size="sm" tone="muted" className="mt-6">
           Takes about three minutes.{" "}
           <Link
             className="text-foreground underline underline-offset-4"
@@ -91,7 +90,7 @@ export function JoinView({
           >
             Privacy policy
           </Link>
-        </p>
+        </Text>
       </div>
       <div className="relative min-h-72 border-t-2 border-border-strong sm:min-h-96 md:min-h-0 md:border-t-0 md:border-l-2">
         <Image

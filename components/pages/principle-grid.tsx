@@ -1,6 +1,6 @@
 "use client";
 
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import { Heading } from "@/components/shared/heading";
 import { useState } from "react";
 import {
@@ -155,9 +155,9 @@ function PillarLabel({ pillar }: { pillar: Pillar }) {
       <Heading as="h3" size="md" className="mt-3">
         {pillar.title}
       </Heading>
-      <p className="mt-2 max-w-md text-base leading-snug text-muted-foreground">
+      <Text size="base" tone="muted" className="mt-2 max-w-md">
         {pillar.deck}
-      </p>
+      </Text>
     </div>
   );
 }
@@ -249,7 +249,12 @@ function PrincipleCard({
             <Eyebrow as="span" tone="plain">
               {number} · {pillar.value}
             </Eyebrow>
-            <span className={cn("size-4 shrink-0 border-2 border-border-strong", tile)} />
+            <span
+              className={cn(
+                "size-4 shrink-0 border-2 border-border-strong",
+                tile,
+              )}
+            />
           </span>
           <span className="mt-4 font-display text-2xl leading-none font-extrabold tracking-tight uppercase lg:text-3xl">
             {principle.title}

@@ -5,7 +5,7 @@ import { roleCount, type PackedNode } from "@/lib/atlas/circles";
 import { XIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Heading } from "@/components/shared/heading";
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import { SeeAllList } from "@/components/atlas/option-search";
 import {
   ancestors,
@@ -21,10 +21,9 @@ import {
 } from "@/components/atlas/atlas-ui";
 const panel = "p-6 max-lg:px-5 max-lg:pt-4 max-lg:pb-7";
 const title = "mt-1.5 mb-3 outline-none";
-const purpose = "mb-4.5 text-lg leading-snug";
 const sub = "mt-5.5 mb-2.5";
-const bullets = "m-0 list-disc pl-5 marker:text-muted-foreground *:pb-2.5 *:leading-snug";
-const quiet = "text-sm text-muted-foreground";
+const bullets =
+  "m-0 list-disc pl-5 marker:text-muted-foreground *:pb-2.5 *:leading-snug";
 
 const recordUrl = (id: string, base = "chart") => `#governance/${base}/${id}`;
 
@@ -57,9 +56,9 @@ export function OptionOverview({
       <Heading size="md" id="overview-title" tabIndex={-1} className={title}>
         Roles and circles
       </Heading>
-      <p className={purpose}>
+      <Text className="mb-4.5">
         Select a circle or a role to read what it is for.
-      </p>
+      </Text>
       <div className="my-1.5 flex gap-7">
         {(
           [
@@ -71,7 +70,9 @@ export function OptionOverview({
             <b className="block font-display text-4xl leading-none font-extrabold">
               {value}
             </b>
-            <span className={quiet}>{label}</span>
+            <Text as="span" size="sm" tone="muted">
+              {label}
+            </Text>
           </div>
         ))}
       </div>
@@ -159,15 +160,17 @@ export function OptionDetail({
       <Heading size="md" id="record-title" tabIndex={-1} className={title}>
         {node.row.Name}
       </Heading>
-      <p className={purpose}>{node.row.Purpose || "Purpose not documented."}</p>
+      <Text className="mb-4.5">
+        {node.row.Purpose || "Purpose not documented."}
+      </Text>
       {isRole ? (
         <div className="mb-5 flex items-center justify-between gap-3 border-y border-border py-3 text-sm">
-          <span className="font-semibold text-muted-foreground">Filled by</span>
+          <span className="font-bold text-muted-foreground">Filled by</span>
           <AssigneeChip row={node.row} />
         </div>
       ) : (
         <div className="mb-5 flex items-center justify-between gap-3 border-y border-border py-3 text-sm">
-          <span className="font-semibold text-muted-foreground">Inside</span>
+          <span className="font-bold text-muted-foreground">Inside</span>
           <span>
             {[
               circles.length ? plural(circles.length, "circle") : "",
@@ -238,7 +241,9 @@ export function OptionDetail({
           renderItem={(item) => item}
         />
       ) : (
-        <p className={quiet}>Not written down yet.</p>
+        <Text size="sm" tone="muted">
+          Not written down yet.
+        </Text>
       )}
       {isRole ? (
         <>
@@ -254,14 +259,16 @@ export function OptionDetail({
               renderItem={(item) => item}
             />
           ) : (
-            <p className={quiet}>Not written down yet.</p>
+            <Text size="sm" tone="muted">
+              Not written down yet.
+            </Text>
           )}
         </>
       ) : null}
       {node.row["Definition note"] ? (
-        <p className="mt-5 text-xs text-muted-foreground">
+        <Text size="caption" tone="muted" className="mt-5">
           {node.row["Definition note"]}
-        </p>
+        </Text>
       ) : null}
     </div>
   );

@@ -19,7 +19,7 @@ import {
   rowList,
   Sapling,
 } from "@/components/atlas/atlas-ui";
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import { cn } from "@/lib/cn";
 import { useHolders } from "@/components/atlas/holders";
 let measurer: CanvasRenderingContext2D | null | undefined;
@@ -333,7 +333,7 @@ export function Circles({
   return (
     <div>
       <nav
-        className="flex min-h-6 flex-wrap items-center gap-1.5 text-xs font-semibold text-muted-foreground"
+        className="flex min-h-6 flex-wrap items-center gap-1.5 text-xs font-bold text-muted-foreground"
         aria-label="Circle hierarchy"
       >
         {trail.map((node, index) => {
@@ -375,13 +375,13 @@ export function Circles({
         })}
       </nav>
       {queryText && (
-        <div className="mt-3 rounded-xl border border-border bg-card px-4 py-3">
+        <div className="mt-3 border border-border bg-card px-4 py-3">
           {searchHits.length > 0 ? (
             <>
-              <p className="text-sm font-semibold text-foreground">
+              <Text size="sm" className="font-bold">
                 {searchHits.length}{" "}
                 {searchHits.length === 1 ? "match" : "matches"}
-              </p>
+              </Text>
               <ul className="m-0 mt-2 list-none">
                 {searchHits.slice(0, 12).map((node) => (
                   <li key={node.row.ID}>
@@ -403,16 +403,16 @@ export function Circles({
               </ul>
             </>
           ) : (
-            <p className="text-sm text-foreground">
+            <Text size="sm">
               No circles or roles match &quot;{query}&quot;. Try another word,
               or use the list below.
-            </p>
+            </Text>
           )}
         </div>
       )}
       {focus.kind === "outer" && !narrow && (
         <p
-          className="mt-2 text-xs font-semibold tracking-widest text-muted-foreground uppercase"
+          className="mt-2 text-xs font-bold tracking-widest text-muted-foreground uppercase"
           aria-hidden="true"
         >
           Sapiens First Movement
@@ -560,7 +560,7 @@ export function Circles({
                   )}
                   {role && lines && (
                     <text
-                      className="pointer-events-none fill-foreground font-body font-semibold"
+                      className="pointer-events-none fill-foreground font-body font-bold"
                       fontSize={labelSize}
                       textAnchor="middle"
                     >
@@ -629,7 +629,7 @@ export function Circles({
         <div
           ref={tipRef}
           hidden
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-md bg-inverse px-2 py-1 text-xs font-semibold text-inverse-foreground"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-full bg-inverse px-2 py-1 text-xs font-bold text-inverse-foreground"
         />
       </div>
       {showing.length > 0 && (
@@ -693,11 +693,11 @@ export function Circles({
         {statusText}
         {queryText ? ` ${searchHits.length} matches.` : ""}
       </p>
-      <p className="mt-2 text-xs text-muted-foreground">
+      <Text size="caption" tone="muted" className="mt-2">
         {roleKids.length > 0 && !labelRoles
           ? "Names are in the list below. Sizes show containment, not importance."
           : "Sizes show containment, not importance."}
-      </p>
+      </Text>
     </div>
   );
 }

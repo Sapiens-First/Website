@@ -1,26 +1,21 @@
 import { Heading } from "@/components/shared/heading";
 import { Badge } from "@/components/ui/badge";
+import { Container } from "@/components/shared/container";
 
 function Card() {
   return (
-    <div
-      className="rounded-2xl border border-border bg-card p-5.5"
-      aria-hidden="true"
-    >
-      <div className="mb-3 h-3 w-24 rounded-full bg-foreground/5" />
-      <div className="mb-3 h-7 w-40 rounded-md bg-foreground/5" />
-      <div className="mb-2 h-3 w-full rounded-full bg-foreground/5" />
-      <div className="h-3 w-2/3 rounded-full bg-foreground/5" />
+    <div className="border border-border bg-card p-5.5" aria-hidden="true">
+      <div className="mb-3 h-3 w-24 bg-subtle" />
+      <div className="mb-3 h-7 w-40 bg-subtle" />
+      <div className="mb-2 h-3 w-full bg-subtle" />
+      <div className="h-3 w-2/3 bg-subtle" />
     </div>
   );
 }
 
 export default function Loading() {
   return (
-    <main
-      className="mx-auto w-full max-w-300 px-4 pt-10 pb-16 sm:px-6"
-      aria-busy="true"
-    >
+    <Container as="main" className="pt-10 pb-16" aria-busy="true">
       <Badge tone="inverse" className="mb-3">
         Atlas
       </Badge>
@@ -40,6 +35,6 @@ export default function Loading() {
         <Card />
         <Card />
       </div>
-    </main>
+    </Container>
   );
 }

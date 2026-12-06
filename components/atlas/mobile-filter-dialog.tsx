@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { RegionToggle } from "@/components/atlas/open-roles-toolbar";
 import {
   buildCircleOptions,
   buildCityOptions,
@@ -64,26 +65,11 @@ export function MobileFilterDialog({
         </SheetTitle>
         <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-4">
           <Eyebrow tone="muted">Region</Eyebrow>
-          <div
-            className="mt-2 inline-flex rounded-full border border-border bg-muted p-1"
-            role="radiogroup"
-            aria-label="Region"
-          >
-            {(["All", "NorCal", "SoCal"] as const).map((region) => (
-              <Button
-                key={region}
-                type="button"
-                role="radio"
-                aria-checked={filters.region === region}
-                onClick={() => onChange({ region })}
-                variant="segment"
-                size="sm"
-                className="min-h-11 px-4 text-sm"
-              >
-                <span>{region}</span>
-              </Button>
-            ))}
-          </div>
+          <RegionToggle
+            className="mt-2"
+            value={filters.region}
+            onChange={(region) => onChange({ region })}
+          />
           <OptionSearch
             label="City"
             placeholder="Search cities…"
@@ -111,7 +97,7 @@ export function MobileFilterDialog({
               return (
                 <label
                   key={option.value}
-                  className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-3 text-sm font-bold has-checked:border-border-strong has-checked:bg-yellow"
+                  className="inline-flex min-h-11 items-center border border-border bg-card px-3 text-sm font-bold has-checked:border-border-strong has-checked:bg-yellow"
                 >
                   <input
                     className="sr-only"
@@ -141,7 +127,7 @@ export function MobileFilterDialog({
               return (
                 <label
                   key={option.value}
-                  className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-3 text-sm font-bold has-checked:border-border-strong has-checked:bg-yellow"
+                  className="inline-flex min-h-11 items-center border border-border bg-card px-3 text-sm font-bold has-checked:border-border-strong has-checked:bg-yellow"
                 >
                   <input
                     className="sr-only"
@@ -215,7 +201,7 @@ function OptionSearch({
         {options.map((option) => (
           <label
             key={option.value}
-            className="flex min-h-11 items-center gap-3 rounded-md px-2 text-sm"
+            className="flex min-h-11 items-center gap-3 px-2 text-sm"
           >
             <Checkbox
               checked={selected.includes(option.value)}

@@ -4,7 +4,7 @@ import { Slot } from "radix-ui";
 import { cn } from "@/lib/cn";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 border-2 border-transparent font-body font-black uppercase no-underline transition-[color,background-color,border-color,translate] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:cursor-wait disabled:opacity-60 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 border-2 border-transparent font-body font-extrabold uppercase no-underline transition-[color,background-color,border-color,translate] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring disabled:cursor-wait disabled:opacity-60 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -15,12 +15,10 @@ const buttonVariants = cva(
         outline:
           "border-border-strong bg-transparent text-foreground hover:bg-inverse hover:text-inverse-foreground motion-safe:hover:-translate-y-0.5 aria-pressed:bg-secondary aria-pressed:text-secondary-foreground",
         ghost: "text-foreground hover:bg-accent hover:text-accent-foreground",
-        link: "border-0 border-b-2 border-link text-link hover:border-link-hover hover:text-link-hover",
-        discord: "border-border-strong bg-discord text-white hover:bg-discord-dark",
-        text: "border-0 font-bold normal-case underline underline-offset-4 hover:text-emphasis",
-        pill: "rounded-full border border-border bg-card font-bold normal-case text-foreground hover:border-border-strong",
-        segment:
-          "rounded-full border border-transparent font-bold normal-case text-muted-foreground hover:text-foreground aria-checked:border-border aria-checked:bg-card aria-checked:text-foreground aria-checked:shadow-sm",
+        link: "border-0 text-link underline decoration-2 underline-offset-4 hover:text-link-hover",
+        discord:
+          "border-border-strong bg-discord text-white hover:bg-discord-dark",
+        pill: "border border-border bg-card font-bold normal-case text-foreground hover:border-border-strong",
       },
       size: {
         sm: "px-3 py-2 text-xs",
@@ -32,11 +30,13 @@ const buttonVariants = cva(
       },
     },
     compoundVariants: [
+      { variant: "link", className: "p-0" },
+      { variant: "link", size: "default", className: "text-xs tracking-wider" },
       {
         variant: "link",
-        className: "inline-block p-0 pb-0.5 text-xs tracking-wider",
+        size: "sm",
+        className: "min-h-11 text-sm font-bold normal-case",
       },
-      { variant: "text", className: "min-h-11 p-0" },
     ],
     defaultVariants: {
       variant: "outline",

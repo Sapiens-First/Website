@@ -1,7 +1,9 @@
 import { Button } from "@/components/ui/button";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { alignmentMatrix, type AtlasData } from "@/lib/atlas/model";
 import { RecordLink } from "./record-details";
 import { cn } from "@/lib/cn";
+import { Text } from "@/components/shared/text";
 
 const head =
   "sticky top-0 z-2 max-w-sm border-b border-border bg-card px-3.5 py-3 align-bottom text-xs leading-normal font-bold tracking-wider wrap-anywhere uppercase";
@@ -24,39 +26,37 @@ export function Alignment({
   const { rows, cols, cells } = alignmentMatrix(data, rowType);
   return (
     <div>
-      <div
-        className="mb-3 inline-flex rounded-full border border-border bg-muted p-1"
-        role="radiogroup"
+      <ToggleGroup
+        type="single"
+        className="mb-3"
         aria-label="Alignment rows"
+        value={rowType}
+        onValueChange={(type) => {
+          if (!type) return;
+          setRowType(type);
+          setHighlighted("");
+        }}
       >
         {["Project", "Program"].map((type) => (
-          <Button
-            key={type}
-            variant="segment"
-            size="sm"
-            role="radio"
-            aria-checked={type === rowType}
-            onClick={() => {
-              setRowType(type);
-              setHighlighted("");
-            }}
-          >
+          <ToggleGroupItem key={type} value={type}>
             {type}s
-          </Button>
+          </ToggleGroupItem>
         ))}
-      </div>
+      </ToggleGroup>
       {!cols.length ? (
         <div className="max-w-2xl px-2 py-8 text-sm leading-relaxed">
           <p>
             No links between projects or programs and the goals they support
             have been recorded yet.
           </p>
-          <p className={"mt-2.5 text-xs"}>This view shows those links.</p>
+          <Text size="caption" className="mt-2.5">
+            This view shows those links.
+          </Text>
         </div>
       ) : (
         <>
           <div
-            className="max-h-180 overflow-auto rounded-lg border border-border"
+            className="max-h-180 overflow-auto border border-border"
             tabIndex={0}
             role="region"
             aria-label="Alignment matrix"
@@ -78,7 +78,7 @@ export function Alignment({
                       )}
                     >
                       <Button
-                        variant="text"
+                        variant="link"
                         size="sm"
                         className="tracking-wide whitespace-nowrap uppercase no-underline aria-pressed:text-emphasis"
                         type="button"
@@ -103,9 +103,8 @@ export function Alignment({
                       <th
                         scope="row"
                         className={cn(
-                          "sticky left-0 z-1 max-w-sm min-w-44 border-b border-border bg-card p-3.5 text-left leading-normal font-semibold wrap-anywhere",
-                          selected === row.ID &&
-                            "shadow-[inset_3px_0_0_var(--color-emphasis)]",
+                          "sticky left-0 z-1 max-w-sm min-w-44 border-b border-border bg-card p-3.5 text-left leading-normal font-bold wrap-anywhere",
+                          selected === row.ID && "inset-shadow-bar",
                         )}
                       >
                         <RecordLink id={row.ID} format="alignment" />
@@ -135,10 +134,10 @@ export function Alignment({
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-xs leading-relaxed">
+          <Text size="caption" className="mt-3">
             Select a name to read its details. Select a column to highlight
             everything that supports that priority.
-          </p>
+          </Text>
         </>
       )}
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -386,11 +386,7 @@ function GrowthChart({
                 cx={xx}
                 cy={yy}
                 r={active ? 8 : point.monthIndex % 3 === 0 ? 5 : 3}
-                fill={
-                  active
-                    ? "var(--color-yellow)"
-                    : "var(--color-blue)"
-                }
+                fill={active ? "var(--color-yellow)" : "var(--color-blue)"}
                 stroke={active ? "var(--color-foreground)" : "white"}
                 strokeWidth="2"
               />
@@ -454,7 +450,9 @@ function Metric({
       <p className="mt-1 font-display text-3xl leading-none font-bold tabular-nums sm:text-4xl">
         {value}
       </p>
-      <p className="mt-1 text-xs leading-snug text-muted-foreground">{detail}</p>
+      <Text size="caption" tone="muted" className="mt-1">
+        {detail}
+      </Text>
     </div>
   );
 }
@@ -578,10 +576,10 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
               >
                 100k active people by September 2027.
               </Heading>
-              <p className="mt-5 max-w-2xl text-lg leading-snug font-bold sm:text-xl">
+              <Text className="mt-5 max-w-2xl font-bold sm:text-xl">
                 Test what it would take to build that movement through action,
                 recruitment, and training.
-              </p>
+              </Text>
             </div>
             <div className="border-2 border-border-strong bg-inverse p-5 text-white shadow-hard-lg shadow-primary sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -594,7 +592,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                       : presetLabels[preset]}
                 </Eyebrow>
                 <span
-                  className={`px-2.5 py-1 text-xs font-black tracking-wider text-foreground uppercase ${goalCleared ? "bg-yellow" : "bg-primary"}`}
+                  className={`px-2.5 py-1 text-xs font-extrabold tracking-wider text-foreground uppercase ${goalCleared ? "bg-yellow" : "bg-primary"}`}
                 >
                   {goalCleared ? "Goal cleared" : "Goal not reached"}
                 </span>
@@ -617,19 +615,19 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
             className="mt-9 flex flex-wrap gap-2 border-t-2 border-border-strong pt-4"
           >
             <a
-              className="bg-inverse px-3 py-2 text-xs font-black tracking-widest text-white uppercase"
+              className="bg-inverse px-3 py-2 text-xs font-extrabold tracking-widest text-white uppercase"
               href="#outcomes"
             >
               Outcomes
             </a>
             <a
-              className="border-2 border-border-strong bg-card px-3 py-1.5 text-xs font-black tracking-widest uppercase"
+              className="border-2 border-border-strong bg-card px-3 py-1.5 text-xs font-extrabold tracking-widest uppercase"
               href="#strategy"
             >
               Strategy
             </a>
             <a
-              className="border-2 border-border-strong bg-card px-3 py-1.5 text-xs font-black tracking-widest uppercase"
+              className="border-2 border-border-strong bg-card px-3 py-1.5 text-xs font-extrabold tracking-widest uppercase"
               href="#scorecard"
             >
               Scorecard
@@ -647,10 +645,10 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                 Participation over time
               </Heading>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+            <Text size="sm" tone="muted" className="max-w-md">
               Choose a month to inspect the model. Switch between total active
               people and the number gained or lost each month.
-            </p>
+            </Text>
           </div>
 
           <div className="border-2 border-border-strong bg-card p-3 sm:p-5">
@@ -678,7 +676,9 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                   </Button>
                 ))}
               </div>
-              <p className="text-xs font-bold text-muted-foreground">{selected.date}</p>
+              <Text size="caption" tone="muted" className="font-bold">
+                {selected.date}
+              </Text>
             </div>
             <Eyebrow
               as="div"
@@ -735,11 +735,11 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                   >
                     Add a trigger event to the model
                   </Heading>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <Text size="sm" tone="muted" className="mt-2">
                     A public event can bring a short burst of attention. Add a
                     hypothetical one to test how timing, readiness, and
                     follow-up affect participation.
-                  </p>
+                  </Text>
                 </div>
                 <Button
                   variant="secondary"
@@ -756,10 +756,14 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
               </div>
 
               {triggerEvents.length === 0 ? (
-                <p className="mt-4 border-t border-border pt-3 text-sm leading-relaxed text-muted-foreground">
+                <Text
+                  size="sm"
+                  tone="muted"
+                  className="mt-4 border-t border-border pt-3"
+                >
                   No event is modeled. The example starts in Mar ’27 for two
                   months; you can change every assumption.
-                </p>
+                </Text>
               ) : (
                 <>
                   <div className="mt-5 grid gap-3 lg:grid-cols-2">
@@ -773,7 +777,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                         </legend>
                         <div className="mb-2 flex justify-end">
                           <Button
-                            variant="text"
+                            variant="link"
                             size="sm"
                             className="text-emphasis"
                             type="button"
@@ -888,25 +892,32 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                       output={percent(triggerReadiness)}
                       onChange={setTriggerReadiness}
                     />
-                    <p className="text-xs leading-relaxed text-muted-foreground">
+                    <Text size="caption" tone="muted">
                       Readiness scales action and organizer-training rates; it
                       does not increase reach. Raise it when local leaders,
                       clear actions, and follow-up are ready.
-                    </p>
+                    </Text>
                   </div>
 
                   {noTriggerEnd && (
-                    <p className="mt-4 border-t-2 border-border-strong pt-3 text-sm font-bold">
+                    <Text
+                      size="sm"
+                      className="mt-4 border-t-2 border-border-strong pt-3 font-bold"
+                    >
                       Modeled effect by Sep ’27 versus the same assumptions
                       without a trigger: {signedCount(triggerLift)} active
                       people, {signedCount(triggerMemberLift)} members, and{" "}
                       {signedCount(triggerOrganizerLift)} organizers.
-                    </p>
+                    </Text>
                   )}
                 </>
               )}
 
-              <p className="mt-4 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground">
+              <Text
+                size="caption"
+                tone="muted"
+                className="mt-4 border-t border-border pt-3"
+              >
                 Coral bands show the months when a trigger lifts the model. This
                 draws on Bill Moyer’s Movement Action Plan, Stage 4 (take-off).
                 A trigger is a scenario assumption, not a scheduled event or a
@@ -921,7 +932,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                   Movement Action Plan
                 </a>
                 .
-              </p>
+              </Text>
             </Section>
             <label
               className="mt-2 block text-xs font-bold text-muted-foreground"
@@ -942,7 +953,10 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                 setSelectedMonth(Number(event.currentTarget.value))
               }
             />
-            <p className="mt-4 border-l-4 border-primary bg-background px-3 py-2 text-sm leading-snug">
+            <Text
+              size="sm"
+              className="mt-4 border-l-4 border-primary bg-background px-3 py-2"
+            >
               {selected.activeTriggerNames.length > 0 ? (
                 <>
                   <strong>{selected.activeTriggerNames.join(", ")}</strong> is
@@ -958,11 +972,11 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
               ) : (
                 "No trigger is modeled yet. Add a hypothetical event in the panel above to see how it changes the curve."
               )}
-            </p>
-            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+            </Text>
+            <Text size="caption" tone="muted" className="mt-3">
               Trigger attention is temporary. If people return and become
               organizers, their work continues after the attention spike ends.
-            </p>
+            </Text>
             <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
               <Metric
                 label="Active people"
@@ -1008,7 +1022,9 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                         className="border-b border-border px-2 py-3"
                         key={label}
                       >
-                        <p className="text-xs font-bold text-muted-foreground">{label}</p>
+                        <Text size="caption" tone="muted" className="font-bold">
+                          {label}
+                        </Text>
                         <p className="mt-1 font-display text-xl leading-none font-bold tabular-nums">
                           {count(Number(value))}
                         </p>
@@ -1018,18 +1034,18 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
-            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+            <Text size="caption" tone="muted" className="mt-3">
               {chartMode === "cumulative"
                 ? "The total view uses a logarithmic scale: equal vertical gaps mean 10× growth. "
                 : "Monthly change is linear; below zero means the active group shrank. "}
               This is a scenario, not observed data or a forecast.
-            </p>
+            </Text>
           </div>
 
-          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+          <Text size="caption" tone="muted" className="mt-4">
             Capacity assumes local circles handle follow-up; no central
             direct-support staff are included.
-          </p>
+          </Text>
 
           <Accordion type="single" collapsible>
             <AccordionItem
@@ -1050,7 +1066,9 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                     ["New organizers", finalQuarter.newlyTrained],
                   ].map(([label, value]) => (
                     <div className="border-b border-border p-3" key={label}>
-                      <p className="text-xs font-bold text-muted-foreground">{label}</p>
+                      <Text size="caption" tone="muted" className="font-bold">
+                        {label}
+                      </Text>
                       <p className="mt-1 font-display text-2xl leading-none font-bold tabular-nums">
                         {shortCount(Number(value))}
                       </p>
@@ -1064,7 +1082,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
           <Accordion type="single" collapsible>
             <AccordionItem
               value="item"
-              className="mt-6 border-2 border-border-strong bg-card data-[state=open]:shadow-[5px_5px_0_var(--color-yellow)]"
+              className="mt-6 border-2 border-border-strong bg-card data-[state=open]:shadow-hard data-[state=open]:shadow-yellow"
             >
               <AccordionTrigger className="p-4 font-display text-2xl leading-none font-bold uppercase sm:px-5 [&>svg]:text-blue">
                 <span>Adjust the growth dials </span>
@@ -1217,24 +1235,28 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                     </fieldset>
                   </div>
 
-                  <p className="mt-5 max-w-3xl border-l-4 border-yellow pl-3 text-xs leading-relaxed text-muted-foreground">
+                  <Text
+                    size="caption"
+                    tone="muted"
+                    className="mt-5 max-w-3xl border-l-4 border-yellow pl-3"
+                  >
                     The goal case is intentionally demanding: 500 invitations
                     per organizer each quarter, 15.5% of eligible members
                     becoming organizers each quarter, and 40 repeat participants
                     per circle. Replace these assumptions with observed cohort
                     rates as they become available.
-                  </p>
+                  </Text>
                 </div>
               </AccordionContent>
             </AccordionItem>
           </Accordion>
 
-          <p className="mt-4 max-w-4xl text-xs leading-relaxed text-muted-foreground">
+          <Text size="caption" tone="muted" className="mt-4 max-w-4xl">
             <strong>Active participant:</strong> a distinct person completing at
             least two meaningful campaign actions in a rolling 12 months. A
             sign-up, impression, or RSVP by itself does not count. Starting
             counts and every conversion rate here are unverified assumptions.
-          </p>
+          </Text>
         </Container>
       </Section>
       {children}

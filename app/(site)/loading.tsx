@@ -1,6 +1,7 @@
 import { Heading } from "@/components/shared/heading";
 import { Container } from "@/components/shared/container";
 import { Badge } from "@/components/ui/badge";
+import { Text } from "@/components/shared/text";
 
 export default function Loading() {
   return (
@@ -13,7 +14,7 @@ export default function Loading() {
           <Heading as="h1" size="xl" className="mt-5">
             Loading…
           </Heading>
-          <p className="mt-6 text-lg">Your page will be ready in a moment.</p>
+          <Text className="mt-6">Your page will be ready in a moment.</Text>
         </div>
       </Container>
     </main>

@@ -1,4 +1,4 @@
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
@@ -100,8 +100,7 @@ const pillarColors = [
 const pillarClass = "mb-16 border-b-0 last:mb-0";
 const headingClass =
   "mb-3.5 border-b-6 border-(--pillar-color) pb-4 text-left font-display text-4xl leading-none font-extrabold tracking-normal uppercase lg:text-5xl xl:text-6xl";
-const bodyClass =
-  "mb-4 text-left text-lg leading-normal font-medium last:mb-0 xl:text-xl [&_strong]:font-semibold";
+const bodyClass = "mb-4 last:mb-0 [&_strong]:font-bold";
 
 export default function Page() {
   return (
@@ -147,14 +146,14 @@ export default function Page() {
                     <div className={headingClass}>
                       <span className="text-foreground">Overview</span>
                     </div>
-                    <p className={bodyClass}>
+                    <Text size="lg" className={bodyClass}>
                       Broadly, Sapiens First advocates to protect humanity,
                       strengthen democracy, and build a shared future in the age
                       of AI.
-                    </p>
-                    <p className={bodyClass}>
+                    </Text>
+                    <Text size="lg" className={bodyClass}>
                       Our approach to policy advocacy is:
-                    </p>
+                    </Text>
                     <ul className="mb-4 flex list-disc flex-col gap-2 pl-5 text-lg leading-normal marker:text-emphasis xl:text-xl">
                       <li>
                         Run campaigns that are politically feasible and allow us
@@ -166,14 +165,14 @@ export default function Page() {
                         issues.
                       </li>
                     </ul>
-                    <p className={bodyClass}>
+                    <Text size="lg" className={bodyClass}>
                       This page represents an early draft of policies, which we
                       share in the spirit of transparency and collaboration.
                       We&apos;d like to develop policies in collaboration with
                       experts in social, economic, and tech policy. If
                       you&apos;d like to contribute, please reach out to
                       ops@sapiensfirst.org.
-                    </p>
+                    </Text>
                   </Section>
                   <PolicyAccordion>
                     {pillars.map((pillar, index) => (
@@ -186,11 +185,13 @@ export default function Page() {
                         key={pillar.id}
                       >
                         <div className={headingClass}>
-                          <span className="text-foreground">{pillar.title}</span>
+                          <span className="text-foreground">
+                            {pillar.title}
+                          </span>
                         </div>
-                        <p className={cn(bodyClass, "mt-4 mb-8")}>
+                        <Text size="lg" className={cn(bodyClass, "mt-4 mb-8")}>
                           {pillar.lead}
-                        </p>
+                        </Text>
                         {pillar.policies.map((policy) => (
                           <AccordionItem
                             className="border-t-2 border-border-strong transition-colors duration-350 [counter-increment:policy-num] last:border-b-2 data-[state=open]:bg-background"
@@ -207,14 +208,14 @@ export default function Page() {
                             <AccordionContent className="border-t border-primary/20 px-6 pt-1 pb-7 max-sm:px-4 max-sm:pb-5">
                               {policy.id === "citizens-dividend" && (
                                 <div className="pt-5">
-                                  <p className={bodyClass}>
+                                  <Text size="lg" className={bodyClass}>
                                     A regular, unconditional cash payment funded
                                     by a fair public share of AI-driven gains.
                                     We call on lawmakers to publish a costed
                                     plan that explains funding, eligibility,
                                     delivery and how it works alongside existing
                                     support.
-                                  </p>
+                                  </Text>
                                   <Button asChild variant="link">
                                     <Link href="/campaigns/citizens-dividend">
                                       Explore the Citizens’ Dividend campaign →
@@ -228,10 +229,13 @@ export default function Page() {
                       </Section>
                     ))}
                   </PolicyAccordion>
-                  <p className="mt-1 text-left text-sm tracking-wider opacity-60">
+                  <Text
+                    size="sm"
+                    className="mt-1 text-left tracking-wider opacity-60"
+                  >
                     Sapiens First — A People&apos;s Agenda for the Age of AI ·
                     Updated July 2026
-                  </p>
+                  </Text>
                 </div>
               </div>
             </div>

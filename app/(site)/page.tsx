@@ -75,9 +75,12 @@ export default function Page() {
                 our future.
               </span>
             </Heading>
-            <p className="relative z-2 mt-8 mb-7 max-w-md text-xl leading-snug font-bold max-sm:my-6 max-sm:leading-normal lg:my-10 lg:max-w-xl lg:text-2xl xl:text-3xl 2xl:text-4xl">
+            <Text
+              size="lead"
+              className="relative z-2 mt-8 mb-7 max-w-md font-bold max-sm:my-6 max-sm:leading-normal lg:my-10 lg:max-w-xl 2xl:text-4xl"
+            >
               Stand up to Big Tech and fight for democracy.
-            </p>
+            </Text>
             <div className="relative z-2 flex flex-wrap gap-3 lg:gap-4">
               <Button asChild variant="primary" size="hero">
                 <Link href="/join">Join as member →</Link>
@@ -223,14 +226,14 @@ export default function Page() {
 
           id="strategy"
         >
-          <Container className="grid grid-cols-2 items-center gap-12 max-lg:grid-cols-1 max-lg:gap-8 max-sm:gap-5 max-sm:pb-8">
+          <Container layout="split" className="items-center max-sm:pb-8">
             <div>
               <Badge tone="accent" size="lg">
                 Strategy
               </Badge>
               <Heading size="xl" className="mt-5 font-bold">
                 We build movement{" "}
-                <span className="relative inline-block -rotate-2 bg-blue-dark px-[0.09em] pt-[0.02em] pb-[0.04em] leading-none text-white shadow-[0.045em_0.045em_0_var(--color-foreground)]">
+                <span className="relative inline-block -rotate-2 bg-blue-dark px-[0.09em] pt-[0.02em] pb-[0.04em] leading-none text-white shadow-hard">
                   power.
                 </span>
               </Heading>
@@ -275,7 +278,7 @@ export default function Page() {
         <Section
           tone="clear"
           spacing="none"
-          className="grid grid-cols-2 max-lg:grid-cols-1"
+          className="grid lg:grid-cols-2"
 
           id="involved"
         >
@@ -300,7 +303,7 @@ export default function Page() {
             <InterestForm interest="membership" />
           </div>
           <div className="relative flex min-h-128 flex-col justify-end overflow-hidden border-border-strong bg-[linear-gradient(180deg,color-mix(in_oklch,var(--color-foreground)_8%,transparent)_15%,color-mix(in_oklch,var(--color-foreground)_90%,transparent)_100%),url(/assets/homepage-quote-texture.webp)] bg-cover bg-position-[48%_center] bg-no-repeat px-14 py-16 text-white before:absolute before:-top-24 before:left-6 before:font-quote before:text-9xl before:leading-none before:text-primary/92 before:content-['\201C'] before:text-shadow-[0_2px_0_var(--color-foreground)] after:absolute after:right-8 after:bottom-9 after:h-2.5 after:w-24 after:-rotate-3 after:rounded-full after:bg-yellow after:content-[''] max-lg:border-t-2 max-sm:min-h-72 max-sm:bg-position-[51%_center] max-sm:px-5 max-sm:py-10 max-sm:before:-top-12 max-sm:before:left-3 max-sm:after:right-5 max-sm:after:bottom-6 max-sm:after:h-1.5 max-sm:after:w-16 sm:max-md:min-h-120 lg:border-l-2">
-            <blockquote className="relative z-2 border-l-8 border-primary bg-inverse/75 p-6 font-quote text-3xl leading-tight font-medium tracking-tight shadow-[14px_14px_0_color-mix(in_srgb,var(--color-coral)_24%,transparent)] text-shadow-[0_2px_18px_color-mix(in_oklch,var(--color-black)_75%,transparent)] max-sm:border-l-6 max-sm:p-4 max-sm:text-3xl max-sm:shadow-[9px_9px_0_color-mix(in_srgb,var(--color-coral)_24%,transparent)] lg:text-4xl xl:text-5xl">
+            <blockquote className="relative z-2 border-l-8 border-primary bg-inverse/75 p-6 font-quote text-3xl leading-tight font-medium tracking-tight shadow-hard-xl shadow-coral/24 text-shadow-[0_2px_18px_color-mix(in_oklch,var(--color-black)_75%,transparent)] max-sm:border-l-6 max-sm:p-4 max-sm:text-3xl max-sm:shadow-hard-lg lg:text-4xl xl:text-5xl">
               “It always seems impossible until it is done.”
               <cite className="mt-6 block font-body text-base leading-normal font-bold tracking-wider text-white uppercase not-italic">
                 Nelson Mandela

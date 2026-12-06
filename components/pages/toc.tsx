@@ -48,10 +48,7 @@ export function PolicyToc({ pillars }: { pillars: Pillar[] }) {
     <a
       key={id}
       href={`#${id}`}
-      className={cn(
-        className,
-        activeId === id && "bg-yellow font-semibold",
-      )}
+      className={cn(className, activeId === id && "bg-yellow font-bold")}
       onClick={() => {
         if (window.location.hash === `#${id}`)
           window.dispatchEvent(new HashChangeEvent("hashchange"));
@@ -168,7 +165,7 @@ export function BuilderToc() {
                 <li className="text-base" key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="block border-l-2 border-border px-3 py-2 font-semibold transition-colors duration-200 hover:bg-muted aria-[current=location]:border-emphasis aria-[current=location]:bg-muted"
+                    className="block border-l-2 border-border px-3 py-2 font-bold transition-colors duration-200 hover:bg-muted aria-[current=location]:border-emphasis aria-[current=location]:bg-muted"
                     aria-current={
                       activeId === section.id ? "location" : undefined
                     }

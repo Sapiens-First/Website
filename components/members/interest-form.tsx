@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { saveInterest } from "@/app/(site)/interest-actions";
 import type { Interest } from "@/lib/members/profile";
+import { Text } from "@/components/shared/text";
 
 export function InterestForm({
   interest,
@@ -66,11 +67,11 @@ export function InterestForm({
                     : "Register interest →"))}
             </Button>
           </div>
-          <p className="text-sm">
+          <Text size="sm">
             We&apos;ll email you about ways to get involved.
-          </p>
+          </Text>
           {state.message && (
-            <Alert variant="destructive" className="font-semibold">
+            <Alert variant="destructive" className="font-bold">
               {state.message}
             </Alert>
           )}

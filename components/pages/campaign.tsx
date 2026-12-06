@@ -136,7 +136,7 @@ export function CampaignActionHero({
   const { title, demand } = campaigns[campaignId];
   return (
     <Section tone="clear" spacing="none" className="py-5 sm:py-10">
-      <Container className="grid items-start gap-7 px-5 sm:gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
+      <Container layout="split">
         <div className="lg:pt-2">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 lg:block">
             <Button asChild variant="link" className="lg:mb-5">
@@ -153,9 +153,9 @@ export function CampaignActionHero({
           >
             {headline}
           </Heading>
-          <p className="mt-4 max-w-lg text-base leading-relaxed sm:text-lg">
+          <Text size="base" className="mt-4 max-w-lg sm:text-lg">
             {description}
-          </p>
+          </Text>
           <div className="mt-4 flex flex-wrap items-center gap-3 sm:gap-5">
             <Button asChild variant="primary" className="text-xs sm:text-sm">
               <Link href="#sign">Sign the letter ↓</Link>
@@ -168,10 +168,13 @@ export function CampaignActionHero({
               <Link href="#the-call">Read the letter ↓</Link>
             </Button>
           </div>
-          <p className="mt-6 hidden max-w-sm border-t-2 border-border-strong pt-4 text-sm leading-relaxed lg:block">
+          <Text
+            size="sm"
+            className="mt-6 hidden max-w-sm border-t-2 border-border-strong pt-4 lg:block"
+          >
             Your voice belongs in the debate. Add your support for the call, or
             read the full letter below.
-          </p>
+          </Text>
         </div>
         <CampaignSignatureForm
           campaignId={campaignId}
@@ -210,13 +213,13 @@ function CampaignSignatureForm({
           <Heading as="h3" size="title">
             Your support is recorded.
           </Heading>
-          <p className="mt-3 text-sm">
+          <Text size="sm" className="mt-3">
             For contact preferences or deletion requests, email{" "}
             <a className="underline" href="mailto:ops@sapiensfirst.org">
               ops@sapiensfirst.org
             </a>
             .
-          </p>
+          </Text>
         </div>
       ) : (
         <form action={action} aria-busy={sending}>
@@ -274,7 +277,7 @@ function CampaignSignatureForm({
           >
             {sending ? "Recording your signature…" : "Add my signature →"}
           </Button>
-          <p className="mt-4 text-sm">
+          <Text size="sm" className="mt-4">
             Your signature and contact details are private supporter records. We
             won’t publish your name or send your details to officials through
             this form.{" "}
@@ -282,9 +285,9 @@ function CampaignSignatureForm({
               How we use your information
             </Link>
             .
-          </p>
+          </Text>
           {state.message && (
-            <Alert variant="destructive" className="mt-4 font-semibold">
+            <Alert variant="destructive" className="mt-4 font-bold">
               {state.message}
             </Alert>
           )}

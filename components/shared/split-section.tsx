@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 import { Heading } from "@/components/shared/heading";
 import { Section } from "@/components/shared/section";
 import styles from "./split-section.module.css";
+import { Text } from "@/components/shared/text";
 
 export function SplitHero({
   className = "",
@@ -42,9 +43,10 @@ export function HeroCopy({
 
 export function HeroLede({ className = "", ...props }: ComponentProps<"p">) {
   return (
-    <p
+    <Text
+      size="lg"
       className={cn(
-        "relative z-2 mt-7.5 mb-6.5 max-w-md text-lg leading-normal font-semibold max-sm:max-w-none max-sm:text-base xl:text-xl",
+        "relative z-2 mt-7.5 mb-6.5 max-w-md font-bold max-sm:max-w-none max-sm:text-base",
         className,
       )}
       {...props}
@@ -73,14 +75,17 @@ export function HeroCollage({
   children?: React.ReactNode;
 }) {
   const poster =
-    "absolute z-2 -rotate-5 border-2 border-border-strong px-4 py-3 text-[clamp(0.95rem,1.7vw,1.4rem)] leading-none font-black uppercase max-sm:px-3 max-sm:py-2 max-sm:text-sm";
+    "absolute z-2 -rotate-5 border-2 border-border-strong px-4 py-3 text-[clamp(0.95rem,1.7vw,1.4rem)] leading-none font-extrabold uppercase max-sm:px-3 max-sm:py-2 max-sm:text-sm";
   return (
     <HeroArt className="bg-peach">
       <HeroHorizon />
       {posters && (
         <>
           <div
-            className={cn(poster, "right-[6%] bottom-[8%] bg-inverse text-white")}
+            className={cn(
+              poster,
+              "right-[6%] bottom-[8%] bg-inverse text-white",
+            )}
           >
             {posters[0]}
           </div>
@@ -105,11 +110,7 @@ export function HeroCollage({
   );
 }
 
-const focusNumberColors = [
-  "text-emphasis",
-  "text-blue-dark",
-  "text-purple",
-];
+const focusNumberColors = ["text-emphasis", "text-blue-dark", "text-purple"];
 
 export function FocusList({
   items,
@@ -125,7 +126,7 @@ export function FocusList({
         >
           <span
             className={cn(
-              "w-8 shrink-0 text-xs font-black",
+              "w-8 shrink-0 text-xs font-extrabold",
               focusNumberColors[index % focusNumberColors.length],
             )}
           >
@@ -136,7 +137,9 @@ export function FocusList({
               {item.title}
             </Heading>
             {item.text && (
-              <p className="mt-2 text-base leading-relaxed">{item.text}</p>
+              <Text size="base" className="mt-2">
+                {item.text}
+              </Text>
             )}
           </div>
         </div>

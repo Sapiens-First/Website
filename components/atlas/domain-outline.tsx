@@ -22,11 +22,12 @@ import {
 import { RecordLink } from "./record-details";
 import { TypeIcon } from "./atlas-ui";
 import { cn } from "@/lib/cn";
+import { Text } from "@/components/shared/text";
 
 const bandClasses = [
   "font-display text-xl font-bold",
-  "font-display text-lg font-semibold",
-  "text-base font-semibold",
+  "font-display text-lg font-bold",
+  "text-base font-bold",
   "text-sm font-medium",
 ];
 
@@ -129,7 +130,7 @@ export function DomainOutline({
     ) : (
       <>
         {name.slice(0, index)}
-        <mark className="rounded-xs px-px text-inherit [background:color-mix(in_srgb,var(--color-coral)_45%,transparent)]">
+        <mark className="px-px text-inherit [background:color-mix(in_srgb,var(--color-coral)_45%,transparent)]">
           {name.slice(index, index + query.length)}
         </mark>
         {name.slice(index + query.length)}
@@ -150,9 +151,8 @@ export function DomainOutline({
       >
         <div
           className={cn(
-            "flex cursor-default items-baseline gap-2 rounded-md px-2 py-1.5 transition-colors duration-150 hover:bg-foreground/5 focus-visible:-outline-offset-1 focus-visible:outline-emphasis",
-            selected === node.row.ID &&
-              "bg-primary/8 shadow-[inset_3px_0_0_var(--color-emphasis)]",
+            "flex cursor-default items-baseline gap-2 px-2 py-1.5 transition-colors duration-150 hover:bg-subtle focus-visible:-outline-offset-1 focus-visible:outline-emphasis",
+            selected === node.row.ID && "bg-primary/8 inset-shadow-bar",
           )}
           data-outline-row
           data-id={node.row.ID}
@@ -193,7 +193,7 @@ export function DomainOutline({
             <TypeIcon type={node.row.Type} />
             {highlighted(node.row.Name)}
           </a>
-          <span className="ml-auto flex-none pl-2.5 text-xs font-semibold tracking-wide whitespace-nowrap text-foreground">
+          <span className="ml-auto flex-none pl-2.5 text-xs font-bold tracking-wide whitespace-nowrap text-foreground">
             {labels[node.row.Type] || node.row.Type}
             {!open && node.children.length ? ` · ${node.children.length}` : ""}
           </span>
@@ -213,7 +213,7 @@ export function DomainOutline({
     );
   }
   return (
-    <div className="min-w-0 rounded-lg border border-border bg-card px-2.5 py-1.5">
+    <div className="min-w-0 border border-border bg-card px-2.5 py-1.5">
       {chain.length > 0 && (
         <nav
           className="mx-1 mt-1 mb-0.5 font-body text-xs leading-loose font-bold tracking-normal wrap-anywhere text-foreground [&_a]:text-inherit [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-emphasis"
@@ -222,7 +222,9 @@ export function DomainOutline({
           {chain.map((node, i) => (
             <Fragment key={node.row.ID}>
               {i > 0 && (
-                <span className={"mx-2 my-0 font-normal text-foreground"}>›</span>
+                <span className={"mx-2 my-0 font-normal text-foreground"}>
+                  ›
+                </span>
               )}
               {i === chain.length - 1 ? (
                 <span className={"font-extrabold"} aria-current="page">
@@ -258,7 +260,7 @@ export function DomainOutline({
                 key={label}
                 variant="ghost"
                 size="sm"
-                className="justify-start font-semibold normal-case"
+                className="justify-start font-bold normal-case"
                 onClick={() => {
                   setExpanded(next());
                   setMenuOpen(false);
@@ -278,16 +280,16 @@ export function DomainOutline({
       ) : (
         <>
           {query && (
-            <p className="mx-1 mt-2.5 mb-1 text-xs leading-relaxed text-foreground">
+            <Text size="caption" className="mx-1 mt-2.5 mb-1">
               {matches.length} search{" "}
               {matches.length === 1 ? "result" : "results"}
-            </p>
+            </Text>
           )}
           {query && !matches.length ? (
             <div className="px-2 py-5">
-              <p className="mb-3 text-sm leading-relaxed">
+              <Text size="sm" className="mb-3">
                 No Atlas items match “{query}”.
-              </p>
+              </Text>
               <Button variant="pill" size="sm" onClick={clearSearch}>
                 Clear search
               </Button>
@@ -305,10 +307,10 @@ export function DomainOutline({
             </ul>
           )}
           {!query && (
-            <p className="mx-1 mt-2.5 mb-1 text-xs leading-relaxed text-foreground">
+            <Text size="caption" className="mx-1 mt-2.5 mb-1">
               Select the chevron to expand a branch, or a name to read its
               purpose and responsibilities.
-            </p>
+            </Text>
           )}
         </>
       )}
@@ -325,12 +327,12 @@ export function DomainOutline({
                 {unplaced.length}
               </Badge>
             </AccordionTrigger>
-            <AccordionContent className="[&_a]:flex [&_a]:items-center [&_a]:gap-2 [&_a]:rounded-md [&_a]:p-1.5 [&_a:hover]:bg-foreground/5 [&_a:hover]:text-emphasis">
-              <p className="mt-2.5 text-xs leading-relaxed">
+            <AccordionContent className="[&_a]:flex [&_a]:items-center [&_a]:gap-2 [&_a]:p-1.5 [&_a:hover]:bg-subtle [&_a:hover]:text-emphasis">
+              <Text size="caption" className="mt-2.5">
                 These records have no Parent ID chain that resolves back to the
                 Mission record. They are shown here rather than silently
                 dropped.
-              </p>
+              </Text>
               <ul className="list-none">
                 {unplaced.map((node) => (
                   <li key={node.row.ID} className="mt-0.5 text-sm">

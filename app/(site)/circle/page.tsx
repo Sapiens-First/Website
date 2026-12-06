@@ -24,9 +24,6 @@ export const metadata: Metadata = pageMetadata({
   path: "/circle",
 });
 
-const grid =
-  "grid grid-cols-2 items-start gap-16 max-lg:grid-cols-1 max-sm:gap-9";
-
 const steps = [
   {
     title: "Register your interest",
@@ -87,10 +84,13 @@ export default function Page() {
               <Badge tone="outline">try for 3 months</Badge>
             </div>
             <InterestForm interest="start-a-circle" />
-            <p className="relative z-2 mt-3.5 max-w-lg text-sm font-medium italic">
+            <Text
+              size="sm"
+              className="relative z-2 mt-3.5 max-w-lg font-medium italic"
+            >
               Start with a conversation. Expressing interest doesn’t commit you
               to running a group.
-            </p>
+            </Text>
           </HeroCopy>
           <CircleHeroArt />
         </SplitHero>
@@ -101,7 +101,7 @@ export default function Page() {
 
           id="why"
         >
-          <Container className={grid}>
+          <Container layout="split">
             <div>
               <Badge tone="yellow">What you get</Badge>
               <Heading size="section" className="mt-5">
@@ -149,7 +149,10 @@ export default function Page() {
             </Heading>
             <ol className="mt-11 grid list-none grid-cols-3 gap-8 max-sm:grid-cols-1 max-sm:gap-7">
               {steps.map((step, index) => (
-                <li className="border-t-3 border-border-strong pt-6" key={step.title}>
+                <li
+                  className="border-t-3 border-border-strong pt-6"
+                  key={step.title}
+                >
                   <span
                     className={cn(
                       "font-display text-5xl leading-none font-extrabold",
@@ -162,7 +165,7 @@ export default function Page() {
                   <Heading as="h3" size="title" className="mt-4 mb-3">
                     {step.title}
                   </Heading>
-                  <p className="text-base leading-relaxed">{step.text}</p>
+                  <Text size="base">{step.text}</Text>
                 </li>
               ))}
             </ol>
@@ -174,7 +177,7 @@ export default function Page() {
 
           id="shared-leadership"
         >
-          <Container className={grid}>
+          <Container layout="split">
             <div>
               <Badge tone="yellow">Room for everyone to lead</Badge>
               <Heading size="section" className="mt-5">
@@ -190,7 +193,10 @@ export default function Page() {
             </div>
             <ul className="list-none border-t border-inverse-foreground/40">
               {leadership.map((item) => (
-                <li className="border-b border-inverse-foreground/40 py-5" key={item.title}>
+                <li
+                  className="border-b border-inverse-foreground/40 py-5"
+                  key={item.title}
+                >
                   <strong className="mb-1.5 block text-lg text-yellow">
                     {item.title}
                   </strong>
@@ -211,9 +217,7 @@ export default function Page() {
             <Badge tone="purple">FAQ</Badge>
             <Heading size="section" className="mt-5">
               Before you{" "}
-              <span className="ink-underline ink-underline-yellow">
-                begin.
-              </span>
+              <span className="ink-underline ink-underline-yellow">begin.</span>
             </Heading>
             <Faq open={1}>
               <FaqItem

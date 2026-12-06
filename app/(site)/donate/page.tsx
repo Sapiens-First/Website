@@ -12,6 +12,7 @@ import {
   Rise,
 } from "@/components/pages/donate";
 import { CountUp } from "@/components/pages/count-up";
+import { Text } from "@/components/shared/text";
 export const metadata: Metadata = pageMetadata({
   title: "Donate",
   description:
@@ -78,7 +79,7 @@ export default function Page() {
 
         aria-labelledby="donate-heading"
       >
-        <Container className="grid items-center gap-8 sm:grid-cols-2 sm:gap-12">
+        <Container layout="split" className="items-center">
           <div>
             <Heading
               as="h1"
@@ -87,14 +88,12 @@ export default function Page() {
               id="donate-heading"
             >
               Help keep the future{" "}
-              <span className="ink-underline ink-underline-yellow">
-                human.
-              </span>
+              <span className="ink-underline ink-underline-yellow">human.</span>
             </Heading>
-            <p className="mt-6 max-w-lg text-xl leading-relaxed lg:text-2xl">
+            <Text size="lead" className="mt-6 max-w-lg">
               We bring people together to act on AI. Help us build local groups,
               train organizers, and win change.
-            </p>
+            </Text>
           </div>
           <div className="text-center">
             <DonateCircle className="mx-auto hidden h-auto w-full max-w-78 sm:block" />
@@ -160,9 +159,9 @@ export default function Page() {
         aria-labelledby="progress-heading"
       >
         <Container>
-          <p className="mb-3 text-sm font-bold tracking-widest uppercase">
+          <Text size="sm" className="mb-3 font-bold tracking-widest uppercase">
             Our story
-          </p>
+          </Text>
           <Heading
             size="lg"
             className="max-w-xl"
@@ -180,7 +179,7 @@ export default function Page() {
                 <strong className="block font-display text-5xl leading-none font-extrabold lg:text-6xl">
                   <CountUp value={item.number} />
                 </strong>
-                <p className="mt-4 text-lg leading-relaxed">{item.text}</p>
+                <Text className="mt-4">{item.text}</Text>
               </div>
             ))}
           </Rise>
@@ -193,7 +192,7 @@ export default function Page() {
 
         aria-labelledby="giving-heading"
       >
-        <Container className="grid gap-6 md:grid-cols-2 md:gap-12">
+        <Container layout="split">
           <div>
             <Heading
               size="lg"
@@ -223,11 +222,11 @@ export default function Page() {
               </a>{" "}
               to start a conversation.
             </p>
-            <p className="border-t border-border pt-5 text-base">
+            <Text size="base" className="border-t border-border pt-5">
               Sapiens First / Guardrail Project, Inc.
               <br />
               U.S. 501(c)(3) nonprofit · EIN 41-4917212.
-            </p>
+            </Text>
           </div>
         </Container>
       </Section>

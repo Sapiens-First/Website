@@ -5,7 +5,7 @@ import { useId, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ExternalLink } from "@/components/shared/external-link";
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import { publicCalendar } from "@/lib/site";
 import { links, campaignConfig } from "@/lib/no-tech-kings/config";
 import { ntkCopy } from "@/lib/no-tech-kings/copy";
@@ -43,7 +43,7 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
     { key: "volunteer", ...copy.volunteer, index: "03" },
   ] as const;
   const windowTitle = copy[view].windowTitle;
-  const windowLink = "font-semibold text-primary hover:underline";
+  const windowLink = "font-bold text-primary hover:underline";
 
   return (
     <div className="mt-9">
@@ -62,7 +62,7 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
           </span>
           <span
             aria-hidden="true"
-            className="inline-flex min-h-13 items-center justify-center bg-primary px-6 text-sm font-black tracking-wide text-primary-foreground uppercase max-sm:w-full"
+            className="inline-flex min-h-13 items-center justify-center bg-primary px-6 text-sm font-extrabold tracking-wide text-primary-foreground uppercase max-sm:w-full"
           >
             Volunteer →
           </span>
@@ -187,7 +187,11 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
           ) : null}
         </div>
 
-        <div id="volunteer" className="bg-background" hidden={view !== "volunteer"}>
+        <div
+          id="volunteer"
+          className="bg-background"
+          hidden={view !== "volunteer"}
+        >
           {volunteer ? (
             <div className="p-3 sm:p-5">{volunteer}</div>
           ) : seen.has("volunteer") ? (
@@ -247,9 +251,9 @@ function MapPoster({ onLoad }: { onLoad: () => void }) {
         >
           {copy.map.load}
         </Button>
-        <p className="mt-3 text-sm text-muted-foreground">
+        <Text size="sm" tone="muted" className="mt-3">
           {copy.map.loadNote}
-        </p>
+        </Text>
       </div>
     </div>
   );

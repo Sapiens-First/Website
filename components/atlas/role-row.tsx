@@ -1,7 +1,7 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import Link from "next/link";
 import { ChevronRightIcon } from "lucide-react";
 import { INTERIM_LEAD_STATUS, type OpenRoleItem } from "@/lib/atlas/open-roles";
@@ -13,7 +13,7 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 
 function OpenPill() {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-success-muted px-2.5 py-1 text-xs font-bold text-success-foreground">
+    <span className="inline-flex items-center gap-1.5 bg-success-muted px-2.5 py-1 text-xs font-bold text-success-foreground">
       <span className="size-2 rounded-full bg-success-foreground" />
       Open
     </span>
@@ -30,7 +30,7 @@ function LevelChip({ level }: { level: OpenRoleItem["level"] }) {
 
 function ReplacementPill() {
   return (
-    <span className="inline-flex max-w-50 items-center gap-1.5 rounded-full bg-accent px-2.5 py-1 text-left text-xs font-bold whitespace-normal text-emphasis sm:max-w-none sm:whitespace-nowrap">
+    <span className="inline-flex max-w-50 items-center gap-1.5 bg-accent px-2.5 py-1 text-left text-xs font-bold whitespace-normal text-emphasis sm:max-w-none sm:whitespace-nowrap">
       <span
         className="size-2 shrink-0 rounded-full bg-emphasis"
         aria-hidden="true"
@@ -68,7 +68,7 @@ export function RoleRow({
     <div
       data-role={item.id}
       className={cn(
-        "group relative mb-3 grid w-full grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-0.5 rounded-xl border border-border bg-card p-4 text-left focus-within:shadow-[inset_3px_0_0_var(--color-coral)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-emphasis hover:shadow-[inset_3px_0_0_var(--color-coral)] sm:mb-0 sm:items-center sm:rounded-none sm:border-0 sm:bg-transparent sm:px-4 sm:py-2.5 [&>button]:absolute [&>button]:inset-0 [&>button]:z-0 [&>span]:pointer-events-none [&>span]:relative [&>span]:z-1",
+        "group relative mb-3 grid w-full grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-0.5 border border-border bg-card p-4 text-left focus-within:inset-shadow-bar focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-emphasis hover:inset-shadow-bar sm:mb-0 sm:items-center sm:border-0 sm:bg-transparent sm:px-4 sm:py-2.5 [&>button]:absolute [&>button]:inset-0 [&>button]:z-0 [&>span]:pointer-events-none [&>span]:relative [&>span]:z-1",
         apply
           ? "sm:grid-cols-[minmax(0,1fr)_8.25rem_15.5rem_auto] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_8.25rem_15.5rem_auto]"
           : "sm:grid-cols-[minmax(0,1fr)_8.25rem_15.5rem_1.5rem] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_8.25rem_15.5rem_1.5rem]",
@@ -161,7 +161,9 @@ export function RoleDetailDialog({
                 <StatusPill outgoing={item.outgoing} />
               </div>
             </div>
-            <p className="mt-5 text-base leading-7">{item.purpose}</p>
+            <Text size="base" className="mt-5">
+              {item.purpose}
+            </Text>
             <Heading
               as="h4"
               size="sm"
@@ -174,10 +176,10 @@ export function RoleDetailDialog({
                 <li key={line}>{line}</li>
               ))}
             </ul>
-            <p className="mt-5 text-sm text-muted-foreground">
+            <Text size="sm" tone="muted" className="mt-5">
               Roles open top-down: a role opens once the role above it is
               filled.
-            </p>
+            </Text>
             <div className="mt-4 flex flex-wrap gap-2">
               {apply ? (
                 <Button asChild variant="secondary">
@@ -206,7 +208,7 @@ export function EmptyState({
 }) {
   if (kind === "none") {
     return (
-      <div className="rounded-lg border border-border bg-card p-10 text-center">
+      <div className="border border-border bg-card p-10 text-center">
         <Heading
           as="h3"
           size="md"
@@ -221,7 +223,7 @@ export function EmptyState({
     );
   }
   return (
-    <div className="rounded-lg border border-border bg-card p-10 text-center">
+    <div className="border border-border bg-card p-10 text-center">
       <Heading
         as="h3"
         size="md"
@@ -236,7 +238,7 @@ export function EmptyState({
         type="button"
         onClick={onClear}
         variant="secondary"
-        className="mt-4 min-h-11 rounded-full px-5 py-0 font-bold normal-case"
+        className="mt-4 min-h-11 px-5 py-0 font-bold normal-case"
       >
         Clear filters
       </Button>

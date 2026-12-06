@@ -43,6 +43,7 @@ import {
   type Sender,
 } from "@/lib/no-tech-kings/act";
 import { cn } from "@/lib/cn";
+import { Text } from "@/components/shared/text";
 
 type Step = 1 | 2 | 3;
 type Mode = "help" | "own";
@@ -422,12 +423,16 @@ export function EmailGovernor() {
             />
             <span>Keep me posted about No Tech Kings and Sapiens First.</span>
           </label>
-          <p className="-mt-2 ml-8 text-xs text-muted-foreground sm:col-span-2">
+          <Text
+            size="caption"
+            tone="muted"
+            className="-mt-2 ml-8 sm:col-span-2"
+          >
             We save your details to count the emails sent to the Governor.{" "}
             <Link href="/privacy" className="font-bold underline">
               Privacy
             </Link>
-          </p>
+          </Text>
           {error ? (
             <Alert
               id={`${id}-error`}
@@ -516,16 +521,16 @@ export function EmailGovernor() {
               <Textarea
                 id={`${id}-body`}
                 ref={bodyRef}
-                className="min-h-96 bg-foreground/5"
+                className="min-h-96 bg-subtle"
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
                 aria-describedby={bodyError ? `${id}-body-error` : undefined}
               />
-              <p className={hint}>
+              <Text size="sm" tone="muted">
                 {mode === "help"
                   ? "Edit anything. Emails in your own words carry the most weight."
                   : "Write in the space after the greeting. The request and your signature are already in."}
-              </p>
+              </Text>
             </div>
           </div>
         ) : null}
@@ -583,9 +588,9 @@ export function EmailGovernor() {
             )}
           </a>
         </Button>
-        <p className={cn(hint, "mt-3 text-center")}>
+        <Text size="sm" tone="muted" className="mt-3 text-center">
           Your email opens ready to go, from your own inbox. Just press send.
-        </p>
+        </Text>
 
         <Accordion
           type="single"
@@ -593,7 +598,7 @@ export function EmailGovernor() {
           className="mt-5 border-t border-border pt-2"
         >
           <AccordionItem value="manual">
-            <AccordionTrigger className="py-2 text-sm font-semibold text-muted-foreground">
+            <AccordionTrigger className="py-2 text-sm font-bold text-muted-foreground">
               Didn’t open? Copy it instead.
             </AccordionTrigger>
             <AccordionContent className="flex flex-wrap items-center gap-2 pt-2">
@@ -635,9 +640,7 @@ export function EmailGovernor() {
           <Heading as="h3" size="sm" className="text-primary sm:text-3xl">
             {actCopy.doneTitle}
           </Heading>
-          <p className="max-w-120 text-lg leading-normal sm:text-xl">
-            {actCopy.doneBody}
-          </p>
+          <Text className="max-w-120 sm:text-xl">{actCopy.doneBody}</Text>
           <div className="flex flex-col items-center gap-2">
             <Button asChild variant="primary" size="lg">
               <Link href="/no-tech-kings#involved">Get involved →</Link>
@@ -655,8 +658,6 @@ export function EmailGovernor() {
 
 const fieldLabel =
   "text-xs font-bold tracking-widest text-muted-foreground uppercase";
-const hint = "text-sm text-muted-foreground";
-
 function Choice<T extends string>({
   legend,
   hideLegend = false,
@@ -753,9 +754,13 @@ function StepPanel({
           ) : null}
         </div>
         {state === "done" && summary ? (
-          <p className="-mt-1.5 px-5 pb-4.5 pl-17 text-sm wrap-anywhere text-muted-foreground">
+          <Text
+            size="sm"
+            tone="muted"
+            className="-mt-1.5 px-5 pb-4.5 pl-17 wrap-anywhere"
+          >
             {summary}
-          </p>
+          </Text>
         ) : null}
         {state === "open" ? (
           <div className="animate-in px-5 pt-1 pb-6 duration-500 fade-in slide-in-from-bottom-2">

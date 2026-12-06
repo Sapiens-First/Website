@@ -9,6 +9,7 @@ import {
   getProfileCountries,
   initialProfileValues,
 } from "@/lib/members/profile";
+import { Text } from "@/components/shared/text";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -20,16 +21,16 @@ export default async function ProfilePage() {
   const { profile } = await requireAccountProfile("/dashboard/profile");
   return (
     <main className="py-14 sm:py-20">
-      <Container width="content" className="max-w-3xl">
+      <Container width="narrow">
         <Button asChild variant="link" className="mb-5">
           <Link href="/dashboard">← Account overview</Link>
         </Button>
         <Heading as="h1" size="xl">
           Edit your profile.
         </Heading>
-        <p className="mt-6 text-lg">
+        <Text className="mt-6">
           Keep your details up to date. Your profile stays private.
-        </p>
+        </Text>
         <ProfileForm
           initialValues={initialProfileValues(profile)}
           countries={getProfileCountries()}

@@ -32,6 +32,7 @@ import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import { Container } from "@/components/shared/container";
 import { Badge } from "@/components/ui/badge";
+import { Text } from "@/components/shared/text";
 
 export function ProfileForm({
   initialValues,
@@ -153,7 +154,7 @@ export function ProfileForm({
                 {error && (
                   <p
                     id={`${field}-error`}
-                    className="mt-2 text-sm font-semibold text-destructive"
+                    className="mt-2 text-sm font-bold text-destructive"
                   >
                     {error}
                   </p>
@@ -186,21 +187,21 @@ export function OnboardingView({
 } & Omit<ComponentProps<typeof ProfileForm>, "children">) {
   return (
     <main className="py-12 sm:py-20">
-      <Container width="content" className="max-w-3xl">
+      <Container width="narrow">
         <Badge tone="inverse" className="mb-5">
           About you
         </Badge>
         <Heading as="h1" size="xl">
           Let’s get to know you.
         </Heading>
-        <p className="mt-6 text-lg leading-relaxed">
+        <Text className="mt-6">
           Knowing where you live helps us connect you with members nearby. Your
           details stay private.{" "}
           <Link href="/privacy" className="underline underline-offset-4">
             How we use them
           </Link>
           .
-        </p>
+        </Text>
         <ProfileForm {...form} submitLabel="Continue →">
           {signOut}
         </ProfileForm>

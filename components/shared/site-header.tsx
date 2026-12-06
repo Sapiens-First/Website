@@ -18,6 +18,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { navGroups } from "@/lib/site";
+import { Container } from "@/components/shared/container";
 
 type HeaderAccount = { avatar: string | null; initial: string };
 
@@ -159,9 +160,11 @@ export function SiteHeader() {
                 </Button>
               </SheetClose>
             </div>
-            <nav
+            <Container
+              as="nav"
+              width="wide"
               aria-label="Primary"
-              className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-8 sm:grid-cols-3 sm:gap-8 sm:px-6 lg:px-10"
+              className="grid gap-6 py-8 sm:grid-cols-3 sm:gap-8"
             >
               {navGroups.map((group) => (
                 <div key={group.title}>
@@ -196,8 +199,8 @@ export function SiteHeader() {
                   </ul>
                 </div>
               ))}
-            </nav>
-            <div className="mx-auto flex w-full max-w-6xl flex-wrap gap-3 px-4 pb-7 sm:px-6 lg:px-10">
+            </Container>
+            <Container width="wide" className="flex flex-wrap gap-3 pb-7">
               {account ? (
                 <>
                   <Button asChild>
@@ -229,7 +232,7 @@ export function SiteHeader() {
                   </Link>
                 </Button>
               )}
-            </div>
+            </Container>
           </SheetContent>
         </Sheet>
       </header>
@@ -241,7 +244,7 @@ export function SkipLink() {
   return (
     <a
       href="#main"
-      className="absolute -top-25 left-[clamp(1rem,4vw,2.5rem)] z-10050 bg-inverse px-3.5 py-2 text-sm font-bold text-inverse-foreground focus:top-3 focus:outline-3 focus:outline-offset-3 focus:outline-yellow"
+      className="absolute -top-25 left-4 z-50 bg-inverse px-3.5 py-2 text-sm font-bold text-inverse-foreground focus:top-3 focus:outline-3 focus:outline-offset-3 focus:outline-yellow sm:left-6"
     >
       Skip to content
     </a>

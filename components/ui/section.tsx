@@ -11,11 +11,12 @@ const sectionVariants = cva("border-b-2 border-ink", {
       yellow: "bg-brand-yellow",
       coral: "bg-coral",
       ink: "bg-ink text-paper",
-      clear: "border-b-0 bg-transparent",
+      clear: "bg-transparent",
     },
     spacing: {
       default: "py-16 sm:py-24",
       compact: "py-12 sm:py-16",
+      roomy: "py-14 sm:py-24",
       none: "",
       hero: "pt-28 pb-20 md:py-40",
     },
@@ -38,4 +39,4 @@ function Section({
   );
 }
 
-export { Section, sectionVariants };
+export { Section };

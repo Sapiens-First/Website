@@ -2,13 +2,13 @@ import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Container } from "@/components/layout/container";
+import { Container } from "@/components/ui/container";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import {
   connectDiscord,
   disconnectDiscord,
-} from "@/app/(members)/dashboard/discord-actions";
+} from "@/app/(site)/dashboard/discord-actions";
 import { getMembershipAccess } from "@/lib/members/access";
 import {
   discordConfig,
@@ -152,6 +152,7 @@ export async function DiscordCard({ notice }: { notice?: string }) {
 
   return (
     <Section
+      tone="clear"
       spacing="none"
       className="mt-8 flex flex-col gap-5 border-2 border-b-0 border-ink p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
       aria-labelledby="discord-community"

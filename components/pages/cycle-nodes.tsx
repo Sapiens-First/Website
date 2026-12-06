@@ -28,7 +28,7 @@ const steps = [
   },
 ];
 
-export default function CycleNodes() {
+export function CycleNodes() {
   const [active, setActive] = useState<string | null>(null);
   return steps.map((step) => (
     <button

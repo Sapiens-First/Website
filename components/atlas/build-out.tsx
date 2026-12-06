@@ -14,8 +14,8 @@ import {
 } from "@/lib/atlas/build-out";
 import { INTERIM_LEAD_STATUS } from "@/lib/atlas/open-roles";
 import type { FillState, AtlasRow } from "@/lib/atlas/model";
-import Circles from "./circles";
-import AtlasChart from "@/components/atlas/atlas-chart";
+import { Circles } from "./circles";
+import { AtlasChart } from "@/components/atlas/atlas-chart";
 import { Sapling, marker } from "@/components/atlas/atlas-ui";
 const LABELS: Record<FillState, string> = {
   filled: "Filled",
@@ -151,7 +151,7 @@ function RoleNote({ role, state }: { role: BuildOutRow; state: FillState }) {
     <Section
       tone="clear"
       spacing="none"
-      className="mt-6 max-w-3xl border-t border-rule pt-4"
+      className="mt-6 max-w-3xl border-t border-b-0 border-rule pt-4"
 
       aria-label="Selected role"
     >

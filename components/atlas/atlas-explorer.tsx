@@ -17,18 +17,19 @@ import {
   type Format,
   type View,
 } from "@/lib/atlas/model";
-import RecordDetails, {
+import {
+  RecordDetails,
   extraFields,
   FieldsList,
   LinkedRecords,
   Ownership,
   RecordLink,
 } from "./record-details";
-import AtlasViews from "@/components/atlas/atlas-views";
+import { AtlasViews } from "@/components/atlas/atlas-views";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { OptionSearch } from "@/components/atlas/option-search";
-import DomainOutline from "./domain-outline";
-import Alignment from "./alignment";
+import { DomainOutline } from "./domain-outline";
+import { Alignment } from "./alignment";
 import { AtlasLookupsProvider, useHolders } from "@/components/atlas/holders";
 import {
   searchBox,
@@ -48,7 +49,9 @@ import { Heading } from "@/components/ui/heading";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Section } from "@/components/ui/section";
-const AtlasPreviewTabs = dynamic(() => import("./atlas-preview-tabs"));
+const AtlasPreviewTabs = dynamic(() =>
+  import("./atlas-preview-tabs").then((m) => m.AtlasPreviewTabs),
+);
 
 const getHash = () => window.location.hash;
 const getToday = () => new Date().toISOString().slice(0, 10);
@@ -63,7 +66,7 @@ const titles = {
   open: "Open roles",
   buildout: "California build-out",
 };
-export default function AtlasExplorer({
+export function AtlasExplorer({
   data,
   today: initialToday,
   initialHash = "",
@@ -228,7 +231,7 @@ export default function AtlasExplorer({
       <Section
         tone="clear"
         spacing="none"
-        className="relative z-2 pb-8"
+        className="relative z-2 border-b-0 pb-8"
         aria-labelledby="view-title"
       >
         <div

@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useRef, type ComponentProps } from "react";
+import {
+  useEffect,
+  useRef,
+  type ComponentProps,
+  useSyncExternalStore,
+} from "react";
 
 export function InView(props: ComponentProps<"div">) {
   const ref = useRef<HTMLDivElement>(null);
@@ -29,4 +34,16 @@ export function InView(props: ComponentProps<"div">) {
   }, []);
 
   return <div ref={ref} {...props} />;
+}
+
+export function useWide(query: string) {
+  return useSyncExternalStore(
+    (notify) => {
+      const media = window.matchMedia(query);
+      media.addEventListener("change", notify);
+      return () => media.removeEventListener("change", notify);
+    },
+    () => window.matchMedia(query).matches,
+    () => true,
+  );
 }

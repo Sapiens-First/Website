@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 const head =
   "sticky top-0 z-2 max-w-sm border-b border-line bg-white px-3.5 py-3 align-bottom text-xs leading-normal font-bold tracking-wider wrap-anywhere uppercase";
 
-export default function Alignment({
+export function Alignment({
   data,
   selected,
   rowType,

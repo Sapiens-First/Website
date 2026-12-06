@@ -196,7 +196,7 @@ export function FieldsList({
     </dl>
   );
 }
-export default function RecordDetails({
+export function RecordDetails({
   id,
   data,
   format,

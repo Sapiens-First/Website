@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 import { Heading } from "@/components/ui/heading";
 import Image from "next/image";
 import Link from "next/link";
-import crown from "@/public/no-tech-kings/three-point-crown.svg";
+import crown from "@/public/assets/three-point-crown.svg";
 import styles from "./home.module.css";
 
 export function CrisisSky() {
@@ -455,7 +455,7 @@ export function NtkFeature({ className }: { className?: string }) {
       )}
       style={{
         background:
-          "linear-gradient(in oklch to bottom, var(--color-night) 0%, var(--color-navy) 34%, color-mix(in oklch, var(--color-brand-purple) 38%, var(--color-navy)) 58%, color-mix(in oklch, var(--color-brand-pink) 62%, var(--color-navy)) 80%, var(--color-coral) 100%)",
+          "linear-gradient(in oklch to bottom, #070707 0%, var(--color-navy) 34%, color-mix(in oklch, var(--color-brand-purple) 38%, var(--color-navy)) 58%, color-mix(in oklch, var(--color-brand-pink) 62%, var(--color-navy)) 80%, var(--color-coral) 100%)",
       }}
     >
       <span
@@ -463,7 +463,7 @@ export function NtkFeature({ className }: { className?: string }) {
         className="pointer-events-none absolute -bottom-40 left-1/2 -z-1 size-96 -translate-x-1/2 rounded-full opacity-80 blur-2xl transition-transform duration-1000 ease-out group-hover:-translate-y-4"
         style={{
           background:
-            "radial-gradient(circle, var(--color-sun) 0%, var(--color-sun-deep) 30%, color-mix(in oklch, var(--color-coral) 50%, transparent) 55%, transparent 72%)",
+            "radial-gradient(circle, #ffd08a 0%, #ffa62b 30%, color-mix(in oklch, var(--color-coral) 50%, transparent) 55%, transparent 72%)",
         }}
       />
       <Image

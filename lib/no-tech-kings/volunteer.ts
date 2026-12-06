@@ -129,8 +129,6 @@ const phonePattern = /^[0-9+().\-\s]{7,40}$/;
 
 export const HONEYPOT_FIELD = "company";
 
-export const MIN_FILL_MS = 3000;
-
 export const SAVE_FAILED = "We couldn’t save that. Please try again.";
 
 function plainEntries(form: FormData, name: string): string[] | null {

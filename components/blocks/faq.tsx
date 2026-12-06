@@ -61,7 +61,7 @@ export function FaqItem({
           />
         }
       >
-        <span className="flex items-baseline gap-4">
+        <span className="flex min-w-0 items-baseline gap-4">
           <span
             className={cn(
               "shrink-0 font-display text-xl font-extrabold in-data-[theme=ntk]:font-body in-data-[theme=ntk]:text-sm in-data-[theme=ntk]:tracking-widest in-data-[theme=ntk]:text-primary",
@@ -70,7 +70,7 @@ export function FaqItem({
           >
             {String(number).padStart(2, "0")}
           </span>
-          <span className="font-display text-xl font-bold tracking-tight text-balance uppercase sm:text-2xl">
+          <span className="min-w-0 font-display text-xl font-bold tracking-tight text-balance wrap-break-word uppercase sm:text-2xl">
             {question}
           </span>
         </span>

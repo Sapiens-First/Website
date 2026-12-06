@@ -1,14 +1,11 @@
 import Image from "next/image";
-import crown from "@/public/no-tech-kings/three-point-crown.svg";
+import crown from "@/public/assets/three-point-crown.svg";
 import Link from "next/link";
 import { Faq, FaqItem } from "@/components/blocks/faq";
 import { ExternalLink } from "@/components/ui/external-link";
 import { NtkInvolved } from "@/components/pages/ntk-involved";
 import { VolunteerForm } from "@/components/pages/volunteer-form";
-import {
-  currentOpenedToken,
-  loadRoleInterestChoices,
-} from "@/lib/no-tech-kings/volunteer-server";
+import { loadRoleInterestChoices } from "@/lib/no-tech-kings/volunteer-server";
 import { volunteerFormLive } from "@/lib/no-tech-kings/volunteer";
 import {
   NtkCountdown,
@@ -18,6 +15,7 @@ import {
   NtkStage,
   ntkLede,
   NtkMenu,
+  type BarLink,
 } from "@/components/pages/ntk-parts";
 import { ntkCopy, ntkFaq, redesignCopy } from "@/lib/no-tech-kings/copy";
 import { Button } from "@/components/ui/button";
@@ -25,12 +23,12 @@ import { Heading } from "@/components/ui/heading";
 import { Eyebrow } from "@/components/ui/text";
 import { cn } from "@/lib/cn";
 import styles from "./ntk.module.css";
-import { footerGroups, socialLinks } from "@/lib/site-nav";
+import { navGroups, socialLinks } from "@/lib/site";
 
 const crownAlt =
   "No Tech Kings: a three-point crown with circuit traces, crossed out";
 
-export async function CampaignPage() {
+export async function NtkPage() {
   const live = volunteerFormLive();
   const choices = live ? await loadRoleInterestChoices() : [];
   return (
@@ -47,7 +45,7 @@ export async function CampaignPage() {
         cta={{ label: "Volunteer", href: "/no-tech-kings/volunteer" }}
       />
 
-      <main>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
         <NtkScene id="top" aria-label="No Tech Kings">
           <div className="w-full max-w-7xl">
             <Image
@@ -76,7 +74,9 @@ export async function CampaignPage() {
               No Tech
               <br className="sm:hidden" /> Kings.
               <br />
-              <span className="whitespace-nowrap">Freeze AI.</span>
+              <span className="min-[22.5rem]:whitespace-nowrap">
+                Freeze AI.
+              </span>
             </Heading>
             <p
               className={cn(styles.rise, ntkLede, "mx-auto mt-5")}
@@ -141,13 +141,7 @@ export async function CampaignPage() {
             <NtkInvolved
               volunteer={
                 live ? (
-                  <VolunteerForm
-                    choices={choices}
-                    selected={[]}
-                    opened={currentOpenedToken(
-                      process.env.VOLUNTEER_FORM_SECRET,
-                    )}
-                  />
+                  <VolunteerForm choices={choices} selected={[]} />
                 ) : undefined
               }
             />
@@ -220,8 +214,6 @@ export async function CampaignPage() {
   );
 }
 
-type BarLink = { label: string; href: string };
-
 const gutter = "px-5 sm:px-10 lg:px-15";
 
 function Logo({ href }: { href: string }) {
@@ -273,11 +265,11 @@ export function NtkHeader({
         asChild
         variant="primary"
         size="sm"
-        className="ml-auto h-10 sm:text-sm lg:ml-0"
+        className="ml-auto h-10 max-sm:hidden sm:text-sm lg:ml-0"
       >
         <Link href={cta.href}>{cta.label}</Link>
       </Button>
-      <NtkMenu nav={nav} />
+      <NtkMenu nav={nav} cta={cta} />
     </header>
   );
 }
@@ -305,7 +297,7 @@ export function NtkFooter({ logoHref }: { logoHref: string }) {
           </p>
         </div>
         <div className="flex flex-wrap gap-x-12 gap-y-8">
-          {footerGroups.map((group) => (
+          {navGroups.map((group) => (
             <div key={group.title} className="flex min-w-32 flex-col gap-1.5">
               <Eyebrow as="h2" className="mb-1.5">
                 {group.title}

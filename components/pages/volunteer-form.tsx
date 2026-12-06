@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useId } from "react";
-import { submitVolunteer } from "@/app/(public)/no-tech-kings/volunteer/actions";
+import { submitVolunteer } from "@/app/no-tech-kings/volunteer/actions";
 import {
   volunteerFallbackLink,
   GENERAL_HELP_LABEL,
@@ -73,11 +73,9 @@ function ChoiceList({
 export function VolunteerForm({
   choices,
   selected,
-  opened,
 }: {
   choices: RoleChoice[];
   selected: readonly string[];
-  opened: string;
 }) {
   const [state, action, pending] = useActionState(submitVolunteer, empty);
   const elseId = useId();
@@ -105,7 +103,6 @@ export function VolunteerForm({
   return (
     <Card asChild className="block px-4 sm:px-6">
       <form action={action} data-volunteer-form aria-busy={pending}>
-        <input type="hidden" name="opened" value={opened} />
         <input
           type="text"
           name="company"

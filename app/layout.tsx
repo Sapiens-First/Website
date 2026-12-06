@@ -2,10 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { SkipLink, SiteHeader } from "@/components/layout/site-header";
-import SiteFooter from "@/components/layout/site-footer";
-import SiteBackdrop from "@/components/layout/site-backdrop";
-import { CampaignChrome } from "@/components/pages/campaign";
+import { SkipLink } from "@/components/layout/site-header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -53,16 +50,7 @@ export default function RootLayout({
     >
       <body>
         <SkipLink />
-        <SiteBackdrop />
-        <CampaignChrome header={<SiteHeader />} footer={<SiteFooter />}>
-          <div
-            id="main"
-            tabIndex={-1}
-            className="flex min-w-0 flex-1 flex-col focus:outline-none"
-          >
-            {children}
-          </div>
-        </CampaignChrome>
+        {children}
         <Analytics />
         <SpeedInsights />
       </body>

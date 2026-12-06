@@ -2,9 +2,9 @@
 
 import { Heading } from "@/components/ui/heading";
 import { type ComponentProps, useActionState } from "react";
-import { Container } from "@/components/layout/container";
+import { Container } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
-import { acceptAgreement } from "@/app/(members)/agreement/actions";
+import { acceptAgreement } from "@/app/(site)/agreement/actions";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -14,7 +14,7 @@ import {
   RED_LINES_URL,
   REPORT_EMAIL,
   VALUES_URL,
-} from "@/lib/members/agreement";
+} from "@/lib/members/profile";
 
 export function AgreementView({
   next,

@@ -36,24 +36,10 @@
   --color-muted-foreground: #59665e;
   --color-success-dark: #006c4b;
   --color-navy: #16344a;
-  --color-navy-soft: #e6eef3;
-  --color-brick: #8d3a32;
-  --color-brick-soft: #f8e8e4;
   --color-sage: #2f6a4f;
   --color-sage-soft: #e6f2ea;
   --color-discord: #5865f2;
   --color-discord-dark: #4752c4;
-  --color-night: #070707;
-  --color-sun: #ffd08a;
-  --color-sun-deep: #ffa62b;
-  --color-skin-light: #efb98e;
-  --color-skin-tan: #d89266;
-  --color-skin-brown: #ad7050;
-  --color-skin-deep: #794b38;
-  --color-google-blue: #4285f4;
-  --color-google-green: #34a853;
-  --color-google-yellow: #fbbc05;
-  --color-google-red: #ea4335;
   --color-background: var(--color-paper);
   --color-foreground: var(--color-ink);
   --color-card: #ffffff;
@@ -140,12 +126,6 @@
   body {
     @apply flex min-h-screen flex-col overflow-x-hidden bg-paper font-body text-ink;
     -webkit-font-smoothing: antialiased;
-  }
-  body::after {
-    content: "";
-    @apply pointer-events-none fixed inset-0 z-9999;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
-    mix-blend-mode: overlay;
   }
   main {
     @apply flex-1;
@@ -239,14 +219,6 @@
       var(--color-success) 75% 100%
     );
   }
-}
-
-html[data-site-bg]
-  :is(main section, main section > div, main > div, main > div > div):is(
-    .bg-paper,
-    .bg-white
-  ) {
-  background-color: transparent;
 }
 
 [data-paused],

@@ -2,11 +2,8 @@
 
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
-import { memberReturnPath } from "@/lib/members/interests";
-import {
-  createAuthSupabaseClient,
-  getAppUrl,
-} from "@/lib/supabase/auth-server";
+import { memberReturnPath } from "@/lib/members/access";
+import { createAuthSupabaseClient, getAppUrl } from "@/lib/supabase";
 
 export async function signInWithGoogle(formData: FormData) {
   const next = memberReturnPath(formData.get("next"));
@@ -28,11 +25,4 @@ export async function signInWithGoogle(formData: FormData) {
   if (error || !data.url)
     redirect(`/join?error=signin&next=${encodeURIComponent(next)}`);
   redirect(data.url);
-}
-
-export async function signOut() {
-  const supabase = await createAuthSupabaseClient();
-  const { error } = await supabase.auth.signOut({ scope: "local" });
-  if (error) redirect("/dashboard?error=signout");
-  redirect("/join");
 }

@@ -2,18 +2,17 @@
 
 import { Card } from "@/components/ui/card";
 import Link from "next/link";
-import { Fragment, useState, type ReactNode, useActionState } from "react";
+import { Fragment, useState, useActionState } from "react";
 import { Text } from "@/components/ui/text";
 import { ChevronDownIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
-import { Container } from "@/components/layout/container";
+import { Container } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
 import { campaigns, type CampaignId } from "@/lib/campaigns";
-import { usePathname } from "next/navigation";
-import { saveCampaignSignature } from "@/app/(public)/campaigns/actions";
+import { saveCampaignSignature } from "@/app/(site)/campaigns/actions";
 import { Alert } from "@/components/ui/alert";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -136,7 +135,7 @@ export function CampaignActionHero({
 }) {
   const { title, demand } = campaigns[campaignId];
   return (
-    <Section spacing="none" className="py-5 sm:py-10">
+    <Section tone="clear" spacing="none" className="py-5 sm:py-10">
       <Container className="grid items-start gap-7 px-5 sm:gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
         <div className="lg:pt-2">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 lg:block">
@@ -181,28 +180,6 @@ export function CampaignActionHero({
         />
       </Container>
     </Section>
-  );
-}
-
-export function CampaignChrome({
-  header,
-  footer,
-  children,
-}: {
-  header: ReactNode;
-  footer: ReactNode;
-  children: ReactNode;
-}) {
-  const path = usePathname();
-  const campaignPage =
-    path === "/no-tech-kings" || path.startsWith("/no-tech-kings/");
-
-  return (
-    <>
-      {campaignPage ? null : header}
-      {children}
-      {campaignPage ? null : footer}
-    </>
   );
 }
 

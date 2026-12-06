@@ -9,7 +9,7 @@ import {
   useSyncExternalStore,
   type FormEvent,
 } from "react";
-import { recordGovernorEmail } from "@/app/(public)/no-tech-kings/act/actions";
+import { recordGovernorEmail } from "@/app/no-tech-kings/act/actions";
 import { NtkShare } from "@/components/pages/ntk-parts";
 import {
   Accordion,

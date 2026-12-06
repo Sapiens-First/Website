@@ -1,7 +1,7 @@
 import "server-only";
 
 import { unstable_cache } from "next/cache";
-import { createPublicSupabaseClient } from "@/lib/supabase/server";
+import { createPublicSupabaseClient } from "@/lib/supabase";
 import type { AtlasRow, Relationship } from "@/lib/atlas/model";
 import {
   ACTIVE_STATUS,

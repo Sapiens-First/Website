@@ -159,7 +159,7 @@ function viewFor(node: PackedNode, size: number): [number, number, number] {
   return [node.x, node.y, Math.max(node.r * 2 * 1.04, size / 2.2)];
 }
 
-export default function Circles({
+export function Circles({
   data,
   selected,
   query,

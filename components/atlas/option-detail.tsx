@@ -106,7 +106,7 @@ function countCircles(node: PackedNode): number {
   );
 }
 
-export default function OptionDetail({
+export function OptionDetail({
   node,
   onClose,
   base = "chart",

@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { AgreementView } from "@/components/members/agreement";
+import { requireAccountProfile, memberReturnPath } from "@/lib/members/access";
+import { hasAcceptedAgreement, isProfileComplete } from "@/lib/members/profile";
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Member agreement",
+  robots: { index: false, follow: false },
+};
+
+export default async function AgreementPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const next = memberReturnPath((await searchParams).next);
+  const { profile } = await requireAccountProfile(next);
+  if (!isProfileComplete(profile))
+    redirect(`/onboarding?next=${encodeURIComponent(next)}`);
+  if (hasAcceptedAgreement(profile)) redirect(next);
+  return <AgreementView next={next} />;
+}

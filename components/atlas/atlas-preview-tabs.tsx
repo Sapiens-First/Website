@@ -6,7 +6,7 @@ import type { AtlasRow } from "@/lib/atlas/model";
 import { BuildOut } from "./build-out";
 import { OpenRoles } from "./open-roles";
 
-export default function AtlasPreviewTabs({
+export function AtlasPreviewTabs({
   view,
   governance,
   selected,

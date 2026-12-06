@@ -26,6 +26,7 @@ import {
 } from "@/lib/atlas/open-roles";
 import {
   ActiveChips,
+  filterChips,
   OpenRolesToolbar,
 } from "@/components/atlas/open-roles-toolbar";
 import {
@@ -90,27 +91,7 @@ export function OpenRoles({
   );
   const visible =
     filtered.length > 100 ? filtered.slice(0, visibleLimit) : filtered;
-  const hasFilters =
-    filters.region !== "All" ||
-    filters.cities.length > 0 ||
-    filters.circles.length > 0 ||
-    filters.levels.length > 0 ||
-    filters.statuses.length > 0;
-  const chips = [
-    ...(filters.region !== "All"
-      ? [{ id: `region:${filters.region}`, label: filters.region }]
-      : []),
-    ...filters.cities.map((city) => ({ id: `city:${city}`, label: city })),
-    ...filters.circles.map((circle) => ({
-      id: `circle:${circle}`,
-      label: circle,
-    })),
-    ...filters.levels.map((level) => ({ id: `level:${level}`, label: level })),
-    ...filters.statuses.map((status) => ({
-      id: `status:${status}`,
-      label: status,
-    })),
-  ];
+  const hasFilters = filterChips(filters).length > 0;
 
   useEffect(() => {
     if (!focusHeading.current) return;
@@ -150,26 +131,11 @@ export function OpenRoles({
     setVisibleLimit(30);
   }
 
-  function removeChip(id: string) {
-    const [kind, value] = id.split(/:(.*)/s);
-    if (kind === "region") update({ region: "All" });
-    if (kind === "city")
-      update({ cities: filters.cities.filter((item) => item !== value) });
-    if (kind === "circle")
-      update({ circles: filters.circles.filter((item) => item !== value) });
-    if (kind === "level")
-      update({ levels: filters.levels.filter((item) => item !== value) });
-    if (kind === "status")
-      update({
-        statuses: filters.statuses.filter((item) => item !== value),
-      });
-  }
-
   return (
     <Section
       tone="clear"
       spacing="none"
-      className="min-w-0"
+      className="min-w-0 border-b-0"
       aria-labelledby="openRolesHeading"
     >
       <div className="mb-4">
@@ -301,7 +267,7 @@ export function OpenRoles({
             </Button>
             {hasFilters ? (
               <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-1">
-                <ActiveChips chips={chips} onRemove={removeChip} />
+                <ActiveChips filters={filters} onChange={update} />
               </div>
             ) : null}
           </div>

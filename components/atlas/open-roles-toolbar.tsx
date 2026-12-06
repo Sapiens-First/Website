@@ -46,44 +46,7 @@ export function OpenRolesToolbar({
   const [openMenu, setOpenMenu] = useState<
     "city" | "circle" | "level" | "status" | null
   >(null);
-  const hasFilters =
-    filters.region !== "All" ||
-    filters.cities.length > 0 ||
-    filters.circles.length > 0 ||
-    filters.levels.length > 0 ||
-    filters.statuses.length > 0;
-  const chips = [
-    ...(filters.region !== "All"
-      ? [{ id: `region:${filters.region}`, label: filters.region }]
-      : []),
-    ...filters.cities.map((city) => ({ id: `city:${city}`, label: city })),
-    ...filters.circles.map((circle) => ({
-      id: `circle:${circle}`,
-      label: circle,
-    })),
-    ...filters.levels.map((level) => ({ id: `level:${level}`, label: level })),
-    ...filters.statuses.map((status) => ({
-      id: `status:${status}`,
-      label: status,
-    })),
-  ];
-
-  function removeChip(id: string) {
-    const [kind, value] = id.split(/:(.*)/s);
-    if (kind === "region") onChange({ region: "All" });
-    if (kind === "city")
-      onChange({ cities: filters.cities.filter((item) => item !== value) });
-    if (kind === "circle")
-      onChange({ circles: filters.circles.filter((item) => item !== value) });
-    if (kind === "level")
-      onChange({
-        levels: filters.levels.filter((item) => item !== value),
-      });
-    if (kind === "status")
-      onChange({
-        statuses: filters.statuses.filter((item) => item !== value),
-      });
-  }
+  const hasFilters = filterChips(filters).length > 0;
 
   return (
     <div className="mb-4 hidden rounded-lg border border-line bg-white p-2.5 sm:block">
@@ -169,7 +132,7 @@ export function OpenRolesToolbar({
       </div>
       {hasFilters ? (
         <div className="mt-2 flex flex-wrap gap-2 border-t border-rule pt-2">
-          <ActiveChips chips={chips} onRemove={removeChip} />
+          <ActiveChips filters={filters} onChange={onChange} />
         </div>
       ) : null}
     </div>
@@ -264,20 +227,55 @@ function FilterCombobox({
   );
 }
 
+export function filterChips(filters: OpenRoleFilters) {
+  return [
+    ...(filters.region !== "All"
+      ? [{ id: `region:${filters.region}`, label: filters.region }]
+      : []),
+    ...filters.cities.map((city) => ({ id: `city:${city}`, label: city })),
+    ...filters.circles.map((circle) => ({
+      id: `circle:${circle}`,
+      label: circle,
+    })),
+    ...filters.levels.map((level) => ({ id: `level:${level}`, label: level })),
+    ...filters.statuses.map((status) => ({
+      id: `status:${status}`,
+      label: status,
+    })),
+  ];
+}
+
 export function ActiveChips({
-  chips,
-  onRemove,
+  filters,
+  onChange,
 }: {
-  chips: { id: string; label: string }[];
-  onRemove: (id: string) => void;
+  filters: OpenRoleFilters;
+  onChange: (next: Partial<OpenRoleFilters>) => void;
 }) {
+  function removeChip(id: string) {
+    const [kind, value] = id.split(/:(.*)/s);
+    if (kind === "region") onChange({ region: "All" });
+    if (kind === "city")
+      onChange({ cities: filters.cities.filter((item) => item !== value) });
+    if (kind === "circle")
+      onChange({ circles: filters.circles.filter((item) => item !== value) });
+    if (kind === "level")
+      onChange({
+        levels: filters.levels.filter((item) => item !== value),
+      });
+    if (kind === "status")
+      onChange({
+        statuses: filters.statuses.filter((item) => item !== value),
+      });
+  }
+
   return (
     <>
-      {chips.map((chip) => (
+      {filterChips(filters).map((chip) => (
         <Button
           key={chip.id}
           type="button"
-          onClick={() => onRemove(chip.id)}
+          onClick={() => removeChip(chip.id)}
           variant="pill"
           size="sm"
           className="min-h-9 shrink-0"

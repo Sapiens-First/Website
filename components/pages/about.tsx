@@ -1,6 +1,6 @@
 import { InView } from "@/components/ui/in-view";
 import type { CSSProperties, ReactNode } from "react";
-import { Bird } from "@/components/ui/doodles";
+import { Bird } from "@/components/blocks/doodles";
 import { cn } from "@/lib/cn";
 import { Heading } from "@/components/ui/heading";
 import styles from "./about.module.css";

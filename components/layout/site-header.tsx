@@ -6,7 +6,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { MenuIcon } from "lucide-react";
-import { signOut } from "@/app/auth/actions";
 import flameLogo from "@/public/favicons/android-chrome-192x192.png";
 import { ExternalLink } from "@/components/ui/external-link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -17,7 +16,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { footerGroups } from "@/lib/site-nav";
+import { navGroups } from "@/lib/site";
 
 type HeaderAccount = { avatar: string | null; initial: string };
 
@@ -56,7 +55,7 @@ export function SiteHeader() {
     return () => {
       ignore = true;
     };
-  }, [isJoinPage]);
+  }, []);
 
   useEffect(() => {
     const marker = top.current;
@@ -103,7 +102,12 @@ export function SiteHeader() {
             </Link>
           </Button>
         )}
-        <Button asChild variant="secondary" size="nav">
+        <Button
+          asChild
+          variant="secondary"
+          size="nav"
+          className="max-[22.5rem]:hidden"
+        >
           <Link
             href="/donate"
             aria-current={path === "/donate" ? "page" : undefined}
@@ -142,7 +146,7 @@ export function SiteHeader() {
               aria-label="Primary"
               className="mx-auto grid w-full max-w-6xl gap-6 px-4 pt-16 sm:grid-cols-3 sm:gap-8 sm:px-6 lg:px-10"
             >
-              {footerGroups.map((group) => (
+              {navGroups.map((group) => (
                 <div key={group.title}>
                   <Heading size="sm" className="mb-3 text-lg tracking-widest">
                     {group.title}
@@ -188,7 +192,7 @@ export function SiteHeader() {
                       Account overview
                     </Link>
                   </Button>
-                  <form action={signOut} onSubmit={close}>
+                  <form action="/auth/signout" method="post" onSubmit={close}>
                     <Button type="submit">Sign out</Button>
                   </form>
                 </>

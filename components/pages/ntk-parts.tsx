@@ -21,8 +21,8 @@ import {
 } from "@/components/ui/sheet";
 import { campaignMeta, ntkCopy, redesignCopy } from "@/lib/no-tech-kings/copy";
 import Link from "next/link";
-import { saveInterest } from "@/app/(public)/interest-actions";
-import type { Interest } from "@/lib/members/interests";
+import { saveInterest } from "@/app/(site)/interest-actions";
+import type { Interest } from "@/lib/members/profile";
 import { Alert } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -64,9 +64,15 @@ export function NtkCountdown({ className }: { className?: string }) {
   );
 }
 
-type BarLink = { label: string; href: string };
+export type BarLink = { label: string; href: string };
 
-export function NtkMenu({ nav }: { nav: readonly BarLink[] }) {
+export function NtkMenu({
+  nav,
+  cta,
+}: {
+  nav: readonly BarLink[];
+  cta: BarLink;
+}) {
   const [open, setOpen] = useState(false);
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -75,7 +81,7 @@ export function NtkMenu({ nav }: { nav: readonly BarLink[] }) {
           data-theme="ntk"
           size="icon"
           aria-label="Open menu"
-          className="size-10 border-input bg-transparent text-foreground hover:bg-accent sm:size-10 lg:hidden"
+          className="size-10 border-input bg-transparent text-foreground hover:bg-accent max-sm:ml-auto sm:size-10 lg:hidden"
         >
           <MenuIcon className="size-5" />
         </Button>
@@ -98,6 +104,11 @@ export function NtkMenu({ nav }: { nav: readonly BarLink[] }) {
             </a>
           ))}
         </nav>
+        <Button asChild variant="primary" className="mt-4 w-full sm:hidden">
+          <a href={cta.href} onClick={() => setOpen(false)}>
+            {cta.label}
+          </a>
+        </Button>
       </SheetContent>
     </Sheet>
   );

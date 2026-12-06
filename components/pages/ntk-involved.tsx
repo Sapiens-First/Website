@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ExternalLink } from "@/components/ui/external-link";
 import { Eyebrow } from "@/components/ui/text";
-import { publicCalendar } from "@/lib/calendar";
+import { publicCalendar } from "@/lib/site";
 import { links, campaignConfig } from "@/lib/no-tech-kings/config";
 import { ntkCopy } from "@/lib/no-tech-kings/copy";
 import { cn } from "@/lib/cn";

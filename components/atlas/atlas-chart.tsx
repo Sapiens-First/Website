@@ -174,7 +174,7 @@ function Node({
   );
 }
 
-export default function AtlasChart({
+export function AtlasChart({
   root,
   selected,
   hashBase = "#governance/chart",

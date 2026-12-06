@@ -1,93 +1,18 @@
 import "server-only";
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac } from "node:crypto";
 import {
-  HONEYPOT_FIELD,
-  MIN_FILL_MS,
   openRoleItems,
   roleInterestChoices,
 } from "@/lib/no-tech-kings/volunteer";
 import { loadPublicAtlas } from "@/lib/atlas/data";
 import type { AtlasRow } from "@/lib/atlas/model";
 
-const MAX_FILL_MS = 2 * 60 * 60 * 1000;
-
-const MISSING_FORM_SECRET_LOG =
-  "submit_volunteer: VOLUNTEER_FORM_SECRET is not set";
-
-export type SubmissionSecrets =
-  | {
-      fillTime: "closed";
-      ipHash: "closed";
-      log: typeof MISSING_FORM_SECRET_LOG;
-    }
-  | { fillTime: "skip"; ipHash: "skip"; secret?: undefined }
-  | { fillTime: "check"; ipHash: "hash"; secret: string };
-
-export function submissionSecrets(
-  env: string | undefined,
-  secret: string | undefined,
-): SubmissionSecrets {
-  const usable =
-    typeof secret === "string" && secret.trim() !== "" ? secret : undefined;
-  if (!usable) {
-    if (env === "production") {
-      return {
-        fillTime: "closed",
-        ipHash: "closed",
-        log: MISSING_FORM_SECRET_LOG,
-      };
-    }
-    return { fillTime: "skip", ipHash: "skip" };
-  }
-  return { fillTime: "check", ipHash: "hash", secret: usable };
-}
-
-function issueOpenedToken(now: number, secret: string | undefined): string {
-  if (typeof secret !== "string" || secret.trim() === "") return "";
-  const stamp = String(now);
-  const mac = createHmac("sha256", secret).update(stamp).digest("hex");
-  return `${stamp}.${mac}`;
-}
-
-export function currentOpenedToken(secret: string | undefined): string {
-  return issueOpenedToken(Date.now(), secret);
-}
-
-function macMatches(stamp: string, given: string, secret: string): boolean {
-  const expected = createHmac("sha256", secret).update(stamp).digest("hex");
-  const left = Buffer.from(expected);
-  const right = Buffer.from(given);
-  return left.length === right.length && timingSafeEqual(left, right);
-}
-
-export function reviewSubmission(
-  form: FormData,
-  now = Date.now(),
-  secret?: string,
-): "ok" | "honeypot" | "too-fast" | "expired" {
-  const trap = form.get(HONEYPOT_FIELD);
-  if (typeof trap === "string" && trap.trim() !== "") return "honeypot";
-  if (!secret) return "ok";
-  const opened = form.get("opened");
-  if (typeof opened !== "string") return "too-fast";
-  const dot = opened.indexOf(".");
-  if (dot < 10) return "too-fast";
-  const stamp = opened.slice(0, dot);
-  const mac = opened.slice(dot + 1);
-  if (!/^\d{10,16}$/.test(stamp) || !/^[0-9a-f]{64}$/.test(mac)) {
-    return "too-fast";
-  }
-  if (!macMatches(stamp, mac, secret)) return "too-fast";
-  const started = Number(stamp);
-  if (
-    !Number.isFinite(started) ||
-    started > now ||
-    now - started < MIN_FILL_MS
-  ) {
-    return "too-fast";
-  }
-  if (now - started > MAX_FILL_MS) return "expired";
-  return "ok";
+export function formSecret(
+  env = process.env.VERCEL_ENV,
+  raw = process.env.VOLUNTEER_FORM_SECRET,
+): string | undefined | null {
+  const secret = raw?.trim() ? raw : undefined;
+  return !secret && env === "production" ? null : secret;
 }
 
 function addressKey(address: string): string | null {
@@ -140,30 +65,15 @@ function ipv6Prefix(value: string): string | null {
   return normalized.slice(0, 4).join(":");
 }
 
-function hashClientIp(
+export function clientIpHash(
   secret: string | undefined,
   forwardedFor: string | null,
 ): string | null {
-  if (!secret || !forwardedFor) return null;
-  const hop = forwardedFor.split(",")[0]?.trim() ?? "";
-  if (!hop || hop.length > 200) return null;
-  const key = addressKey(hop);
-  if (!key) return null;
-  return createHmac("sha256", secret).update(key).digest("hex");
-}
-
-type IpHashForWrite =
-  { kind: "hash"; value: string } | { kind: "omit" } | { kind: "refused" };
-
-export function ipHashForWrite(input: {
-  env: string | undefined;
-  secret: string | undefined;
-  forwardedFor: string | null;
-}): IpHashForWrite {
-  const value = hashClientIp(input.secret, input.forwardedFor);
-  if (value !== null) return { kind: "hash", value };
-  if (input.env === "production") return { kind: "refused" };
-  return { kind: "omit" };
+  const hop = forwardedFor?.split(",")[0]?.trim() ?? "";
+  const key = hop.length <= 200 ? addressKey(hop) : null;
+  return secret && key
+    ? createHmac("sha256", secret).update(key).digest("hex")
+    : null;
 }
 
 export async function loadRoleInterestChoices() {

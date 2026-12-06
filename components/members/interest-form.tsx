@@ -5,10 +5,10 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { saveInterest } from "@/app/(public)/interest-actions";
-import type { Interest } from "@/lib/members/interests";
+import { saveInterest } from "@/app/(site)/interest-actions";
+import type { Interest } from "@/lib/members/profile";
 
-export default function InterestForm({
+export function InterestForm({
   interest,
   submitLabel,
 }: {

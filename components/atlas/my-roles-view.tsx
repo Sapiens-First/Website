@@ -6,7 +6,6 @@ import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import { useState } from "react";
 import Link from "next/link";
-import { signOut } from "@/app/auth/actions";
 import { Badge } from "@/components/ui/badge";
 import type { MyRole } from "@/lib/atlas/me";
 
@@ -57,18 +56,21 @@ function Duties({
   );
 }
 
-export default function MyRolesView({
+export function MyRolesView({
   name,
   email,
   roles,
 }: {
   name: string;
   email: string;
-  roles: (MyRole & { hue: string })[];
+  roles: (MyRole & { hue: string; parentName: string })[];
 }) {
   const first = name.trim().split(/\s+/)[0] || "there";
   const initial = (name.trim()[0] || email.trim()[0] || "?").toUpperCase();
-  const groups = new Map<string, (MyRole & { hue: string })[]>();
+  const groups = new Map<
+    string,
+    (MyRole & { hue: string; parentName: string })[]
+  >();
   for (const role of roles) {
     const key = role.circleId || role.circleName || role.governanceId;
     const list = groups.get(key) ?? [];
@@ -123,7 +125,7 @@ export default function MyRolesView({
             <p className="font-semibold text-ink">{name || email}</p>
             <p className="text-sm text-muted-foreground">
               {email} ·{" "}
-              <form action={signOut} className="inline">
+              <form action="/auth/signout" method="post" className="inline">
                 <Button
                   type="submit"
                   variant="text"
@@ -140,7 +142,7 @@ export default function MyRolesView({
 
       {roles.length === 0 ? (
         <Section
-          tone="white"
+          tone="clear"
           spacing="none"
           className="mx-auto mt-8 max-w-160 rounded-2xl border border-b-0 border-ink/14 px-8 py-11 text-center"
         >
@@ -284,17 +286,6 @@ export default function MyRolesView({
                             >
                               Show on map
                             </Link>
-                            {role.clickupUrl && (
-                              <a
-                                href={role.clickupUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`Full details for ${role.name} in ClickUp (opens in a new tab)`}
-                                className="inline-flex min-h-11 items-center underline underline-offset-2"
-                              >
-                                Full details in ClickUp ↗
-                              </a>
-                            )}
                           </p>
                         </div>
                       </article>

@@ -20,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { saveProfile } from "@/app/(members)/actions";
+import { saveProfile } from "@/app/(site)/onboarding/actions";
 import {
   profileFields,
   requiredProfileFields,
@@ -30,7 +30,7 @@ import {
 } from "@/lib/members/profile";
 import { Heading } from "@/components/ui/heading";
 import Link from "next/link";
-import { Container } from "@/components/layout/container";
+import { Container } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
 
 export function ProfileForm({

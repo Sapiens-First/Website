@@ -3,13 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import flameLogo from "@/public/favicons/android-chrome-192x192.png";
 import { ExternalLink } from "@/components/ui/external-link";
-import { footerGroups } from "@/lib/site-nav";
+import { navGroups } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 const focusRing = "focus-visible:outline-brand-blue";
 const footerLink = `${focusRing} text-[0.9375rem] font-[650] text-ink no-underline hover:underline`;
 
-export default function SiteFooter() {
+export function SiteFooter() {
   return (
     <footer className="border-t border-rule bg-soft pt-10 pb-6">
       <div className="mx-auto w-full max-w-[calc(72rem+2*clamp(1rem,4vw,2.5rem))] px-[clamp(1rem,4vw,2.5rem)]">
@@ -31,7 +31,7 @@ export default function SiteFooter() {
             <span>Sapiens First</span>
           </Link>
           <div className="flex flex-wrap gap-x-12 gap-y-8">
-            {footerGroups.map((group) => (
+            {navGroups.map((group) => (
               <div key={group.title} className="flex min-w-36 flex-col gap-1.5">
                 <Heading size="sm" className="mb-1 text-base tracking-widest">
                   {group.title}

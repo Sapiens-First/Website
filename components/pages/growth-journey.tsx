@@ -11,7 +11,7 @@ import {
 import { Section } from "@/components/ui/section";
 import { Heading } from "@/components/ui/heading";
 import { useMemo, useRef, useState, type ReactNode } from "react";
-import { Container } from "@/components/layout/container";
+import { Container } from "@/components/ui/container";
 import { Badge } from "@/components/ui/badge";
 import {
   growthPresets,
@@ -459,7 +459,7 @@ function Metric({
   );
 }
 
-export default function GrowthJourney({ children }: { children: ReactNode }) {
+export function GrowthJourney({ children }: { children: ReactNode }) {
   const [assumptions, setAssumptions] = useState<GrowthAssumptions>(
     growthPresets.goal,
   );
@@ -638,7 +638,7 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
         </Container>
       </Section>
 
-      <Section spacing="compact">
+      <Section tone="clear" spacing="compact">
         <Container>
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -719,6 +719,7 @@ export default function GrowthJourney({ children }: { children: ReactNode }) {
               triggerEvents={triggerEvents}
             />
             <Section
+              tone="clear"
               spacing="none"
               className="mt-5 border-2 border-b-0 border-ink p-4 sm:p-5"
               aria-labelledby="trigger-events-heading"

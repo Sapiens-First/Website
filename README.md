@@ -23,6 +23,6 @@ Palette C and the logo/favicons share the [brand color guide](docs/brand-colors.
 
 Use the [Atlas editing guide](docs/database.md) for the Supabase schema, staff permissions, and agent-assisted edits.
 
-Campaign detail pages collect public signatures through a Server Action and Supabase. See [campaign intake](docs/campaign-intake.md) for storage, consent, duplicate handling and verification.
+Campaign detail pages collect public signatures through a Server Action that calls the `sign_campaign` function in Supabase (see [the migration](supabase/migrations/20261031100423_campaign_signatures.sql)). The No Tech Kings volunteer form is controlled by flags described in [volunteer writes](docs/volunteer-writes.md).
 
-The public [Atlas](https://sapiensfirst.org/atlas) reads from Supabase. Membership, Fellowship, and Start a Circle interest forms are open to everyone and stored in Supabase. Campaign signatures are open to everyone and stored in Supabase. The Learn guide loads from a public Google Doc in the browser. Donations go to Zeffy.
+The public [Atlas](https://sapiensfirst.org/atlas) reads from Supabase. Membership, Fellowship, and Start a Circle interest forms are open to everyone and stored in Supabase. Campaign signatures are open to everyone and stored in Supabase. `/learn` redirects to the docs site. Donations go to Zeffy.

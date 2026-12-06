@@ -48,7 +48,7 @@ const labels: Record<string, string> = {
   "Product/Service": "Product / service",
   Project: "Project",
 };
-export default function DomainOutline({
+export function DomainOutline({
   data,
   selected,
   matches,

@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { circleLayout } from "@/lib/atlas/circles";
 import type { AtlasData } from "@/lib/atlas/model";
-import Circles from "@/components/atlas/circles";
-import AtlasChart from "@/components/atlas/atlas-chart";
-import OptionDetail, { OptionOverview } from "@/components/atlas/option-detail";
+import { Circles } from "@/components/atlas/circles";
+import { AtlasChart } from "@/components/atlas/atlas-chart";
+import { OptionDetail, OptionOverview } from "@/components/atlas/option-detail";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { useWide } from "@/hooks/use-wide";
+import { useWide } from "@/components/ui/in-view";
 
-export default function AtlasViews({
+export function AtlasViews({
   mode,
   data,
   selected,

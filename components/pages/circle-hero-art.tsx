@@ -4,28 +4,28 @@ const figures = [
   {
     rotate: -15,
     body: "var(--color-brand-blue)",
-    skin: "var(--color-skin-light)",
+    skin: "#efb98e",
   },
-  { rotate: 45, body: "var(--color-paper)", skin: "var(--color-skin-deep)" },
+  { rotate: 45, body: "var(--color-paper)", skin: "#794b38" },
   {
     rotate: 105,
     body: "var(--color-brand-purple)",
-    skin: "var(--color-skin-tan)",
+    skin: "#d89266",
   },
   {
     rotate: 165,
     body: "var(--color-brand-pink)",
-    skin: "var(--color-skin-light)",
+    skin: "#efb98e",
   },
-  { rotate: 225, body: "var(--color-paper)", skin: "var(--color-skin-brown)" },
+  { rotate: 225, body: "var(--color-paper)", skin: "#ad7050" },
   {
     rotate: 285,
     body: "var(--color-brand-blue)",
-    skin: "var(--color-skin-deep)",
+    skin: "#794b38",
   },
 ];
 
-export default function CircleHeroArt() {
+export function CircleHeroArt() {
   return (
     <HeroArt className="grid place-items-center px-3 py-7">
       <svg

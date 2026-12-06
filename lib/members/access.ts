@@ -6,10 +6,18 @@ import {
   type SupabaseClient,
 } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
-import { createAuthSupabaseClient } from "@/lib/supabase/auth-server";
-import { isProfileComplete, type ProfileField } from "./profile";
-import { memberReturnPath } from "./interests";
-import { hasAcceptedAgreement } from "./agreement";
+import { createAuthSupabaseClient } from "@/lib/supabase";
+import {
+  isProfileComplete,
+  profileColumns,
+  type ProfileField,
+  hasAcceptedAgreement,
+} from "@/lib/members/profile";
+export function memberReturnPath(value: unknown) {
+  return value === "/dashboard/profile" || value === "/atlas/me"
+    ? value
+    : "/dashboard";
+}
 
 class AccountAuthenticationError extends Error {}
 
@@ -55,9 +63,7 @@ export async function requireAccountProfile(returnTo: string = "/dashboard") {
   if (!account) redirect(`/join?next=${encodeURIComponent(next)}`);
   const { data: profile, error } = await account.supabase
     .from("profiles")
-    .select(
-      "id,full_name,country_code,city,region,postal_code,phone,address,agreement_version",
-    )
+    .select(`id,${profileColumns}` as const)
     .eq("id", account.user.id)
     .maybeSingle();
   if (error) throw new Error("Your account profile could not be loaded.");

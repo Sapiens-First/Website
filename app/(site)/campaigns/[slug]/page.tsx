@@ -1,11 +1,11 @@
-import { Section } from "@/components/ui/section";
-import { Heading } from "@/components/ui/heading";
+import { Section } from "@/components/shared/section";
+import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { campaigns, type CampaignId } from "@/lib/campaigns";
 import { pageMetadata } from "@/lib/site";
-import { Container } from "@/components/ui/container";
+import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CampaignActionHero } from "@/components/pages/campaign";

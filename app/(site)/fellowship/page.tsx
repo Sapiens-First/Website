@@ -1,10 +1,10 @@
-import { Section } from "@/components/ui/section";
-import { Heading } from "@/components/ui/heading";
+import { Section } from "@/components/shared/section";
+import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { Container } from "@/components/ui/container";
-import { Faq, FaqItem } from "@/components/blocks/faq";
+import { Container } from "@/components/shared/container";
+import { Faq, FaqItem } from "@/components/shared/faq";
 import {
   Table,
   TableBody,
@@ -25,18 +25,18 @@ import {
   HeroLede,
   HeroCollage,
   FocusList,
-} from "@/components/blocks/split-section";
+} from "@/components/shared/split-section";
 import { InterestForm } from "@/components/members/interest-form";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Eyebrow, Text } from "@/components/ui/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import {
   Bird,
   Doodle,
   FunLayer,
   Moon,
   Star,
-} from "@/components/blocks/doodles";
+} from "@/components/shared/doodles";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = pageMetadata({

@@ -1,6 +1,6 @@
 "use client";
 
-import { Eyebrow } from "@/components/ui/text";
+import { Eyebrow } from "@/components/shared/text";
 import { ntkFontVars, campaignConfig } from "@/lib/no-tech-kings/config";
 import {
   useState,
@@ -26,7 +26,7 @@ import type { Interest } from "@/lib/members/profile";
 import { Alert } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Section } from "@/components/ui/section";
+import { Section } from "@/components/shared/section";
 import { cn } from "@/lib/cn";
 import styles from "./ntk.module.css";
 

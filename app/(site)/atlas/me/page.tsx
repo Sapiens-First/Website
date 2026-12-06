@@ -1,4 +1,4 @@
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";

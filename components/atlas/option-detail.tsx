@@ -4,8 +4,8 @@ import { AssigneeChip } from "@/components/atlas/holders";
 import { roleCount, type PackedNode } from "@/lib/atlas/circles";
 import { XIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Heading } from "@/components/ui/heading";
-import { Eyebrow } from "@/components/ui/text";
+import { Heading } from "@/components/shared/heading";
+import { Eyebrow } from "@/components/shared/text";
 import { SeeAllList } from "@/components/atlas/option-search";
 import {
   ancestors,

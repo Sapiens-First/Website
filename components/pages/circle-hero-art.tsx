@@ -1,4 +1,4 @@
-import { HeroArt } from "@/components/blocks/split-section";
+import { HeroArt } from "@/components/shared/split-section";
 
 const figures = [
   {

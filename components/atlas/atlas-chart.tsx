@@ -15,7 +15,7 @@ import {
   selectedName,
 } from "@/components/atlas/atlas-ui";
 import { SeeAllList } from "@/components/atlas/option-search";
-import { Eyebrow } from "@/components/ui/text";
+import { Eyebrow } from "@/components/shared/text";
 import { cn } from "@/lib/cn";
 type Layout = { list: string; item: string; node: string; root: string };
 

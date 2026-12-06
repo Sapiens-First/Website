@@ -28,9 +28,9 @@ import {
   type ProfileFormState,
   type ProfileValues,
 } from "@/lib/members/profile";
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
-import { Container } from "@/components/ui/container";
+import { Container } from "@/components/shared/container";
 import { Badge } from "@/components/ui/badge";
 
 export function ProfileForm({

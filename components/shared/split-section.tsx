@@ -1,8 +1,8 @@
 import type { ComponentProps, CSSProperties } from "react";
-import { Bird, Doodle } from "@/components/blocks/doodles";
+import { Bird, Doodle } from "@/components/shared/doodles";
 import { cn } from "@/lib/cn";
-import { Heading } from "@/components/ui/heading";
-import { Section } from "@/components/ui/section";
+import { Heading } from "@/components/shared/heading";
+import { Section } from "@/components/shared/section";
 import styles from "./split-section.module.css";
 
 export function SplitHero({

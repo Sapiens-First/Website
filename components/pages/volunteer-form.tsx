@@ -21,8 +21,8 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Heading } from "@/components/ui/heading";
-import { Eyebrow } from "@/components/ui/text";
+import { Heading } from "@/components/shared/heading";
+import { Eyebrow } from "@/components/shared/text";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { SkipLink } from "@/components/layout/site-header";
+import { SkipLink } from "@/components/shared/site-header";
 import { site } from "@/lib/site";
 import "./globals.css";
 

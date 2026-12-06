@@ -1,13 +1,13 @@
 "use client";
 
 import { Badge } from "@/components/ui/badge";
-import { Eyebrow } from "@/components/ui/text";
+import { Eyebrow } from "@/components/shared/text";
 import Link from "next/link";
 import { ChevronRightIcon } from "lucide-react";
 import { INTERIM_LEAD_STATUS, type OpenRoleItem } from "@/lib/atlas/open-roles";
 import { cn } from "@/lib/cn";
 import { volunteerApplyPath } from "@/lib/no-tech-kings/volunteer";
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 

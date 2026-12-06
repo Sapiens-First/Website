@@ -1,7 +1,7 @@
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Container } from "@/components/ui/container";
+import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
 import { ProfileForm } from "@/components/members/profile-form";
 import { requireAccountProfile } from "@/lib/members/access";

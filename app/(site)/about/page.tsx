@@ -4,8 +4,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Section } from "@/components/ui/section";
-import { Heading } from "@/components/ui/heading";
+import { Section } from "@/components/shared/section";
+import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
@@ -23,10 +23,10 @@ import {
   HeroCopy,
   HeroLede,
   SplitHero,
-} from "@/components/blocks/split-section";
+} from "@/components/shared/split-section";
 import { Badge } from "@/components/ui/badge";
-import { Text } from "@/components/ui/text";
-import { Container } from "@/components/ui/container";
+import { Text } from "@/components/shared/text";
+import { Container } from "@/components/shared/container";
 import Image from "next/image";
 import { cn } from "@/lib/cn";
 

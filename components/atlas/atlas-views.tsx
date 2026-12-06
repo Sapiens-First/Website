@@ -7,7 +7,7 @@ import { Circles } from "@/components/atlas/circles";
 import { AtlasChart } from "@/components/atlas/atlas-chart";
 import { OptionDetail, OptionOverview } from "@/components/atlas/option-detail";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { useWide } from "@/components/ui/in-view";
+import { useWide } from "@/components/shared/in-view";
 
 export function AtlasViews({
   mode,

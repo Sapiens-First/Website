@@ -45,10 +45,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Section } from "@/components/ui/section";
+import { Section } from "@/components/shared/section";
 const AtlasPreviewTabs = dynamic(() =>
   import("./atlas-preview-tabs").then((m) => m.AtlasPreviewTabs),
 );

@@ -1,4 +1,4 @@
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import Image from "next/image";
 import Link from "next/link";
 import { signInWithGoogle } from "@/app/auth/actions";

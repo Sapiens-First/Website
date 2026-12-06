@@ -1,12 +1,12 @@
-import { Eyebrow } from "@/components/ui/text";
+import { Eyebrow } from "@/components/shared/text";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Section } from "@/components/ui/section";
-import { Heading } from "@/components/ui/heading";
+import { Section } from "@/components/shared/section";
+import { Heading } from "@/components/shared/heading";
 import { cn } from "@/lib/cn";
 import { Fragment } from "react";
 import {

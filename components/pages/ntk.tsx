@@ -1,8 +1,8 @@
 import Image from "next/image";
 import crown from "@/public/assets/three-point-crown.svg";
 import Link from "next/link";
-import { Faq, FaqItem } from "@/components/blocks/faq";
-import { ExternalLink } from "@/components/ui/external-link";
+import { Faq, FaqItem } from "@/components/shared/faq";
+import { ExternalLink } from "@/components/shared/external-link";
 import { NtkInvolved } from "@/components/pages/ntk-involved";
 import { VolunteerForm } from "@/components/pages/volunteer-form";
 import { loadRoleInterestChoices } from "@/lib/no-tech-kings/volunteer-server";
@@ -19,8 +19,8 @@ import {
 } from "@/components/pages/ntk-parts";
 import { ntkCopy, ntkFaq, redesignCopy } from "@/lib/no-tech-kings/copy";
 import { Button } from "@/components/ui/button";
-import { Heading } from "@/components/ui/heading";
-import { Eyebrow } from "@/components/ui/text";
+import { Heading } from "@/components/shared/heading";
+import { Eyebrow } from "@/components/shared/text";
 import { cn } from "@/lib/cn";
 import styles from "./ntk.module.css";
 import { navGroups, socialLinks } from "@/lib/site";

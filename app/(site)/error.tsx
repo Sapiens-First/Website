@@ -1,12 +1,12 @@
 "use client";
 
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import { useEffect } from "react";
-import { Container } from "@/components/ui/container";
+import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Text } from "@/components/ui/text";
+import { Text } from "@/components/shared/text";
 
 export default function ErrorPage({
   error,

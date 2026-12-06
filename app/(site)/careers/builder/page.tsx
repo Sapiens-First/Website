@@ -1,4 +1,4 @@
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import { Table } from "@/components/ui/table";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";

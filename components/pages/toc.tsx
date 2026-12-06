@@ -15,7 +15,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { cn } from "@/lib/cn";
-import { useWide } from "@/components/ui/in-view";
+import { useWide } from "@/components/shared/in-view";
 
 type Link = { id: string; title: string };
 

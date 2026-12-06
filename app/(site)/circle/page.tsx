@@ -1,21 +1,21 @@
-import { Section } from "@/components/ui/section";
-import { Heading } from "@/components/ui/heading";
+import { Section } from "@/components/shared/section";
+import { Heading } from "@/components/shared/heading";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { CircleHeroArt } from "@/components/pages/circle-hero-art";
-import { Container } from "@/components/ui/container";
-import { Faq, FaqItem } from "@/components/blocks/faq";
+import { Container } from "@/components/shared/container";
+import { Faq, FaqItem } from "@/components/shared/faq";
 import {
   SplitHero,
   HeroCopy,
   HeroLede,
   FocusList,
-} from "@/components/blocks/split-section";
+} from "@/components/shared/split-section";
 import { cn } from "@/lib/cn";
 import { InterestForm } from "@/components/members/interest-form";
 import { Badge } from "@/components/ui/badge";
-import { Text } from "@/components/ui/text";
+import { Text } from "@/components/shared/text";
 
 export const metadata: Metadata = pageMetadata({
   title: "Start a Local Group",

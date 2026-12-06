@@ -1,11 +1,11 @@
-import { Eyebrow } from "@/components/ui/text";
-import { Section } from "@/components/ui/section";
-import { Heading } from "@/components/ui/heading";
+import { Eyebrow } from "@/components/shared/text";
+import { Section } from "@/components/shared/section";
+import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
-import { Container } from "@/components/ui/container";
+import { Container } from "@/components/shared/container";
 import { PolicyToc, PolicyAccordion } from "@/components/pages/toc";
 import {
   AccordionContent,

@@ -1,9 +1,9 @@
 "use client";
 
-import { Eyebrow } from "@/components/ui/text";
+import { Eyebrow } from "@/components/shared/text";
 import { Button } from "@/components/ui/button";
-import { Section } from "@/components/ui/section";
-import { Heading } from "@/components/ui/heading";
+import { Section } from "@/components/shared/section";
+import { Heading } from "@/components/shared/heading";
 import { useState } from "react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";

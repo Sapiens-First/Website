@@ -1,17 +1,18 @@
 "use client";
 
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { MenuIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { MenuIcon, XIcon } from "lucide-react";
 import flameLogo from "@/public/favicons/android-chrome-192x192.png";
-import { ExternalLink } from "@/components/ui/external-link";
+import { ExternalLink } from "@/components/shared/external-link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
+  SheetClose,
   SheetContent,
   SheetTitle,
   SheetTrigger,
@@ -34,7 +35,6 @@ export function SiteHeader() {
   const [seenPath, setSeenPath] = useState(path);
   const [scrolled, setScrolled] = useState(false);
   const [account, setAccount] = useState<HeaderAccount | null>(null);
-  const top = useRef<HTMLSpanElement>(null);
 
   if (path !== seenPath) {
     setSeenPath(path);
@@ -58,27 +58,19 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    const marker = top.current;
-    if (!marker) return;
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry) setScrolled(!entry.isIntersecting);
-    });
-    io.observe(marker);
-    return () => io.disconnect();
+    const update = () => setScrolled(window.scrollY > 4);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
   const close = () => setOpen(false);
 
   return (
     <>
-      <span
-        ref={top}
-        className="pointer-events-none absolute top-2 left-0 size-px"
-        aria-hidden="true"
-      />
       <header
         data-scrolled={scrolled ? "" : undefined}
-        className="group/header sticky top-0 z-40 flex min-h-18 items-center gap-2 border-b border-transparent px-4 transition-[min-height,border-color] duration-500 ease-out-expo data-scrolled:min-h-15 data-scrolled:border-rule data-scrolled:bg-background sm:gap-3 sm:px-6 lg:px-10"
+        className="sticky top-0 z-40 flex h-16 items-center gap-2 border-b border-rule bg-background px-4 transition-[background-color,box-shadow] duration-300 data-scrolled:bg-background/85 data-scrolled:shadow-[0_2px_12px_rgb(24_37_31/0.08)] data-scrolled:backdrop-blur-md sm:h-18 sm:gap-3 sm:px-6 lg:px-10"
       >
         <Link
           href="/"
@@ -140,18 +132,43 @@ export function SiteHeader() {
               <MenuIcon className="size-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="top" className="max-h-svh overflow-y-auto">
+          <SheetContent
+            side="top"
+            showCloseButton={false}
+            className="max-h-svh gap-0 overflow-y-auto"
+          >
             <SheetTitle className="sr-only">Menu</SheetTitle>
+            <div className="flex h-16 items-center border-b border-rule px-4 sm:h-18 sm:px-6 lg:px-10">
+              <Link
+                href="/"
+                onClick={close}
+                className="mr-auto inline-flex items-center gap-2 font-display text-xl leading-none font-extrabold tracking-wide whitespace-nowrap sm:text-2xl lg:text-3xl"
+              >
+                <Image
+                  src={flameLogo}
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="size-7 sm:size-9 lg:size-10"
+                />
+                Sapiens First
+              </Link>
+              <SheetClose asChild>
+                <Button size="icon" aria-label="Close menu">
+                  <XIcon className="size-5" />
+                </Button>
+              </SheetClose>
+            </div>
             <nav
               aria-label="Primary"
-              className="mx-auto grid w-full max-w-6xl gap-6 px-4 pt-16 sm:grid-cols-3 sm:gap-8 sm:px-6 lg:px-10"
+              className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-8 sm:grid-cols-3 sm:gap-8 sm:px-6 lg:px-10"
             >
               {navGroups.map((group) => (
                 <div key={group.title}>
                   <Heading size="sm" className="mb-3 text-lg tracking-widest">
                     {group.title}
                   </Heading>
-                  <ul className="grid gap-1">
+                  <ul className="grid list-none gap-1">
                     {group.links.map((link) => (
                       <li key={link.href}>
                         {link.external ? (

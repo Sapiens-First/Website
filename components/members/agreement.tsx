@@ -1,8 +1,8 @@
 "use client";
 
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import { type ComponentProps, useActionState } from "react";
-import { Container } from "@/components/ui/container";
+import { Container } from "@/components/shared/container";
 import { Badge } from "@/components/ui/badge";
 import { acceptAgreement } from "@/app/(site)/agreement/actions";
 import { Alert } from "@/components/ui/alert";

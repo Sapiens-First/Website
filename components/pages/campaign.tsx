@@ -3,13 +3,13 @@
 import { Card } from "@/components/ui/card";
 import Link from "next/link";
 import { Fragment, useState, useActionState } from "react";
-import { Text } from "@/components/ui/text";
+import { Text } from "@/components/shared/text";
 import { ChevronDownIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
-import { Section } from "@/components/ui/section";
-import { Heading } from "@/components/ui/heading";
-import { Container } from "@/components/ui/container";
+import { Section } from "@/components/shared/section";
+import { Heading } from "@/components/shared/heading";
+import { Container } from "@/components/shared/container";
 import { Badge } from "@/components/ui/badge";
 import { campaigns, type CampaignId } from "@/lib/campaigns";
 import { saveCampaignSignature } from "@/app/(site)/campaigns/actions";

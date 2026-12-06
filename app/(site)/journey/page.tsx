@@ -1,15 +1,15 @@
-import { Eyebrow } from "@/components/ui/text";
+import { Eyebrow } from "@/components/shared/text";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Section } from "@/components/ui/section";
-import { Heading } from "@/components/ui/heading";
+import { Section } from "@/components/shared/section";
+import { Heading } from "@/components/shared/heading";
 import type { Metadata } from "next";
 import { GrowthJourney } from "@/components/pages/growth-journey";
-import { Container } from "@/components/ui/container";
+import { Container } from "@/components/shared/container";
 import { Badge } from "@/components/ui/badge";
 import { pageMetadata } from "@/lib/site";
 

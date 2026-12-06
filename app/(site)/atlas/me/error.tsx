@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import { useRouter } from "next/navigation";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";

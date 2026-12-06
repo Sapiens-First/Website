@@ -1,8 +1,8 @@
 "use client";
 import { Button } from "@/components/ui/button";
 
-import { Section } from "@/components/ui/section";
-import { Heading } from "@/components/ui/heading";
+import { Section } from "@/components/shared/section";
+import { Heading } from "@/components/shared/heading";
 import { useMemo } from "react";
 import { circleLayout } from "@/lib/atlas/circles";
 import {

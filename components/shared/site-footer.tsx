@@ -1,8 +1,8 @@
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import Image from "next/image";
 import Link from "next/link";
 import flameLogo from "@/public/favicons/android-chrome-192x192.png";
-import { ExternalLink } from "@/components/ui/external-link";
+import { ExternalLink } from "@/components/shared/external-link";
 import { navGroups } from "@/lib/site";
 import { cn } from "@/lib/cn";
 

@@ -1,7 +1,7 @@
 "use client";
 
-import { Eyebrow } from "@/components/ui/text";
-import { Heading } from "@/components/ui/heading";
+import { Eyebrow } from "@/components/shared/text";
+import { Heading } from "@/components/shared/heading";
 import { useState } from "react";
 import {
   Gauge,

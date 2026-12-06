@@ -1,8 +1,8 @@
-import { Section } from "@/components/ui/section";
-import { Heading } from "@/components/ui/heading";
+import { Section } from "@/components/shared/section";
+import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Container } from "@/components/ui/container";
+import { Container } from "@/components/shared/container";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import {

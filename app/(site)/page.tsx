@@ -1,5 +1,5 @@
-import { Section } from "@/components/ui/section";
-import { Heading } from "@/components/ui/heading";
+import { Section } from "@/components/shared/section";
+import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
@@ -7,11 +7,11 @@ import {
   HeroArt,
   HeroCopy,
   SplitHero,
-} from "@/components/blocks/split-section";
-import { Container } from "@/components/ui/container";
+} from "@/components/shared/split-section";
+import { Container } from "@/components/shared/container";
 import { Badge } from "@/components/ui/badge";
-import { Text } from "@/components/ui/text";
-import { starClip } from "@/components/blocks/doodles";
+import { Text } from "@/components/shared/text";
+import { starClip } from "@/components/shared/doodles";
 import {
   CrisisSky,
   crisisSky,

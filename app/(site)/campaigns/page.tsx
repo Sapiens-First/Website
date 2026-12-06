@@ -1,11 +1,11 @@
-import { Section } from "@/components/ui/section";
+import { Section } from "@/components/shared/section";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { PageHero, PageTitle } from "@/components/blocks/split-section";
+import { PageHero, PageTitle } from "@/components/shared/split-section";
 import { pageMetadata } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Container } from "@/components/ui/container";
+import { Container } from "@/components/shared/container";
 import { CampaignAccordion } from "@/components/pages/campaign";
 import { campaigns } from "@/lib/campaigns";
 

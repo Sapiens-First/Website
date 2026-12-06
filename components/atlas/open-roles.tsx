@@ -2,8 +2,8 @@
 import { Badge } from "@/components/ui/badge";
 
 import { Button } from "@/components/ui/button";
-import { Section } from "@/components/ui/section";
-import { Heading } from "@/components/ui/heading";
+import { Section } from "@/components/shared/section";
+import { Heading } from "@/components/shared/heading";
 import {
   useEffect,
   useMemo,

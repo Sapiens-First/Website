@@ -1,7 +1,7 @@
-import { InView } from "@/components/ui/in-view";
+import { InView } from "@/components/shared/in-view";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import Image from "next/image";
 import Link from "next/link";
 import crown from "@/public/assets/three-point-crown.svg";

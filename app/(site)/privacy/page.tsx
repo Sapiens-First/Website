@@ -1,7 +1,7 @@
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { Container } from "@/components/ui/container";
+import { Container } from "@/components/shared/container";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy",

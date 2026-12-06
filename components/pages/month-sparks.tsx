@@ -1,4 +1,4 @@
-import { InView } from "@/components/ui/in-view";
+import { InView } from "@/components/shared/in-view";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import styles from "./month-sparks.module.css";

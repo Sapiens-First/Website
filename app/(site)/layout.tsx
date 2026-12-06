@@ -1,6 +1,6 @@
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteBackdrop } from "@/components/layout/site-backdrop";
+import { SiteHeader } from "@/components/shared/site-header";
+import { SiteFooter } from "@/components/shared/site-footer";
+import { SiteBackdrop } from "@/components/shared/site-backdrop";
 
 export default function SiteLayout({
   children,

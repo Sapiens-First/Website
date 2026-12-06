@@ -1,6 +1,6 @@
 "use client";
 
-import { Eyebrow } from "@/components/ui/text";
+import { Eyebrow } from "@/components/shared/text";
 import { useMemo, useId, useState, type ReactNode } from "react";
 import {
   Command,

@@ -95,4 +95,6 @@ function SheetTitle({
   );
 }
 
-export { Sheet, SheetTrigger, SheetContent, SheetTitle };
+const SheetClose = SheetPrimitive.Close;
+
+export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetTitle };

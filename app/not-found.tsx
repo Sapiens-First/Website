@@ -1,10 +1,10 @@
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Container } from "@/components/ui/container";
+import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Text } from "@/components/ui/text";
+import { Text } from "@/components/shared/text";
 import SiteLayout from "./(site)/layout";
 
 export const metadata: Metadata = { title: "Page not found" };

@@ -1,8 +1,8 @@
-import { InView } from "@/components/ui/in-view";
+import { InView } from "@/components/shared/in-view";
 import type { CSSProperties, ReactNode } from "react";
-import { Bird } from "@/components/blocks/doodles";
+import { Bird } from "@/components/shared/doodles";
 import { cn } from "@/lib/cn";
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import styles from "./about.module.css";
 
 export function HeroFlock() {

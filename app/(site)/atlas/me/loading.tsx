@@ -1,4 +1,4 @@
-import { Heading } from "@/components/ui/heading";
+import { Heading } from "@/components/shared/heading";
 import { Badge } from "@/components/ui/badge";
 
 function Card() {

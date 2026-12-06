@@ -1,6 +1,6 @@
 "use client";
 
-import { Eyebrow } from "@/components/ui/text";
+import { Eyebrow } from "@/components/shared/text";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -8,10 +8,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Section } from "@/components/ui/section";
-import { Heading } from "@/components/ui/heading";
+import { Section } from "@/components/shared/section";
+import { Heading } from "@/components/shared/heading";
 import { useMemo, useRef, useState, type ReactNode } from "react";
-import { Container } from "@/components/ui/container";
+import { Container } from "@/components/shared/container";
 import { Badge } from "@/components/ui/badge";
 import {
   growthPresets,

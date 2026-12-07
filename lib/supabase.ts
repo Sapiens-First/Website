@@ -83,3 +83,17 @@ export function privateResponse<T extends Response>(response: T): T {
   response.headers.set("Referrer-Policy", "no-referrer");
   return response;
 }
+
+export async function passesBotCheck() {
+  if (process.env.VERCEL_ENV !== "production") return true;
+  try {
+    const { checkBotId } = await import("botid/server");
+    const result = await checkBotId({
+      advancedOptions: { checkLevel: "basic" },
+    });
+    return !result.isBot;
+  } catch {
+    console.error("Bot check failed");
+    return false;
+  }
+}

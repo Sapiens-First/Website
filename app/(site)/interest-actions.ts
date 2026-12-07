@@ -1,7 +1,7 @@
 "use server";
 
 import { isInterest } from "@/lib/members/profile";
-import { createPublicSupabaseClient } from "@/lib/supabase";
+import { createPublicSupabaseClient, passesBotCheck } from "@/lib/supabase";
 import { logDatabaseError, readEmail } from "@/lib/validation";
 
 type InterestState = { message: string; saved?: boolean };
@@ -16,6 +16,7 @@ export async function saveInterest(
   const email = readEmail(formData.get("email"));
   if (!isInterest(interest)) return { message: "Choose a valid interest." };
   if (!email) return { message: "Enter a valid email address." };
+  if (!(await passesBotCheck())) return failed;
 
   try {
     const { error } = await createPublicSupabaseClient().rpc(

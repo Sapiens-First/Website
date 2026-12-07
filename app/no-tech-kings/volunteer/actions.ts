@@ -13,7 +13,7 @@ import {
   splitRolePicks,
   type VolunteerPayload,
 } from "@/lib/no-tech-kings/volunteer";
-import { createServiceSupabaseClient } from "@/lib/supabase";
+import { createServiceSupabaseClient, passesBotCheck } from "@/lib/supabase";
 import { logDatabaseError } from "@/lib/validation";
 
 type State = {
@@ -31,20 +31,6 @@ const failed: State = {
   roleIds: [],
   fallback: true,
 };
-
-async function humanEnough(): Promise<boolean> {
-  if (process.env.VERCEL_ENV !== "production") return true;
-  try {
-    const { checkBotId } = await import("botid/server");
-    const result = await checkBotId({
-      advancedOptions: { checkLevel: "basic" },
-    });
-    return !result.isBot;
-  } catch {
-    console.error("submit_volunteer: bot check failed");
-    return false;
-  }
-}
 
 async function storeVolunteer(payload: VolunteerPayload, secret?: string) {
   const picks = splitRolePicks(payload.roles.map((role) => role.id));
@@ -110,7 +96,7 @@ async function acceptVolunteerSubmission(
       roleIds: result.roleIds,
     };
   }
-  if (!(await humanEnough())) return failed;
+  if (!(await passesBotCheck())) return failed;
   const wrote = await storeVolunteer(result.payload, secret);
   return wrote
     ? { message: "", saved: true, stored: true, roleIds: result.roleIds }

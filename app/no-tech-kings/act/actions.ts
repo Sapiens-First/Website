@@ -1,7 +1,7 @@
 "use server";
 
 import { actCampaignId, isZip } from "@/lib/no-tech-kings/act";
-import { createPublicSupabaseClient } from "@/lib/supabase";
+import { createPublicSupabaseClient, passesBotCheck } from "@/lib/supabase";
 import { logDatabaseError, readEmail, readText } from "@/lib/validation";
 
 export async function recordGovernorEmail(input: {
@@ -15,6 +15,7 @@ export async function recordGovernorEmail(input: {
   const name = readText(input.name, 120);
   const zip = readText(input.zip, 10);
   if (!email || !name || zip === null || !isZip(zip)) return { ok: false };
+  if (!(await passesBotCheck())) return { ok: false };
 
   const updates = input.updates === true;
   let supabase;

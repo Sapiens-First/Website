@@ -94,3 +94,20 @@ export const publicCalendar = {
   icalUrl: `https://calendar.google.com/calendar/ical/${encodedId}/public/basic.ics`,
   subscriptionUrl: `webcal://calendar.google.com/calendar/ical/${encodedId}/public/basic.ics`,
 } as const;
+
+export function contentSecurityPolicy(frameAncestors: "'self'" | "'none'") {
+  const dev = process.env.NODE_ENV === "development";
+  return [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "frame-src https://calendar.google.com https://padlet.com https://docs.google.com",
+    `form-action 'self' https://accounts.google.com https://discord.com ${process.env.SUPABASE_URL ?? ""}`.trim(),
+    "base-uri 'self'",
+    "object-src 'none'",
+    `frame-ancestors ${frameAncestors}`,
+  ].join("; ");
+}

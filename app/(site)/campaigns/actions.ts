@@ -1,7 +1,7 @@
 "use server";
 
 import { campaigns } from "@/lib/campaigns";
-import { createPublicSupabaseClient } from "@/lib/supabase";
+import { createPublicSupabaseClient, passesBotCheck } from "@/lib/supabase";
 import { logDatabaseError, readEmail, readText } from "@/lib/validation";
 
 const failed = {
@@ -28,6 +28,7 @@ export async function saveCampaignSignature(
   const phone = readText(formData.get("phone"), 30);
   if (name === null || zip === null || phone === null)
     return { message: "Check the length of your optional contact details." };
+  if (!(await passesBotCheck())) return failed;
 
   try {
     const { error } = await createPublicSupabaseClient().rpc("sign_campaign", {

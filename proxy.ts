@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getAuthConfig, privateResponse } from "@/lib/supabase";
+import { contentSecurityPolicy } from "@/lib/site";
 
 export async function proxy(request: NextRequest) {
   const { url, key, secure } = getAuthConfig();
@@ -32,7 +33,10 @@ export async function proxy(request: NextRequest) {
   });
   await supabase.auth.getClaims();
   response.headers.set("X-Frame-Options", "DENY");
-  response.headers.set("Content-Security-Policy", "frame-ancestors 'none'");
+  response.headers.set(
+    "Content-Security-Policy",
+    contentSecurityPolicy("'none'"),
+  );
   return privateResponse(response);
 }
 

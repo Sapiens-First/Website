@@ -2,7 +2,6 @@
 import { Badge } from "@/components/ui/badge";
 
 import { Button } from "@/components/ui/button";
-import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import {
   useEffect,
@@ -130,12 +129,7 @@ export function OpenRoles({
   }
 
   return (
-    <Section
-      tone="clear"
-      spacing="none"
-      className="min-w-0 border-b-0"
-      aria-labelledby="openRolesHeading"
-    >
+    <section className="min-w-0" aria-labelledby="openRolesHeading">
       <div className="mb-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
@@ -148,7 +142,7 @@ export function OpenRoles({
               {showingPriority ? "Priority roles" : "Open roles"}
             </Heading>
             {showingPriority ? null : (
-              <Badge tone="chip" className="shrink-0 px-3 text-sm">
+              <Badge tone="outline" className="shrink-0">
                 {items.length} open
               </Badge>
             )}
@@ -229,9 +223,8 @@ export function OpenRoles({
           <div className="flex items-center gap-2">
             <Button
               type="button"
-              variant="pill"
               size="sm"
-              className="min-h-11 gap-2 border-2 border-border-strong px-4 text-sm"
+              className="min-h-11"
               onClick={() => setFiltersOpen(true)}
             >
               <span aria-hidden="true">☰</span>
@@ -333,6 +326,6 @@ export function OpenRoles({
         onClear={clearFilters}
         onClose={() => setFiltersOpen(false)}
       />
-    </Section>
+    </section>
   );
 }

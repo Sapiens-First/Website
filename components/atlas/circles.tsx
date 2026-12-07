@@ -1,20 +1,22 @@
 "use client";
 
+import { Card } from "@/components/ui/card";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { circleLayout, roleCount, type PackedNode } from "@/lib/atlas/circles";
-import type { FillState, AtlasData } from "@/lib/atlas/model";
-import { SeeAllList } from "@/components/atlas/option-search";
 import {
+  circleLayout,
   markerColor,
-  fillLabel,
-  marker,
-  rowCount,
-  rowLink,
-  rowList,
-  Sapling,
-} from "@/components/atlas/atlas-ui";
+  roleCount,
+  type PackedNode,
+} from "@/lib/atlas/circles";
+import type { FillState, AtlasData } from "@/lib/atlas/model";
+import {
+  FillLabel,
+  Marker,
+  RowLink,
+  SeeAllList,
+} from "@/components/atlas/option-search";
+import { Sapling } from "@/components/atlas/atlas-chart";
 import { Eyebrow, Text } from "@/components/shared/text";
-import { cn } from "@/lib/cn";
 import { useHolders } from "@/components/atlas/holders";
 import { useWide } from "@/components/shared/in-view";
 let measurer: CanvasRenderingContext2D | null | undefined;
@@ -362,7 +364,7 @@ export function Circles({
         })}
       </nav>
       {queryText && (
-        <div className="mt-3 border border-border bg-card px-4 py-3">
+        <Card size="sm" tone="subtle" className="mt-3 block px-4 py-3">
           {searchHits.length > 0 ? (
             <>
               <Text size="sm" className="font-bold">
@@ -381,9 +383,9 @@ export function Circles({
                         style={{ background: node.hue }}
                       />
                       <span>{node.row.Name}</span>
-                      <span className="text-xs text-muted-foreground">
+                      <Text as="span" size="caption" tone="muted">
                         {pathFor(node)}
-                      </span>
+                      </Text>
                     </a>
                   </li>
                 ))}
@@ -395,15 +397,12 @@ export function Circles({
               or use the list below.
             </Text>
           )}
-        </div>
+        </Card>
       )}
       {focus.kind === "outer" && !narrow && (
-        <p
-          className="mt-2 text-xs font-bold tracking-widest text-muted-foreground uppercase"
-          aria-hidden="true"
-        >
+        <Eyebrow tone="muted" className="mt-2" aria-hidden="true">
           Sapiens First Movement
-        </p>
+        </Eyebrow>
       )}
       <div
         ref={chartRef}
@@ -632,46 +631,46 @@ export function Circles({
               showing.every((child) => child.kind === "role") ? "role" : "item"
             }
             itemKey={(child) => child.row.ID}
-            listClassName={cn(rowList, "mt-2")}
+            listClassName="mt-2"
             forceOpen={showing
               .slice(5)
               .some((child) => child.row.ID === selected)}
             renderItem={(child) => (
-              <a
+              <RowLink
                 href={url(child.row.ID)}
                 data-opt-id={child.row.ID}
-                className={rowLink}
                 aria-current={selectedNode === child ? "true" : undefined}
               >
                 {child.row.Type === "Circle" ? (
-                  <span
-                    className={marker}
-                    style={{ background: markerColor(child) }}
-                    aria-hidden="true"
-                  />
+                  <Marker color={markerColor(child)} />
                 ) : null}
                 {child.row.Name}
                 {saplings?.has(child.row.ID) ? <Sapling /> : null}
                 {marks?.[child.row.ID] ? (
-                  <span className={fillLabel} data-fill={marks[child.row.ID]}>
-                    {marks[child.row.ID] === "filled"
-                      ? "Filled"
-                      : marks[child.row.ID] === "open"
-                        ? "Open"
-                        : "Roadmap"}
-                  </span>
+                  <FillLabel fill={marks[child.row.ID]} />
                 ) : null}
                 {child.row.Type === "Circle" ? (
-                  <span className={rowCount}>
+                  <Text
+                    as="span"
+                    size="caption"
+                    tone="muted"
+                    className="ml-auto"
+                  >
                     {roleCount(child)}{" "}
                     {roleCount(child) === 1 ? "role" : "roles"}
-                  </span>
+                  </Text>
                 ) : (
-                  <span className={rowCount} aria-hidden="true">
+                  <Text
+                    as="span"
+                    size="caption"
+                    tone="muted"
+                    className="ml-auto"
+                    aria-hidden="true"
+                  >
                     ›
-                  </span>
+                  </Text>
                 )}
-              </a>
+              </RowLink>
             )}
           />
         </div>

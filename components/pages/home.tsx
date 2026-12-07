@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import { InView } from "@/components/shared/in-view";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
@@ -6,7 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import crown from "@/public/assets/three-point-crown.svg";
 import styles from "./home.module.css";
-import { Text } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 
 export function CrisisSky() {
   return (
@@ -151,7 +152,7 @@ export function HeroEmbers() {
   return (
     <>
       <div
-        className="pointer-events-none absolute inset-0 -z-1 bg-white/50"
+        className="pointer-events-none absolute inset-0 -z-1 bg-card/50"
         aria-hidden="true"
       />
       <div
@@ -450,7 +451,7 @@ const stats = [
   {
     value: "73%",
     text: "Of Americans favor stronger AI oversight",
-    className: "bg-blue-soft text-foreground",
+    className: "bg-blue-light text-foreground",
   },
   {
     value: "$100M",
@@ -461,7 +462,7 @@ const stats = [
 
 export function StatGrid() {
   return (
-    <div className="relative z-2 -mx-7 mt-16 -mb-20 grid grid-cols-3 border-t-2 border-white/35 text-base tracking-normal max-lg:grid-cols-1 max-sm:-mx-5 max-sm:mt-8 max-sm:-mb-11 sm:-mx-12 lg:-mx-20 lg:-mb-24">
+    <div className="relative z-2 -mx-7 mt-16 -mb-20 grid grid-cols-3 border-t-2 border-white/35 max-lg:grid-cols-1 max-sm:-mx-5 max-sm:mt-8 max-sm:-mb-11 sm:-mx-12 lg:-mx-20 lg:-mb-24">
       {stats.map((stat, index) => (
         <div
           className={cn(
@@ -472,12 +473,16 @@ export function StatGrid() {
           )}
           key={stat.value}
         >
-          <strong className="relative w-max font-display text-7xl leading-none font-extrabold tracking-tight after:absolute after:right-0 after:-bottom-2 after:left-[4%] after:h-1.5 after:-rotate-1 after:rounded-full after:bg-inverse after:opacity-70 after:content-[''] max-sm:text-6xl xl:text-8xl">
+          <Heading
+            as="strong"
+            size="xl"
+            className="relative w-max after:absolute after:right-0 after:-bottom-2 after:left-[4%] after:h-1.5 after:-rotate-1 after:rounded-full after:bg-inverse after:opacity-70 after:content-['']"
+          >
             {stat.value}
-          </strong>
-          <span className="max-w-sm text-xl leading-normal font-medium tracking-normal max-sm:text-left">
+          </Heading>
+          <Text as="span" className="max-w-sm max-sm:text-left">
             {stat.text}
-          </span>
+          </Text>
         </div>
       ))}
     </div>
@@ -510,9 +515,9 @@ export function NtkFeature({ className }: { className?: string }) {
         alt=""
         className="h-auto w-24 drop-shadow-[0_4px_24px_color-mix(in_oklch,var(--color-yellow)_35%,transparent)] max-sm:w-20"
       />
-      <p className="mt-5 text-sm font-bold tracking-widest text-yellow uppercase">
+      <Eyebrow tone="plain" className="mt-5 text-yellow">
         Our campaign
-      </p>
+      </Eyebrow>
       <Heading
         as="h3"
         size="display"
@@ -520,10 +525,15 @@ export function NtkFeature({ className }: { className?: string }) {
       >
         No Tech Kings.
       </Heading>
-      <Text className="mt-5 max-w-lg text-balance xl:text-xl">
+      <Text className="mt-5 max-w-lg text-balance">
         We call on Gavin Newsom to stand up to Big Tech.
       </Text>
-      <span className="mt-8 inline-flex items-center gap-2 border-2 border-border-strong bg-yellow px-4 py-3 text-sm font-extrabold text-foreground uppercase transition duration-300 group-hover:-translate-y-0.5 group-hover:bg-background">
+      <span
+        className={cn(
+          buttonVariants({ variant: "secondary" }),
+          "mt-8 group-hover:-translate-y-0.5",
+        )}
+      >
         Learn more <span aria-hidden="true">→</span>
       </span>
     </Link>

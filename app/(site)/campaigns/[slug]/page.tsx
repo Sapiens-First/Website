@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
@@ -32,8 +33,6 @@ export async function generateMetadata({
     path: `/campaigns/${slug}`,
   });
 }
-const heading =
-  "mt-5 mb-6 font-display text-4xl leading-none font-extrabold tracking-tight uppercase sm:text-5xl lg:text-6xl";
 export default async function Page({
   params,
 }: {
@@ -48,12 +47,10 @@ export default async function Page({
         headline={campaign.headline}
         description={campaign.description}
       />
-      <Section tone="clear">
+      <Section>
         <Container>
           <Badge tone="yellow">What we are calling for</Badge>
-          <Heading size="sm" className={heading}>
-            Make it happen.
-          </Heading>
+          <Heading className="mt-5 mb-6">Make it happen.</Heading>
           <Text className="max-w-3xl">{campaign.intro}</Text>
           <div className="mt-10 grid gap-8 lg:grid-cols-3">
             {campaign.points.map((point, index) => (
@@ -61,10 +58,10 @@ export default async function Page({
                 className="border-t-8 border-border-strong pt-6"
                 key={point.title}
               >
-                <span className="font-display text-3xl font-extrabold text-emphasis">
+                <Heading as="span" size="md" className="text-emphasis">
                   {String(index + 1).padStart(2, "0")}
-                </span>
-                <Heading as="h3" size="md" className="my-4 tracking-normal">
+                </Heading>
+                <Heading as="h3" size="md" className="my-4">
                   {point.title}
                 </Heading>
                 <Text>{point.text}</Text>
@@ -73,36 +70,31 @@ export default async function Page({
           </div>
         </Container>
       </Section>
-      <Section
-        tone="muted"
-        spacing="compact"
-
-        id="the-call"
-      >
+      <Section tone="muted" spacing="compact" id="the-call">
         <Container layout="split" className="lg:grid-cols-[1fr_2fr]">
           <div>
             <Badge tone="yellow">The public letter</Badge>
-            <Heading size="sm" className={heading}>
-              Our open letter.
-            </Heading>
+            <Heading className="mt-5 mb-6">Our open letter.</Heading>
           </div>
-          <article className="max-w-prose border-2 border-border-strong bg-card p-6 sm:p-10">
-            {campaign.letter.map((paragraph, index) => (
-              <p
-                className={
-                  index === campaign.letter.length - 1
-                    ? "text-xl leading-relaxed font-bold text-emphasis"
-                    : "mb-6 text-lg leading-relaxed"
-                }
-                key={paragraph}
-              >
-                {paragraph}
-              </p>
-            ))}
-            <Button asChild variant="primary" className="mt-8">
-              <Link href="#sign">Add my signature ↑</Link>
-            </Button>
-          </article>
+          <Card asChild className="block max-w-prose sm:p-10">
+            <article>
+              {campaign.letter.map((paragraph, index) => (
+                <p
+                  className={
+                    index === campaign.letter.length - 1
+                      ? "text-xl leading-relaxed font-bold text-emphasis"
+                      : "mb-6 text-lg leading-relaxed"
+                  }
+                  key={paragraph}
+                >
+                  {paragraph}
+                </p>
+              ))}
+              <Button asChild variant="primary" className="mt-8">
+                <Link href="#sign">Add my signature ↑</Link>
+              </Button>
+            </article>
+          </Card>
         </Container>
       </Section>
     </main>

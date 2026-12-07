@@ -13,7 +13,7 @@ function Command({
   return (
     <CommandPrimitive
       data-slot="command"
-      className={cn("flex flex-col text-popover-foreground", className)}
+      className={cn("flex flex-col text-foreground", className)}
       {...props}
     />
   );

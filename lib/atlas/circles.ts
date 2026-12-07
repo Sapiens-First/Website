@@ -5,7 +5,14 @@ const ATLAS_ORGANIZATION_ID = "sapiens-first";
 const ATLAS_ORGANIZATION_NAME = "Sapiens First Movement";
 const ANCHOR_NAME = "Sapiens First Global";
 
-const HUES = ["var(--color-pink)", "var(--color-blue)", "var(--color-success)", "var(--color-purple)", "var(--color-coral)", "var(--color-navy)"];
+const HUES = [
+  "var(--color-pink)",
+  "var(--color-blue)",
+  "var(--color-success)",
+  "var(--color-purple)",
+  "var(--color-coral)",
+  "var(--color-navy)",
+];
 
 type CircleKind = "outer" | "anchor" | "branch" | "nested" | "role";
 
@@ -178,4 +185,30 @@ export function circleLayout(records: AtlasRow[]): CircleModel {
     place(root, 0, 0);
   }
   return { nodes, root, branches, anchor, unplaced };
+}
+
+export function markerColor(node: PackedNode): string {
+  const source = node.kind === "role" ? node.parent : node;
+  if (!source || source.kind === "outer") return "var(--color-foreground)";
+  if (source.kind === "anchor" || source.row.Name === "Sapiens First Global")
+    return "var(--color-yellow)";
+  return source.hue || "var(--color-foreground)";
+}
+
+export function circlesOf(node: PackedNode) {
+  return node.children.filter((child) => child.row.Type === "Circle");
+}
+
+export function rolesOf(node: PackedNode) {
+  return node.children.filter((child) => child.row.Type === "Role");
+}
+
+export function ancestors(node: PackedNode) {
+  const chain: PackedNode[] = [];
+  let parent = node.parent;
+  while (parent && parent.kind !== "outer") {
+    chain.unshift(parent);
+    parent = parent.parent;
+  }
+  return chain;
 }

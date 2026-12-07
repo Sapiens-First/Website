@@ -8,7 +8,7 @@ export function MonthSparks({ className }: { className?: string }) {
     <InView
       className={cn(
         styles.month,
-        "pointer-events-none grid rotate-2 grid-cols-[repeat(7,1.375rem)] gap-1.25 border-2 border-border-strong bg-white p-3 shadow-hard",
+        "pointer-events-none grid rotate-2 grid-cols-[repeat(7,1.375rem)] gap-1.25 border-2 border-border-strong bg-card p-3 shadow-hard",
         className,
       )}
       aria-hidden="true"

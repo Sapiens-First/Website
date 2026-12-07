@@ -1,6 +1,6 @@
 "use client";
 
-import { Heading } from "@/components/shared/heading";
+import { Eyebrow } from "@/components/shared/text";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -89,18 +89,13 @@ export function SiteHeader() {
           Sapiens First
         </Link>
         {!account && (
-          <Button asChild variant="primary" size="nav">
+          <Button asChild variant="primary">
             <Link href="/join" aria-current={isJoinPage ? "page" : undefined}>
               Join
             </Link>
           </Button>
         )}
-        <Button
-          asChild
-          variant="secondary"
-          size="nav"
-          className="max-[22.5rem]:hidden"
-        >
+        <Button asChild variant="secondary" className="max-[22.5rem]:hidden">
           <Link
             href="/donate"
             aria-current={path === "/donate" ? "page" : undefined}
@@ -168,9 +163,9 @@ export function SiteHeader() {
             >
               {navGroups.map((group) => (
                 <div key={group.title}>
-                  <Heading size="sm" className="mb-3 text-lg tracking-widest">
+                  <Eyebrow as="h2" tone="plain" className="mb-3">
                     {group.title}
-                  </Heading>
+                  </Eyebrow>
                   <ul className="grid list-none gap-1">
                     {group.links.map((link) => (
                       <li key={link.href}>

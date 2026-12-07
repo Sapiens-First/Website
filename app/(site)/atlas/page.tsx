@@ -52,7 +52,6 @@ export default async function Page() {
       >
         <HoldersProvider>
           <Section
-            tone="clear"
             spacing="none"
             className="border-b-0 pt-10 pb-6"
             id="atlas-hero"
@@ -61,21 +60,16 @@ export default async function Page() {
             <Badge tone="inverse" className="mb-3.5">
               Atlas
             </Badge>
-            <Heading
-              as="h1"
-
-              className="mb-2.5 normal-case"
-              id="atlas-title"
-            >
+            <Heading as="h1" className="mb-2.5 normal-case" id="atlas-title">
               How the movement works.
             </Heading>
             <Text className="max-w-[56ch]">
               Our circles and roles, and what each one is for. Signed-in members
               can also see who fills each role.
               {mission ? (
-                <span className="mt-1.5 block text-sm text-muted-foreground">
+                <Text as="span" size="sm" tone="muted" className="mt-1.5 block">
                   Our mission: {mission}
-                </span>
+                </Text>
               ) : null}
             </Text>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3.5">
@@ -93,11 +87,7 @@ export default async function Page() {
                       <strong>Domains</strong> maps our work.{" "}
                       <strong>People</strong> shows who fills each role.
                     </Text>
-                    <Heading
-                      as="h3"
-                      size="xs"
-                      className="mt-5 leading-normal font-bold tracking-normal normal-case"
-                    >
+                    <Heading as="h3" size="title" className="mt-5">
                       From mission to projects
                     </Heading>
                     <Text size="sm" className="my-3.5 max-w-3xl">
@@ -106,11 +96,7 @@ export default async function Page() {
                       mission to three months for projects. These are planning
                       guides, not deadlines.
                     </Text>
-                    <Heading
-                      as="h3"
-                      size="xs"
-                      className="mt-5 leading-normal font-bold tracking-normal normal-case"
-                    >
+                    <Heading as="h3" size="title" className="mt-5">
                       Reading a role
                     </Heading>
                     <Text size="sm" className="my-3.5 max-w-3xl">

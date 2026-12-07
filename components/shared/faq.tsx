@@ -1,3 +1,4 @@
+import { Heading } from "@/components/shared/heading";
 import type { ComponentProps, ReactNode } from "react";
 import {
   Accordion,
@@ -54,17 +55,19 @@ export function FaqItem({
         }
       >
         <span className="flex min-w-0 items-baseline gap-4">
-          <span
+          <Heading
+            as="span"
+            size="sm"
             className={cn(
-              "shrink-0 font-display text-xl font-extrabold",
+              "shrink-0",
               numberColors[(number - 1) % numberColors.length],
             )}
           >
             {String(number).padStart(2, "0")}
-          </span>
-          <span className="min-w-0 font-display text-xl font-bold tracking-tight text-balance wrap-break-word uppercase sm:text-2xl">
+          </Heading>
+          <Heading as="span" size="sm" className="min-w-0">
             {question}
-          </span>
+          </Heading>
         </span>
       </AccordionTrigger>
       <AccordionContent className="pr-6 pb-8 pl-10 **:last:mb-0 sm:pr-12 [&_:is(p,ul,ol)]:mb-3.5 [&_:is(p,ul,ol)]:max-w-3xl [&_:is(p,ul,ol)]:text-base [&_:is(p,ul,ol)]:leading-relaxed [&_:is(p,ul,ol)]:font-medium [&_:is(ul,ol)]:pl-5 [&_li]:mb-1.5 [&_ul]:list-disc">

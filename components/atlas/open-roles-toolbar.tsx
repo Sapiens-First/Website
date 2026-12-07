@@ -1,5 +1,6 @@
 "use client";
 
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import {
@@ -51,7 +52,7 @@ export function OpenRolesToolbar({
   const hasFilters = filterChips(filters).length > 0;
 
   return (
-    <div className="mb-4 hidden border border-border bg-card p-2.5 sm:block">
+    <Card size="sm" tone="subtle" className="mb-4 hidden p-2.5 sm:block">
       <div className="flex flex-wrap items-center gap-2">
         <RegionToggle
           className="shrink-0"
@@ -122,7 +123,7 @@ export function OpenRolesToolbar({
           <ActiveChips filters={filters} onChange={onChange} />
         </div>
       ) : null}
-    </div>
+    </Card>
   );
 }
 
@@ -289,7 +290,6 @@ export function ActiveChips({
           key={chip.id}
           type="button"
           onClick={() => removeChip(chip.id)}
-          variant="pill"
           size="sm"
           className="min-h-9 shrink-0"
         >

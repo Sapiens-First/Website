@@ -1,5 +1,6 @@
 "use client";
 
+import { Card } from "@/components/ui/card";
 import { Heading } from "@/components/shared/heading";
 import { type ComponentProps, useActionState } from "react";
 import { Container } from "@/components/shared/container";
@@ -67,23 +68,24 @@ function AgreementForm({
       <Heading size="sm">As a member of Sapiens First, I agree to:</Heading>
       <ol className="mt-5 grid gap-3 sm:grid-cols-2">
         {commitments.map(({ title, body }, index) => (
-          <li
-            key={title}
-            className="flex gap-4 border-2 border-border-strong bg-card p-4 sm:p-5"
-          >
-            <span
-              aria-hidden="true"
-              className="grid size-9 shrink-0 place-items-center border-2 border-border-strong bg-primary font-display text-lg font-extrabold"
-            >
-              {index + 1}
-            </span>
-            <p className="leading-snug">
-              <strong className="block font-display text-xl font-extrabold uppercase">
-                {title}
-              </strong>
-              <span className="mt-1 block">{body}</span>
-            </p>
-          </li>
+          <Card asChild size="sm" key={title} className="flex-row sm:p-5">
+            <li>
+              <span
+                aria-hidden="true"
+                className="grid size-9 shrink-0 place-items-center border-2 border-border-strong bg-primary font-display text-lg font-extrabold"
+              >
+                {index + 1}
+              </span>
+              <div>
+                <Heading as="strong" size="sm" className="block">
+                  {title}
+                </Heading>
+                <Text size="base" className="mt-1">
+                  {body}
+                </Text>
+              </div>
+            </li>
+          </Card>
         ))}
       </ol>
       <aside className="mt-5 border-l-4 border-border-strong bg-muted p-4 text-sm leading-relaxed sm:p-5">

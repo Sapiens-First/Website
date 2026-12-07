@@ -12,7 +12,6 @@ export function SplitHero({
 }: ComponentProps<"section">) {
   return (
     <Section
-      tone="clear"
       spacing="none"
       className={cn(
         "grid min-h-screen grid-cols-1 border-b-2 max-sm:min-h-0 lg:grid-cols-2",
@@ -44,9 +43,8 @@ export function HeroCopy({
 export function HeroLede({ className = "", ...props }: ComponentProps<"p">) {
   return (
     <Text
-      size="lg"
       className={cn(
-        "relative z-2 mt-7.5 mb-6.5 max-w-md font-bold max-sm:max-w-none max-sm:text-base",
+        "relative z-2 mt-7.5 mb-6.5 max-w-md font-bold max-sm:max-w-none",
         className,
       )}
       {...props}
@@ -84,7 +82,7 @@ export function HeroCollage({
           <div
             className={cn(
               poster,
-              "right-[6%] bottom-[8%] bg-inverse text-white",
+              "right-[6%] bottom-[8%] bg-inverse text-inverse-foreground",
             )}
           >
             {posters[0]}
@@ -110,7 +108,7 @@ export function HeroCollage({
   );
 }
 
-const focusNumberColors = ["text-emphasis", "text-blue-dark", "text-purple"];
+const focusNumberColors = ["text-emphasis", "text-blue", "text-purple"];
 
 export function FocusList({
   items,

@@ -1,20 +1,19 @@
 "use client";
 
-import { roleCount, type PackedNode } from "@/lib/atlas/circles";
-import type { FillState } from "@/lib/atlas/model";
 import {
-  Sapling,
   circlesOf,
   markerColor,
+  roleCount,
   rolesOf,
-  fillLabel,
-  marker,
-  plural,
-  rowLink,
-  rowList,
-  selectedName,
-} from "@/components/atlas/atlas-ui";
-import { SeeAllList } from "@/components/atlas/option-search";
+  type PackedNode,
+} from "@/lib/atlas/circles";
+import { plural, type FillState } from "@/lib/atlas/model";
+import {
+  FillLabel,
+  Marker,
+  RowLink,
+  SeeAllList,
+} from "@/components/atlas/option-search";
 import { Eyebrow, Text } from "@/components/shared/text";
 import { cn } from "@/lib/cn";
 type Layout = { list: string; item: string; node: string; root: string };
@@ -91,24 +90,20 @@ function Node({
           <a
             href={`${hashBase}/${node.row.ID}`}
             data-opt-id={node.row.ID}
-            className={cn(
-              "inline-flex min-h-11 items-center gap-2 font-display text-xl leading-none font-bold uppercase hover:text-emphasis",
-              selectedName,
-            )}
+            className="inline-flex min-h-11 items-center gap-2 font-display text-xl leading-none font-bold uppercase hover:text-emphasis aria-[current=true]:underline aria-[current=true]:decoration-primary aria-[current=true]:decoration-3 aria-[current=true]:underline-offset-4"
             aria-current={selected === node.row.ID ? "true" : undefined}
           >
-            <span
-              className={marker}
-              style={{
-                background: mark ? FILL_COLOR[mark] : markerColor(node),
-              }}
-              aria-hidden="true"
-            />
+            <Marker color={mark ? FILL_COLOR[mark] : markerColor(node)} />
             {node.row.Name}
           </a>
-          <span className="mt-0.5 mb-2 ml-4.5 text-xs text-muted-foreground">
+          <Text
+            as="span"
+            size="caption"
+            tone="muted"
+            className="mt-0.5 mb-2 ml-4.5"
+          >
             {plural(roleCount(node), "role")}
-          </span>
+          </Text>
         </header>
         {hub && node.row.Purpose ? (
           <Text size="caption" tone="muted" className="mb-1">
@@ -120,36 +115,21 @@ function Node({
             items={roles}
             noun="role"
             itemKey={(role) => role.row.ID}
-            listClassName={cn(rowList, "mt-1.5 *:last:*:border-b-0")}
+            listClassName="mt-1.5 *:last:*:border-b-0"
             forceOpen={roles.slice(5).some((role) => role.row.ID === selected)}
             renderItem={(role) => {
               const roleMark = marks?.[role.row.ID];
               return (
-                <a
+                <RowLink
                   href={`${hashBase}/${role.row.ID}`}
                   data-opt-id={role.row.ID}
-                  className={rowLink}
                   aria-current={selected === role.row.ID ? "true" : undefined}
                 >
-                  {roleMark ? (
-                    <span
-                      className={marker}
-                      style={{ background: FILL_COLOR[roleMark] }}
-                      aria-hidden="true"
-                    />
-                  ) : null}
+                  {roleMark ? <Marker color={FILL_COLOR[roleMark]} /> : null}
                   <span className="min-w-0 flex-1">{role.row.Name}</span>
                   {saplings?.has(role.row.ID) ? <Sapling /> : null}
-                  {roleMark ? (
-                    <span className={fillLabel} data-fill={roleMark}>
-                      {roleMark === "filled"
-                        ? "Filled"
-                        : roleMark === "open"
-                          ? "Open"
-                          : "Roadmap"}
-                    </span>
-                  ) : null}
-                </a>
+                  {roleMark ? <FillLabel fill={roleMark} /> : null}
+                </RowLink>
               );
             }}
           />
@@ -215,5 +195,36 @@ export function AtlasChart({
         ))}
       </ul>
     </div>
+  );
+}
+
+export function Sapling({ labelled = true }: { labelled?: boolean }) {
+  return (
+    <span
+      role={labelled ? "img" : undefined}
+      aria-label={labelled ? "Assumed in the past two weeks" : undefined}
+      aria-hidden={labelled ? undefined : true}
+      title="Assumed in the past two weeks"
+      data-sapling=""
+      className="inline-flex size-4 shrink-0 items-center justify-center text-success"
+    >
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+        <path
+          d="M7 12.5V6.5"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+        <path
+          d="M7 7.2c0-2.2 1.6-3.4 3.6-3.6-0.2 2.2-1.5 3.6-3.6 3.6Z"
+          fill="currentColor"
+        />
+        <path
+          d="M7 8.4c0-1.8-1.5-2.8-3.2-3 0.2 1.8 1.4 3 3.2 3Z"
+          fill="currentColor"
+          opacity="0.75"
+        />
+      </svg>
+    </span>
   );
 }

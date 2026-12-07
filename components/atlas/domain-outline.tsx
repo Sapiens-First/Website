@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Fragment, useMemo, useRef, useState, type KeyboardEvent } from "react";
@@ -19,10 +20,9 @@ import {
   type AtlasRow,
   type HierarchyNode,
 } from "@/lib/atlas/model";
-import { RecordLink } from "./record-details";
-import { TypeIcon } from "./atlas-ui";
+import { RecordLink, TypeIcon } from "./record-details";
 import { cn } from "@/lib/cn";
-import { Text } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 
 const bandClasses = [
   "font-display text-xl font-bold",
@@ -193,10 +193,14 @@ export function DomainOutline({
             <TypeIcon type={node.row.Type} />
             {highlighted(node.row.Name)}
           </a>
-          <span className="ml-auto flex-none pl-2.5 text-xs font-bold tracking-wide whitespace-nowrap text-foreground">
+          <Eyebrow
+            as="span"
+            tone="plain"
+            className="ml-auto flex-none pl-2.5 whitespace-nowrap"
+          >
             {labels[node.row.Type] || node.row.Type}
             {!open && node.children.length ? ` · ${node.children.length}` : ""}
-          </span>
+          </Eyebrow>
         </div>
         {open && node.children.length > 0 && (
           <ul
@@ -213,7 +217,7 @@ export function DomainOutline({
     );
   }
   return (
-    <div className="min-w-0 border border-border bg-card px-2.5 py-1.5">
+    <Card size="sm" tone="subtle" className="block min-w-0 px-2.5 py-1.5">
       {chain.length > 0 && (
         <nav
           className="mx-1 mt-1 mb-0.5 font-body text-xs leading-loose font-bold tracking-normal wrap-anywhere text-foreground [&_a]:text-inherit [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-emphasis"
@@ -290,7 +294,7 @@ export function DomainOutline({
               <Text size="sm" className="mb-3">
                 No Atlas items match “{query}”.
               </Text>
-              <Button variant="pill" size="sm" onClick={clearSearch}>
+              <Button size="sm" onClick={clearSearch}>
                 Clear search
               </Button>
             </div>
@@ -323,9 +327,7 @@ export function DomainOutline({
           <AccordionItem value="unplaced">
             <AccordionTrigger className="flex-none justify-start gap-2 text-xs font-bold">
               Uncategorized
-              <Badge tone="chip" className="bg-muted leading-none">
-                {unplaced.length}
-              </Badge>
+              <Badge tone="outline">{unplaced.length}</Badge>
             </AccordionTrigger>
             <AccordionContent className="[&_a]:flex [&_a]:items-center [&_a]:gap-2 [&_a]:p-1.5 [&_a:hover]:bg-subtle [&_a:hover]:text-emphasis">
               <Text size="caption" className="mt-2.5">
@@ -345,6 +347,6 @@ export function DomainOutline({
           </AccordionItem>
         </Accordion>
       )}
-    </div>
+    </Card>
   );
 }

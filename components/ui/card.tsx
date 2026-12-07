@@ -1,25 +1,35 @@
 import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 import { cn } from "@/lib/cn";
 
+const cardVariants = cva(
+  "flex flex-col overflow-hidden bg-card text-base text-foreground backdrop-blur-card",
+  {
+    variants: {
+      size: { default: "gap-6 p-6", sm: "gap-4 p-4" },
+      tone: {
+        default: "border-2 border-frame",
+        subtle: "border border-border",
+      },
+    },
+    defaultVariants: { size: "default", tone: "default" },
+  },
+);
+
 function Card({
   className,
-  size = "default",
+  size,
+  tone,
   asChild = false,
   ...props
-}: React.ComponentProps<"div"> & {
-  size?: "default" | "sm";
-  asChild?: boolean;
-}) {
+}: React.ComponentProps<"div"> &
+  VariantProps<typeof cardVariants> & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "div";
   return (
     <Comp
       data-slot="card"
-      data-size={size}
-      className={cn(
-        "group/card flex flex-col gap-(--card-spacing) overflow-hidden border-2 border-frame bg-card py-(--card-spacing) text-base text-card-foreground backdrop-blur-card [--card-spacing:--spacing(6)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] data-[size=sm]:has-data-[slot=card-footer]:pb-0",
-        className,
-      )}
+      className={cn(cardVariants({ size, tone }), className)}
       {...props}
     />
   );

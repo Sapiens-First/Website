@@ -31,11 +31,7 @@ export default async function Page() {
         <Badge tone="inverse" className="mb-3">
           Atlas
         </Badge>
-        <Heading
-          as="h1"
-
-          className="normal-case"
-        >
+        <Heading as="h1" className="normal-case">
           Sign-in is temporarily unavailable
         </Heading>
         <Text className="mt-3">

@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { Eyebrow, Text } from "@/components/shared/text";
 import {
   Accordion,
@@ -5,10 +6,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import { cn } from "@/lib/cn";
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 import {
   isCurrent,
   parentField,
@@ -19,7 +19,6 @@ import {
   type Format,
 } from "@/lib/atlas/model";
 import { useAtlasLookups, AssigneeChip } from "@/components/atlas/holders";
-import { TypeIcon } from "@/components/atlas/atlas-ui";
 
 export function RecordLink({
   id,
@@ -71,9 +70,9 @@ export function Ownership({ row, format }: { row: AtlasRow; format?: Format }) {
       {result.ids.map((id) => {
         const owner = rowsById.get(id);
         return owner && assigneeName(owner) ? (
-          <p key={id} className={"mt-2 text-xs leading-relaxed"}>
+          <Text key={id} size="caption" className="mt-2">
             Energized by <Assignee row={owner} />
-          </p>
+          </Text>
         ) : null;
       })}
       {result.kind === "undelegated" && (
@@ -240,143 +239,183 @@ export function RecordDetails({
     succeeds: ["Succeeds", "Succeeded by"],
   };
   return (
-    <Section
-      tone="clear"
-      spacing="none"
+    <Card
+      asChild
+      tone="subtle"
       className={cn(
-        "mb-5 scroll-mt-36 border border-t-3 border-border border-t-emphasis bg-card p-6 max-md:p-4",
+        "mb-5 scroll-mt-36 gap-0 border-t-4 border-t-emphasis max-md:p-4",
         compact && "max-h-200 overflow-y-auto p-5 max-md:max-h-none",
       )}
-      aria-labelledby="record-title"
     >
-      <a
-        className="text-xs font-bold tracking-wide text-foreground hover:text-emphasis"
-        href={`#${group}/${format}`}
-      >
-        {format === "circles"
-          ? "← All circles"
-          : format === "outline"
-            ? "← Full explorer"
-            : format === "alignment"
-              ? "← Alignment matrix"
-              : "← Back to list"}
-      </a>
-      <Heading
-        size="sm"
-        className="mt-4 font-bold tracking-normal wrap-anywhere normal-case"
-        id="record-title"
-        tabIndex={-1}
-      >
-        {row && <TypeIcon type={row.Type} />}
-        {row?.Name || "Record not found"}
-      </Heading>
-      {!row ? (
-        <p>No record exists for {id}.</p>
-      ) : (
-        <>
-          <Text size="caption" className="tracking-wide">
-            {row.ID} · {row.Type} · {row.Status}
-          </Text>
-          {parents.length > 0 && (
-            <>
-              <Eyebrow as="h3" tone="plain" className={sub}>
-                Part of
-              </Eyebrow>
-              <LinkedRecords ids={parents} format={format} />
-            </>
-          )}
-          <Text size="base" className="mt-4">
-            {row.Purpose || "Purpose not documented."}
-          </Text>
-          {group === "domains" ? (
-            <>
-              <Eyebrow as="h3" tone="plain" className={sub}>
-                Responsibility
-              </Eyebrow>
-              <Ownership row={row} format={format} />
-            </>
-          ) : (
-            owned.length > 0 && (
+      <section aria-labelledby="record-title">
+        <a
+          className="text-xs font-bold tracking-wide text-foreground hover:text-emphasis"
+          href={`#${group}/${format}`}
+        >
+          {format === "circles"
+            ? "← All circles"
+            : format === "outline"
+              ? "← Full explorer"
+              : format === "alignment"
+                ? "← Alignment matrix"
+                : "← Back to list"}
+        </a>
+        <Heading
+          size="title"
+          className="mt-4 wrap-anywhere"
+          id="record-title"
+          tabIndex={-1}
+        >
+          {row && <TypeIcon type={row.Type} />}
+          {row?.Name || "Record not found"}
+        </Heading>
+        {!row ? (
+          <p>No record exists for {id}.</p>
+        ) : (
+          <>
+            <Text size="caption" className="">
+              {row.ID} · {row.Type} · {row.Status}
+            </Text>
+            {parents.length > 0 && (
               <>
                 <Eyebrow as="h3" tone="plain" className={sub}>
-                  Linked work
+                  Part of
                 </Eyebrow>
-                <LinkedRecords ids={owned} />
+                <LinkedRecords ids={parents} format={format} />
               </>
-            )
-          )}
-          {group === "governance" && row.Status !== "Retired" && (
-            <>
-              <Eyebrow as="h3" tone="plain" className={sub}>
-                Filled by
-              </Eyebrow>
-              <p>
-                <Assignee row={row} />
-              </p>
-            </>
-          )}
-          <FieldsList fields={extraFields(row)} layout={layout} />
-          {children.length > 0 && (
-            <>
-              <Eyebrow as="h3" tone="plain" className={sub}>
-                Contains
-              </Eyebrow>
-              <LinkedRecords ids={children} format={format} />
-            </>
-          )}
-          {(history.length > 0 || notes.length > 0) && (
-            <Accordion type="single" collapsible>
-              <AccordionItem
-                value="item"
-                className="mt-5 border-t border-t-border pt-3.5"
-              >
-                <AccordionTrigger className="flex-none justify-start font-bold text-foreground underline underline-offset-2 hover:text-emphasis">
-                  History &amp; notes
-                </AccordionTrigger>
-                <AccordionContent>
-                  {notes.length > 0 && (
-                    <FieldsList fields={notes} layout={layout} />
-                  )}
-                  <ul className="list-none text-sm leading-normal">
-                    {history.map((relation) => {
-                      const outgoing = relation["From ID"] === id;
-                      const state = isCurrent(relation, today)
-                        ? "Current"
-                        : relation["Valid from"] &&
-                            today < relation["Valid from"]
-                          ? "Scheduled"
-                          : "Ended";
-                      const dates =
-                        relation["Valid from"] || relation["Valid until"]
-                          ? `${relation["Valid from"] || "start not recorded"} → ${relation["Valid until"] || "ongoing"}`
-                          : "Dates not recorded";
-                      return (
-                        <li
-                          key={relation.ID}
-                          className="mb-2.5 border-l-2 border-l-border pl-3.5"
-                        >
-                          {labels[relation.Relationship]?.[outgoing ? 0 : 1]}{" "}
-                          <RecordLink
-                            id={relation[outgoing ? "To ID" : "From ID"]}
-                          />
-                          <small className="block text-xs">
-                            {dates} · {state}
-                          </small>
-                          {relation.Notes && (
-                            <small className="block text-xs">
-                              {relation.Notes}
-                            </small>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-          )}
-        </>
-      )}
-    </Section>
+            )}
+            <Text size="base" className="mt-4">
+              {row.Purpose || "Purpose not documented."}
+            </Text>
+            {group === "domains" ? (
+              <>
+                <Eyebrow as="h3" tone="plain" className={sub}>
+                  Responsibility
+                </Eyebrow>
+                <Ownership row={row} format={format} />
+              </>
+            ) : (
+              owned.length > 0 && (
+                <>
+                  <Eyebrow as="h3" tone="plain" className={sub}>
+                    Linked work
+                  </Eyebrow>
+                  <LinkedRecords ids={owned} />
+                </>
+              )
+            )}
+            {group === "governance" && row.Status !== "Retired" && (
+              <>
+                <Eyebrow as="h3" tone="plain" className={sub}>
+                  Filled by
+                </Eyebrow>
+                <p>
+                  <Assignee row={row} />
+                </p>
+              </>
+            )}
+            <FieldsList fields={extraFields(row)} layout={layout} />
+            {children.length > 0 && (
+              <>
+                <Eyebrow as="h3" tone="plain" className={sub}>
+                  Contains
+                </Eyebrow>
+                <LinkedRecords ids={children} format={format} />
+              </>
+            )}
+            {(history.length > 0 || notes.length > 0) && (
+              <Accordion type="single" collapsible>
+                <AccordionItem
+                  value="item"
+                  className="mt-5 border-t border-t-border pt-3.5"
+                >
+                  <AccordionTrigger className="flex-none justify-start font-bold text-foreground underline underline-offset-2 hover:text-emphasis">
+                    History &amp; notes
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    {notes.length > 0 && (
+                      <FieldsList fields={notes} layout={layout} />
+                    )}
+                    <ul className="list-none text-sm leading-normal">
+                      {history.map((relation) => {
+                        const outgoing = relation["From ID"] === id;
+                        const state = isCurrent(relation, today)
+                          ? "Current"
+                          : relation["Valid from"] &&
+                              today < relation["Valid from"]
+                            ? "Scheduled"
+                            : "Ended";
+                        const dates =
+                          relation["Valid from"] || relation["Valid until"]
+                            ? `${relation["Valid from"] || "start not recorded"} → ${relation["Valid until"] || "ongoing"}`
+                            : "Dates not recorded";
+                        return (
+                          <li
+                            key={relation.ID}
+                            className="mb-2.5 border-l-2 border-l-border pl-3.5"
+                          >
+                            {labels[relation.Relationship]?.[outgoing ? 0 : 1]}{" "}
+                            <RecordLink
+                              id={relation[outgoing ? "To ID" : "From ID"]}
+                            />
+                            <Text as="span" size="caption" className="block">
+                              {dates} · {state}
+                            </Text>
+                            {relation.Notes && (
+                              <Text as="span" size="caption" className="block">
+                                {relation.Notes}
+                              </Text>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            )}
+          </>
+        )}
+      </section>
+    </Card>
+  );
+}
+
+const masks = {
+  circle:
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='8' r='2.4' fill='%23000'/%3E%3C/svg%3E\")",
+  role: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='5.4' r='2.6' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3Cpath d='M2.6 14c.7-3 2.8-4.6 5.4-4.6s4.7 1.6 5.4 4.6' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E\")",
+  mission:
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1v14M8 3l5 2.5L8 8 3 5.5 8 3z' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E\")",
+  pillar:
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5l6 3v3c0 4-2.6 6.4-6 7-3.4-.6-6-3-6-7v-3z' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E\")",
+  program:
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 2.5v11M2.5 2.5h8.3l-1.6 2.7 1.6 2.6H2.5' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E\")",
+  project:
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2.5' y='2.5' width='11' height='11' rx='2' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3Cpath d='M5 8.2l2 2 4-4.4' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\")",
+  product:
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5l6 3.3v6.4L8 14.5l-6-3.3V4.8z' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M2 4.8L8 8l6-3.2M8 8v6.5' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E\")",
+};
+
+const types: Record<string, keyof typeof masks> = {
+  Mission: "mission",
+  Pillar: "pillar",
+  Objective: "pillar",
+  Program: "program",
+  Domain: "product",
+  "Product/Service": "product",
+  Project: "project",
+  Circle: "circle",
+  Role: "role",
+  Person: "role",
+};
+
+export function TypeIcon({ type }: { type: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="mr-2 inline-block size-4 flex-none bg-current mask-(--icon) mask-contain mask-center mask-no-repeat align-[-3px] opacity-82"
+      style={{ "--icon": masks[types[type] || "role"] } as CSSProperties}
+    />
   );
 }

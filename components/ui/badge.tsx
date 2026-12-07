@@ -10,11 +10,10 @@ const badgeVariants = cva(
       tone: {
         accent: "bg-accent text-emphasis",
         yellow: "bg-yellow text-foreground",
-        blue: "bg-blue-dark text-white",
         purple: "bg-purple text-white",
         inverse: "bg-inverse text-inverse-foreground",
         outline: "border-2 border-border-strong bg-card text-foreground",
-        chip: "border border-border bg-card font-bold tracking-normal normal-case text-foreground",
+        success: "bg-success/15 text-success-foreground",
       },
       size: {
         default: "px-2.5 py-1.5 text-xs",
@@ -22,7 +21,6 @@ const badgeVariants = cva(
       },
     },
     compoundVariants: [
-      { tone: "chip", size: "default", className: "py-1" },
       {
         tone: "outline",
         size: "default",

@@ -21,7 +21,6 @@ const routes = [
   "/policy",
   "/privacy",
   "/careers",
-  "/careers/builder",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

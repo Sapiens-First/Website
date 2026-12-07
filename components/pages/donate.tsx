@@ -5,7 +5,11 @@ import styles from "./donate.module.css";
 
 const people = [
   { x: 68, y: 70, fill: "var(--color-yellow)" },
-  { x: 210, y: 82, fill: "var(--color-blue-soft)" },
+  {
+    x: 210,
+    y: 82,
+    fill: "color-mix(in oklch, var(--color-blue) 15%, var(--color-white))",
+  },
   { x: 135, y: 206, fill: "var(--color-coral)" },
 ];
 
@@ -166,13 +170,13 @@ export function SeedCities({ className }: { className?: string }) {
 }
 
 const cities = [
-  [22, 16], // Redding
-  [30, 36], // Sacramento
-  [17, 43], // San Francisco
-  [24, 48], // San Jose
-  [45, 56], // Fresno
-  [52, 68], // Bakersfield
-  [57, 80], // Los Angeles
-  [70, 82], // Riverside
-  [70, 93], // San Diego
+  [22, 16],
+  [30, 36],
+  [17, 43],
+  [24, 48],
+  [45, 56],
+  [52, 68],
+  [57, 80],
+  [70, 82],
+  [70, 93],
 ] as const;

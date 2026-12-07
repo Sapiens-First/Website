@@ -3,6 +3,7 @@ import "server-only";
 import { cache } from "react";
 import {
   isAuthSessionMissingError,
+  type AuthError,
   type SupabaseClient,
 } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
@@ -19,17 +20,21 @@ export function memberReturnPath(value: unknown) {
     : "/dashboard";
 }
 
+export function isAuthOutage(error: AuthError | null) {
+  return (
+    !!error &&
+    !isAuthSessionMissingError(error) &&
+    error.status !== 401 &&
+    error.status !== 403
+  );
+}
+
 class AccountAuthenticationError extends Error {}
 
 const getCurrentAccount = cache(async () => {
   const supabase = await createAuthSupabaseClient(true);
   const { data, error } = await supabase.auth.getUser();
-  if (
-    error &&
-    !isAuthSessionMissingError(error) &&
-    error.status !== 401 &&
-    error.status !== 403
-  ) {
+  if (isAuthOutage(error)) {
     throw new AccountAuthenticationError(
       "Account authentication is temporarily unavailable.",
       { cause: error },

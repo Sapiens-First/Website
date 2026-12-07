@@ -94,7 +94,7 @@ export function FocusConverge({ className }: { className?: string }) {
           key={area.title}
           className={cn(
             styles.tag,
-            "absolute z-3 flex items-center gap-2 border-2 border-border-strong bg-white px-[13px] py-2.5 text-xs font-extrabold uppercase before:aspect-square before:w-2.5 before:rounded-full before:border-[1.5px] before:border-border-strong before:bg-(--c) before:content-['']",
+            "absolute z-3 flex items-center gap-2 border-2 border-border-strong bg-card px-[13px] py-2.5 text-xs font-extrabold uppercase before:aspect-square before:w-2.5 before:rounded-full before:border-[1.5px] before:border-border-strong before:bg-(--c) before:content-['']",
             area.tag,
           )}
           style={{ "--c": area.color, "--i": i } as CSSProperties}
@@ -152,7 +152,7 @@ const steps = [
   },
   {
     title: "State campaigns",
-    color: "bg-blue-soft",
+    color: "bg-blue-light",
     icon: (
       <path d="M5 14h8L29 7v22l-16-7H5zM11 22l3 10h6l-3-9M32 15h2M32 21h2"></path>
     ),
@@ -219,11 +219,7 @@ export function PlanSteps() {
                 </svg>
               </span>
             </span>
-            <Heading
-              as="h3"
-              size="md"
-              className="leading-tight tracking-normal"
-            >
+            <Heading as="h3" size="md">
               {step.title}
             </Heading>
           </li>

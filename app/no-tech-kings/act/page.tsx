@@ -57,7 +57,7 @@ export default function Page() {
             />
             <Eyebrow
               tone="plain"
-              className={cn(ntk.rise, "mb-3.5 text-base")}
+              className={cn(ntk.rise, "mb-3.5")}
               style={d(".1s")}
             >
               {actCopy.heroDate}
@@ -77,7 +77,6 @@ export default function Page() {
               </span>
             </Heading>
             <Text
-              size="lg"
               className={cn(ntk.rise, "mx-auto mt-5 max-w-136 text-balance")}
               style={d(".28s")}
             >
@@ -111,7 +110,7 @@ export default function Page() {
             <Heading size="xl" className="max-sm:text-3xl max-sm:hyphens-auto">
               {actCopy.whyTitle}
             </Heading>
-            <Text size="lg" className="mt-5 max-w-136 max-w-160 text-balance">
+            <Text className="mt-5 max-w-136 max-w-160 text-balance">
               {actCopy.whyLede}
             </Text>
             <ol className="mt-10 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
@@ -119,12 +118,12 @@ export default function Page() {
                 <Card key={point.title} asChild className="gap-2.5 px-5">
                   <li>
                     <Eyebrow as="span">0{i + 1}</Eyebrow>
-                    <Heading as="h3" size="xs" className="sm:text-2xl">
+                    <Heading as="h3" size="sm">
                       {point.title}
                     </Heading>
-                    <p className="text-base leading-normal text-foreground/90">
+                    <Text size="base" className="text-foreground/90">
                       {point.body}
-                    </p>
+                    </Text>
                   </li>
                 </Card>
               ))}
@@ -141,7 +140,7 @@ export default function Page() {
         <NtkScene className="flex-col pb-20" id="write">
           <div className="w-full max-w-3xl" data-inview>
             <Heading size="xl">{actCopy.writeTitle}</Heading>
-            <Text tone="muted" className="mt-4 sm:text-xl">
+            <Text tone="muted" className="mt-4">
               Three steps. Your email goes from your own inbox to{" "}
               {governor.email}.
             </Text>

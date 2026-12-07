@@ -107,7 +107,14 @@ export function ProfileForm({
                 <Label htmlFor={field}>
                   {definition.label}
                   {!required && (
-                    <span className="ml-2 text-sm font-normal">(optional)</span>
+                    <Text
+                      as="span"
+                      size="sm"
+                      tone="muted"
+                      className="ml-2 font-normal"
+                    >
+                      (optional)
+                    </Text>
                   )}
                 </Label>
                 {field === "country_code" ? (

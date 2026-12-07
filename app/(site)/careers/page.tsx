@@ -28,18 +28,8 @@ export default function Page() {
           good. Join a small team with high ownership, fast iteration, and a
           strong bias toward shipping.
         </Text>
-        <Section
-          tone="clear"
-          spacing="none"
-
-          aria-labelledby="open-roles"
-        >
-          <Heading
-            size="title"
-            className="mb-5"
-
-            id="open-roles"
-          >
+        <Section spacing="none" aria-labelledby="open-roles">
+          <Heading size="title" className="mb-5" id="open-roles">
             Open roles
           </Heading>
           <Text tone="muted" className="border-t border-t-border py-7">

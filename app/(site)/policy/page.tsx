@@ -98,8 +98,7 @@ const pillarColors = [
   "[--pillar-color:var(--color-purple)]",
 ];
 const pillarClass = "mb-16 border-b-0 last:mb-0";
-const headingClass =
-  "mb-3.5 border-b-6 border-(--pillar-color) pb-4 text-left font-display text-4xl leading-none font-extrabold tracking-normal uppercase lg:text-5xl xl:text-6xl";
+const headingClass = "mb-3.5 border-b-6 border-(--pillar-color) pb-4 text-left";
 const bodyClass = "mb-4 last:mb-0 [&_strong]:font-bold";
 
 export default function Page() {
@@ -125,7 +124,7 @@ export default function Page() {
         </Container>
       </div>
       <main>
-        <Section tone="clear">
+        <Section>
           <Container>
             <div className="flex items-start gap-14 max-lg:flex-col max-lg:gap-8">
               <aside className="sticky top-24 max-h-180 w-60 shrink-0 scrollbar-thin [scrollbar-color:var(--color-border)_transparent] overflow-y-auto max-lg:static max-lg:max-h-none max-lg:w-full max-lg:overflow-visible">
@@ -134,24 +133,20 @@ export default function Page() {
               <div className="min-w-0 flex-1">
                 <div className="[counter-reset:policy-num]">
                   <Section
-                    tone="clear"
                     spacing="none"
                     className={cn(
                       pillarClass,
                       "[--pillar-color:var(--color-coral)]",
                     )}
-
                     id="overview"
                   >
-                    <div className={headingClass}>
-                      <span className="text-foreground">Overview</span>
-                    </div>
-                    <Text size="lg" className={bodyClass}>
+                    <Heading className={headingClass}>Overview</Heading>
+                    <Text className={bodyClass}>
                       Broadly, Sapiens First advocates to protect humanity,
                       strengthen democracy, and build a shared future in the age
                       of AI.
                     </Text>
-                    <Text size="lg" className={bodyClass}>
+                    <Text className={bodyClass}>
                       Our approach to policy advocacy is:
                     </Text>
                     <ul className="mb-4 flex list-disc flex-col gap-2 pl-5 text-lg leading-normal marker:text-emphasis xl:text-xl">
@@ -165,7 +160,7 @@ export default function Page() {
                         issues.
                       </li>
                     </ul>
-                    <Text size="lg" className={bodyClass}>
+                    <Text className={bodyClass}>
                       This page represents an early draft of policies, which we
                       share in the spirit of transparency and collaboration.
                       We&apos;d like to develop policies in collaboration with
@@ -177,19 +172,15 @@ export default function Page() {
                   <PolicyAccordion>
                     {pillars.map((pillar, index) => (
                       <Section
-                        tone="clear"
                         spacing="none"
                         className={cn(pillarClass, pillarColors[index])}
-
                         id={pillar.id}
                         key={pillar.id}
                       >
-                        <div className={headingClass}>
-                          <span className="text-foreground">
-                            {pillar.title}
-                          </span>
-                        </div>
-                        <Text size="lg" className={cn(bodyClass, "mt-4 mb-8")}>
+                        <Heading className={headingClass}>
+                          {pillar.title}
+                        </Heading>
+                        <Text className={cn(bodyClass, "mt-4 mb-8")}>
                           {pillar.lead}
                         </Text>
                         {pillar.policies.map((policy) => (
@@ -201,14 +192,18 @@ export default function Page() {
                             data-policy-card
                           >
                             <AccordionTrigger className="w-full border-l-6 border-(--pillar-color) px-6 py-5 focus-visible:-outline-offset-2 focus-visible:outline-primary/40 max-sm:p-4 [&>svg]:opacity-55 aria-expanded:[&>svg]:opacity-100">
-                              <span className="font-display text-2xl leading-tight font-extrabold tracking-normal uppercase before:mr-3 before:font-bold before:tracking-wide before:content-[counter(policy-num,decimal-leading-zero)] xl:text-3xl">
+                              <Heading
+                                as="span"
+                                size="sm"
+                                className="before:mr-3 before:font-bold before:tracking-wide before:content-[counter(policy-num,decimal-leading-zero)]"
+                              >
                                 {policy.title}
-                              </span>
+                              </Heading>
                             </AccordionTrigger>
                             <AccordionContent className="border-t border-primary/20 px-6 pt-1 pb-7 max-sm:px-4 max-sm:pb-5">
                               {policy.id === "citizens-dividend" && (
                                 <div className="pt-5">
-                                  <Text size="lg" className={bodyClass}>
+                                  <Text className={bodyClass}>
                                     A regular, unconditional cash payment funded
                                     by a fair public share of AI-driven gains.
                                     We call on lawmakers to publish a costed
@@ -229,10 +224,7 @@ export default function Page() {
                       </Section>
                     ))}
                   </PolicyAccordion>
-                  <Text
-                    size="sm"
-                    className="mt-1 text-left tracking-wider opacity-60"
-                  >
+                  <Text size="sm" tone="muted" className="mt-1 text-left">
                     Sapiens First — A People&apos;s Agenda for the Age of AI ·
                     Updated July 2026
                   </Text>

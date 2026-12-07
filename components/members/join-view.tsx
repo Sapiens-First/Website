@@ -30,18 +30,13 @@ export function JoinView({
         <Badge tone="inverse" className="mb-5">
           Join Sapiens First
         </Badge>
-        <Heading
-          as="h1"
-          size="xl"
-
-          id="join-heading"
-        >
+        <Heading as="h1" size="xl" id="join-heading">
           Build power.
           <br />
           Put people{" "}
           <span className="ink-underline ink-underline-yellow">first.</span>
         </Heading>
-        <Text className="mt-6 max-w-lg sm:text-xl">
+        <Text className="mt-6 max-w-lg">
           Members are the backbone of the pro-human movement. Together we stand
           up to Big Tech and fight for democracy.
         </Text>

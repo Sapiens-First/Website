@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Get involved",
     description: volunteerCopy.description,
-    path: links.volunteerPage.href,
+    path: links.volunteerPage,
   }),
 };
 
@@ -28,7 +28,7 @@ export default async function Page({
 }: {
   searchParams: Promise<{ role?: string | string[] }>;
 }) {
-  if (!volunteerFormLive()) redirect(links.getInvolvedForm.href);
+  if (!volunteerFormLive()) redirect(links.getInvolvedForm);
   const { role } = await searchParams;
   const choices = await loadRoleInterestChoices();
   return (

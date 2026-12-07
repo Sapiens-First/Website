@@ -24,19 +24,16 @@ import {
   LinkedRecords,
   Ownership,
   RecordLink,
+  TypeIcon,
 } from "./record-details";
 import { AtlasViews } from "@/components/atlas/atlas-views";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { OptionSearch } from "@/components/atlas/option-search";
+import { OptionSearch, SearchBar } from "@/components/atlas/option-search";
+import { Badge } from "@/components/ui/badge";
+import { Table } from "@/components/ui/table";
 import { DomainOutline } from "./domain-outline";
 import { Alignment } from "./alignment";
 import { AtlasLookupsProvider, useHolders } from "@/components/atlas/holders";
-import {
-  searchBox,
-  AtlasTable,
-  AtlasBadge,
-  TypeIcon,
-} from "@/components/atlas/atlas-ui";
 import { cn } from "@/lib/cn";
 import { SearchIcon } from "lucide-react";
 import {
@@ -49,7 +46,7 @@ import { Heading } from "@/components/shared/heading";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Section } from "@/components/shared/section";
-import { Text } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 const AtlasPreviewTabs = dynamic(() =>
   import("./atlas-preview-tabs").then((m) => m.AtlasPreviewTabs),
 );
@@ -230,9 +227,8 @@ export function AtlasExplorer({
   return (
     <AtlasLookupsProvider value={lookups}>
       <Section
-        tone="clear"
         spacing="none"
-        className="relative z-2 border-b-0 pb-8"
+        className="z-2 border-b-0 pb-8"
         aria-labelledby="view-title"
       >
         <div
@@ -272,7 +268,7 @@ export function AtlasExplorer({
               setQuery={setQuery}
             />
           ) : view === "open" ? null : (
-            <div className={searchBox}>
+            <SearchBar>
               <Label htmlFor="atlas-view-search" className="sr-only">
                 Search this view
               </Label>
@@ -298,7 +294,7 @@ export function AtlasExplorer({
                   }
                 />
               </div>
-            </div>
+            </SearchBar>
           )}
           {view !== "people" && view !== "open" && view !== "buildout" && (
             <Tabs
@@ -360,7 +356,7 @@ export function AtlasExplorer({
                 >
                   <Heading
                     as="h3"
-                    size="label"
+                    size="title"
                     className="inline-flex items-center gap-2"
                     id={`person-${person.id}`}
                   >
@@ -368,9 +364,9 @@ export function AtlasExplorer({
                     {person.name}
                   </Heading>
                   {person.level ? (
-                    <AtlasBadge className="ml-2 align-middle">
+                    <Badge tone="outline" className="ml-2 align-middle">
                       {person.level}
-                    </AtlasBadge>
+                    </Badge>
                   ) : null}
                   {people.filter((other) => other.name === person.name).length >
                     1 && (
@@ -391,9 +387,9 @@ export function AtlasExplorer({
                         >
                           <TypeIcon type={role.Type} />
                           {role.Name}
-                          <span className="text-xs tracking-wide uppercase">
+                          <Eyebrow as="span" tone="plain">
                             {role.Type}
-                          </span>
+                          </Eyebrow>
                         </a>
                       </li>
                     ))}
@@ -458,7 +454,7 @@ export function AtlasExplorer({
             role="region"
             aria-label={`${titles[view]} table`}
           >
-            <AtlasTable>
+            <Table className="[&_:is(th,td)]:max-w-sm [&_:is(th,td)]:min-w-36 [&_:is(th,td)]:px-3.5 [&_:is(th,td)]:py-3 [&_:is(th,td)]:align-middle [&_:is(th,td)]:leading-normal [&_:is(th,td)]:wrap-anywhere max-md:[&_:is(th,td):nth-child(3)]:hidden max-md:[&_:is(th,td):nth-child(4)]:hidden [&_tbody_:is(th,td)]:border-b [&_tbody_:is(th,td)]:border-border [&_tbody_th]:min-w-56 [&_tbody_th]:text-sm [&_tbody_th]:font-bold [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-subtle [&_tbody_tr:last-child>*]:border-b-0 [&_thead_th]:bg-muted [&_thead_th]:py-2.5 [&_thead_th]:text-xs [&_thead_th]:font-bold [&_thead_th]:tracking-wider [&_thead_th]:whitespace-nowrap [&_thead_th]:uppercase">
               <caption className="absolute size-px overflow-hidden [clip-path:inset(50%)]">
                 {titles[view]}
               </caption>
@@ -484,9 +480,13 @@ export function AtlasExplorer({
                   <tr key={row.ID}>
                     <th scope="row">
                       <RecordLink id={row.ID} format="table" />
-                      <span className="mt-0.5 ml-5 block text-xs font-medium tracking-wide uppercase">
+                      <Eyebrow
+                        as="span"
+                        tone="muted"
+                        className="mt-0.5 ml-5 block"
+                      >
                         {row.Type} · {row.ID}
-                      </span>
+                      </Eyebrow>
                       <Accordion
                         type="single"
                         collapsible
@@ -526,9 +526,11 @@ export function AtlasExplorer({
                       )}
                     </td>
                     <td>
-                      <AtlasBadge active={row.Status === "Active"}>
+                      <Badge
+                        tone={row.Status === "Active" ? "success" : "outline"}
+                      >
                         {row.Status}
-                      </AtlasBadge>
+                      </Badge>
                     </td>
                     <td>
                       {group === "domains" ? (
@@ -540,7 +542,7 @@ export function AtlasExplorer({
                   </tr>
                 ))}
               </tbody>
-            </AtlasTable>
+            </Table>
           </div>
         )}
         <noscript>

@@ -1,6 +1,5 @@
 "use client";
 
-import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import { useMemo } from "react";
 import { circleLayout } from "@/lib/atlas/circles";
@@ -14,8 +13,8 @@ import {
 import { INTERIM_LEAD_STATUS } from "@/lib/atlas/open-roles";
 import type { FillState, AtlasRow } from "@/lib/atlas/model";
 import { Circles } from "./circles";
-import { AtlasChart } from "@/components/atlas/atlas-chart";
-import { Sapling, marker } from "@/components/atlas/atlas-ui";
+import { AtlasChart, Sapling } from "@/components/atlas/atlas-chart";
+import { Marker } from "@/components/atlas/option-search";
 import { Text } from "@/components/shared/text";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 const LABELS: Record<FillState, string> = {
@@ -80,11 +79,7 @@ export function BuildOut({
         <ul className="flex list-none flex-wrap gap-x-4 gap-y-2 text-sm font-bold text-foreground">
           {(Object.keys(LABELS) as FillState[]).map((state) => (
             <li key={state} className="inline-flex min-h-11 items-center gap-2">
-              <span
-                className={marker}
-                style={{ background: COLORS[state] }}
-                aria-hidden="true"
-              />
+              <Marker color={COLORS[state]} />
               {LABELS[state]}
             </li>
           ))}
@@ -138,18 +133,11 @@ export function BuildOut({
 
 function RoleNote({ role, state }: { role: BuildOutRow; state: FillState }) {
   return (
-    <Section
-      tone="clear"
-      spacing="none"
-      className="mt-6 max-w-3xl border-t border-b-0 border-border pt-4"
-
+    <section
+      className="mt-6 max-w-3xl border-t border-border pt-4"
       aria-label="Selected role"
     >
-      <Heading
-        as="h3"
-        size="sm"
-        className="flex items-center gap-2 leading-normal font-bold tracking-normal normal-case"
-      >
+      <Heading as="h3" size="title" className="flex items-center gap-2">
         {roleDisplayTitle(role.title, role.city)}
         {role.recently_assumed ? <Sapling /> : null}
       </Heading>
@@ -160,6 +148,6 @@ function RoleNote({ role, state }: { role: BuildOutRow; state: FillState }) {
       <Text size="sm" className="mt-2">
         {role.purpose}
       </Text>
-    </Section>
+    </section>
   );
 }

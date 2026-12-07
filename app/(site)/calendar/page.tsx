@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import {
   Accordion,
   AccordionContent,
@@ -24,13 +25,7 @@ export const metadata: Metadata = pageMetadata({
 export default function CalendarPage() {
   return (
     <main>
-      <Section
-        tone="clear"
-        spacing="compact"
-        className="border-b-0"
-
-        id="upcoming-events"
-      >
+      <Section spacing="compact" className="border-b-0" id="upcoming-events">
         <Container>
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -60,6 +55,7 @@ export default function CalendarPage() {
               src={publicCalendar.embedUrl}
               title="Sapiens First public events calendar"
               aria-describedby="calendar-timezone"
+              loading="lazy"
               className="block h-150 w-full min-w-125 border-0 sm:h-175"
             />
           </div>
@@ -76,10 +72,10 @@ export default function CalendarPage() {
 
           <div className="mt-10 border-t-2 border-border-strong pt-8">
             <Heading size="md">Keep us on your calendar</Heading>
-            <p className="mt-3 max-w-2xl leading-relaxed">
+            <Text size="base" className="mt-3 max-w-2xl">
               Subscribe for future events and schedule updates. Google Calendar
               will ask you to confirm adding this calendar to your account.
-            </p>
+            </Text>
             <div className="mt-5 flex flex-wrap gap-3">
               <Button asChild variant="primary">
                 <Link href={publicCalendar.googleUrl}>
@@ -93,28 +89,27 @@ export default function CalendarPage() {
               </Button>
             </div>
             <Accordion type="single" collapsible>
-              <AccordionItem
-                value="item"
-                className="mt-6 max-w-3xl border-2 border-border-strong p-5"
-              >
-                <AccordionTrigger className="flex-initial justify-start font-bold">
-                  Need a calendar subscription URL?
-                </AccordionTrigger>
-                <AccordionContent>
-                  <p className="mt-4 leading-relaxed">
-                    In your calendar app, choose “Subscribe from web” or “Add by
-                    URL” and paste this public iCal address. Choose a
-                    subscription rather than a one-time import to receive
-                    updates.
-                  </p>
-                  <a
-                    className="mt-3 block text-sm break-all underline underline-offset-4"
-                    href={publicCalendar.icalUrl}
-                  >
-                    {publicCalendar.icalUrl}
-                  </a>
-                </AccordionContent>
-              </AccordionItem>
+              <Card asChild className="mt-6 block max-w-3xl p-5">
+                <AccordionItem value="item">
+                  <AccordionTrigger className="flex-initial justify-start font-bold">
+                    Need a calendar subscription URL?
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    <Text size="base" className="mt-4">
+                      In your calendar app, choose “Subscribe from web” or “Add
+                      by URL” and paste this public iCal address. Choose a
+                      subscription rather than a one-time import to receive
+                      updates.
+                    </Text>
+                    <a
+                      className="mt-3 block text-sm break-all underline underline-offset-4"
+                      href={publicCalendar.icalUrl}
+                    >
+                      {publicCalendar.icalUrl}
+                    </a>
+                  </AccordionContent>
+                </AccordionItem>
+              </Card>
             </Accordion>
           </div>
         </Container>

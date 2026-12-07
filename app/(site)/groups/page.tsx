@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
@@ -20,7 +21,7 @@ export const metadata: Metadata = pageMetadata({
 export default function GroupsPage() {
   return (
     <main>
-      <Section tone="clear" spacing="compact" className="border-b-0">
+      <Section spacing="compact" className="border-b-0">
         <Container>
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -31,39 +32,37 @@ export default function GroupsPage() {
             </div>
             <MapPins className="mr-auto ml-4 w-64 max-md:hidden lg:w-80" />
             <Button asChild variant="link">
-              <Link href={links.groupsMap.href}>Open map in a new page ↗</Link>
+              <Link href={links.groupsMap}>Open map in a new page ↗</Link>
             </Button>
           </div>
           <div className="border-2 border-border-strong bg-card">
             <iframe
-              src={links.groupsMap.embedUrl}
+              src={links.groupsMapEmbed}
               title="Map of local AI safety groups"
+              loading="lazy"
               allow="camera;microphone;geolocation;display-capture;clipboard-write"
               className="block h-150 w-full border-0 sm:h-200"
             />
           </div>
           <Text size="sm" className="mt-4">
             Map not loading?{" "}
-            <a
-              className="underline underline-offset-4"
-              href={links.groupsMap.href}
-            >
+            <a className="underline underline-offset-4" href={links.groupsMap}>
               Open it on Padlet
             </a>
             .
           </Text>
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-2 border-border-strong bg-yellow p-6 shadow-hard sm:p-8">
+          <Card className="mt-10 flex-row flex-wrap items-center justify-between gap-5 bg-yellow shadow-hard sm:p-8">
             <div>
               <Heading size="md">No group near you?</Heading>
-              <Text size="base" className="mt-2 sm:text-lg">
+              <Text size="base" className="mt-2">
                 Start one. We&apos;ll help you find your first members and plan
                 your first gathering.
               </Text>
             </div>
             <Button asChild className="bg-background">
-              <Link href={links.volunteerPage.href}>Start a local group</Link>
+              <Link href={links.volunteerPage}>Start a local group</Link>
             </Button>
-          </div>
+          </Card>
         </Container>
       </Section>
     </main>

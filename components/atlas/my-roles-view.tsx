@@ -1,8 +1,8 @@
 "use client";
 
+import { Card } from "@/components/ui/card";
 import { Eyebrow, Text } from "@/components/shared/text";
 import { Button } from "@/components/ui/button";
-import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
@@ -100,11 +100,7 @@ export function MyRolesView({
               <span className="text-foreground">My roles</span>
             </Text>
           </div>
-          <Heading
-            as="h1"
-
-            className="font-normal normal-case"
-          >
+          <Heading as="h1" className="normal-case">
             Your roles{" "}
             <span className="text-muted-foreground">({roles.length})</span>
           </Heading>
@@ -138,16 +134,12 @@ export function MyRolesView({
       </div>
 
       {roles.length === 0 ? (
-        <Section
-          tone="clear"
-          spacing="none"
-          className="mx-auto mt-8 max-w-160 border border-b-0 border-border px-8 py-11 text-center"
+        <Card
+          tone="subtle"
+          className="mx-auto mt-8 max-w-160 gap-0 px-8 py-11 text-center"
         >
           <div
-            className="mx-auto mb-5 grid size-24 place-items-center rounded-full"
-            style={{
-              background: "color-mix(in srgb, var(--color-pink) 15%, white)",
-            }}
+            className="mx-auto mb-5 grid size-24 place-items-center rounded-full bg-pink/15"
             aria-hidden="true"
           >
             <span className="text-3xl font-bold text-emphasis">+</span>
@@ -158,23 +150,17 @@ export function MyRolesView({
             ask a circle lead what needs doing.
           </Text>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
-              href="/circle"
-              className="border-2 border-border-strong bg-inverse px-4 py-3 text-sm font-extrabold text-inverse-foreground uppercase no-underline"
-            >
-              Get involved
-            </Link>
-            <Link
-              href="/atlas"
-              className="border-2 border-border-strong bg-card px-4 py-3 text-sm font-extrabold text-foreground uppercase no-underline"
-            >
-              Explore the map
-            </Link>
+            <Button asChild variant="primary">
+              <Link href="/circle">Get involved</Link>
+            </Button>
+            <Button asChild>
+              <Link href="/atlas">Explore the map</Link>
+            </Button>
           </div>
           <Text size="caption" tone="muted" className="mt-4">
             Roles are matched to the email you signed in with.
           </Text>
-        </Section>
+        </Card>
       ) : (
         <>
           {!single && (
@@ -183,20 +169,25 @@ export function MyRolesView({
                 {ordered.map((group) => {
                   const circle = group[0];
                   return (
-                    <a
+                    <Button
+                      asChild
+                      size="sm"
                       key={circle.circleId || circle.governanceId}
-                      href={`#circle-${circle.circleId || circle.governanceId}`}
-                      className="inline-flex min-h-11 shrink-0 items-center gap-2 border border-border bg-card px-4 text-sm font-bold no-underline"
+                      className="min-h-11"
                     >
-                      <span
-                        className="size-2.5 rounded-full"
-                        style={{ background: circle.hue }}
-                      />
-                      {circle.circleName || "Circle"}
-                      <span className="text-muted-foreground">
-                        {group.length}
-                      </span>
-                    </a>
+                      <a
+                        href={`#circle-${circle.circleId || circle.governanceId}`}
+                      >
+                        <span
+                          className="size-2.5 rounded-full"
+                          style={{ background: circle.hue }}
+                        />
+                        {circle.circleName || "Circle"}
+                        <span className="text-muted-foreground">
+                          {group.length}
+                        </span>
+                      </a>
+                    </Button>
                   );
                 })}
               </div>
@@ -216,16 +207,17 @@ export function MyRolesView({
                 <section key={groupId} id={`circle-${groupId}`}>
                   {!single && (
                     <div className="mb-3 grid grid-cols-[1fr_auto] items-baseline gap-x-3 gap-y-1">
-                      <Heading
-                        size="sm"
-                        className="m-0 flex items-center gap-2 text-xs font-bold tracking-widest"
+                      <Eyebrow
+                        as="h2"
+                        tone="plain"
+                        className="flex items-center gap-2"
                       >
                         <span
                           className="size-2.5 rounded-full"
                           style={{ background: circle.hue }}
                         />
                         {circle.circleName || "Circle"}
-                      </Heading>
+                      </Eyebrow>
                       {circle.parentName && (
                         <p className="col-span-2 font-bold text-muted-foreground normal-case">
                           in {circle.parentName}
@@ -242,50 +234,58 @@ export function MyRolesView({
                   )}
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     {group.map((role) => (
-                      <article
+                      <Card
+                        asChild
+                        tone="subtle"
                         key={role.governanceId}
-                        className="relative flex flex-col gap-2.5 border border-border bg-card p-5.5 pb-4.5 before:absolute before:inset-y-4.5 before:left-0 before:w-1 hover:border-border hover:shadow-sm has-[a:focus-visible]:outline has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-emphasis"
-                        style={{ ["--bar" as string]: role.hue }}
+                        className="relative gap-2.5 p-5.5 pb-4.5 hover:shadow-sm has-[a:focus-visible]:outline has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-emphasis"
                       >
-                        <span
-                          className="absolute inset-y-4.5 left-0 w-1"
-                          style={{ background: role.hue }}
-                          aria-hidden="true"
-                        />
-                        <Eyebrow
-                          tone="muted"
-                          className="flex items-center gap-2"
-                        >
+                        <article>
                           <span
-                            className="size-2.5 rounded-full"
+                            className="absolute inset-y-4.5 left-0 w-1"
                             style={{ background: role.hue }}
+                            aria-hidden="true"
                           />
-                          Role · {role.circleName || "Circle"}
-                        </Eyebrow>
-                        <Heading as="h3" size="md" className="tracking-normal">
-                          <Link
-                            href={`/atlas#governance/circles/${role.governanceId}`}
-                            className="text-foreground no-underline after:absolute after:inset-0"
+                          <Eyebrow
+                            tone="muted"
+                            className="flex items-center gap-2"
                           >
-                            {role.name}
-                          </Link>
-                        </Heading>
-                        <Text size="sm">
-                          {role.purpose || "Purpose not documented."}
-                        </Text>
-                        <div className="relative z-1 mt-1 flex w-full flex-col gap-2 border-t border-border pt-3 text-xs text-muted-foreground max-sm:justify-between sm:flex-row sm:items-center">
-                          <Duties accountabilities={role.accountabilities} />
-                          <p className="flex w-full items-center justify-between gap-3 font-bold sm:w-auto">
+                            <span
+                              className="size-2.5 rounded-full"
+                              style={{ background: role.hue }}
+                            />
+                            Role · {role.circleName || "Circle"}
+                          </Eyebrow>
+                          <Heading as="h3" size="md">
                             <Link
                               href={`/atlas#governance/circles/${role.governanceId}`}
-                              aria-label={`Show ${role.name} on the map`}
-                              className="inline-flex min-h-11 items-center text-foreground underline underline-offset-2"
+                              className="text-foreground no-underline after:absolute after:inset-0"
                             >
-                              Show on map
+                              {role.name}
                             </Link>
-                          </p>
-                        </div>
-                      </article>
+                          </Heading>
+                          <Text size="sm">
+                            {role.purpose || "Purpose not documented."}
+                          </Text>
+                          <Text
+                            as="div"
+                            size="caption"
+                            tone="muted"
+                            className="relative z-1 mt-1 flex w-full flex-col gap-2 border-t border-border pt-3 max-sm:justify-between sm:flex-row sm:items-center"
+                          >
+                            <Duties accountabilities={role.accountabilities} />
+                            <p className="flex w-full items-center justify-between gap-3 font-bold sm:w-auto">
+                              <Link
+                                href={`/atlas#governance/circles/${role.governanceId}`}
+                                aria-label={`Show ${role.name} on the map`}
+                                className="inline-flex min-h-11 items-center text-foreground underline underline-offset-2"
+                              >
+                                Show on map
+                              </Link>
+                            </p>
+                          </Text>
+                        </article>
+                      </Card>
                     ))}
                   </div>
                 </section>

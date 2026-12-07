@@ -56,7 +56,7 @@ export async function NtkPage() {
             />
             <Eyebrow
               tone="plain"
-              className={cn(styles.rise, "mb-3.5 text-base")}
+              className={cn(styles.rise, "mb-3.5")}
               style={{ "--d": ".1s" } as React.CSSProperties}
             >
               {ntkCopy.heroDate}
@@ -78,7 +78,6 @@ export async function NtkPage() {
               </span>
             </Heading>
             <Text
-              size="lg"
               className={cn(styles.rise, "mx-auto mt-5 max-w-136 text-balance")}
               style={{ "--d": ".28s" } as React.CSSProperties}
             >
@@ -116,17 +115,14 @@ export async function NtkPage() {
 
         <NtkScene left className="pb-24 sm:pb-40" id="demand">
           <div className="w-full max-w-6xl" data-inview>
-            <Heading size="sm" className="text-primary sm:text-3xl">
+            <Heading size="md" className="text-primary">
               {ntkCopy.demandTitle}
             </Heading>
             <div className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
               {ntkCopy.demands.map((demand) => (
                 <article key={demand.title}>
                   <Heading as="h3">{demand.title}</Heading>
-                  <Text
-                    size="lg"
-                    className="mt-4 max-w-104 max-w-136 text-balance"
-                  >
+                  <Text className="mt-4 max-w-136 text-balance">
                     {demand.body}
                   </Text>
                 </article>
@@ -146,7 +142,7 @@ export async function NtkPage() {
         <NtkScene left className="flex-col items-center pb-20" id="involved">
           <div className="w-full max-w-6xl" data-inview>
             <Heading size="xl">{ntkCopy.involvedTitle}</Heading>
-            <Text size="lg" className="mt-4 max-w-136 text-balance">
+            <Text className="mt-4 max-w-136 text-balance">
               {ntkCopy.involvedLede}
             </Text>
             <NtkInvolved
@@ -159,9 +155,7 @@ export async function NtkPage() {
           </div>
           <div className="mt-24 w-full max-w-6xl sm:mt-40" id="faq" data-inview>
             <Heading size="xl">{ntkFaq.title}</Heading>
-            <Text size="lg" className="mt-4 max-w-136 text-balance">
-              {ntkFaq.lede}
-            </Text>
+            <Text className="mt-4 max-w-136 text-balance">{ntkFaq.lede}</Text>
             <Faq className="mt-9 max-w-4xl border-2 bg-card px-4 backdrop-blur-card sm:px-7">
               {ntkFaq.items.map((item, i) => (
                 <FaqItem
@@ -202,15 +196,15 @@ export async function NtkPage() {
           >
             <figure className="mx-auto mt-6 max-w-xl">
               <blockquote>
-                <p className="text-2xl leading-normal font-medium text-balance text-shadow-lg sm:text-3xl">
+                <Text size="lead" className="text-balance text-shadow-lg">
                   “{ntkCopy.quote}”
-                </p>
+                </Text>
               </blockquote>
               <Eyebrow as="span" className="mt-3.5 block">
                 — {ntkCopy.quoteBy}
               </Eyebrow>
             </figure>
-            <Heading size="sm" className="mt-14 sm:text-3xl">
+            <Heading size="md" className="mt-14">
               {ntkCopy.stayTitle}
             </Heading>
             <Text size="base" tone="muted" className="mt-2">
@@ -336,7 +330,12 @@ export function NtkFooter({ logoHref }: { logoHref: string }) {
           ))}
         </div>
       </div>
-      <div className="mt-8 flex flex-wrap justify-between gap-4 border-t border-border pt-4 text-sm text-muted-foreground">
+      <Text
+        as="div"
+        size="sm"
+        tone="muted"
+        className="mt-8 flex flex-wrap justify-between gap-4 border-t border-border pt-4"
+      >
         <span>
           © {new Date().getFullYear()} Sapiens First. All rights reserved.
         </span>
@@ -351,7 +350,7 @@ export function NtkFooter({ logoHref }: { logoHref: string }) {
             </ExternalLink>
           ))}
         </nav>
-      </div>
+      </Text>
     </footer>
   );
 }

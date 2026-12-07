@@ -9,23 +9,18 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "border-primary-border bg-primary text-primary-foreground hover:bg-primary-hover motion-safe:hover:-translate-y-0.5",
+          "border-primary-border bg-primary text-primary-foreground hover:brightness-110 motion-safe:hover:-translate-y-0.5",
         secondary:
-          "border-border-strong bg-secondary text-secondary-foreground hover:bg-secondary/80 motion-safe:hover:-translate-y-0.5",
+          "border-border-strong bg-secondary text-primary-foreground hover:bg-secondary/80 motion-safe:hover:-translate-y-0.5",
         outline:
-          "border-border-strong bg-transparent text-foreground hover:bg-inverse hover:text-inverse-foreground motion-safe:hover:-translate-y-0.5 aria-pressed:bg-secondary aria-pressed:text-secondary-foreground",
-        ghost: "text-foreground hover:bg-accent hover:text-accent-foreground",
+          "border-border-strong bg-transparent text-foreground hover:bg-inverse hover:text-inverse-foreground motion-safe:hover:-translate-y-0.5 aria-pressed:bg-secondary aria-pressed:text-primary-foreground",
+        ghost: "text-foreground hover:bg-accent hover:text-foreground",
         link: "border-0 text-link underline decoration-2 underline-offset-4 hover:text-link-hover",
-        discord:
-          "border-border-strong bg-discord text-white hover:bg-discord-dark",
-        pill: "border border-border bg-card font-bold normal-case text-foreground hover:border-border-strong",
       },
       size: {
         sm: "px-3 py-2 text-xs",
         default: "px-4 py-3 text-sm",
         lg: "px-5 py-3.5 text-base",
-        hero: "px-4 py-3 text-sm lg:px-7 lg:py-4 lg:text-base 2xl:text-lg",
-        nav: "h-10 px-3 font-display text-xl leading-none font-extrabold normal-case sm:h-11 sm:px-4 sm:text-2xl",
         icon: "size-10 p-0 sm:size-11",
       },
     },
@@ -69,4 +64,4 @@ function Button({
   );
 }
 
-export { Button };
+export { Button, buttonVariants };

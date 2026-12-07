@@ -1,24 +1,25 @@
 "use client";
 
 import { AssigneeChip } from "@/components/atlas/holders";
-import { roleCount, type PackedNode } from "@/lib/atlas/circles";
-import { XIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Heading } from "@/components/shared/heading";
-import { Eyebrow, Text } from "@/components/shared/text";
-import { SeeAllList } from "@/components/atlas/option-search";
 import {
   ancestors,
   circlesOf,
   markerColor,
+  roleCount,
   rolesOf,
-  lines,
-  marker,
-  plural,
-  rowCount,
-  rowLink,
-  rowList,
-} from "@/components/atlas/atlas-ui";
+  type PackedNode,
+} from "@/lib/atlas/circles";
+import { XIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Heading } from "@/components/shared/heading";
+import { Eyebrow, Text } from "@/components/shared/text";
+import {
+  Marker,
+  RowLink,
+  RowList,
+  SeeAllList,
+} from "@/components/atlas/option-search";
+import { lines, plural } from "@/lib/atlas/model";
 const panel = "p-6 max-lg:px-5 max-lg:pt-4 max-lg:pb-7";
 const title = "mt-1.5 mb-3 outline-none";
 const sub = "mt-5.5 mb-2.5";
@@ -26,16 +27,6 @@ const bullets =
   "m-0 list-disc pl-5 marker:text-muted-foreground *:pb-2.5 *:leading-snug";
 
 const recordUrl = (id: string, base = "chart") => `#governance/${base}/${id}`;
-
-function Marker({ node }: { node: PackedNode }) {
-  return (
-    <span
-      className={marker}
-      style={{ background: markerColor(node) }}
-      aria-hidden="true"
-    />
-  );
-}
 
 export function OptionOverview({
   root,
@@ -67,9 +58,9 @@ export function OptionOverview({
           ] as const
         ).map(([value, label]) => (
           <div key={label}>
-            <b className="block font-display text-4xl leading-none font-extrabold">
+            <Heading as="strong" size="md" className="block">
               {value}
-            </b>
+            </Heading>
             <Text as="span" size="sm" tone="muted">
               {label}
             </Text>
@@ -79,23 +70,22 @@ export function OptionOverview({
       <Eyebrow as="h3" tone="muted" className={sub}>
         Top-level circles
       </Eyebrow>
-      <ul className={rowList}>
+      <RowList>
         {circles.map((circle) => (
           <li key={circle.row.ID}>
-            <a
+            <RowLink
               href={recordUrl(circle.row.ID, base)}
               data-opt-id={circle.row.ID}
-              className={rowLink}
             >
-              <Marker node={circle} />
+              <Marker color={markerColor(circle)} />
               {circle.row.Name}
-              <span className={rowCount}>
+              <Text as="span" size="caption" tone="muted" className="ml-auto">
                 {plural(roleCount(circle), "role")}
-              </span>
-            </a>
+              </Text>
+            </RowLink>
           </li>
         ))}
-      </ul>
+      </RowList>
     </div>
   );
 }
@@ -131,7 +121,7 @@ export function OptionDetail({
         <Eyebrow
           as="div"
           tone="muted"
-          className="flex min-h-11 flex-wrap items-center leading-tight"
+          className="flex min-h-11 flex-wrap items-center"
         >
           <span>{isRole ? "Role" : "Circle"} · in&nbsp;</span>
           {parent ? (
@@ -164,12 +154,20 @@ export function OptionDetail({
         {node.row.Purpose || "Purpose not documented."}
       </Text>
       {isRole ? (
-        <div className="mb-5 flex items-center justify-between gap-3 border-y border-border py-3 text-sm">
+        <Text
+          as="div"
+          size="sm"
+          className="mb-5 flex items-center justify-between gap-3 border-y border-border py-3"
+        >
           <span className="font-bold text-muted-foreground">Filled by</span>
           <AssigneeChip row={node.row} />
-        </div>
+        </Text>
       ) : (
-        <div className="mb-5 flex items-center justify-between gap-3 border-y border-border py-3 text-sm">
+        <Text
+          as="div"
+          size="sm"
+          className="mb-5 flex items-center justify-between gap-3 border-y border-border py-3"
+        >
           <span className="font-bold text-muted-foreground">Inside</span>
           <span>
             {[
@@ -179,7 +177,7 @@ export function OptionDetail({
               .filter(Boolean)
               .join(", ")}
           </span>
-        </div>
+        </Text>
       )}
       {!isRole && circles.length > 0 ? (
         <>
@@ -190,19 +188,17 @@ export function OptionDetail({
             items={circles}
             noun="circle"
             itemKey={(item) => item.row.ID}
-            listClassName={rowList}
             renderItem={(item) => (
-              <a
+              <RowLink
                 href={recordUrl(item.row.ID, base)}
                 data-opt-id={item.row.ID}
-                className={rowLink}
               >
-                <Marker node={item} />
+                <Marker color={markerColor(item)} />
                 {item.row.Name}
-                <span className={rowCount}>
+                <Text as="span" size="caption" tone="muted" className="ml-auto">
                   {plural(roleCount(item), "role")}
-                </span>
-              </a>
+                </Text>
+              </RowLink>
             )}
           />
         </>
@@ -216,15 +212,13 @@ export function OptionDetail({
             items={roles}
             noun="role"
             itemKey={(item) => item.row.ID}
-            listClassName={rowList}
             renderItem={(item) => (
-              <a
+              <RowLink
                 href={recordUrl(item.row.ID, base)}
                 data-opt-id={item.row.ID}
-                className={rowLink}
               >
                 {item.row.Name}
-              </a>
+              </RowLink>
             )}
           />
         </>
@@ -237,6 +231,7 @@ export function OptionDetail({
           items={accountabilities}
           noun="accountability"
           itemKey={(item) => item}
+          rows={false}
           listClassName={bullets}
           renderItem={(item) => item}
         />
@@ -255,6 +250,7 @@ export function OptionDetail({
               items={privileges}
               noun="privilege"
               itemKey={(item) => item}
+              rows={false}
               listClassName={bullets}
               renderItem={(item) => item}
             />

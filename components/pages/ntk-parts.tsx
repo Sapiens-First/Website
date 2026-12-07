@@ -1,5 +1,6 @@
 "use client";
 
+import { Heading } from "@/components/shared/heading";
 import { Eyebrow, Text } from "@/components/shared/text";
 import { ntkFontVars, campaignConfig } from "@/lib/no-tech-kings/config";
 import {
@@ -52,9 +53,9 @@ export function NtkCountdown({ className }: { className?: string }) {
           className="min-w-21 border-2 border-input bg-background/45 px-3 pt-3.5 pb-3 text-center sm:min-w-32 sm:pt-4.5 sm:pb-4"
           aria-hidden="true"
         >
-          <strong className="block font-display text-4xl leading-none font-normal tracking-tight sm:text-5xl">
+          <Heading as="strong" size="md" className="block">
             {amount}
-          </strong>
+          </Heading>
           <Eyebrow as="span" tone="muted" className="mt-2 block">
             {unit}
           </Eyebrow>
@@ -344,10 +345,9 @@ export function NtkScene({
 }: React.ComponentProps<typeof Section> & { left?: boolean }) {
   return (
     <Section
-      tone="clear"
       spacing="none"
       className={cn(
-        "relative z-1 flex min-h-[calc(100svh-4rem)] scroll-mt-14 px-5 pt-18 pb-16 sm:px-10 lg:px-15",
+        "z-1 flex min-h-[calc(100svh-4rem)] scroll-mt-14 px-5 pt-18 pb-16 sm:px-10 lg:px-15",
         left
           ? "items-start pt-24 text-left"
           : "items-center justify-center text-center",

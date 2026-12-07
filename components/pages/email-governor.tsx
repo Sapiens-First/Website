@@ -18,6 +18,15 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Alert } from "@/components/ui/alert";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Heading } from "@/components/shared/heading";
@@ -58,12 +67,11 @@ const apps: { value: MailApp; label: string }[] = [
   { value: "mailto", label: "Other email app" },
 ];
 
-type Saved = {
-  at: number;
+type Draft = {
   step: Step;
   sender: Sender | null;
   updates: boolean;
-  style: EmailStyle;
+  style: EmailStyle | null;
   mode: Mode;
   story: string;
   subject: string;
@@ -71,6 +79,20 @@ type Saved = {
   generated: string;
   template: string;
   sent: boolean;
+};
+
+const blank: Draft = {
+  step: 1,
+  sender: null,
+  updates: true,
+  style: null,
+  mode: "help",
+  story: "",
+  subject: "",
+  body: "",
+  generated: "",
+  template: "",
+  sent: false,
 };
 
 function detectPhone() {
@@ -95,30 +117,23 @@ function getExample() {
 
 export function EmailGovernor() {
   const id = useId();
-  const [step, setStep] = useState<Step>(1);
+  const [draft, setDraft] = useState(blank);
+  const update = (patch: Partial<Draft>) =>
+    setDraft((d) => ({ ...d, ...patch }));
+  const { step, sender, updates, style, mode, story, subject, body, sent } =
+    draft;
   const [reached, setReached] = useState<Step>(1);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [zip, setZip] = useState("");
-  const [updates, setUpdates] = useState(true);
-  const [sender, setSender] = useState<Sender | null>(null);
   const [error, setError] = useState<{ field: string; message: string } | null>(
     null,
   );
-
-  const [style, setStyle] = useState<EmailStyle | null>(null);
-  const [mode, setMode] = useState<Mode>("help");
-  const [story, setStory] = useState("");
   const example = useSyncExternalStore(noSubscribe, getExample, () => "");
-  const [subject, setSubject] = useState("");
-  const [body, setBody] = useState("");
-  const [generated, setGenerated] = useState("");
-  const [template, setTemplate] = useState("");
   const [bodyError, setBodyError] = useState("");
-
+  const [confirmReplace, setConfirmReplace] = useState(false);
   const [app, setApp] = useState<MailApp>("gmail");
   const isPhone = useSyncExternalStore(noSubscribe, detectPhone, () => false);
-  const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState("");
   const [restored, setRestored] = useState(false);
 
@@ -129,30 +144,18 @@ export function EmailGovernor() {
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      let saved: Saved | null = null;
+      let saved: (Draft & { at: number }) | null = null;
       try {
         saved = JSON.parse(localStorage.getItem(saveKey) || "null");
-      } catch {
-        saved = null;
-      }
-      if (saved && saved.sender && Date.now() - saved.at < saveFor) {
+      } catch {}
+      if (saved?.sender && saved.style && Date.now() - saved.at < saveFor) {
+        setDraft({ ...blank, ...saved });
         setName(saved.sender.name);
         setEmail(saved.sender.email);
         setZip(saved.sender.zip);
-        setSender(saved.sender);
-        setUpdates(saved.updates);
-        setStyle(saved.style);
-        setMode(saved.mode);
-        setStory(saved.story);
-        setSubject(saved.subject);
-        setBody(saved.body);
-        setGenerated(saved.generated);
-        setTemplate(saved.template);
-        setSent(saved.sent);
-        setStep(saved.step);
         setReached(saved.sent ? 3 : saved.step);
       } else {
-        setStyle(pickStyle());
+        setDraft((d) => ({ ...d, style: pickStyle() }));
       }
       setRestored(true);
     });
@@ -160,38 +163,14 @@ export function EmailGovernor() {
   }, []);
 
   useEffect(() => {
-    if (!restored || !sender || !style) return;
+    if (!restored || !draft.sender || !draft.style) return;
     try {
-      const data: Saved = {
-        at: Date.now(),
-        step,
-        sender,
-        updates,
-        style,
-        mode,
-        story,
-        subject,
-        body,
-        generated,
-        template,
-        sent,
-      };
-      localStorage.setItem(saveKey, JSON.stringify(data));
+      localStorage.setItem(
+        saveKey,
+        JSON.stringify({ ...draft, at: Date.now() }),
+      );
     } catch {}
-  }, [
-    restored,
-    step,
-    sender,
-    updates,
-    style,
-    mode,
-    story,
-    subject,
-    body,
-    generated,
-    template,
-    sent,
-  ]);
+  }, [restored, draft]);
 
   useEffect(() => {
     const at = cursorRef.current;
@@ -202,18 +181,12 @@ export function EmailGovernor() {
   }, [body]);
 
   function goTo(next: Step) {
-    setStep(next);
+    update({ step: next });
     setReached((r) => (next > r ? next : r));
     requestAnimationFrame(() => {
       const el = stepRefs.current[next - 1];
       if (!el) return;
-      const reduce = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      el.scrollIntoView({
-        behavior: reduce ? "auto" : "smooth",
-        block: "start",
-      });
+      el.scrollIntoView({ block: "start" });
       el.querySelector<HTMLElement>("[data-step-title]")?.focus({
         preventScroll: true,
       });
@@ -235,51 +208,62 @@ export function EmailGovernor() {
       });
     setError(null);
     const next = { name: n, email: e, zip: z };
-    if (sender && style) {
-      const before = signature(style, sender);
-      const after = signature(style, next);
-      setBody((b) => b.replace(before, after));
-      setGenerated((g) => g.replace(before, after));
-      setTemplate((t) => t.replace(before, after));
-    }
-    setSender(next);
+    setDraft((d) => {
+      if (!d.sender || !d.style) return { ...d, sender: next };
+      const before = signature(d.style, d.sender);
+      const after = signature(d.style, next);
+      return {
+        ...d,
+        sender: next,
+        body: d.body.replace(before, after),
+        generated: d.generated.replace(before, after),
+        template: d.template.replace(before, after),
+      };
+    });
     goTo(2);
   }
 
   function chooseMode(next: Mode) {
-    setMode(next);
     setBodyError("");
-    if (!sender || !style) return;
-    if (next === "own" && (!body.trim() || body === generated)) {
+    if (!sender || !style) return update({ mode: next });
+    if (next === "own" && (!body.trim() || body === draft.generated)) {
       const own = ownTemplate(style, sender);
-      setTemplate(own.text);
-      setSubject((s) => s || subjectFor(style));
       cursorRef.current = own.cursor;
-      setBody(own.text);
-    } else if (next === "help" && body === template) {
-      setBody("");
+      update({
+        mode: next,
+        template: own.text,
+        subject: subject || subjectFor(style),
+        body: own.text,
+      });
+    } else {
+      update({
+        mode: next,
+        body: next === "help" && body === draft.template ? "" : body,
+      });
     }
   }
 
   function writeForMe() {
     if (!sender || !style) return;
-    if (
-      body.trim() &&
-      body !== generated &&
-      body !== template &&
-      !window.confirm(
-        "This replaces your email, including your edits. Write a new one?",
-      )
-    )
+    if (body.trim() && body !== draft.generated && body !== draft.template) {
+      setConfirmReplace(true);
       return;
+    }
+    writeDraft();
+  }
+
+  function writeDraft() {
+    if (!sender || !style) return;
     const text = assemble(
       writeTemplate(story.slice(0, maxStory), sender.zip),
       style,
       sender,
     );
-    setSubject((s) => s || subjectFor(style));
-    setBody(text);
-    setGenerated(text);
+    update({
+      subject: subject || subjectFor(style),
+      body: text,
+      generated: text,
+    });
     setBodyError("");
   }
 
@@ -310,7 +294,7 @@ export function EmailGovernor() {
   );
 
   function onSend() {
-    setSent(true);
+    update({ sent: true });
     if (!sender) return;
     const key = `${sender.email}|${updates}`;
     if (recordedRef.current === key) return;
@@ -334,14 +318,7 @@ export function EmailGovernor() {
     try {
       localStorage.removeItem(saveKey);
     } catch {}
-    setSent(false);
-    setBody("");
-    setGenerated("");
-    setTemplate("");
-    setSubject("");
-    setStory("");
-    setMode("help");
-    setStyle(pickStyle());
+    setDraft({ ...blank, sender, updates, style: pickStyle() });
     setReached(1);
     recordedRef.current = "";
     goTo(1);
@@ -414,7 +391,9 @@ export function EmailGovernor() {
             <Checkbox
               id={`${id}-updates`}
               checked={updates}
-              onCheckedChange={(checked) => setUpdates(checked === true)}
+              onCheckedChange={(checked) =>
+                update({ updates: checked === true })
+              }
             />
             <FieldLabel htmlFor={`${id}-updates`}>
               Keep me posted about No Tech Kings and Sapiens First.
@@ -482,7 +461,7 @@ export function EmailGovernor() {
               maxLength={maxStory}
               value={story}
               placeholder={example}
-              onChange={(e) => setStory(e.target.value)}
+              onChange={(e) => update({ story: e.target.value })}
             />
             <div className="mt-2">
               <Button
@@ -492,6 +471,23 @@ export function EmailGovernor() {
               >
                 {body.trim() ? "Write a different draft" : "Write my email →"}
               </Button>
+              <AlertDialog
+                open={confirmReplace}
+                onOpenChange={setConfirmReplace}
+              >
+                <AlertDialogContent>
+                  <AlertDialogTitle>Write a new draft?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This replaces your email, including your edits.
+                  </AlertDialogDescription>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Keep my email</AlertDialogCancel>
+                    <AlertDialogAction onClick={writeDraft}>
+                      Write a new one
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
             </div>
           </Field>
         ) : null}
@@ -503,7 +499,7 @@ export function EmailGovernor() {
               <Input
                 id={`${id}-subject`}
                 value={subject}
-                onChange={(e) => setSubject(e.target.value)}
+                onChange={(e) => update({ subject: e.target.value })}
                 maxLength={150}
                 autoComplete="off"
               />
@@ -515,7 +511,7 @@ export function EmailGovernor() {
                 ref={bodyRef}
                 className="min-h-96 bg-subtle"
                 value={body}
-                onChange={(e) => setBody(e.target.value)}
+                onChange={(e) => update({ body: e.target.value })}
                 aria-describedby={bodyError ? `${id}-body-error` : undefined}
               />
               <FieldDescription>
@@ -628,10 +624,10 @@ export function EmailGovernor() {
           className="mt-6 animate-in items-center border-primary px-6 text-center duration-700 fade-in slide-in-from-bottom-2 sm:px-10"
           aria-live="polite"
         >
-          <Heading as="h3" size="sm" className="text-primary sm:text-3xl">
+          <Heading as="h3" size="md" className="text-primary">
             {actCopy.doneTitle}
           </Heading>
-          <Text className="max-w-120 sm:text-xl">{actCopy.doneBody}</Text>
+          <Text className="max-w-120">{actCopy.doneBody}</Text>
           <div className="flex flex-col items-center gap-2">
             <Button asChild variant="primary" size="lg">
               <Link href="/no-tech-kings#involved">Get involved →</Link>
@@ -702,7 +698,7 @@ function StepPanel({
       asChild
       size="sm"
       data-state={state}
-      className="gap-0 py-0 transition duration-300 data-[state=locked]:opacity-50 data-[state=open]:border-input"
+      className="gap-0 p-0 transition duration-300 data-[state=locked]:opacity-50 data-[state=open]:border-input"
     >
       <section ref={panelRef} aria-labelledby={`step-${n}-title`}>
         <div className="flex items-center gap-3.5 px-5 py-4.5">
@@ -719,11 +715,11 @@ function StepPanel({
           </span>
           <Heading
             as="h3"
-            size="xs"
+            size="sm"
             id={`step-${n}-title`}
             tabIndex={-1}
             data-step-title
-            className="flex-1 outline-none sm:text-2xl"
+            className="flex-1 outline-none"
           >
             <span className="sr-only">Step {n}: </span>
             {title}

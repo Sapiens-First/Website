@@ -1,5 +1,6 @@
 "use client";
 
+import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
@@ -7,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { ExternalLink } from "@/components/shared/external-link";
 import { Eyebrow, Text } from "@/components/shared/text";
 import { publicCalendar } from "@/lib/site";
-import { links, campaignConfig } from "@/lib/no-tech-kings/config";
+import { links } from "@/lib/no-tech-kings/config";
 import { ntkCopy } from "@/lib/no-tech-kings/copy";
 import { cn } from "@/lib/cn";
 import styles from "@/components/pages/ntk.module.css";
@@ -15,9 +16,6 @@ import styles from "@/components/pages/ntk.module.css";
 const copy = ntkCopy.involved;
 type View = "map" | "calendar" | "volunteer";
 
-const cardTitle =
-  "font-display text-xl leading-tight tracking-tight text-balance uppercase sm:text-2xl";
-const cardBody = "text-base leading-normal text-muted-foreground";
 const lift =
   "transition duration-300 ease-out-expo motion-safe:hover:-translate-y-0.5";
 
@@ -33,7 +31,7 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
     setSeen((prev) => new Set(prev).add(next));
     const el = windowRef.current;
     if (el && el.getBoundingClientRect().top > window.innerHeight * 0.75) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.scrollIntoView({ block: "start" });
     }
   }
 
@@ -57,8 +55,12 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
         <Link href="/no-tech-kings/volunteer">
           <span className="flex min-w-72 flex-1 flex-col gap-1.5">
             <Eyebrow as="span">{ntkCopy.startHere.label}</Eyebrow>
-            <span className={cardTitle}>{ntkCopy.startHere.title}</span>
-            <span className={cardBody}>{ntkCopy.startHere.body}</span>
+            <Heading as="span" size="sm">
+              {ntkCopy.startHere.title}
+            </Heading>
+            <Text as="span" size="base" tone="muted">
+              {ntkCopy.startHere.body}
+            </Text>
           </span>
           <span
             aria-hidden="true"
@@ -88,8 +90,12 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
               <Eyebrow as="span">
                 {card.index} · {card.label}
               </Eyebrow>
-              <span className={cardTitle}>{card.title}</span>
-              <span className={cardBody}>{card.body}</span>
+              <Heading as="span" size="sm">
+                {card.title}
+              </Heading>
+              <Text as="span" size="base" tone="muted">
+                {card.body}
+              </Text>
               <Eyebrow
                 as="span"
                 className={cn(
@@ -108,7 +114,7 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
       <Card
         ref={windowRef}
         id={windowId}
-        className="mt-4 gap-0 bg-background/70 py-0 shadow-2xl"
+        className="mt-4 gap-0 bg-background/70 p-0 shadow-2xl"
         role="region"
         aria-label={windowTitle}
       >
@@ -123,7 +129,7 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
           </Eyebrow>
           <span className="ml-auto flex flex-wrap gap-x-4.5 gap-y-1 text-base">
             {view === "map" ? (
-              <ExternalLink href={links.groupsMap.href} className={windowLink}>
+              <ExternalLink href={links.groupsMap} className={windowLink}>
                 {copy.map.open} ↗
               </ExternalLink>
             ) : view === "volunteer" ? (
@@ -138,7 +144,7 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
                 </Link>
               ) : (
                 <ExternalLink
-                  href={campaignConfig.volunteerForm}
+                  href={links.getInvolvedForm}
                   className={windowLink}
                 >
                   {copy.volunteer.open} ↗
@@ -167,7 +173,7 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
           {mapLoaded ? (
             <iframe
               className="block h-[clamp(26rem,68vh,40rem)] w-full"
-              src={links.groupsMap.embedUrl}
+              src={links.groupsMapEmbed}
               title={copy.map.iframeTitle}
               allow="geolocation;clipboard-write"
             />
@@ -197,7 +203,7 @@ export function NtkInvolved({ volunteer }: { volunteer?: ReactNode }) {
           ) : seen.has("volunteer") ? (
             <iframe
               className="block h-[clamp(36rem,82vh,56rem)] w-full"
-              src={`${campaignConfig.volunteerForm}?embedded=true`}
+              src={`${links.getInvolvedForm}?embedded=true`}
               title={copy.volunteer.iframeTitle}
             />
           ) : null}
@@ -249,7 +255,7 @@ function MapPoster({ onLoad }: { onLoad: () => void }) {
         <Button
           variant="primary"
           size="lg"
-          className="shadow-[0_12px_40px_-10px] shadow-primary/55"
+          className="shadow-xl shadow-primary/40"
           onClick={onLoad}
         >
           {copy.map.load}

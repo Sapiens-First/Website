@@ -64,15 +64,8 @@ export function AtlasViews({
       );
       if (row) {
         const bounds = row.getBoundingClientRect();
-        const reduce = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches;
-        if (bounds.top < 150 || bounds.bottom > window.innerHeight - 16) {
-          row.scrollIntoView({
-            block: "center",
-            behavior: reduce ? "auto" : "smooth",
-          });
-        }
+        if (bounds.top < 150 || bounds.bottom > window.innerHeight - 16)
+          row.scrollIntoView({ block: "center" });
       }
     } else if (!node && previous.current) {
       focusRow(previous.current);

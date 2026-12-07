@@ -94,12 +94,9 @@ export default function Page() {
               We build political power to make sure artificial intelligence
               benefits the common good.
             </HeroLede>
-            <a
-              className="relative z-2 mt-4 inline-block w-max border-b-2 border-border-strong pb-0.5 text-xs font-extrabold tracking-widest uppercase"
-              href="#vision"
-            >
-              Read more →
-            </a>
+            <Button asChild variant="link" className="relative z-2 mt-4">
+              <a href="#vision">Read more →</a>
+            </Button>
             <HeroLede className="text-foreground italic">
               Non-profit · Founded 2026 · Volunteer-powered
             </HeroLede>
@@ -108,22 +105,17 @@ export default function Page() {
             <HeroFlock />
           </HeroCollage>
         </SplitHero>
-        <Section
-          tone="clear"
-          spacing="roomy"
-
-          id="vision"
-        >
+        <Section id="vision">
           <Container layout="split">
             <div>
               <Badge tone="accent">Vision</Badge>
-              <Heading size="section" className="mt-5">
+              <Heading className="mt-5">
                 We imagine tech for the{" "}
                 <span className="ink-underline ink-underline-blue">
                   common good.
                 </span>
               </Heading>
-              <Text size="lg" className="mt-6 max-w-md">
+              <Text className="mt-6 max-w-md">
                 AI will reshape democracy, prosperity, and security. We&apos;re
                 building the political power to make sure it reshapes them for
                 the better.
@@ -143,7 +135,7 @@ export default function Page() {
             >
               <AccordionItem value="focus">
                 <AccordionTrigger
-                  className="gap-6 py-6 font-display text-2xl leading-tight font-extrabold uppercase focus-visible:outline-blue xl:text-3xl"
+                  className="gap-6 py-6 focus-visible:outline-blue"
                   icon={
                     <span
                       aria-hidden="true"
@@ -151,7 +143,9 @@ export default function Page() {
                     />
                   }
                 >
-                  Our focus areas
+                  <Heading as="span" size="sm">
+                    Our focus areas
+                  </Heading>
                 </AccordionTrigger>
                 <AccordionContent>
                   {focusAreas.map((area) => (
@@ -159,11 +153,7 @@ export default function Page() {
                       className={cn("mb-7 border-l-6 pl-5", area.border)}
                       key={area.title}
                     >
-                      <Heading
-                        as="h3"
-                        size="sm"
-                        className="mb-3.5 leading-tight tracking-normal xl:text-3xl"
-                      >
+                      <Heading as="h3" size="sm" className="mb-3.5">
                         {area.title}
                       </Heading>
                       <Text size="base" className="max-w-4xl">
@@ -176,41 +166,32 @@ export default function Page() {
             </Accordion>
           </Container>
         </Section>
-        <Section
-          tone="clear"
-          className="bg-blue-soft"
-
-          id="roadmap"
-        >
+        <Section className="bg-blue/15" id="roadmap">
           <Container>
-            <Badge tone="blue">Our Plan</Badge>
-            <Heading size="section" className="mt-4.5">
+            <Badge tone="purple">Our Plan</Badge>
+            <Heading className="mt-4.5">
               City by city,{" "}
               <span className="ink-underline ink-underline-blue">
                 state by state.
               </span>
             </Heading>
-            <Text size="lg" className="mt-6 max-w-3xl">
+            <Text className="mt-6 max-w-3xl">
               We start local groups in our cities and schools, win state
               campaigns, and build toward federal action.
             </Text>
             <PlanSteps />
           </Container>
         </Section>
-        <Section
-          tone="clear"
-
-          id="strategy"
-        >
+        <Section id="strategy">
           <Container>
             <Badge tone="purple">Strategy</Badge>
-            <Heading size="section" className="mt-5">
+            <Heading className="mt-5">
               We build{" "}
               <span className="ink-underline ink-underline-purple">
                 movement power.
               </span>
             </Heading>
-            <Text size="lg" className="mt-8 max-w-3xl">
+            <Text className="mt-8 max-w-3xl">
               We believe power comes from the bottom-up. We build movement power
               through a cycle of civic engagement.
             </Text>
@@ -266,12 +247,7 @@ export default function Page() {
             </Button>
           </Container>
         </Section>
-        <Section
-          tone="clear"
-          spacing="roomy"
-
-          id="founder"
-        >
+        <Section id="founder">
           <Container layout="split">
             <FounderStack className="aspect-4/5 w-[min(100%,320px)] justify-self-center max-sm:aspect-square">
               <div className={cn(aboutArt, "h-full min-h-0 max-lg:min-h-0")}>
@@ -286,13 +262,13 @@ export default function Page() {
             </FounderStack>
             <div>
               <Badge tone="yellow">Founder</Badge>
-              <Heading size="section" className="mt-5">
+              <Heading className="mt-5">
                 Rohan Prasad{" "}
                 <span className="ink-underline ink-underline-yellow after:w-[min(100%,3.5em)]">
                   Executive Director.
                 </span>
               </Heading>
-              <Text size="lg" className="mt-6 max-w-md">
+              <Text className="mt-6 max-w-md">
                 Rohan founded Sapiens First because he realized no one was doing
                 anything about the AI Crisis. Previously, Rohan worked at an AI
                 safety research organization, was an English teacher in Taiwan,

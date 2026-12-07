@@ -31,7 +31,7 @@ export default function Page() {
             and the interest you select so we can respond with relevant
             information. We don&apos;t sell your personal information.
           </Text>
-          <div className="flex flex-col gap-4 text-lg leading-relaxed">
+          <Text as="div" className="flex flex-col gap-4">
             <Heading size="md">Member accounts</Heading>
             <p>
               You sign in with Google, which shares your name and email with us.
@@ -53,8 +53,8 @@ export default function Page() {
               profile in your member dashboard, or email us to get a copy of
               your data or have it deleted.
             </p>
-          </div>
-          <div className="flex flex-col gap-4 text-lg leading-relaxed">
+          </Text>
+          <Text as="div" className="flex flex-col gap-4">
             <Heading size="md">Campaign signatures</Heading>
             <p>
               Signing a campaign records your email address, any optional
@@ -83,13 +83,9 @@ export default function Page() {
               see, correct or delete your information, or change your
               communication preferences.
             </p>
-          </div>
-          <div className="flex flex-col gap-4 text-lg leading-relaxed">
-            <Heading
-              size="md"
-
-              id="sapiensos"
-            >
+          </Text>
+          <Text as="div" className="flex flex-col gap-4">
+            <Heading size="md" id="sapiensos">
               SapiensOS app
             </Heading>
             <p>SapiensOS is Sapiens First&apos;s learning app for Android.</p>
@@ -129,7 +125,7 @@ export default function Page() {
               .
             </p>
             <Text size="sm">Last updated: November 30, 2026</Text>
-          </div>
+          </Text>
           <Text>
             To opt out, change your preferences or request deletion, email{" "}
             <a className="text-emphasis" href="mailto:ops@sapiensfirst.org">

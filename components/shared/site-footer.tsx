@@ -1,4 +1,4 @@
-import { Heading } from "@/components/shared/heading";
+import { Eyebrow, Text } from "@/components/shared/text";
 import Image from "next/image";
 import Link from "next/link";
 import flameLogo from "@/public/favicons/android-chrome-192x192.png";
@@ -34,9 +34,9 @@ export function SiteFooter() {
           <div className="flex flex-wrap gap-x-12 gap-y-8">
             {navGroups.map((group) => (
               <div key={group.title} className="flex min-w-36 flex-col gap-1.5">
-                <Heading size="sm" className="mb-1 text-base tracking-widest">
+                <Eyebrow as="h2" tone="plain" className="mb-1">
                   {group.title}
-                </Heading>
+                </Eyebrow>
                 {group.links.map((link) =>
                   link.external ? (
                     <ExternalLink
@@ -61,9 +61,9 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
-          <span className="text-sm text-muted-foreground">
+          <Text as="span" size="sm" tone="muted">
             © {new Date().getFullYear()} Sapiens First. All rights reserved.
-          </span>
+          </Text>
           <nav aria-label="Social media" className="flex gap-2">
             <a
               href="https://www.instagram.com/sapiensfirst.global/"

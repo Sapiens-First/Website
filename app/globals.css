@@ -21,9 +21,7 @@
   --color-coral: #ff7870;
   --color-yellow: #ffc928;
   --color-blue: #1678ee;
-  --color-blue-dark: #1557a4;
   --color-blue-light: #79b7ff;
-  --color-blue-soft: #d8ebff;
   --color-purple: #8b4dff;
   --color-pink: #ed3b91;
   --color-peach: #ffd5b5;
@@ -32,14 +30,11 @@
   --color-glow-soft: #ffd08a;
   --color-ember: #ff5a26;
   --color-discord: #5865f2;
-  --color-discord-dark: #4752c4;
 
   --color-background: #fffdf5;
   --color-foreground: #18251f;
   --color-card: #ffffff;
-  --color-card-foreground: #18251f;
   --color-popover: #ffffff;
-  --color-popover-foreground: #18251f;
   --color-muted: #fff3d6;
   --color-muted-foreground: #59665e;
   --color-subtle: rgb(24 37 31 / 0.05);
@@ -47,16 +42,12 @@
   --color-inverse-foreground: #fffdf5;
   --color-primary: #ff7870;
   --color-primary-foreground: #18251f;
-  --color-primary-hover: #ffe8e3;
   --color-primary-border: #18251f;
   --color-secondary: #ffc928;
-  --color-secondary-foreground: #18251f;
   --color-accent: #ffe8e3;
-  --color-accent-foreground: #18251f;
   --color-emphasis: #b53236;
   --color-link: #18251f;
   --color-link-hover: #b53236;
-  --color-highlight: #ffc928;
   --color-border: #dbd7c7;
   --color-border-strong: #18251f;
   --color-input: #18251f;
@@ -64,7 +55,6 @@
   --color-destructive: #b53236;
   --color-success: #00a878;
   --color-success-foreground: #006c4b;
-  --color-success-muted: #e6f2ea;
   --color-frame: #18251f;
 
   --font-display: var(--font-barlow-condensed), sans-serif;
@@ -99,9 +89,7 @@
   --color-background: #070707;
   --color-foreground: #fffdf5;
   --color-card: rgb(7 7 7 / 0.6);
-  --color-card-foreground: #fffdf5;
   --color-popover: #121212;
-  --color-popover-foreground: #fffdf5;
   --color-muted: #1a1a18;
   --color-muted-foreground: rgba(255, 253, 245, 0.76);
   --color-subtle: rgb(255 253 245 / 0.05);
@@ -109,12 +97,9 @@
   --color-inverse-foreground: #070707;
   --color-primary: #ffc928;
   --color-primary-foreground: #18251f;
-  --color-primary-hover: #ffdd2c;
   --color-primary-border: #ffc928;
   --color-secondary: #fffdf5;
-  --color-secondary-foreground: #18251f;
   --color-accent: rgba(255, 253, 245, 0.12);
-  --color-accent-foreground: #fffdf5;
   --color-emphasis: #ffc928;
   --color-link: #ffc928;
   --color-link-hover: #fffdf5;
@@ -241,7 +226,7 @@
     height: 0.13em;
     z-index: -1;
     border-radius: calc(infinity* 1px);
-    background: var(--color-highlight);
+    background: var(--color-yellow);
     transform: rotate(-1.5deg);
   }
 }

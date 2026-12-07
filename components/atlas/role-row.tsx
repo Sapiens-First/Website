@@ -1,5 +1,6 @@
 "use client";
 
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Eyebrow, Text } from "@/components/shared/text";
 import Link from "next/link";
@@ -13,30 +14,26 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 
 function OpenPill() {
   return (
-    <span className="inline-flex items-center gap-1.5 bg-success-muted px-2.5 py-1 text-xs font-bold text-success-foreground">
+    <Badge tone="success" className="inline-flex items-center gap-1.5">
       <span className="size-2 rounded-full bg-success-foreground" />
       Open
-    </span>
-  );
-}
-
-function LevelChip({ level }: { level: OpenRoleItem["level"] }) {
-  return (
-    <Badge tone="chip" className="bg-muted">
-      {level}
     </Badge>
   );
 }
 
+function LevelChip({ level }: { level: OpenRoleItem["level"] }) {
+  return <Badge tone="outline">{level}</Badge>;
+}
+
 function ReplacementPill() {
   return (
-    <span className="inline-flex max-w-50 items-center gap-1.5 bg-accent px-2.5 py-1 text-left text-xs font-bold whitespace-normal text-emphasis sm:max-w-none sm:whitespace-nowrap">
+    <Badge className="inline-flex max-w-50 items-center gap-1.5 text-left whitespace-normal sm:max-w-none sm:whitespace-nowrap">
       <span
         className="size-2 shrink-0 rounded-full bg-emphasis"
         aria-hidden="true"
       />
       {INTERIM_LEAD_STATUS}
-    </span>
+    </Badge>
   );
 }
 
@@ -86,19 +83,37 @@ export function RoleRow({
       >
         {item.place}
       </Eyebrow>
-      <span className="col-span-full row-start-2 block min-w-0 font-display text-2xl leading-6 font-bold sm:col-span-1 sm:col-start-1 sm:row-start-1">
+      <Heading
+        as="span"
+        size="sm"
+        className="col-span-full row-start-2 block min-w-0 sm:col-span-1 sm:col-start-1 sm:row-start-1"
+      >
         {item.title}
-      </span>
-      <span className="col-span-full row-start-3 block min-w-0 truncate text-sm text-muted-foreground sm:hidden lg:col-span-1 lg:col-start-1 lg:row-start-2 lg:block">
+      </Heading>
+      <Text
+        as="span"
+        size="sm"
+        tone="muted"
+        className="col-span-full row-start-3 block min-w-0 truncate sm:hidden lg:col-span-1 lg:col-start-1 lg:row-start-2 lg:block"
+      >
         {item.summary}
-      </span>
+      </Text>
       <span className="hidden min-w-0 sm:col-start-1 sm:row-start-2 sm:flex sm:gap-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block">
-        <span className="block flex-none truncate text-sm font-bold">
+        <Text
+          as="span"
+          size="sm"
+          className="block flex-none truncate font-bold"
+        >
           {item.place}
-        </span>
-        <span className="block truncate text-xs text-muted-foreground sm:before:content-['·_'] lg:before:content-none">
+        </Text>
+        <Text
+          as="span"
+          size="caption"
+          tone="muted"
+          className="block truncate sm:before:content-['·_'] lg:before:content-none"
+        >
           {item.circleTitle}
-        </span>
+        </Text>
       </span>
       <span className="col-start-1 row-start-4 block self-end sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:self-center lg:col-start-3">
         <LevelChip level={item.level} />
@@ -153,8 +168,10 @@ export function RoleDetailDialog({
               {item.place} · {item.circleTitle}
             </Eyebrow>
             <div className="mt-2 border-b border-border pb-5">
-              <SheetTitle className="text-4xl normal-case">
-                {item.title}
+              <SheetTitle asChild>
+                <Heading as="h2" size="md" className="normal-case">
+                  {item.title}
+                </Heading>
               </SheetTitle>
               <div className="mt-4 flex flex-wrap gap-2">
                 <LevelChip level={item.level} />
@@ -164,11 +181,7 @@ export function RoleDetailDialog({
             <Text size="base" className="mt-5">
               {item.purpose}
             </Text>
-            <Heading
-              as="h4"
-              size="sm"
-              className="mt-6 leading-normal tracking-normal normal-case"
-            >
+            <Heading as="h4" size="title" className="mt-6">
               What you&apos;d do
             </Heading>
             <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6">
@@ -208,32 +221,24 @@ export function EmptyState({
 }) {
   if (kind === "none") {
     return (
-      <div className="border border-border bg-card p-10 text-center">
-        <Heading
-          as="h3"
-          size="md"
-          className="leading-normal tracking-normal normal-case"
-        >
+      <Card tone="subtle" className="block p-10 text-center">
+        <Heading as="h3" size="title">
           No open roles right now
         </Heading>
-        <p className="mt-2 text-muted-foreground">
+        <Text size="base" tone="muted" className="mt-2">
           Check back as the Q1 2027 buildout changes.
-        </p>
-      </div>
+        </Text>
+      </Card>
     );
   }
   return (
-    <div className="border border-border bg-card p-10 text-center">
-      <Heading
-        as="h3"
-        size="md"
-        className="leading-normal tracking-normal normal-case"
-      >
+    <Card tone="subtle" className="block p-10 text-center">
+      <Heading as="h3" size="title">
         No roles match
       </Heading>
-      <p className="mt-2 text-muted-foreground">
+      <Text size="base" tone="muted" className="mt-2">
         Try clearing filters or changing the search above.
-      </p>
+      </Text>
       <Button
         type="button"
         onClick={onClear}
@@ -242,6 +247,6 @@ export function EmptyState({
       >
         Clear filters
       </Button>
-    </div>
+    </Card>
   );
 }

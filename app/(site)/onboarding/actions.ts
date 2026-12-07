@@ -1,9 +1,8 @@
 "use server";
 
-import { isAuthSessionMissingError } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { createAuthSupabaseClient } from "@/lib/supabase";
-import { memberReturnPath } from "@/lib/members/access";
+import { isAuthOutage, memberReturnPath } from "@/lib/members/access";
 import {
   hasAcceptedAgreement,
   isProfileComplete,
@@ -28,12 +27,7 @@ export async function saveProfile(
   const state = validateProfile(input);
   const supabase = await createAuthSupabaseClient();
   const { data: identity, error: authError } = await supabase.auth.getUser();
-  if (
-    authError &&
-    !isAuthSessionMissingError(authError) &&
-    authError.status !== 401 &&
-    authError.status !== 403
-  ) {
+  if (isAuthOutage(authError)) {
     return {
       ...state,
       message:

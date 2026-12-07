@@ -114,7 +114,7 @@ const icons = {
 
 const tileColors = {
   yellow: "bg-yellow text-foreground",
-  blue: "bg-blue-dark text-white",
+  blue: "bg-navy text-white",
   purple: "bg-purple text-white",
 } as const;
 
@@ -149,7 +149,7 @@ export function PrincipleGrid() {
 function PillarLabel({ pillar }: { pillar: Pillar }) {
   return (
     <div className="sm:col-span-3 lg:col-span-1 lg:self-center lg:pr-2">
-      <Badge tone={pillar.tone}>
+      <Badge tone={pillar.tone === "blue" ? "inverse" : pillar.tone}>
         {pillar.numeral} · {pillar.value}
       </Badge>
       <Heading as="h3" size="md" className="mt-3">
@@ -165,13 +165,13 @@ function PillarLabel({ pillar }: { pillar: Pillar }) {
 function CharterTile() {
   return (
     <div
-      className="relative flex flex-col items-center justify-center overflow-hidden border-2 border-border-strong bg-inverse p-5 text-center text-white max-sm:hidden lg:aspect-square"
+      className="relative flex flex-col items-center justify-center overflow-hidden border-2 border-border-strong bg-inverse p-5 text-center text-inverse-foreground max-sm:hidden lg:aspect-square"
       aria-hidden="true"
     >
       <NorthStar variant="beacon" className="w-24 lg:w-28" />
-      <p className="mt-4 font-display text-2xl leading-none font-extrabold tracking-tight uppercase lg:text-3xl">
+      <Heading as="p" size="sm" className="mt-4">
         The Human Charter
-      </p>
+      </Heading>
       <Eyebrow tone="plain" className="mt-2 text-yellow">
         8 principles · 3 pillars
       </Eyebrow>
@@ -212,12 +212,12 @@ function PrincipleCard({
           )}
           aria-hidden={flipped}
         >
-          <span className="font-display text-3xl leading-none font-extrabold tracking-tight opacity-85">
+          <Heading as="span" size="md" className="opacity-85">
             {number}
-          </span>
-          <span className="mt-2 font-display text-3xl leading-display font-extrabold tracking-tight text-balance uppercase sm:text-2xl lg:text-4xl xl:text-4xl">
+          </Heading>
+          <Heading as="span" size="md" className="mt-2">
             {principle.short}
-          </span>
+          </Heading>
           <span className="mt-auto flex items-end justify-between gap-4 pt-6">
             <Eyebrow
               as="span"
@@ -256,10 +256,12 @@ function PrincipleCard({
               )}
             />
           </span>
-          <span className="mt-4 font-display text-2xl leading-none font-extrabold tracking-tight uppercase lg:text-3xl">
+          <Heading as="span" size="sm" className="mt-4">
             {principle.title}
-          </span>
-          <span className="mt-3 text-base leading-snug">{principle.text}</span>
+          </Heading>
+          <Text as="span" size="base" className="mt-3">
+            {principle.text}
+          </Text>
           <Eyebrow
             as="span"
             tone="plain"

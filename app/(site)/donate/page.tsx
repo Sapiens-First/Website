@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import type { Metadata } from "next";
@@ -12,7 +13,7 @@ import {
   Rise,
 } from "@/components/pages/donate";
 import { CountUp } from "@/components/pages/count-up";
-import { Text } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 export const metadata: Metadata = pageMetadata({
   title: "Donate",
   description:
@@ -73,20 +74,10 @@ const giftTiers = [
 export default function Page() {
   return (
     <main>
-      <Section
-        tone="clear"
-        spacing="compact"
-
-        aria-labelledby="donate-heading"
-      >
+      <Section spacing="compact" aria-labelledby="donate-heading">
         <Container layout="split" className="items-center">
           <div>
-            <Heading
-              as="h1"
-              size="display"
-
-              id="donate-heading"
-            >
+            <Heading as="h1" size="display" id="donate-heading">
               Help keep the future{" "}
               <span className="ink-underline ink-underline-yellow">human.</span>
             </Heading>
@@ -109,65 +100,45 @@ export default function Page() {
           </div>
         </Container>
       </Section>
-      <Section
-        tone="clear"
-        spacing="compact"
-
-        aria-labelledby="funding-heading"
-      >
-        <Container className="border-2 border-border-strong bg-yellow p-6 shadow-hard sm:p-10">
-          <Heading
-            size="md"
-            className="leading-tight"
-
-            id="funding-heading"
-          >
-            Support our local groups.
-          </Heading>
-          <div className="mt-8 grid items-center gap-8 sm:grid-cols-2 sm:gap-12">
-            <SeedCities className="mx-auto w-32 -rotate-4 sm:w-48" />
-            <div>
-              <dl className="divide-y divide-border">
-                {giftTiers.map((tier) => (
-                  <div className="py-4 first:pt-0" key={tier.amount}>
-                    <dt className="font-display text-4xl leading-tight font-extrabold">
-                      {tier.amount}
-                    </dt>
-                    <dd className="mt-1 text-lg leading-relaxed">
-                      {tier.text}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <Button
-                asChild
-                variant="secondary"
-                className={donateButton + " mt-6"}
-              >
-                <Link href={site.donationUrl} target="_blank" rel="noopener">
-                  Donate →
-                </Link>
-              </Button>
+      <Section spacing="compact" aria-labelledby="funding-heading">
+        <Card asChild className="block bg-yellow shadow-hard sm:p-10">
+          <Container>
+            <Heading size="md" id="funding-heading">
+              Support our local groups.
+            </Heading>
+            <div className="mt-8 grid items-center gap-8 sm:grid-cols-2 sm:gap-12">
+              <SeedCities className="mx-auto w-32 -rotate-4 sm:w-48" />
+              <div>
+                <dl className="divide-y divide-border">
+                  {giftTiers.map((tier) => (
+                    <div className="py-4 first:pt-0" key={tier.amount}>
+                      <Heading as="dt" size="md">
+                        {tier.amount}
+                      </Heading>
+                      <dd className="mt-1">{tier.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <Button
+                  asChild
+                  variant="secondary"
+                  className={donateButton + " mt-6"}
+                >
+                  <Link href={site.donationUrl} target="_blank" rel="noopener">
+                    Donate →
+                  </Link>
+                </Button>
+              </div>
             </div>
-          </div>
-        </Container>
+          </Container>
+        </Card>
       </Section>
-      <Section
-        tone="clear"
-        spacing="compact"
-
-        aria-labelledby="progress-heading"
-      >
+      <Section spacing="compact" aria-labelledby="progress-heading">
         <Container>
-          <Text size="sm" className="mb-3 font-bold tracking-widest uppercase">
+          <Eyebrow tone="plain" className="mb-3">
             Our story
-          </Text>
-          <Heading
-            size="lg"
-            className="max-w-xl"
-
-            id="progress-heading"
-          >
+          </Eyebrow>
+          <Heading size="lg" className="max-w-xl" id="progress-heading">
             Building a Statewide Movement.
           </Heading>
           <Rise className="mt-8 grid gap-8 sm:grid-cols-3">
@@ -176,9 +147,9 @@ export default function Page() {
                 className={"border-t-3 pt-5 " + item.border}
                 key={item.number}
               >
-                <strong className="block font-display text-5xl leading-none font-extrabold lg:text-6xl">
+                <Heading as="strong" className="block">
                   <CountUp value={item.number} />
-                </strong>
+                </Heading>
                 <Text className="mt-4">{item.text}</Text>
               </div>
             ))}
@@ -186,24 +157,18 @@ export default function Page() {
         </Container>
       </Section>
       <Section
-        tone="clear"
         spacing="compact"
-        className="relative overflow-hidden bg-accent"
-
+        className="overflow-hidden bg-accent"
         aria-labelledby="giving-heading"
       >
         <Container layout="split">
           <div>
-            <Heading
-              size="lg"
-
-              id="giving-heading"
-            >
+            <Heading size="lg" id="giving-heading">
               Be a founding patron.
             </Heading>
             <PatronCircle className="mx-auto mt-8 w-64 sm:w-72 md:mx-0 md:mt-10" />
           </div>
-          <div className="space-y-5 text-lg leading-relaxed">
+          <Text as="div" className="space-y-5">
             <p>
               Founding Patrons are the small circle of donors giving $10,000 or
               more who back that first year.
@@ -227,7 +192,7 @@ export default function Page() {
               <br />
               U.S. 501(c)(3) nonprofit · EIN 41-4917212.
             </Text>
-          </div>
+          </Text>
         </Container>
       </Section>
     </main>

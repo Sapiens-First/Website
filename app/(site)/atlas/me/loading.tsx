@@ -1,3 +1,4 @@
+import { Card } from "@/components/ui/card";
 import { Heading } from "@/components/shared/heading";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/shared/container";
@@ -17,15 +18,12 @@ export default function Loading() {
       </p>
       <div className="mt-8 grid gap-4 md:grid-cols-2" aria-hidden="true">
         {[0, 1, 2, 3].map((card) => (
-          <div
-            key={card}
-            className="space-y-3 border border-border bg-card p-5"
-          >
+          <Card key={card} tone="subtle" className="gap-3 p-5">
             <Skeleton className="h-3 w-24" />
             <Skeleton className="h-7 w-40" />
             <Skeleton className="h-3" />
             <Skeleton className="h-3 w-2/3" />
-          </div>
+          </Card>
         ))}
       </div>
     </Container>

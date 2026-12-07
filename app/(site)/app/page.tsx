@@ -50,7 +50,7 @@ export default function Page() {
           className="flex flex-col gap-10 pt-24 pb-28 max-sm:py-20"
         >
           <Heading as="h1">SapiensOS</Heading>
-          <div className="flex flex-col gap-4 text-lg leading-relaxed">
+          <Text as="div" className="flex flex-col gap-4">
             <Heading size="md">Current version</Heading>
             <p>SapiensOS {versionLabel(current.version)}</p>
             <p>
@@ -76,8 +76,8 @@ export default function Page() {
                 SapiensOS privacy
               </Link>
             </p>
-          </div>
-          <div className="flex flex-col gap-4 text-lg leading-relaxed">
+          </Text>
+          <Text as="div" className="flex flex-col gap-4">
             <Heading size="md">Version releases</Heading>
             <ul className="flex flex-col gap-6">
               {releases
@@ -100,7 +100,7 @@ export default function Page() {
                   </li>
                 ))}
             </ul>
-          </div>
+          </Text>
         </Container>
       </main>
     </>

@@ -44,7 +44,7 @@ export function Alignment({
         ))}
       </ToggleGroup>
       {!cols.length ? (
-        <div className="max-w-2xl px-2 py-8 text-sm leading-relaxed">
+        <Text as="div" size="sm" className="max-w-2xl px-2 py-8">
           <p>
             No links between projects or programs and the goals they support
             have been recorded yet.
@@ -52,7 +52,7 @@ export function Alignment({
           <Text size="caption" className="mt-2.5">
             This view shows those links.
           </Text>
-        </div>
+        </Text>
       ) : (
         <>
           <div

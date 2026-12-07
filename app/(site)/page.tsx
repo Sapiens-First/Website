@@ -77,15 +77,15 @@ export default function Page() {
             </Heading>
             <Text
               size="lead"
-              className="relative z-2 mt-8 mb-7 max-w-md font-bold max-sm:my-6 max-sm:leading-normal lg:my-10 lg:max-w-xl 2xl:text-4xl"
+              className="relative z-2 mt-8 mb-7 max-w-md font-bold max-sm:my-6 lg:my-10 lg:max-w-xl"
             >
               Stand up to Big Tech and fight for democracy.
             </Text>
             <div className="relative z-2 flex flex-wrap gap-3 lg:gap-4">
-              <Button asChild variant="primary" size="hero">
+              <Button asChild variant="primary" size="lg">
                 <Link href="/join">Join as member →</Link>
               </Button>
-              <Button asChild variant="secondary" size="hero">
+              <Button asChild variant="secondary" size="lg">
                 <Link href="/donate">Donate →</Link>
               </Button>
             </div>
@@ -108,8 +108,8 @@ export default function Page() {
           </HeroArt>
         </SplitHero>
 
-        <Section tone="clear" spacing="none">
-          <div className="relative overflow-hidden bg-black px-7 py-20 font-display text-4xl leading-none tracking-tighter text-white max-sm:px-5 max-sm:py-11 max-sm:text-4xl sm:px-12 lg:px-20 lg:py-24 lg:text-5xl xl:text-6xl">
+        <Section spacing="none">
+          <div className="relative overflow-hidden bg-black px-7 py-20 text-white max-sm:px-5 max-sm:py-11 sm:px-12 lg:px-20 lg:py-24">
             <CrisisSky />
             <svg
               className="pointer-events-none absolute top-25 right-[5%] z-0 h-auto w-[clamp(300px,39vw,560px)] -rotate-12 text-blue opacity-42 max-sm:top-17 max-sm:-right-27.5 max-sm:w-80 max-sm:opacity-18"
@@ -162,14 +162,14 @@ export default function Page() {
               <Badge className="relative z-2 mb-7 w-max" size="lg">
                 Crisis
               </Badge>
-              <div className="relative z-2 max-w-xl font-extrabold uppercase">
+              <Heading as="p" className="relative z-2 max-w-xl">
                 Artificial intelligence is threatening the future of{" "}
                 <em className="text-primary not-italic text-shadow-glow">
                   <span className="relative inline-block after:absolute after:right-[-0.02em] after:bottom-[-0.07em] after:left-0 after:h-[0.12em] after:-rotate-2 after:bg-primary after:content-[''] after:[clip-path:polygon(0_25%,96%_0,100%_65%,4%_100%)]">
                     humanity.
                   </span>
                 </em>
-              </div>
+              </Heading>
               <div
                 className={cn(
                   "pointer-events-none absolute -top-20 right-[calc(clamp(300px,39vw,560px)*1.1+16px-2vw)] -bottom-16 left-0 z-1 max-sm:-top-11 max-sm:right-60 max-sm:-bottom-8",
@@ -190,12 +190,7 @@ export default function Page() {
           </div>
         </Section>
 
-        <Section
-          tone="clear"
-          className="relative overflow-hidden"
-
-          id="vision"
-        >
+        <Section className="overflow-hidden" id="vision">
           <VisionDaybreak />
           <Container className="relative z-1">
             <div>
@@ -208,7 +203,7 @@ export default function Page() {
                   common good.
                 </span>
               </Heading>
-              <Text size="lead" className="mt-8 leading-normal max-sm:mt-5">
+              <Text size="lead" className="mt-8 max-sm:mt-5">
                 We imagine a world where technology serves the people, not just
                 a rich few.
               </Text>
@@ -220,10 +215,8 @@ export default function Page() {
         </Section>
 
         <Section
-          tone="clear"
           spacing="none"
-          className="relative overflow-hidden bg-[url(/assets/homepage-strategy-contours.svg)] bg-size-[1000px_600px] bg-position-[right_-100px_top_-160px] bg-no-repeat pt-20 pb-0 max-sm:bg-position-[right_-360px_top_-120px] max-sm:pt-12"
-
+          className="overflow-hidden bg-[url(/assets/homepage-strategy-contours.svg)] bg-size-[1000px_600px] bg-position-[right_-100px_top_-160px] bg-no-repeat pt-20 pb-0 max-sm:bg-position-[right_-360px_top_-120px] max-sm:pt-12"
           id="strategy"
         >
           <Container layout="split" className="items-center max-sm:pb-8">
@@ -231,15 +224,15 @@ export default function Page() {
               <Badge tone="accent" size="lg">
                 Strategy
               </Badge>
-              <Heading size="xl" className="mt-5 font-bold">
+              <Heading size="xl" className="mt-5">
                 We build movement{" "}
-                <span className="relative inline-block -rotate-2 bg-blue-dark px-[0.09em] pt-[0.02em] pb-[0.04em] leading-none text-white shadow-hard">
+                <span className="relative inline-block -rotate-2 bg-blue px-[0.09em] pt-[0.02em] pb-[0.04em] leading-none text-white shadow-hard">
                   power.
                 </span>
               </Heading>
             </div>
             <div>
-              <Text size="lead" className="max-w-md leading-normal">
+              <Text size="lead" className="max-w-md">
                 We fight for revolutionary political change around technology.
                 We start in our cities and schools, building towards state and
                 federal action.
@@ -257,14 +250,17 @@ export default function Page() {
                 key={step.title}
               >
                 <StepNetwork step={index as 0 | 1 | 2} />
-                <small className="mb-7 block font-display text-5xl leading-none font-extrabold tracking-tighter text-emphasis uppercase max-lg:mb-0 xl:text-6xl">
+                <Heading
+                  as="span"
+                  className="mb-7 block text-emphasis max-lg:mb-0"
+                >
                   {String(index + 1).padStart(2, "0")}
-                </small>
+                </Heading>
                 <Heading
                   as="h3"
-                  size="sm"
+                  size="md"
                   className={cn(
-                    "relative inline-block font-display text-3xl leading-none font-extrabold tracking-tighter uppercase after:absolute after:inset-x-0 after:-bottom-2 after:h-1 after:rounded-full after:content-[''] max-sm:text-3xl xl:text-4xl",
+                    "relative inline-block after:absolute after:inset-x-0 after:-bottom-2 after:h-1 after:rounded-full after:content-['']",
                     step.underline,
                   )}
                 >
@@ -275,13 +271,7 @@ export default function Page() {
           </div>
         </Section>
 
-        <Section
-          tone="clear"
-          spacing="none"
-          className="grid lg:grid-cols-2"
-
-          id="involved"
-        >
+        <Section spacing="none" className="grid lg:grid-cols-2" id="involved">
           <div className="relative overflow-hidden bg-[url(/assets/homepage-involved-arcs.svg)] bg-size-[900px_900px] bg-position-[right_-460px_bottom_-470px] bg-no-repeat px-7 py-20 max-sm:bg-position-[right_-520px_bottom_-510px] max-sm:px-5 max-sm:pt-14 max-sm:pb-11 sm:px-12 lg:px-20 lg:py-24">
             <InvolvedFire />
             <Badge className="relative z-2" tone="purple">
@@ -294,10 +284,7 @@ export default function Page() {
               </em>{" "}
               for a brighter future.
             </Heading>
-            <Text
-              size="lead"
-              className="relative z-2 mt-2 mb-5 leading-normal lg:text-xl xl:text-2xl"
-            >
+            <Text size="lead" className="relative z-2 mt-2 mb-5">
               <strong>Connect to your local group today.</strong>
             </Text>
             <InterestForm interest="membership" />

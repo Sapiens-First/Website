@@ -1,4 +1,5 @@
-import { Section } from "@/components/shared/section";
+import { Eyebrow, Text } from "@/components/shared/text";
+import { Card } from "@/components/ui/card";
 import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -31,7 +32,7 @@ const nextSteps = [
     body: "Our story, strategy and how we organize.",
     href: "/learn",
     cta: "Start learning",
-    tone: "bg-blue-soft",
+    tone: "bg-blue/15",
   },
   {
     title: "Go further",
@@ -62,12 +63,7 @@ export function MemberWelcome({
         {notice}
         {community}
 
-        <Section
-          tone="clear"
-          spacing="none"
-          className="mt-12"
-          aria-labelledby="next-steps"
-        >
+        <section className="mt-12" aria-labelledby="next-steps">
           <Heading size="md" id="next-steps">
             Your next steps
           </Heading>
@@ -80,27 +76,22 @@ export function MemberWelcome({
                   step.tone,
                 )}
               >
-                <span className="font-display text-sm font-extrabold tracking-widest text-muted-foreground uppercase">
+                <Eyebrow as="span" tone="muted">
                   Step {index + 1}
-                </span>
-                <Heading
-                  as="h3"
-                  size="sm"
-                  className="mt-1 leading-normal tracking-normal"
-                >
+                </Eyebrow>
+                <Heading as="h3" size="sm" className="mt-1">
                   {step.title}
                 </Heading>
-                <p className="mt-2 flex-1 leading-snug">{step.body}</p>
-                <Link
-                  href={step.href}
-                  className="mt-4 w-fit border-b-2 border-border-strong pb-0.5 text-xs font-extrabold tracking-wider uppercase hover:border-emphasis hover:text-emphasis"
-                >
-                  {step.cta} →
-                </Link>
+                <Text size="base" className="mt-2 flex-1">
+                  {step.body}
+                </Text>
+                <Button asChild variant="link" className="mt-4 self-start">
+                  <Link href={step.href}>{step.cta} →</Link>
+                </Button>
               </li>
             ))}
           </ol>
-        </Section>
+        </section>
       </Container>
     </main>
   );
@@ -151,48 +142,52 @@ export async function DiscordCard({ notice }: { notice?: string }) {
         : `Linked as @${link.discord_username}, but you’re not in the server yet.`;
 
   return (
-    <Section
-      tone="clear"
-      spacing="none"
-      className="mt-8 flex flex-col gap-5 border-2 border-b-0 border-border-strong p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
-      aria-labelledby="discord-community"
+    <Card
+      asChild
+      className="mt-8 gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
     >
-      <div>
-        <Heading size="md" id="discord-community">
-          Meet the movement on Discord
-        </Heading>
-        <div role="status" className="mt-2">
-          {(notice && Object.hasOwn(notices, notice) && notices[notice]) ||
-            status}
-          {link && !failed && (
-            <form action={disconnectDiscord} className="ml-2 inline">
-              <Button type="submit" variant="link" className="normal-case">
-                Disconnect
+      <section aria-labelledby="discord-community">
+        <div>
+          <Heading size="md" id="discord-community">
+            Meet the movement on Discord
+          </Heading>
+          <div role="status" className="mt-2">
+            {(notice && Object.hasOwn(notices, notice) && notices[notice]) ||
+              status}
+            {link && !failed && (
+              <form action={disconnectDiscord} className="ml-2 inline">
+                <Button type="submit" variant="link" className="normal-case">
+                  Disconnect
+                </Button>
+              </form>
+            )}
+          </div>
+        </div>
+        {!failed &&
+          (member ? (
+            <Button asChild variant="primary" className="bg-discord text-white">
+              <a
+                href={config?.community}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <DiscordLogo />
+                Open Discord
+              </a>
+            </Button>
+          ) : (
+            <form action={connectDiscord}>
+              <Button
+                type="submit"
+                variant="primary"
+                className="bg-discord text-white"
+              >
+                <DiscordLogo />
+                {link ? "Join server" : "Connect Discord"}
               </Button>
             </form>
-          )}
-        </div>
-      </div>
-      {!failed &&
-        (member ? (
-          <Button asChild variant="discord">
-            <a
-              href={config?.community}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <DiscordLogo />
-              Open Discord
-            </a>
-          </Button>
-        ) : (
-          <form action={connectDiscord}>
-            <Button type="submit" variant="discord">
-              <DiscordLogo />
-              {link ? "Join server" : "Connect Discord"}
-            </Button>
-          </form>
-        ))}
-    </Section>
+          ))}
+      </section>
+    </Card>
   );
 }

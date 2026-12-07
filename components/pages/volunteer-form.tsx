@@ -124,7 +124,9 @@ export function VolunteerForm({
         <Heading as="h1" size="md">
           {volunteerCopy.title}
         </Heading>
-        <p className="mt-2 leading-snug">{volunteerCopy.description}</p>
+        <Text size="base" className="mt-2">
+          {volunteerCopy.description}
+        </Text>
 
         {(
           [

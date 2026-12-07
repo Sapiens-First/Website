@@ -1,3 +1,5 @@
+import { cn } from "@/lib/cn";
+import { Card } from "@/components/ui/card";
 import { Eyebrow, Text } from "@/components/shared/text";
 import {
   Accordion,
@@ -34,31 +36,33 @@ function QuarterCard({
   action: string;
 }) {
   return (
-    <article className="border-2 border-border-strong bg-card p-4 shadow-hard shadow-yellow">
-      <Eyebrow>
-        {quarter} · {date}
-      </Eyebrow>
-      <p className="mt-2 font-display text-3xl leading-none font-bold uppercase">
-        {target}
-      </p>
-      <Text size="sm" className="mt-2">
-        {action}
-      </Text>
-      <Text
-        size="caption"
-        tone="muted"
-        className="mt-3 border-t border-border pt-2 font-bold"
-      >
-        {status}
-      </Text>
-    </article>
+    <Card asChild size="sm" className="block shadow-hard shadow-yellow">
+      <article>
+        <Eyebrow>
+          {quarter} · {date}
+        </Eyebrow>
+        <Heading as="p" size="md" className="mt-2">
+          {target}
+        </Heading>
+        <Text size="sm" className="mt-2">
+          {action}
+        </Text>
+        <Text
+          size="caption"
+          tone="muted"
+          className="mt-3 border-t border-border pt-2 font-bold"
+        >
+          {status}
+        </Text>
+      </article>
+    </Card>
   );
 }
 
 export default function Page() {
   return (
     <GrowthJourney>
-      <Section tone="clear" spacing="compact" id="strategy">
+      <Section spacing="compact" id="strategy">
         <Container>
           <div className="mb-7 max-w-3xl">
             <Badge>Strategy</Badge>
@@ -104,10 +108,10 @@ export default function Page() {
                 className="grid gap-2 py-4 sm:grid-cols-[185px_1fr] sm:items-baseline sm:gap-6"
                 key={horizon}
               >
-                <p className="font-display text-2xl leading-none font-bold uppercase">
+                <Heading as="p" size="sm">
                   <span className="mr-2 text-emphasis">{horizon}</span>
                   {label}
-                </p>
+                </Heading>
                 <p
                   className={
                     index < 2
@@ -139,27 +143,29 @@ export default function Page() {
                   "Help members lead actions and bring in more people.",
                 ],
               ].map(([number, title, description], index) => (
-                <article
-                  className={`border-2 border-border-strong p-4 ${index === 0 ? "bg-blue text-white" : index === 1 ? "bg-primary" : "bg-yellow"}`}
+                <Card
+                  asChild
+                  size="sm"
                   key={number}
+                  className={cn(
+                    "block",
+                    index === 0
+                      ? "bg-blue text-white"
+                      : index === 1
+                        ? "bg-primary"
+                        : "bg-yellow",
+                  )}
                 >
-                  <Text
-                    size="caption"
-                    className="font-extrabold tracking-widest"
-                  >
-                    {number}
-                  </Text>
-                  <Heading
-                    as="h3"
-                    size="md"
-                    className="mt-2 font-bold tracking-normal"
-                  >
-                    {title}
-                  </Heading>
-                  <Text size="sm" className="mt-2 max-w-sm">
-                    {description}
-                  </Text>
-                </article>
+                  <article>
+                    <Eyebrow tone="plain">{number}</Eyebrow>
+                    <Heading as="h3" size="md" className="mt-2">
+                      {title}
+                    </Heading>
+                    <Text size="sm" className="mt-2 max-w-sm">
+                      {description}
+                    </Text>
+                  </article>
+                </Card>
               ))}
             </div>
             <Text size="sm" tone="muted" className="mt-3">
@@ -173,8 +179,10 @@ export default function Page() {
               value="item"
               className="mt-8 border-t-2 border-border-strong pt-4"
             >
-              <AccordionTrigger className="flex-initial justify-start font-display text-2xl font-bold uppercase">
-                Quarterly checkpoints · proposed
+              <AccordionTrigger className="flex-initial justify-start">
+                <Heading as="span" size="sm">
+                  Quarterly checkpoints · proposed
+                </Heading>
               </AccordionTrigger>
               <AccordionContent>
                 <Text size="sm" tone="muted" className="mt-3 max-w-3xl">
@@ -220,77 +228,71 @@ export default function Page() {
               value="item"
               className="mt-8 border-t-2 border-border-strong pt-4"
             >
-              <AccordionTrigger className="flex-initial justify-start font-display text-2xl font-bold uppercase">
-                History to date · expand quarters
+              <AccordionTrigger className="flex-initial justify-start">
+                <Heading as="span" size="sm">
+                  History to date · expand quarters
+                </Heading>
               </AccordionTrigger>
               <AccordionContent>
                 <div className="mt-4 grid gap-3 md:grid-cols-2">
-                  <article className="border-2 border-border-strong bg-background p-4">
-                    <Eyebrow>March–May 2026 · reconstructed</Eyebrow>
-                    <Heading
-                      as="h4"
-                      size="sm"
-                      className="mt-2 leading-normal font-bold tracking-normal"
-                    >
-                      Establish a public starting point
-                    </Heading>
-                    <Text size="sm" className="mt-2">
-                      Public activity began in March; the brand launched April
-                      30. The website, organization email, LinkedIn presence,
-                      and initial nonprofit paperwork were started. Berkeley
-                      campaign exploration began; the exact inception date is
-                      not established.
-                    </Text>
-                  </article>
-                  <article className="border-2 border-border-strong bg-background p-4">
-                    <Eyebrow>Q2 2026 · inferred from notes</Eyebrow>
-                    <Heading
-                      as="h4"
-                      size="sm"
-                      className="mt-2 leading-normal font-bold tracking-normal"
-                    >
-                      Learn locally; build the funding path
-                    </Heading>
-                    <Text size="sm" className="mt-2">
-                      Notes point to grant work, warm-network follow-up, local
-                      listening, and campaign research. No standalone quarterly
-                      OKR was found; broad cold outreach and a second entity
-                      were held back.
-                    </Text>
-                  </article>
-                  <article className="border-2 border-border-strong bg-background p-4">
-                    <Eyebrow>Q3 2026 · formal OKRs</Eyebrow>
-                    <Heading
-                      as="h4"
-                      size="sm"
-                      className="mt-2 leading-normal font-bold tracking-normal"
-                    >
-                      Test campaigns and organizer pathways
-                    </Heading>
-                    <Text size="sm" className="mt-2">
-                      Formal objectives covered fundraising, participation
-                      pathways, and recruitment actions. The Fellowship launched
-                      and eight volunteer contributors were reported by
-                      September. Progress against every target was not
-                      reconciled.
-                    </Text>
-                  </article>
-                  <article className="border-2 border-border-strong bg-background p-4">
-                    <Eyebrow>Q4 2026 · underway at Oct 16</Eyebrow>
-                    <Heading
-                      as="h4"
-                      size="sm"
-                      className="mt-2 leading-normal font-bold tracking-normal"
-                    >
-                      Test Berkeley organizing
-                    </Heading>
-                    <Text size="sm" className="mt-2">
-                      October direction centers on a Berkeley local-organizing
-                      pilot, member and organizer workflows, and practical
-                      learning. No formal Q4 re-baseline was found; the year-end
-                      update remains open.
-                    </Text>
-                  </article>
+                  <Card asChild size="sm" className="block">
+                    <article>
+                      <Eyebrow>March–May 2026 · reconstructed</Eyebrow>
+                      <Heading as="h4" size="sm" className="mt-2">
+                        Establish a public starting point
+                      </Heading>
+                      <Text size="sm" className="mt-2">
+                        Public activity began in March; the brand launched April
+                        30. The website, organization email, LinkedIn presence,
+                        and initial nonprofit paperwork were started. Berkeley
+                        campaign exploration began; the exact inception date is
+                        not established.
+                      </Text>
+                    </article>
+                  </Card>
+                  <Card asChild size="sm" className="block">
+                    <article>
+                      <Eyebrow>Q2 2026 · inferred from notes</Eyebrow>
+                      <Heading as="h4" size="sm" className="mt-2">
+                        Learn locally; build the funding path
+                      </Heading>
+                      <Text size="sm" className="mt-2">
+                        Notes point to grant work, warm-network follow-up, local
+                        listening, and campaign research. No standalone
+                        quarterly OKR was found; broad cold outreach and a
+                        second entity were held back.
+                      </Text>
+                    </article>
+                  </Card>
+                  <Card asChild size="sm" className="block">
+                    <article>
+                      <Eyebrow>Q3 2026 · formal OKRs</Eyebrow>
+                      <Heading as="h4" size="sm" className="mt-2">
+                        Test campaigns and organizer pathways
+                      </Heading>
+                      <Text size="sm" className="mt-2">
+                        Formal objectives covered fundraising, participation
+                        pathways, and recruitment actions. The Fellowship
+                        launched and eight volunteer contributors were reported
+                        by September. Progress against every target was not
+                        reconciled.
+                      </Text>
+                    </article>
+                  </Card>
+                  <Card asChild size="sm" className="block">
+                    <article>
+                      <Eyebrow>Q4 2026 · underway at Oct 16</Eyebrow>
+                      <Heading as="h4" size="sm" className="mt-2">
+                        Test Berkeley organizing
+                      </Heading>
+                      <Text size="sm" className="mt-2">
+                        October direction centers on a Berkeley local-organizing
+                        pilot, member and organizer workflows, and practical
+                        learning. No formal Q4 re-baseline was found; the
+                        year-end update remains open.
+                      </Text>
+                    </article>
+                  </Card>
                 </div>
               </AccordionContent>
             </AccordionItem>
@@ -305,7 +307,11 @@ export default function Page() {
                 Planning lenses & open alignment question
               </AccordionTrigger>
               <AccordionContent>
-                <div className="mt-3 grid gap-3 text-sm leading-relaxed sm:grid-cols-3">
+                <Text
+                  as="div"
+                  size="sm"
+                  className="mt-3 grid gap-3 sm:grid-cols-3"
+                >
                   <p>
                     <a
                       className="font-bold underline decoration-primary underline-offset-4"
@@ -341,7 +347,7 @@ export default function Page() {
                     : build organizers through action, relationships, and
                     practice.
                   </p>
-                </div>
+                </Text>
                 <Text
                   size="sm"
                   tone="muted"
@@ -358,25 +364,20 @@ export default function Page() {
         </Container>
       </Section>
 
-      <Section
-        tone="clear"
-        spacing="compact"
-        className="border-b-0"
-        id="scorecard"
-      >
+      <Section spacing="compact" className="border-b-0" id="scorecard">
         <Container>
           <Accordion type="single" collapsible>
             <AccordionItem
               value="item"
               className="border-2 border-border-strong bg-card data-[state=open]:shadow-hard data-[state=open]:shadow-blue"
             >
-              <AccordionTrigger className="p-4 font-display text-3xl leading-none font-bold uppercase sm:px-5 [&>svg]:text-blue">
-                <span>
+              <AccordionTrigger className="p-4 sm:px-5 [&>svg]:text-blue">
+                <Heading as="span" size="md">
                   Scorecard{" "}
-                  <span className="font-body text-sm font-bold normal-case">
+                  <Text as="span" size="sm" className="font-bold normal-case">
                     · what to measure
-                  </span>
-                </span>
+                  </Text>
+                </Heading>
               </AccordionTrigger>
               <AccordionContent>
                 <div className="border-t-2 border-border-strong px-4 py-5 sm:px-5">
@@ -424,11 +425,7 @@ export default function Page() {
                         className="border-t border-border py-3 sm:pr-5"
                         key={label}
                       >
-                        <Heading
-                          as="h3"
-                          size="xs"
-                          className="leading-normal font-bold tracking-normal"
-                        >
+                        <Heading as="h3" size="sm">
                           {label}
                         </Heading>
                         <Text size="caption" tone="muted" className="mt-1">

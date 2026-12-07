@@ -3,7 +3,7 @@
 import { Card } from "@/components/ui/card";
 import Link from "next/link";
 import { Fragment, useState, useActionState } from "react";
-import { Text } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import { ChevronDownIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
@@ -66,12 +66,10 @@ export function CampaignAccordion({ campaigns }: { campaigns: Campaign[] }) {
               onClick={() => select(campaign.id)}
             >
               <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                <span className="mb-2 font-display text-3xl leading-none font-extrabold tracking-normal uppercase xl:text-4xl">
+                <Heading as="span" size="md" className="mb-2">
                   {campaign.title}
-                </span>
-                <span className="text-lg font-medium">
-                  {campaign.objective}
-                </span>
+                </Heading>
+                <Text as="span">{campaign.objective}</Text>
               </span>
               <ChevronDownIcon
                 aria-hidden="true"
@@ -96,9 +94,7 @@ export function CampaignAccordion({ campaigns }: { campaigns: Campaign[] }) {
                     key={panel.id}
                   >
                     <Text className="mx-0 mt-0 mb-4">{panel.summary}</Text>
-                    <span className="mb-2 block font-body text-sm tracking-widest text-emphasis uppercase">
-                      Metrics
-                    </span>
+                    <Eyebrow className="mb-2">Metrics</Eyebrow>
                     <ul className="flex list-none flex-col gap-1.5">
                       {panel.metrics.map((metric) => (
                         <li
@@ -136,7 +132,7 @@ export function CampaignActionHero({
 }) {
   const { title, demand } = campaigns[campaignId];
   return (
-    <Section tone="clear" spacing="none" className="py-5 sm:py-10">
+    <Section spacing="none" className="py-5 sm:py-10">
       <Container layout="split">
         <div className="lg:pt-2">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 lg:block">
@@ -147,24 +143,21 @@ export function CampaignActionHero({
               <Badge tone="accent">{title}</Badge>
             </div>
           </div>
-          <Heading
-            as="h1"
-
-            className="max-w-xl leading-none xl:text-7xl"
-          >
+          <Heading size="xl" as="h1" className="max-w-xl">
             {headline}
           </Heading>
-          <Text size="base" className="mt-4 max-w-lg sm:text-lg">
+          <Text size="base" className="mt-4 max-w-lg">
             {description}
           </Text>
           <div className="mt-4 flex flex-wrap items-center gap-3 sm:gap-5">
-            <Button asChild variant="primary" className="text-xs sm:text-sm">
+            <Button asChild variant="primary" size="sm">
               <Link href="#sign">Sign the letter ↓</Link>
             </Button>
             <Button
               asChild
               variant="link"
-              className="text-xs tracking-normal normal-case sm:text-sm"
+              size="sm"
+              className="tracking-normal normal-case"
             >
               <Link href="#the-call">Read the letter ↓</Link>
             </Button>
@@ -201,14 +194,13 @@ function CampaignSignatureForm({
   });
   const signature = state.signed;
   return (
-    <div
-      id="sign"
-      className="border-2 border-border-strong bg-card p-5 shadow-hard-lg sm:p-7"
-    >
+    <Card id="sign" className="block p-5 shadow-hard-lg sm:p-7">
       <Heading size="md" className="mb-3">
         {signature ? "You’ve signed this campaign ✓" : "Sign the open letter."}
       </Heading>
-      <p className="mb-5 leading-relaxed">{demand}</p>
+      <Text size="base" className="mb-5">
+        {demand}
+      </Text>
       {signature ? (
         <div role="status">
           <Heading as="h3" size="title">
@@ -313,6 +305,6 @@ function CampaignSignatureForm({
           )}
         </form>
       )}
-    </div>
+    </Card>
   );
 }

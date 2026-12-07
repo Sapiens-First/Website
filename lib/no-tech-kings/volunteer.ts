@@ -102,7 +102,7 @@ export function roleInterestChoices(
 }
 
 export function volunteerApplyPath(roleId: string) {
-  return `${links.volunteerPage.href}?role=${encodeURIComponent(roleId)}`;
+  return `${links.volunteerPage}?role=${encodeURIComponent(roleId)}`;
 }
 
 export function selectedRoleIds(
@@ -278,7 +278,7 @@ export function acceptVolunteer(
 }
 
 export const volunteerFallbackLink = {
-  href: links.getInvolvedForm.href,
+  href: links.getInvolvedForm,
   label: "Use the Google Form",
 };
 

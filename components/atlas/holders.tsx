@@ -1,5 +1,6 @@
 "use client";
 
+import { Text } from "@/components/shared/text";
 import {
   createContext,
   useContext,
@@ -7,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { loadHolderNames } from "@/lib/atlas/holders";
+import { loadHolderNames } from "@/app/(site)/atlas/actions";
 import { type AtlasRow, type AtlasLookups } from "@/lib/atlas/model";
 type HolderSession = {
   signedIn: boolean;
@@ -90,10 +91,16 @@ export function AssigneeChip({ row }: { row: AtlasRow }) {
   const names = holders[row.ID] ?? [];
   if (!names.length) {
     return (
-      <span className="text-sm font-bold text-muted-foreground">Unfilled</span>
+      <Text as="span" size="sm" tone="muted" className="font-bold">
+        Unfilled
+      </Text>
     );
   }
-  return <span className="text-sm font-bold">{names.join(", ")}</span>;
+  return (
+    <Text as="span" size="sm" className="font-bold">
+      {names.join(", ")}
+    </Text>
+  );
 }
 
 const AtlasLookupsContext = createContext<AtlasLookups | null>(null);

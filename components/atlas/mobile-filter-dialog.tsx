@@ -1,5 +1,6 @@
 "use client";
 
+import { Heading } from "@/components/shared/heading";
 import { Eyebrow } from "@/components/shared/text";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -62,8 +63,10 @@ export function MobileFilterDialog({
         aria-describedby={undefined}
         className="max-h-[92dvh] gap-0"
       >
-        <SheetTitle className="px-4 pt-5 text-3xl normal-case">
-          Filters
+        <SheetTitle asChild>
+          <Heading as="h2" size="md" className="px-4 pt-5 normal-case">
+            Filters
+          </Heading>
         </SheetTitle>
         <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-4">
           <Eyebrow tone="muted">Region</Eyebrow>

@@ -1,3 +1,4 @@
+import { Heading } from "@/components/shared/heading";
 import { Section } from "@/components/shared/section";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -32,14 +33,14 @@ export default function Page() {
         </Container>
       </PageHero>
       <main>
-        <Section tone="clear" spacing="compact" className="relative">
+        <Section spacing="compact">
           <Container className="space-y-5">
-            <Text size="lg" className="max-w-4xl">
+            <Text className="max-w-4xl">
               Our long-term goal is to build movement power. Having intermediary
               objectives helps structure activities, allowing us to build
               leaders and expand movement participation.
             </Text>
-            <Text size="lg" className="max-w-4xl">
+            <Text className="max-w-4xl">
               These campaigns are drawn from our{" "}
               <Button
                 asChild
@@ -52,7 +53,7 @@ export default function Page() {
               the movement. Therefore, they are chosen to be either incremental
               or symbolic.
             </Text>
-            <Text size="lg" className="max-w-4xl">
+            <Text className="max-w-4xl">
               Campaigns also help us win the support of institutions, like
               politicians, other advocacy organizations, and the media. This,
               however, is secondary to the objective of getting lots of people
@@ -61,16 +62,9 @@ export default function Page() {
           </Container>
         </Section>
 
-        <Section
-          tone="clear"
-          className="relative"
-
-          id="campaigns"
-        >
+        <Section id="campaigns">
           <Container>
-            <div className="mb-4 text-left font-display text-4xl leading-none font-extrabold tracking-tight uppercase lg:text-5xl xl:text-6xl">
-              Current Campaigns
-            </div>
+            <Heading className="mb-4">Current Campaigns</Heading>
             <CampaignAccordion
               campaigns={Object.entries(campaigns).map(([id, campaign]) => ({
                 id,

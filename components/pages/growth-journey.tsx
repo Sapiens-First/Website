@@ -1,5 +1,6 @@
 "use client";
 
+import { Card } from "@/components/ui/card";
 import { Eyebrow, Text } from "@/components/shared/text";
 import { Button } from "@/components/ui/button";
 import {
@@ -99,11 +100,10 @@ function RangeDial({
     <div className="border-t border-border py-3">
       <div className="mb-2 flex items-baseline justify-between gap-3">
         <FieldLabel htmlFor={id}>{label}</FieldLabel>
-        <output
-          htmlFor={id}
-          className="shrink-0 font-display text-xl leading-none font-bold tabular-nums"
-        >
-          {output}
+        <output htmlFor={id} className="shrink-0">
+          <Heading as="span" size="sm" className="tabular-nums">
+            {output}
+          </Heading>
         </output>
       </div>
       <input
@@ -464,9 +464,9 @@ function Metric({
       <Eyebrow tone="plain" className="text-muted-foreground">
         {label}
       </Eyebrow>
-      <p className="mt-1 font-display text-3xl leading-none font-bold tabular-nums sm:text-4xl">
+      <Heading as="p" size="md" className="mt-1 tabular-nums">
         {value}
-      </p>
+      </Heading>
       <Text size="caption" tone="muted" className="mt-1">
         {detail}
       </Text>
@@ -586,19 +586,15 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
               <Badge tone="inverse" className="mb-5">
                 Sapiens First · movement growth model
               </Badge>
-              <Heading
-                as="h1"
-                size="display"
-                className="max-w-4xl leading-display"
-              >
+              <Heading as="h1" size="display" className="max-w-4xl">
                 100k active people by September 2027.
               </Heading>
-              <Text className="mt-5 max-w-2xl font-bold sm:text-xl">
+              <Text className="mt-5 max-w-2xl font-bold">
                 Test what it would take to build that movement through action,
                 recruitment, and training.
               </Text>
             </div>
-            <div className="border-2 border-border-strong bg-inverse p-5 text-inverse-foreground shadow-hard-lg shadow-primary sm:p-7">
+            <Card className="block bg-inverse p-5 text-inverse-foreground shadow-hard-lg shadow-primary sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <Eyebrow tone="plain">
                   Sep 30, 2027 ·{" "}
@@ -615,17 +611,24 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                   {goalCleared ? "Goal cleared" : "Goal not reached"}
                 </Badge>
               </div>
-              <p className="mt-5 font-display text-6xl leading-none font-extrabold text-yellow tabular-nums sm:text-7xl">
+              <Heading
+                as="p"
+                size="display"
+                className="mt-5 text-yellow tabular-nums"
+              >
                 {shortCount(ending.participants)}
-              </p>
-              <p className="mt-2 text-sm font-bold opacity-80">
+              </Heading>
+              <Text size="sm" className="mt-2 font-bold opacity-80">
                 active people in this scenario
-              </p>
-              <p className="mt-5 border-t border-current/25 pt-4 text-sm leading-snug opacity-85">
+              </Text>
+              <Text
+                size="sm"
+                className="mt-5 border-t border-current/25 pt-4 opacity-85"
+              >
                 This is an ambitious scenario built from unverified assumptions,
                 not a forecast or a reported result.
-              </p>
-            </div>
+              </Text>
+            </Card>
           </div>
 
           <nav
@@ -645,11 +648,11 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
         </Container>
       </Section>
 
-      <Section tone="clear" spacing="compact">
+      <Section spacing="compact">
         <Container>
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <Badge tone="blue">Outcomes</Badge>
+              <Badge tone="purple">Outcomes</Badge>
               <Heading size="lg" className="mt-4">
                 Participation over time
               </Heading>
@@ -660,7 +663,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
             </Text>
           </div>
 
-          <div className="border-2 border-border-strong bg-card p-3 sm:p-5">
+          <Card className="block p-3 sm:p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <ToggleGroup
                 type="single"
@@ -717,235 +720,252 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
               mode={chartMode}
               triggerEvents={triggerEvents}
             />
-            <Section
-              tone="clear"
-              spacing="none"
-              className="mt-5 border-2 border-b-0 border-border-strong p-4 sm:p-5"
-              aria-labelledby="trigger-events-heading"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="max-w-2xl">
-                  <Badge tone="accent">Model a trigger</Badge>
-                  <Heading
-                    as="h3"
+            <Card asChild className="mt-5 gap-0 p-4 sm:p-5">
+              <section aria-labelledby="trigger-events-heading">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="max-w-2xl">
+                    <Badge tone="accent">Model a trigger</Badge>
+                    <Heading
+                      as="h3"
+                      size="md"
+                      className="mt-3"
+                      id="trigger-events-heading"
+                    >
+                      Add a trigger event to the model
+                    </Heading>
+                    <Text size="sm" tone="muted" className="mt-2">
+                      A public event can bring a short burst of attention. Add a
+                      hypothetical one to test how timing, readiness, and
+                      follow-up affect participation.
+                    </Text>
+                  </div>
+                  <Button
+                    variant="secondary"
                     size="sm"
-                    className="mt-3 font-bold tracking-normal sm:text-3xl"
-                    id="trigger-events-heading"
+                    className="tracking-wider"
+                    type="button"
+                    disabled={triggerEvents.length >= 3}
+                    onClick={addTriggerEvent}
                   >
-                    Add a trigger event to the model
-                  </Heading>
-                  <Text size="sm" tone="muted" className="mt-2">
-                    A public event can bring a short burst of attention. Add a
-                    hypothetical one to test how timing, readiness, and
-                    follow-up affect participation.
-                  </Text>
+                    {triggerEvents.length === 0
+                      ? "+ Add an example event"
+                      : "+ Add another event"}
+                  </Button>
                 </div>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  className="tracking-wider"
-                  type="button"
-                  disabled={triggerEvents.length >= 3}
-                  onClick={addTriggerEvent}
-                >
-                  {triggerEvents.length === 0
-                    ? "+ Add an example event"
-                    : "+ Add another event"}
-                </Button>
-              </div>
 
-              {triggerEvents.length === 0 ? (
+                {triggerEvents.length === 0 ? (
+                  <Text
+                    size="sm"
+                    tone="muted"
+                    className="mt-4 border-t border-border pt-3"
+                  >
+                    No event is modeled. The example starts in Mar ’27 for two
+                    months; you can change every assumption.
+                  </Text>
+                ) : (
+                  <>
+                    <div className="mt-5 grid gap-3 lg:grid-cols-2">
+                      {triggerEvents.map((event, index) => (
+                        <Card
+                          asChild
+                          size="sm"
+                          key={event.id}
+                          className="gap-0"
+                        >
+                          <FieldSet>
+                            <FieldLegend>Event {index + 1}</FieldLegend>
+                            <div className="mb-2 flex justify-end">
+                              <Button
+                                variant="link"
+                                size="sm"
+                                className="text-emphasis"
+                                type="button"
+                                aria-label={`Remove ${event.name}`}
+                                onClick={() =>
+                                  setTriggerEvents((current) =>
+                                    current.filter(
+                                      (item) => item.id !== event.id,
+                                    ),
+                                  )
+                                }
+                              >
+                                Remove
+                              </Button>
+                            </div>
+                            <Field>
+                              <FieldLabel htmlFor={`trigger-${event.id}-name`}>
+                                Event label
+                              </FieldLabel>
+                              <Input
+                                id={`trigger-${event.id}-name`}
+                                className="h-10"
+                                type="text"
+                                maxLength={48}
+                                value={event.name}
+                                onChange={(input) =>
+                                  updateTrigger(
+                                    event.id,
+                                    "name",
+                                    input.currentTarget.value,
+                                  )
+                                }
+                              />
+                            </Field>
+                            <div className="mt-3 grid gap-x-5 sm:grid-cols-2">
+                              <Field className="py-3">
+                                <FieldLabel
+                                  htmlFor={`trigger-${event.id}-month`}
+                                >
+                                  Starts
+                                </FieldLabel>
+                                <Select
+                                  value={String(event.month)}
+                                  onValueChange={(value) => {
+                                    const month = Number(value);
+                                    updateTrigger(event.id, "month", month);
+                                    setSelectedMonth(month);
+                                  }}
+                                >
+                                  <SelectTrigger
+                                    id={`trigger-${event.id}-month`}
+                                    size="sm"
+                                  >
+                                    <SelectValue />
+                                  </SelectTrigger>
+                                  <SelectContent>
+                                    {monthNames.map((month, monthIndex) => (
+                                      <SelectItem
+                                        key={month}
+                                        value={String(monthIndex + 1)}
+                                      >
+                                        {month}
+                                      </SelectItem>
+                                    ))}
+                                  </SelectContent>
+                                </Select>
+                              </Field>
+                              <RangeDial
+                                id={`trigger-${event.id}-duration`}
+                                label="Attention spike lasts"
+                                value={event.duration}
+                                min={1}
+                                max={6}
+                                step={1}
+                                output={`${event.duration} ${event.duration === 1 ? "month" : "months"}`}
+                                onChange={(value) =>
+                                  updateTrigger(event.id, "duration", value)
+                                }
+                              />
+                            </div>
+                            <div className="mt-2 grid gap-x-5 sm:grid-cols-2">
+                              <RangeDial
+                                id={`trigger-${event.id}-reach`}
+                                label="Invitations per organizer"
+                                value={event.reachMultiplier}
+                                min={1}
+                                max={8}
+                                step={0.1}
+                                output={multiplier(event.reachMultiplier)}
+                                onChange={(value) =>
+                                  updateTrigger(
+                                    event.id,
+                                    "reachMultiplier",
+                                    value,
+                                  )
+                                }
+                              />
+                              <RangeDial
+                                id={`trigger-${event.id}-action`}
+                                label="Invitation → action rate"
+                                value={event.actionMultiplier}
+                                min={1}
+                                max={4}
+                                step={0.1}
+                                output={multiplier(event.actionMultiplier)}
+                                onChange={(value) =>
+                                  updateTrigger(
+                                    event.id,
+                                    "actionMultiplier",
+                                    value,
+                                  )
+                                }
+                              />
+                            </div>
+                            <RangeDial
+                              id={`trigger-${event.id}-training`}
+                              label="Member → organizer training rate"
+                              value={event.trainingMultiplier}
+                              min={1}
+                              max={5}
+                              step={0.1}
+                              output={multiplier(event.trainingMultiplier)}
+                              onChange={(value) =>
+                                updateTrigger(
+                                  event.id,
+                                  "trainingMultiplier",
+                                  value,
+                                )
+                              }
+                            />
+                          </FieldSet>
+                        </Card>
+                      ))}
+                    </div>
+
+                    <div className="mt-5 grid items-center gap-x-8 gap-y-2 md:grid-cols-2">
+                      <RangeDial
+                        id="trigger-readiness"
+                        label="Readiness to turn attention into action"
+                        value={triggerReadiness}
+                        min={0}
+                        max={100}
+                        step={5}
+                        output={percent(triggerReadiness)}
+                        onChange={setTriggerReadiness}
+                      />
+                      <Text size="caption" tone="muted">
+                        Readiness scales action and organizer-training rates; it
+                        does not increase reach. Raise it when local leaders,
+                        clear actions, and follow-up are ready.
+                      </Text>
+                    </div>
+
+                    {noTriggerEnd && (
+                      <Text
+                        size="sm"
+                        className="mt-4 border-t-2 border-border-strong pt-3 font-bold"
+                      >
+                        Modeled effect by Sep ’27 versus the same assumptions
+                        without a trigger: {signedCount(triggerLift)} active
+                        people, {signedCount(triggerMemberLift)} members, and{" "}
+                        {signedCount(triggerOrganizerLift)} organizers.
+                      </Text>
+                    )}
+                  </>
+                )}
+
                 <Text
-                  size="sm"
+                  size="caption"
                   tone="muted"
                   className="mt-4 border-t border-border pt-3"
                 >
-                  No event is modeled. The example starts in Mar ’27 for two
-                  months; you can change every assumption.
+                  Coral bands show the months when a trigger lifts the model.
+                  This draws on Bill Moyer’s Movement Action Plan, Stage 4
+                  (take-off). A trigger is a scenario assumption, not a
+                  scheduled event or a prediction. MAP stages can overlap; the
+                  model does not predict public opinion or policy wins. Read the{" "}
+                  <a
+                    className="font-bold underline decoration-primary underline-offset-2"
+                    href="https://www.indybay.org/olduploads/movement_action_plan.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Movement Action Plan
+                  </a>
+                  .
                 </Text>
-              ) : (
-                <>
-                  <div className="mt-5 grid gap-3 lg:grid-cols-2">
-                    {triggerEvents.map((event, index) => (
-                      <FieldSet
-                        className="gap-0 border-2 border-border-strong bg-card p-4"
-                        key={event.id}
-                      >
-                        <FieldLegend>Event {index + 1}</FieldLegend>
-                        <div className="mb-2 flex justify-end">
-                          <Button
-                            variant="link"
-                            size="sm"
-                            className="text-emphasis"
-                            type="button"
-                            aria-label={`Remove ${event.name}`}
-                            onClick={() =>
-                              setTriggerEvents((current) =>
-                                current.filter((item) => item.id !== event.id),
-                              )
-                            }
-                          >
-                            Remove
-                          </Button>
-                        </div>
-                        <Field>
-                          <FieldLabel htmlFor={`trigger-${event.id}-name`}>
-                            Event label
-                          </FieldLabel>
-                          <Input
-                            id={`trigger-${event.id}-name`}
-                            className="h-10"
-                            type="text"
-                            maxLength={48}
-                            value={event.name}
-                            onChange={(input) =>
-                              updateTrigger(
-                                event.id,
-                                "name",
-                                input.currentTarget.value,
-                              )
-                            }
-                          />
-                        </Field>
-                        <div className="mt-3 grid gap-x-5 sm:grid-cols-2">
-                          <Field className="py-3">
-                            <FieldLabel htmlFor={`trigger-${event.id}-month`}>
-                              Starts
-                            </FieldLabel>
-                            <Select
-                              value={String(event.month)}
-                              onValueChange={(value) => {
-                                const month = Number(value);
-                                updateTrigger(event.id, "month", month);
-                                setSelectedMonth(month);
-                              }}
-                            >
-                              <SelectTrigger
-                                id={`trigger-${event.id}-month`}
-                                size="sm"
-                              >
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {monthNames.map((month, monthIndex) => (
-                                  <SelectItem
-                                    key={month}
-                                    value={String(monthIndex + 1)}
-                                  >
-                                    {month}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                          </Field>
-                          <RangeDial
-                            id={`trigger-${event.id}-duration`}
-                            label="Attention spike lasts"
-                            value={event.duration}
-                            min={1}
-                            max={6}
-                            step={1}
-                            output={`${event.duration} ${event.duration === 1 ? "month" : "months"}`}
-                            onChange={(value) =>
-                              updateTrigger(event.id, "duration", value)
-                            }
-                          />
-                        </div>
-                        <div className="mt-2 grid gap-x-5 sm:grid-cols-2">
-                          <RangeDial
-                            id={`trigger-${event.id}-reach`}
-                            label="Invitations per organizer"
-                            value={event.reachMultiplier}
-                            min={1}
-                            max={8}
-                            step={0.1}
-                            output={multiplier(event.reachMultiplier)}
-                            onChange={(value) =>
-                              updateTrigger(event.id, "reachMultiplier", value)
-                            }
-                          />
-                          <RangeDial
-                            id={`trigger-${event.id}-action`}
-                            label="Invitation → action rate"
-                            value={event.actionMultiplier}
-                            min={1}
-                            max={4}
-                            step={0.1}
-                            output={multiplier(event.actionMultiplier)}
-                            onChange={(value) =>
-                              updateTrigger(event.id, "actionMultiplier", value)
-                            }
-                          />
-                        </div>
-                        <RangeDial
-                          id={`trigger-${event.id}-training`}
-                          label="Member → organizer training rate"
-                          value={event.trainingMultiplier}
-                          min={1}
-                          max={5}
-                          step={0.1}
-                          output={multiplier(event.trainingMultiplier)}
-                          onChange={(value) =>
-                            updateTrigger(event.id, "trainingMultiplier", value)
-                          }
-                        />
-                      </FieldSet>
-                    ))}
-                  </div>
-
-                  <div className="mt-5 grid items-center gap-x-8 gap-y-2 md:grid-cols-2">
-                    <RangeDial
-                      id="trigger-readiness"
-                      label="Readiness to turn attention into action"
-                      value={triggerReadiness}
-                      min={0}
-                      max={100}
-                      step={5}
-                      output={percent(triggerReadiness)}
-                      onChange={setTriggerReadiness}
-                    />
-                    <Text size="caption" tone="muted">
-                      Readiness scales action and organizer-training rates; it
-                      does not increase reach. Raise it when local leaders,
-                      clear actions, and follow-up are ready.
-                    </Text>
-                  </div>
-
-                  {noTriggerEnd && (
-                    <Text
-                      size="sm"
-                      className="mt-4 border-t-2 border-border-strong pt-3 font-bold"
-                    >
-                      Modeled effect by Sep ’27 versus the same assumptions
-                      without a trigger: {signedCount(triggerLift)} active
-                      people, {signedCount(triggerMemberLift)} members, and{" "}
-                      {signedCount(triggerOrganizerLift)} organizers.
-                    </Text>
-                  )}
-                </>
-              )}
-
-              <Text
-                size="caption"
-                tone="muted"
-                className="mt-4 border-t border-border pt-3"
-              >
-                Coral bands show the months when a trigger lifts the model. This
-                draws on Bill Moyer’s Movement Action Plan, Stage 4 (take-off).
-                A trigger is a scenario assumption, not a scheduled event or a
-                prediction. MAP stages can overlap; the model does not predict
-                public opinion or policy wins. Read the{" "}
-                <a
-                  className="font-bold underline decoration-primary underline-offset-2"
-                  href="https://www.indybay.org/olduploads/movement_action_plan.pdf"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Movement Action Plan
-                </a>
-                .
-              </Text>
-            </Section>
+              </section>
+            </Card>
             <FieldLabel
               htmlFor="journey-month"
               className="mt-2 block text-xs text-muted-foreground"
@@ -1036,9 +1056,9 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                         <Text size="caption" tone="muted" className="font-bold">
                           {label}
                         </Text>
-                        <p className="mt-1 font-display text-xl leading-none font-bold tabular-nums">
+                        <Heading as="p" size="sm" className="mt-1 tabular-nums">
                           {count(Number(value))}
-                        </p>
+                        </Heading>
                       </div>
                     ))}
                   </div>
@@ -1051,7 +1071,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                 : "Monthly change is linear; below zero means the active group shrank. "}
               This is a scenario, not observed data or a forecast.
             </Text>
-          </div>
+          </Card>
 
           <Text size="caption" tone="muted" className="mt-4">
             Capacity assumes local circles handle follow-up; no central
@@ -1080,9 +1100,9 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                       <Text size="caption" tone="muted" className="font-bold">
                         {label}
                       </Text>
-                      <p className="mt-1 font-display text-2xl leading-none font-bold tabular-nums">
+                      <Heading as="p" size="sm" className="mt-1 tabular-nums">
                         {shortCount(Number(value))}
-                      </p>
+                      </Heading>
                     </div>
                   ))}
                 </div>
@@ -1095,8 +1115,10 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
               value="item"
               className="mt-6 border-2 border-border-strong bg-card data-[state=open]:shadow-hard data-[state=open]:shadow-yellow"
             >
-              <AccordionTrigger className="p-4 font-display text-2xl leading-none font-bold uppercase sm:px-5 [&>svg]:text-blue">
-                <span>Adjust the growth dials </span>
+              <AccordionTrigger className="p-4 sm:px-5 [&>svg]:text-blue">
+                <Heading as="span" size="sm">
+                  Adjust the growth dials
+                </Heading>
               </AccordionTrigger>
               <AccordionContent>
                 <div className="border-t-2 border-border-strong px-4 py-5 sm:px-5">
@@ -1119,9 +1141,14 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                       )}
                     </ToggleGroup>
                     {preset === "custom" && (
-                      <span className="p-2 text-xs font-bold text-muted-foreground">
+                      <Text
+                        as="span"
+                        size="caption"
+                        tone="muted"
+                        className="p-2 font-bold"
+                      >
                         Your assumptions
-                      </span>
+                      </Text>
                     )}
                   </div>
 

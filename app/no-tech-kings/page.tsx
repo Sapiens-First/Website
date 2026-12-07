@@ -3,8 +3,6 @@ import { NtkPage } from "@/components/pages/ntk";
 import { campaignMeta } from "@/lib/no-tech-kings/copy";
 import { pageMetadata } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
-
 const socialTitle = `${campaignMeta.title} — Sapiens First`;
 
 export const metadata: Metadata = {
@@ -19,9 +17,7 @@ export const metadata: Metadata = {
     description: campaignMeta.description,
   },
   icons: {
-    icon: [
-      { url: "/assets/three-point-crown.svg", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/assets/three-point-crown.svg", type: "image/svg+xml" }],
   },
 };
 

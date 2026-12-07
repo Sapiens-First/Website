@@ -1,7 +1,13 @@
 "use client";
 
-import { Eyebrow } from "@/components/shared/text";
-import { useMemo, useId, useState, type ReactNode } from "react";
+import { Eyebrow, Text } from "@/components/shared/text";
+import {
+  useMemo,
+  useId,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+} from "react";
 import {
   Command,
   CommandEmpty,
@@ -9,14 +15,9 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { circleLayout, type PackedNode } from "@/lib/atlas/circles";
-import type { AtlasRow } from "@/lib/atlas/model";
-import {
-  markerColor,
-  marker,
-  plural,
-  searchBox,
-} from "@/components/atlas/atlas-ui";
+import { circleLayout, markerColor } from "@/lib/atlas/circles";
+import { plural, type AtlasRow, type FillState } from "@/lib/atlas/model";
+import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 
 export function OptionSearch({
@@ -48,7 +49,7 @@ export function OptionSearch({
       shouldFilter={false}
       label="Search roles and circles"
       data-atlas-search
-      className={searchBox}
+      className={searchBar}
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
         event.stopPropagation();
@@ -86,11 +87,18 @@ export function OptionSearch({
                   openHit(row.ID);
                 }}
               >
-                <Marker node={node} />
+                <Marker
+                  color={node ? markerColor(node) : "var(--color-foreground)"}
+                />
                 <span className="font-bold">{row.Name}</span>
-                <span className="ml-auto text-right text-xs text-muted-foreground">
+                <Text
+                  as="span"
+                  size="caption"
+                  tone="muted"
+                  className="ml-auto text-right"
+                >
                   {row.Type} · {parentName}
-                </span>
+                </Text>
               </CommandItem>
             );
           })}
@@ -105,15 +113,51 @@ function openHit(id: string) {
   window.location.hash = `#governance/${onQuiet ? "quiet" : "chart"}/${id}`;
 }
 
-function Marker({ node }: { node: PackedNode | undefined }) {
+const searchBar =
+  "relative min-w-0 max-w-95 flex-[1_1_13.75rem] max-sm:sticky max-sm:top-16 max-sm:z-20 max-sm:-mx-4 max-sm:mb-5 max-sm:max-w-none max-sm:border-b max-sm:border-border max-sm:bg-background max-sm:px-4 max-sm:py-2.5";
+
+const rowList = "m-0 list-none border-t border-border p-0";
+
+export function SearchBar({ className, ...props }: ComponentProps<"div">) {
+  return <div className={cn(searchBar, className)} {...props} />;
+}
+
+export function Marker({ color }: { color: string }) {
   return (
     <span
-      className={marker}
-      style={{
-        background: node ? markerColor(node) : "var(--color-foreground)",
-      }}
+      className="inline-block size-2.5 flex-none"
+      style={{ background: color }}
       aria-hidden="true"
     />
+  );
+}
+
+export function RowList({ className, ...props }: ComponentProps<"ul">) {
+  return <ul className={cn(rowList, className)} {...props} />;
+}
+
+export function RowLink({ className, ...props }: ComponentProps<"a">) {
+  return (
+    <a
+      className={cn(
+        "flex min-h-11 items-center gap-2.5 border-b border-border px-1 text-base hover:text-emphasis aria-[current=true]:border-l-3 aria-[current=true]:border-l-primary aria-[current=true]:pl-3 aria-[current=true]:font-bold",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export function FillLabel({ fill }: { fill: FillState }) {
+  return (
+    <Eyebrow
+      as="span"
+      tone="muted"
+      data-fill={fill}
+      className="ml-auto data-[fill=filled]:text-foreground data-[fill=open]:text-emphasis"
+    >
+      {fill === "filled" ? "Filled" : fill === "open" ? "Open" : "Roadmap"}
+    </Eyebrow>
   );
 }
 
@@ -123,6 +167,7 @@ export function SeeAllList<T>({
   itemKey,
   renderItem,
   listClassName,
+  rows = true,
   forceOpen = false,
 }: {
   items: T[];
@@ -130,6 +175,7 @@ export function SeeAllList<T>({
   itemKey: (item: T) => string;
   renderItem: (item: T) => ReactNode;
   listClassName?: string;
+  rows?: boolean;
   forceOpen?: boolean;
 }) {
   const listId = useId();
@@ -146,7 +192,7 @@ export function SeeAllList<T>({
   const [live, setLive] = useState("");
   return (
     <div>
-      <ul id={listId} className={listClassName}>
+      <ul id={listId} className={cn(rows && rowList, listClassName)}>
         {items.map((item, index) => {
           const extra = long && index >= 5;
           return (

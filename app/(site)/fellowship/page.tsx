@@ -157,7 +157,7 @@ export default function Page() {
           ]}
         />
       </SplitHero>
-      <Section tone="clear" spacing="none" className="bg-inverse p-0">
+      <Section spacing="none" className="bg-inverse p-0">
         <div className="grid grid-cols-4 max-lg:grid-cols-2 max-sm:grid-cols-1">
           {facts.map((fact, index) => (
             <div
@@ -167,37 +167,27 @@ export default function Page() {
               )}
               key={fact.label}
             >
-              <strong
-                className={cn(
-                  "font-display text-3xl leading-none font-extrabold uppercase max-sm:text-4xl xl:text-4xl",
-                  fact.color,
-                )}
-              >
+              <Heading as="strong" size="md" className={fact.color}>
                 {fact.value}
-              </strong>
-              <span className="text-base font-bold tracking-wide uppercase">
+              </Heading>
+              <Eyebrow as="span" tone="plain">
                 {fact.label}
-              </span>
+              </Eyebrow>
             </div>
           ))}
         </div>
       </Section>
-      <Section
-        tone="clear"
-        spacing="roomy"
-        className="relative overflow-hidden"
-        id="about"
-      >
+      <Section className="overflow-hidden" id="about">
         <Container layout="split">
           <div>
             <Badge tone="accent">About</Badge>
-            <Heading size="section" className="mt-5">
+            <Heading className="mt-5">
               We imagine tech that serves the{" "}
               <span className="ink-underline ink-underline-blue">
                 common good.
               </span>
             </Heading>
-            <Text size="lg" className="mt-6 max-w-md">
+            <Text className="mt-6 max-w-md">
               Our mission is to achieve revolutionary political change for
               technology before the arrival of superintelligence.
             </Text>
@@ -219,12 +209,7 @@ export default function Page() {
           </div>
         </Container>
       </Section>
-      <Section
-        tone="clear"
-        spacing="roomy"
-        className="relative overflow-hidden"
-        id="about-you"
-      >
+      <Section className="overflow-hidden" id="about-you">
         <FunLayer>
           <Doodle className="top-[8%] left-[5%] -rotate-8">
             <Bird />
@@ -239,7 +224,7 @@ export default function Page() {
         <Container layout="split">
           <div>
             <Badge tone="yellow">About you</Badge>
-            <Heading size="section" className="mt-5">
+            <Heading className="mt-5">
               We&apos;re looking for people who{" "}
               <span className="ink-underline ink-underline-yellow">
                 care deeply.
@@ -260,22 +245,17 @@ export default function Page() {
           />
         </Container>
       </Section>
-      <Section
-        tone="clear"
-        spacing="roomy"
-        className="relative overflow-hidden"
-        id="roles"
-      >
+      <Section className="overflow-hidden" id="roles">
         <Container>
           <Badge tone="accent">Roles</Badge>
-          <Heading size="section" className="mt-5">
+          <Heading className="mt-5">
             Four{" "}
             <span className="ink-underline ink-underline-purple">
               workstreams,
             </span>{" "}
             one movement.
           </Heading>
-          <Text size="lg" className="mt-6 max-w-lg">
+          <Text className="mt-6 max-w-lg">
             We are currently looking for people to work on four primary
             workstreams.
           </Text>
@@ -303,16 +283,12 @@ export default function Page() {
                     roleColors[index % roleColors.length],
                   )}
                 >
-                  <span className="pl-3.5 font-display text-2xl font-extrabold tracking-normal uppercase max-sm:pl-2.5 max-sm:text-xl xl:text-4xl">
+                  <Heading as="span" size="md" className="pl-3.5 max-sm:pl-2.5">
                     {role.title}
-                  </span>
-                  <Eyebrow
-                    as="span"
-                    tone="plain"
-                    className="border-2 border-border-strong px-2 py-1 whitespace-nowrap"
-                  >
+                  </Heading>
+                  <Badge tone="outline" className="whitespace-nowrap">
                     Remote-friendly
-                  </Eyebrow>
+                  </Badge>
                 </AccordionTrigger>
                 <AccordionContent className="pr-5 pb-8 pl-11 max-sm:pr-4 max-sm:pb-6 max-sm:pl-8">
                   <Text size="base" className="max-w-3xl font-medium">
@@ -342,12 +318,7 @@ export default function Page() {
           </Accordion>
         </Container>
       </Section>
-      <Section
-        tone="clear"
-        spacing="roomy"
-        className="relative overflow-hidden"
-        id="benefits"
-      >
+      <Section className="overflow-hidden" id="benefits">
         <FunLayer>
           <Doodle className="top-[20%] right-[10%] rotate-8">
             <Bird />
@@ -359,13 +330,13 @@ export default function Page() {
         <Container layout="split">
           <div>
             <Badge tone="accent">Benefits</Badge>
-            <Heading size="section" className="mt-5">
+            <Heading className="mt-5">
               What you{" "}
               <span className="ink-underline ink-underline-blue">receive.</span>
             </Heading>
           </div>
           <div>
-            <Text size="lg" className="mt-6 max-w-xl">
+            <Text className="mt-6 max-w-xl">
               This is a volunteer program, but we provide support (travel,
               meals) for in-person activities, and will reimburse organizational
               expenses. Strong fellows may be invited to extend after the
@@ -374,15 +345,10 @@ export default function Page() {
           </div>
         </Container>
       </Section>
-      <Section
-        tone="clear"
-        spacing="roomy"
-        className="relative overflow-hidden"
-        id="faq"
-      >
+      <Section className="overflow-hidden" id="faq">
         <Container>
           <Badge tone="accent">FAQ</Badge>
-          <Heading size="section" className="mt-5">
+          <Heading className="mt-5">
             Questions,{" "}
             <span className="ink-underline ink-underline-purple">
               answered.

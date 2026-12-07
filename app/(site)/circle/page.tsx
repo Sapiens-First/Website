@@ -12,7 +12,6 @@ import {
   HeroLede,
   FocusList,
 } from "@/components/shared/split-section";
-import { cn } from "@/lib/cn";
 import { InterestForm } from "@/components/members/interest-form";
 import { Badge } from "@/components/ui/badge";
 import { Text } from "@/components/shared/text";
@@ -94,24 +93,18 @@ export default function Page() {
           </HeroCopy>
           <CircleHeroArt />
         </SplitHero>
-        <Section
-          tone="clear"
-          spacing="roomy"
-          className="relative overflow-hidden"
-
-          id="why"
-        >
+        <Section className="overflow-hidden" id="why">
           <Container layout="split">
             <div>
               <Badge tone="yellow">What you get</Badge>
-              <Heading size="section" className="mt-5">
+              <Heading className="mt-5">
                 Find your people.
                 <br />
                 <span className="ink-underline ink-underline-yellow">
                   Make a difference.
                 </span>
               </Heading>
-              <Text size="lg" className="mt-6 max-w-xl">
+              <Text className="mt-6 max-w-xl">
                 A local group is a small team of neighbors with a shared
                 purpose. It’s a place to turn concern about technology into
                 connection, learning, and action.
@@ -135,33 +128,19 @@ export default function Page() {
             />
           </Container>
         </Section>
-        <Section
-          tone="clear"
-          spacing="roomy"
-          className="relative overflow-hidden"
-
-          id="getting-started"
-        >
+        <Section className="overflow-hidden" id="getting-started">
           <Container>
-            <Badge tone="blue">Getting started</Badge>
-            <Heading size="section" className="mt-5">
-              Start small. Build together.
-            </Heading>
+            <Badge tone="purple">Getting started</Badge>
+            <Heading className="mt-5">Start small. Build together.</Heading>
             <ol className="mt-11 grid list-none grid-cols-3 gap-8 max-sm:grid-cols-1 max-sm:gap-7">
               {steps.map((step, index) => (
                 <li
                   className="border-t-3 border-border-strong pt-6"
                   key={step.title}
                 >
-                  <span
-                    className={cn(
-                      "font-display text-5xl leading-none font-extrabold",
-                      step.color,
-                    )}
-                    aria-hidden="true"
-                  >
+                  <Heading as="span" className={step.color} aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
-                  </span>
+                  </Heading>
                   <Heading as="h3" size="title" className="mt-4 mb-3">
                     {step.title}
                   </Heading>
@@ -171,21 +150,16 @@ export default function Page() {
             </ol>
           </Container>
         </Section>
-        <Section
-          tone="inverse"
-          className="text-white"
-
-          id="shared-leadership"
-        >
+        <Section tone="inverse" id="shared-leadership">
           <Container layout="split">
             <div>
               <Badge tone="yellow">Room for everyone to lead</Badge>
-              <Heading size="section" className="mt-5">
+              <Heading className="mt-5">
                 Start a group.
                 <br />
                 Grow more leaders.
               </Heading>
-              <Text size="lg" className="mt-6 max-w-lg text-white">
+              <Text className="mt-6 max-w-lg">
                 We’re building a movement with abundant leadership. Starting a
                 local group means helping others find their confidence, bring
                 their ideas, and take the lead alongside you.
@@ -200,22 +174,18 @@ export default function Page() {
                   <strong className="mb-1.5 block text-lg text-yellow">
                     {item.title}
                   </strong>
-                  <span className="text-base leading-relaxed">{item.text}</span>
+                  <Text as="span" size="base">
+                    {item.text}
+                  </Text>
                 </li>
               ))}
             </ul>
           </Container>
         </Section>
-        <Section
-          tone="clear"
-          spacing="roomy"
-          className="relative overflow-hidden"
-
-          id="faq"
-        >
+        <Section className="overflow-hidden" id="faq">
           <Container>
             <Badge tone="purple">FAQ</Badge>
-            <Heading size="section" className="mt-5">
+            <Heading className="mt-5">
               Before you{" "}
               <span className="ink-underline ink-underline-yellow">begin.</span>
             </Heading>

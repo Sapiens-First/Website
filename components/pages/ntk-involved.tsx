@@ -235,7 +235,10 @@ function MapPoster({ onLoad }: { onLoad: () => void }) {
       {pins.map(([x, y], i) => (
         <span
           key={i}
-          className={styles.pin}
+          className={cn(
+            styles.pin,
+            "absolute -mt-[0.3rem] -ml-[0.3rem] size-[0.6rem] rounded-full bg-primary",
+          )}
           aria-hidden="true"
           style={
             { left: `${x}%`, top: `${y}%`, "--i": i } as React.CSSProperties

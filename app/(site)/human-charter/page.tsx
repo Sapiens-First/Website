@@ -7,12 +7,7 @@ import { pageMetadata } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
-import { cn } from "@/lib/cn";
-import {
-  NorthStar,
-  StakesNight,
-  stakesNight,
-} from "@/components/pages/human-charter";
+import { NorthStar, StakesNight } from "@/components/pages/human-charter";
 import { InterestForm } from "@/components/members/interest-form";
 import { PrincipleGrid } from "@/components/pages/principle-grid";
 
@@ -80,7 +75,7 @@ export default function Page() {
             </Badge>
             <div className="max-w-sm font-extrabold uppercase">
               A brighter future is not guaranteed. It has to be{" "}
-              <em className={cn("text-primary not-italic", stakesNight.glow)}>
+              <em className="text-primary not-italic text-shadow-glow">
                 fought for.
               </em>
             </div>

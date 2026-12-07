@@ -373,13 +373,39 @@ const shafts = [
 
 export function NtkSky() {
   return (
-    <div className={styles.sky} aria-hidden="true" data-rise>
-      <div className={styles.skyBase} />
-      <div className={styles.zenith} />
-      <div className={styles.horizon} />
-      <div className={styles.bloom} />
-      <div className={styles.rays}>
-        <svg viewBox="-600 -600 1200 600" focusable="false">
+    <div
+      className={cn(
+        styles.sky,
+        "pointer-events-none fixed inset-0 z-0 overflow-hidden bg-background",
+      )}
+      aria-hidden="true"
+      data-rise
+    >
+      <div className={cn(styles.skyBase, "absolute inset-0")} />
+      <div className={cn(styles.zenith, "absolute -inset-[10%]")} />
+      <div
+        className={cn(
+          styles.horizon,
+          "absolute -inset-x-[8%] -bottom-[8%] h-[72%]",
+        )}
+      />
+      <div
+        className={cn(
+          styles.bloom,
+          "absolute -bottom-[20.8rem] left-1/2 size-[41.6rem] rounded-full",
+        )}
+      />
+      <div
+        className={cn(
+          styles.rays,
+          "absolute bottom-0 left-1/2 aspect-[2/1] w-[min(240vw,130rem)]",
+        )}
+      >
+        <svg
+          className="size-full"
+          viewBox="-600 -600 1200 600"
+          focusable="false"
+        >
           <defs>
             <radialGradient
               id="ntk-rayfade"
@@ -411,8 +437,13 @@ export function NtkSky() {
           </g>
         </svg>
       </div>
-      <div className={styles.sun} />
-      <div className={styles.vignette} />
+      <div
+        className={cn(
+          styles.sun,
+          "absolute -bottom-26 left-1/2 size-52 rounded-full",
+        )}
+      />
+      <div className={cn(styles.vignette, "absolute inset-0")} />
     </div>
   );
 }

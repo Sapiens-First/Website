@@ -12,7 +12,7 @@ const people = [
 export function DonateCircle({ className }: { className?: string }) {
   return (
     <svg
-      className={`${styles.donateCircleArt} ${className ?? ""}`}
+      className={cn("overflow-visible", className)}
       aria-hidden="true"
       viewBox="0 0 280 270"
       fill="none"
@@ -61,19 +61,27 @@ const patronColors = [
 
 export function PatronCircle({ className }: { className?: string }) {
   return (
-    <InView
-      className={cn(styles.patronCircleArt, className)}
-      aria-hidden="true"
-    >
-      <svg viewBox="-150 -150 300 300">
+    <InView className={cn("w-full max-w-80", className)} aria-hidden="true">
+      <svg
+        className="block h-auto w-full overflow-visible"
+        viewBox="-150 -150 300 300"
+        stroke="var(--color-foreground)"
+      >
         <g className={styles.movement}>
-          <circle className={styles.orbit} r={R_OUTER} />
+          <circle
+            r={R_OUTER}
+            fill="none"
+            strokeWidth="1.5"
+            strokeDasharray="4 7"
+            opacity="0.35"
+          />
           {Array.from({ length: 28 }, (_, i) => {
             const a = (i / 28) * Math.PI * 2;
             return (
               <circle
                 key={i}
-                className={styles.member}
+                fill="var(--color-coral)"
+                strokeWidth="1.2"
                 cx={Math.cos(a) * R_OUTER}
                 cy={Math.sin(a) * R_OUTER}
                 r={i % 3 ? 3 : 4.5}
@@ -81,15 +89,23 @@ export function PatronCircle({ className }: { className?: string }) {
             );
           })}
         </g>
-        <circle className={styles.ring} r={R_INNER} />
+        <circle r={R_INNER} fill="var(--color-background)" strokeWidth="2" />
         <g className={styles.flame}>
-          <circle className={styles.warmth} r="42" />
+          <circle
+            r="42"
+            fill="var(--color-yellow)"
+            stroke="none"
+            opacity="0.3"
+          />
           <path
-            className={styles.outerFlame}
+            fill="var(--color-coral)"
+            strokeWidth="2"
+            strokeLinejoin="round"
             d="M0 30C-20 30 -28 14 -24 0C-20 -14 -8 -18 -6 -34C6 -24 8 -12 6 -4C12 -8 14 -14 14 -20C24 -8 26 4 22 14C18 24 10 30 0 30Z"
           />
           <path
-            className={styles.innerFlame}
+            fill="var(--color-yellow)"
+            stroke="none"
             d="M0 26C-10 26 -14 18 -12 10C-10 2 -4 0 -2 -10C6 -4 8 4 6 10C10 8 12 6 12 2C16 10 14 26 0 26Z"
           />
         </g>
@@ -101,7 +117,10 @@ export function PatronCircle({ className }: { className?: string }) {
             <g key={i} transform={`translate(${x} ${y + 4})`}>
               <g
                 className={styles.patron}
-                style={{ "--c": color, "--i": i } as CSSProperties}
+                fill={color}
+                strokeWidth="2"
+                strokeLinejoin="round"
+                style={{ "--i": i } as CSSProperties}
               >
                 <path d="M-14 12V2C-14 -10 14 -10 14 2V12Z" />
                 <circle cy="-17" r="9" />
@@ -121,14 +140,17 @@ export function Rise({ className, ...props }: ComponentProps<"div">) {
 export function SeedCities({ className }: { className?: string }) {
   return (
     <InView
-      className={cn(styles.map, className)}
+      className={cn(styles.map, "relative aspect-[85.42/143.5]", className)}
       role="img"
       aria-label="Map of California, where we're building our first local groups."
     >
       {cities.map(([x, y], i) => (
         <span
           key={i}
-          className={styles.city}
+          className={cn(
+            styles.city,
+            "absolute -m-[3.5px] size-1.75 rounded-full",
+          )}
           aria-hidden="true"
           style={
             {

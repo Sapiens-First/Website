@@ -1,33 +1,17 @@
-@layer components {
-  .star {
-    position: relative;
-  }
-}
 .star {
-  pointer-events: none;
   --stroke: var(--color-foreground);
-}
-.star svg {
-  position: relative;
-  display: block;
-  width: 100%;
-  overflow: visible;
 }
 .star[data-variant="beacon"] {
   --stroke: var(--color-background);
 }
 
 .northStarGlow {
-  position: absolute;
-  inset: 5%;
-  border-radius: 50%;
   background: radial-gradient(
     circle closest-side,
     color-mix(in oklch, var(--color-yellow) 55%, transparent),
     transparent
   );
   filter: blur(14px);
-  opacity: 0;
 }
 .star[data-variant="hero"] .northStarGlow {
   opacity: 0.7;
@@ -68,8 +52,7 @@
   stroke-width: 2;
 }
 
-.star[data-variant="hero"] svg,
-.star[data-variant="beacon"] svg {
+.star svg {
   animation: var(--animate-turn);
   animation-duration: 120s;
 }
@@ -86,11 +69,6 @@
 }
 
 .night {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
   background: radial-gradient(
     ellipse 50% 60% at 85% 20%,
     color-mix(in oklch, var(--color-blue) 14%, transparent),
@@ -111,11 +89,6 @@
 }
 
 .north {
-  position: absolute;
-  top: 22%;
-  right: 12%;
-  width: 26px;
-  aspect-ratio: 1;
   background: var(--color-muted);
   clip-path: polygon(
     50% 0,
@@ -132,18 +105,4 @@
   --breathe-rotate: 45deg;
   animation: var(--animate-breathe);
   animation-duration: 3.2s;
-}
-
-.stakesNightGlow {
-  text-shadow:
-    0 0 18px color-mix(in oklch, var(--color-coral) 70%, transparent),
-    0 0 48px color-mix(in oklch, var(--color-coral) 35%, transparent);
-}
-
-@media (max-width: 639px) {
-  .north {
-    top: 8%;
-    right: 8%;
-    width: 18px;
-  }
 }

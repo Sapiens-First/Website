@@ -27,6 +27,7 @@ import { Heading } from "@/components/shared/heading";
 import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Container } from "@/components/shared/container";
 import { Badge } from "@/components/ui/badge";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   growthPresets,
   PARTICIPATION_GOAL,
@@ -249,7 +250,7 @@ function GrowthChart({
   return (
     <div className="overflow-x-auto">
       <svg
-        className="h-auto w-full min-w-170"
+        className="h-auto w-full min-w-170 touch-pan-y"
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-labelledby="growth-chart-title growth-chart-description"
@@ -265,7 +266,6 @@ function GrowthChart({
             event.currentTarget.getBoundingClientRect(),
           )
         }
-        style={{ touchAction: "pan-y" }}
       >
         <title id="growth-chart-title">
           {mode === "cumulative"
@@ -598,7 +598,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                 recruitment, and training.
               </Text>
             </div>
-            <div className="border-2 border-border-strong bg-inverse p-5 text-white shadow-hard-lg shadow-primary sm:p-7">
+            <div className="border-2 border-border-strong bg-inverse p-5 text-inverse-foreground shadow-hard-lg shadow-primary sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <Eyebrow tone="plain">
                   Sep 30, 2027 ·{" "}
@@ -608,19 +608,20 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                       ? "Custom case"
                       : presetLabels[preset]}
                 </Eyebrow>
-                <span
-                  className={`px-2.5 py-1 text-xs font-extrabold tracking-wider text-foreground uppercase ${goalCleared ? "bg-yellow" : "bg-primary"}`}
+                <Badge
+                  tone="yellow"
+                  className={goalCleared ? undefined : "bg-primary"}
                 >
                   {goalCleared ? "Goal cleared" : "Goal not reached"}
-                </span>
+                </Badge>
               </div>
               <p className="mt-5 font-display text-6xl leading-none font-extrabold text-yellow tabular-nums sm:text-7xl">
                 {shortCount(ending.participants)}
               </p>
-              <p className="mt-2 text-sm font-bold text-white/80">
+              <p className="mt-2 text-sm font-bold opacity-80">
                 active people in this scenario
               </p>
-              <p className="mt-5 border-t border-white/25 pt-4 text-sm leading-snug text-white/85">
+              <p className="mt-5 border-t border-current/25 pt-4 text-sm leading-snug opacity-85">
                 This is an ambitious scenario built from unverified assumptions,
                 not a forecast or a reported result.
               </p>
@@ -631,24 +632,15 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
             aria-label="Page sections"
             className="mt-9 flex flex-wrap gap-2 border-t-2 border-border-strong pt-4"
           >
-            <a
-              className="bg-inverse px-3 py-2 text-xs font-extrabold tracking-widest text-white uppercase"
-              href="#outcomes"
-            >
-              Outcomes
-            </a>
-            <a
-              className="border-2 border-border-strong bg-card px-3 py-1.5 text-xs font-extrabold tracking-widest uppercase"
-              href="#strategy"
-            >
-              Strategy
-            </a>
-            <a
-              className="border-2 border-border-strong bg-card px-3 py-1.5 text-xs font-extrabold tracking-widest uppercase"
-              href="#scorecard"
-            >
-              Scorecard
-            </a>
+            {[
+              ["#outcomes", "Outcomes"],
+              ["#strategy", "Strategy"],
+              ["#scorecard", "Scorecard"],
+            ].map(([href, label], index) => (
+              <Badge asChild key={href} tone={index ? "outline" : "inverse"}>
+                <a href={href}>{label}</a>
+              </Badge>
+            ))}
           </nav>
         </Container>
       </Section>
@@ -670,29 +662,19 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
 
           <div className="border-2 border-border-strong bg-card p-3 sm:p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-              <div
-                className="flex flex-wrap items-center gap-2"
+              <ToggleGroup
+                type="single"
                 aria-label="Chart view"
+                value={chartMode}
+                onValueChange={(value) =>
+                  value && setChartMode(value as ChartMode)
+                }
               >
-                {(
-                  [
-                    ["cumulative", "Cumulative"],
-                    ["monthly", "Monthly change"],
-                  ] as const
-                ).map(([value, label]) => (
-                  <Button
-                    key={value}
-                    variant="outline"
-                    size="sm"
-                    className="tracking-wider"
-                    type="button"
-                    aria-pressed={chartMode === value}
-                    onClick={() => setChartMode(value)}
-                  >
-                    {label}
-                  </Button>
-                ))}
-              </div>
+                <ToggleGroupItem value="cumulative">Cumulative</ToggleGroupItem>
+                <ToggleGroupItem value="monthly">
+                  Monthly change
+                </ToggleGroupItem>
+              </ToggleGroup>
               <Text size="caption" tone="muted" className="font-bold">
                 {selected.date}
               </Text>
@@ -1119,21 +1101,23 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
               <AccordionContent>
                 <div className="border-t-2 border-border-strong px-4 py-5 sm:px-5">
                   <div className="mb-5 flex flex-wrap items-center gap-2">
-                    {(Object.keys(growthPresets) as GrowthPreset[]).map(
-                      (key) => (
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="tracking-widest"
-                          type="button"
-                          key={key}
-                          aria-pressed={preset === key}
-                          onClick={() => choosePreset(key)}
-                        >
-                          {presetLabels[key]}
-                        </Button>
-                      ),
-                    )}
+                    <ToggleGroup
+                      type="single"
+                      variant="chip"
+                      aria-label="Scenario"
+                      value={preset}
+                      onValueChange={(value) =>
+                        value && choosePreset(value as GrowthPreset)
+                      }
+                    >
+                      {(Object.keys(growthPresets) as GrowthPreset[]).map(
+                        (key) => (
+                          <ToggleGroupItem key={key} value={key}>
+                            {presetLabels[key]}
+                          </ToggleGroupItem>
+                        ),
+                      )}
+                    </ToggleGroup>
                     {preset === "custom" && (
                       <span className="p-2 text-xs font-bold text-muted-foreground">
                         Your assumptions

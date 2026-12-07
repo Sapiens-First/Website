@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { circleLayout, roleCount, type PackedNode } from "@/lib/atlas/circles";
 import type { FillState, AtlasData } from "@/lib/atlas/model";
 import { SeeAllList } from "@/components/atlas/option-search";
@@ -22,6 +16,7 @@ import {
 import { Eyebrow, Text } from "@/components/shared/text";
 import { cn } from "@/lib/cn";
 import { useHolders } from "@/components/atlas/holders";
+import { useWide } from "@/components/shared/in-view";
 let measurer: CanvasRenderingContext2D | null | undefined;
 const widths = new Map<string, number>();
 
@@ -200,15 +195,7 @@ export function Circles({
   const hideTip = () => {
     if (tipRef.current) tipRef.current.hidden = true;
   };
-  const narrow = useSyncExternalStore(
-    (notify) => {
-      const query = window.matchMedia("(max-width: 639px)");
-      query.addEventListener("change", notify);
-      return () => query.removeEventListener("change", notify);
-    },
-    () => window.matchMedia("(max-width: 639px)").matches,
-    () => false,
-  );
+  const narrow = !useWide("(min-width: 40rem)");
   const viewRef = useRef<[number, number, number] | null>(null);
 
   useEffect(() => {

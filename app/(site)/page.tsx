@@ -164,7 +164,7 @@ export default function Page() {
               </Badge>
               <div className="relative z-2 max-w-xl font-extrabold uppercase">
                 Artificial intelligence is threatening the future of{" "}
-                <em className={cn("text-primary not-italic", crisisSky.glow)}>
+                <em className="text-primary not-italic text-shadow-glow">
                   <span className="relative inline-block after:absolute after:right-[-0.02em] after:bottom-[-0.07em] after:left-0 after:h-[0.12em] after:-rotate-2 after:bg-primary after:content-[''] after:[clip-path:polygon(0_25%,96%_0,100%_65%,4%_100%)]">
                     humanity.
                   </span>

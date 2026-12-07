@@ -1,16 +1,4 @@
-.scene {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.sky {
-  fill: var(--color-coral);
-}
-
 .halo {
-  fill: var(--tone);
   transform-box: fill-box;
   transform-origin: 50% 100%;
   --enter-scale: 0.6;
@@ -21,9 +9,6 @@
 }
 
 .sun {
-  fill: var(--color-yellow);
-  stroke: var(--color-foreground);
-  stroke-width: 2.5;
   --enter-opacity: 1;
   --enter-y: 150px;
   animation: var(--animate-enter);
@@ -31,19 +16,7 @@
   animation-delay: 0.2s;
 }
 
-.ground {
-  fill: var(--color-background);
-}
-.horizon {
-  fill: none;
-  stroke: var(--color-foreground);
-  stroke-width: 2.5;
-}
-
 .light {
-  fill: var(--color-yellow);
-  stroke: var(--color-foreground);
-  stroke-width: 2;
   transform-box: fill-box;
   transform-origin: 50% 50%;
   --enter-opacity: 1;

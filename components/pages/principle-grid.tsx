@@ -200,14 +200,14 @@ function PrincipleCard({
       onClick={() => setFlipped((f) => !f)}
       className={cn(
         styles.card,
-        "group block w-full text-left lg:aspect-square",
+        "group block w-full cursor-pointer text-left lg:aspect-square",
       )}
     >
-      <span className={styles.inner}>
+      <span className={cn(styles.inner, "grid h-full")}>
         <span
           className={cn(
             styles.face,
-            "flex min-h-48 flex-col border-2 border-border-strong p-5 sm:min-h-64 lg:p-6",
+            "col-start-1 row-start-1 flex min-h-48 flex-col border-2 border-border-strong p-5 sm:min-h-64 lg:p-6",
             tile,
           )}
           aria-hidden={flipped}
@@ -241,7 +241,7 @@ function PrincipleCard({
           className={cn(
             styles.face,
             styles.back,
-            "flex flex-col border-2 border-border-strong bg-background p-5 lg:p-6",
+            "col-start-1 row-start-1 flex flex-col border-2 border-border-strong bg-background p-5 lg:p-6",
           )}
           aria-hidden={!flipped}
         >

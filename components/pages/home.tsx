@@ -10,10 +10,15 @@ import { Text } from "@/components/shared/text";
 
 export function CrisisSky() {
   return (
-    <InView className={styles.sky} aria-hidden="true">
-      <div className={styles.nebula} />
-      <div className={styles.earthGlow} />
-      <div className={styles.field}>
+    <InView className={layer} aria-hidden="true">
+      <div className={cn(styles.nebula, "absolute inset-0")} />
+      <div
+        className={cn(
+          styles.earthGlow,
+          "absolute top-25 right-[5%] aspect-square w-[clamp(300px,39vw,560px)] rounded-full max-sm:top-17 max-sm:-right-27.5 max-sm:w-80 max-sm:opacity-60",
+        )}
+      />
+      <div className={cn(styles.field, "absolute inset-0")}>
         {dots.map(([x, y, size, delay], i) => (
           <i
             key={i}
@@ -31,7 +36,7 @@ export function CrisisSky() {
       {meteors.map(([x, y, len, angle, t, delay], i) => (
         <span
           key={i}
-          className={styles.meteor}
+          className={cn(styles.meteor, "absolute h-[1.5px]")}
           style={
             {
               "--x": `${x}%`,
@@ -47,7 +52,7 @@ export function CrisisSky() {
       {asteroids.map(([y, w, o, t, delay], i) => (
         <svg
           key={i}
-          className={styles.asteroid}
+          className={cn(styles.asteroid, "absolute left-0")}
           viewBox="0 0 40 40"
           style={
             {
@@ -64,15 +69,19 @@ export function CrisisSky() {
           <circle cx="24" cy="24" r="2" />
         </svg>
       ))}
-      <div className={styles.moon} />
+      <div
+        className={cn(
+          styles.moon,
+          "absolute top-12 right-[max(40px,8vw)] aspect-square w-16 rounded-full max-sm:top-5 max-sm:right-5 max-sm:w-9.5",
+        )}
+      />
     </InView>
   );
 }
 
-export const crisisSky = {
-  stars: styles.stars,
-  glow: styles.crisisSkyGlow,
-};
+export const crisisSky = { stars: styles.stars };
+
+const layer = "pointer-events-none absolute inset-0 z-0 overflow-hidden";
 
 const dots = [
   [3, 8, 1.5, 0],
@@ -141,14 +150,23 @@ const rocks = [
 export function HeroEmbers() {
   return (
     <>
-      <div className={styles.wash} aria-hidden="true" />
-      <div className={styles.map} aria-hidden="true">
+      <div
+        className="pointer-events-none absolute inset-0 -z-1 bg-white/50"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute top-[16%] -right-[20%] z-1 aspect-[1000/589] w-[112%] -rotate-9 max-sm:top-[13%] max-sm:-right-[26%] max-sm:w-[120%]"
+        aria-hidden="true"
+      >
         {shown.map(([x, y], i) => {
           const t = 2 * (5 + ((i * 7) % 11) * 0.4);
           return (
             <span
               key={i}
-              className={styles.city}
+              className={cn(
+                styles.city,
+                "absolute -m-[2.5px] size-1.25 rounded-full opacity-80",
+              )}
               style={
                 {
                   left: `${x}%`,
@@ -239,8 +257,13 @@ const shown = cities.filter((_, i) => i % 2 === 0);
 
 export function InvolvedFire() {
   return (
-    <InView className={styles.fire} aria-hidden="true">
-      <div className={styles.involvedFireGlow} />
+    <InView className={cn(styles.fire, layer)} aria-hidden="true">
+      <div
+        className={cn(
+          styles.involvedFireGlow,
+          "absolute inset-x-[-20%] -bottom-[20%] h-[95%]",
+        )}
+      />
       {embers.map(([x, size, duration, delay], i) => (
         <i
           key={i}
@@ -288,12 +311,15 @@ export function StepNetwork({ step }: { step: 0 | 1 | 2 }) {
   const { nodes, links, lit } = networks[step];
   return (
     <InView
-      className={styles.network}
+      className={cn(
+        styles.network,
+        "pointer-events-none absolute top-7 right-7 w-[min(44%,210px)] max-lg:top-1/2 max-lg:w-37.5 max-lg:-translate-y-1/2 max-sm:w-24 max-sm:opacity-80",
+      )}
       data-step={step}
       style={{ "--step": step } as CSSProperties}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 160 100">
+      <svg className="block w-full overflow-visible" viewBox="0 0 160 100">
         {links.map(([a, b], i) => {
           const [x1, y1] = nodes[a];
           const [x2, y2] = nodes[b];
@@ -395,10 +421,22 @@ const networks: {
 
 export function VisionDaybreak() {
   return (
-    <InView className={styles.daybreak} aria-hidden="true">
-      <div className={styles.rays} />
-      <div className={styles.sun} />
-      <div className={styles.horizon} />
+    <InView className={cn(styles.daybreak, layer)} aria-hidden="true">
+      <div
+        className={cn(
+          styles.rays,
+          "absolute -bottom-[12%] left-1/2 aspect-square w-[min(1700px,220vw)] -translate-x-1/2 translate-y-[17%]",
+        )}
+      />
+      <div
+        className={cn(
+          styles.sun,
+          "absolute -bottom-[12%] left-1/2 aspect-square w-[min(1500px,170vw)] -translate-x-1/2 rounded-full",
+        )}
+      />
+      <div
+        className={cn(styles.horizon, "absolute inset-x-0 bottom-0 h-[45%]")}
+      />
     </InView>
   );
 }

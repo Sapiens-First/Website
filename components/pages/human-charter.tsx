@@ -20,12 +20,20 @@ export function NorthStar({
 }) {
   return (
     <InView
-      className={cn(styles.star, className)}
+      className={cn(styles.star, "pointer-events-none relative", className)}
       data-variant={variant}
       aria-hidden="true"
     >
-      <div className={styles.northStarGlow} />
-      <svg viewBox="-100 -100 200 200">
+      <div
+        className={cn(
+          styles.northStarGlow,
+          "absolute inset-[5%] rounded-full opacity-0",
+        )}
+      />
+      <svg
+        className="relative block w-full overflow-visible"
+        viewBox="-100 -100 200 200"
+      >
         {rayPillar.map((p, i) => {
           const long = i % 2 === 0;
           const length = long ? 94 : 60;
@@ -62,7 +70,13 @@ export function NorthStar({
 
 export function StakesNight() {
   return (
-    <InView className={styles.night} aria-hidden="true">
+    <InView
+      className={cn(
+        styles.night,
+        "pointer-events-none absolute inset-0 z-0 overflow-hidden",
+      )}
+      aria-hidden="true"
+    >
       {dots.map(([x, y, size, delay], i) => (
         <i
           key={i}
@@ -76,12 +90,15 @@ export function StakesNight() {
           }
         />
       ))}
-      <span className={styles.north} />
+      <span
+        className={cn(
+          styles.north,
+          "absolute top-[22%] right-[12%] aspect-square w-6.5 max-sm:top-[8%] max-sm:right-[8%] max-sm:w-4.5",
+        )}
+      />
     </InView>
   );
 }
-
-export const stakesNight = { glow: styles.stakesNightGlow };
 
 const dots = [
   [4, 10, 1.5, 0],

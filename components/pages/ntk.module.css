@@ -2,19 +2,11 @@
   --rise: 0;
   --sun-lift: calc((1 - var(--rise)) * 8rem);
   --sun-scale: calc((6 + 7 * var(--rise)) / 13);
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  background: var(--color-background);
 }
 .sky > * {
   will-change: opacity, transform;
 }
 .skyBase {
-  position: absolute;
-  inset: 0;
   opacity: var(--rise);
   background: linear-gradient(
     in oklch to bottom,
@@ -26,8 +18,6 @@
   );
 }
 .zenith {
-  position: absolute;
-  inset: -10%;
   filter: blur(40px);
   opacity: var(--rise);
   background:
@@ -57,11 +47,6 @@
     );
 }
 .horizon {
-  position: absolute;
-  left: -8%;
-  right: -8%;
-  bottom: -8%;
-  height: 72%;
   transform: scaleY(calc((22 + var(--rise) * 50) / 72));
   transform-origin: 50% 100%;
   filter: blur(32px);
@@ -76,14 +61,8 @@
   );
 }
 .bloom {
-  position: absolute;
-  left: 50%;
-  bottom: -20.8rem;
-  width: 41.6rem;
-  height: 41.6rem;
   translate: -50% var(--sun-lift);
   transform: scale(var(--sun-scale));
-  border-radius: 50%;
   filter: blur(28px);
   opacity: calc(var(--rise) * 0.85);
   background: radial-gradient(
@@ -99,14 +78,8 @@
   animation-duration: 10s;
 }
 .sun {
-  position: absolute;
-  left: 50%;
-  bottom: -6.5rem;
-  width: 13rem;
-  height: 13rem;
   translate: -50% var(--sun-lift);
   transform: scale(var(--sun-scale));
-  border-radius: 50%;
   filter: blur(1.5px);
   opacity: clamp(0, calc((var(--rise) - 0.25) * 1.3), 0.9);
   background: radial-gradient(
@@ -121,11 +94,6 @@
   box-shadow: 0 0 4rem color-mix(in oklch, var(--color-glow) 38%, transparent);
 }
 .rays {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: min(240vw, 130rem);
-  aspect-ratio: 2 / 1;
   translate: -50% var(--sun-lift);
   transform: scale(calc(0.5 + var(--rise) * 0.5));
   transform-origin: 50% 100%;
@@ -134,10 +102,6 @@
   mix-blend-mode: screen;
   color: var(--color-glow-soft);
 }
-.rays svg {
-  width: 100%;
-  height: 100%;
-}
 .rays path {
   --twinkle: 0.35;
   animation: var(--animate-twinkle);
@@ -145,8 +109,6 @@
   animation-delay: var(--delay, 0s);
 }
 .vignette {
-  position: absolute;
-  inset: 0;
   opacity: calc(1 - var(--rise) * 0.5);
   background:
     radial-gradient(
@@ -209,12 +171,6 @@
       0 0 / 2.5rem 2.5rem;
 }
 .pin {
-  position: absolute;
-  width: 0.6rem;
-  height: 0.6rem;
-  margin: -0.3rem 0 0 -0.3rem;
-  border-radius: 50%;
-  background: var(--color-primary);
   box-shadow: 0 0 0 0.45rem
     color-mix(in oklch, var(--color-yellow) 16%, transparent);
   --twinkle: 0.35;

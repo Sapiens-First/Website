@@ -7,11 +7,14 @@ import styles from "./about.module.css";
 
 export function HeroFlock() {
   return (
-    <InView className={styles.flock} aria-hidden="true">
+    <InView
+      className="pointer-events-none absolute inset-0 z-3 max-sm:origin-[30%_0] max-sm:scale-80"
+      aria-hidden="true"
+    >
       {birds.map(([x, y, fromX, fromY, size], i) => (
         <span
           key={i}
-          className={styles.bird}
+          className={cn(styles.bird, "absolute text-foreground")}
           style={
             {
               left: `${x}%`,
@@ -60,13 +63,28 @@ const areas = [
 
 export function FocusConverge({ className }: { className?: string }) {
   return (
-    <InView className={cn(styles.art, className)}>
-      <div className={styles.orbit} aria-hidden="true" />
-      <div className={styles.sun} aria-hidden="true">
+    <InView
+      className={cn(
+        "relative min-h-100 overflow-hidden border-2 border-border-strong bg-background max-lg:min-h-80",
+        className,
+      )}
+    >
+      <div
+        className="absolute top-1/2 left-1/2 aspect-square w-88 -translate-1/2 animate-turn rounded-full border-2 border-dashed border-border-strong opacity-18"
+        aria-hidden="true"
+      />
+      <div
+        className={cn(
+          styles.sun,
+          "absolute top-1/2 left-1/2 aspect-square w-55 -translate-1/2",
+        )}
+        aria-hidden="true"
+      >
         {areas.map((area, i) => (
           <span
             key={area.title}
             data-area={i}
+            className="absolute inset-0 rounded-full"
             style={{ "--c": area.color } as CSSProperties}
           />
         ))}
@@ -74,7 +92,11 @@ export function FocusConverge({ className }: { className?: string }) {
       {areas.map((area, i) => (
         <div
           key={area.title}
-          className={cn(styles.tag, area.tag)}
+          className={cn(
+            styles.tag,
+            "absolute z-3 flex items-center gap-2 border-2 border-border-strong bg-white px-[13px] py-2.5 text-xs font-extrabold uppercase before:aspect-square before:w-2.5 before:rounded-full before:border-[1.5px] before:border-border-strong before:bg-(--c) before:content-['']",
+            area.tag,
+          )}
           style={{ "--c": area.color, "--i": i } as CSSProperties}
         >
           {area.title}
@@ -84,6 +106,8 @@ export function FocusConverge({ className }: { className?: string }) {
   );
 }
 
+const cardBase = "absolute inset-0 -z-1 border-2 border-border-strong";
+
 export function FounderStack({
   className,
   children,
@@ -92,10 +116,25 @@ export function FounderStack({
   children: ReactNode;
 }) {
   return (
-    <InView className={cn(styles.stack, className)}>
-      <span className={styles.card} data-card="0" aria-hidden="true" />
-      <span className={styles.card} data-card="1" aria-hidden="true" />
-      <div className={styles.photo}>{children}</div>
+    <InView className={cn("relative isolate", className)}>
+      <span
+        className={cn(
+          styles.card,
+          cardBase,
+          "-translate-x-3.5 translate-y-1.5 -rotate-6 bg-yellow",
+        )}
+        aria-hidden="true"
+      />
+      <span
+        className={cn(
+          styles.card,
+          cardBase,
+          "translate-x-3 translate-y-2.5 rotate-5 bg-coral",
+        )}
+        data-card="1"
+        aria-hidden="true"
+      />
+      <div className={cn(styles.photo, "h-full")}>{children}</div>
     </InView>
   );
 }
@@ -130,24 +169,39 @@ const steps = [
 export function PlanSteps() {
   return (
     <InView>
-      <ol className={styles.steps}>
+      <ol className="mt-14 grid list-none grid-cols-3 gap-12 max-sm:grid-cols-1 max-sm:gap-14">
         {steps.map((step, index) => (
           <li
-            className={styles.step}
+            className={cn(styles.step, "relative text-center")}
             key={step.title}
             style={{ "--i": index } as CSSProperties}
           >
             {index > 0 && (
-              <span className={styles.arrow} aria-hidden="true">
+              <span
+                className={cn(
+                  styles.arrow,
+                  "absolute top-8 -left-10 text-3xl leading-none max-sm:-top-11 max-sm:left-1/2 max-sm:-translate-x-1/2",
+                )}
+                aria-hidden="true"
+              >
                 <span className="max-sm:hidden">→</span>
                 <span className="sm:hidden">↓</span>
               </span>
             )}
-            <span className={styles.badge} aria-hidden="true">
+            <span
+              className={cn(
+                styles.badge,
+                "relative mx-auto mb-6 grid w-max place-items-center",
+              )}
+              aria-hidden="true"
+            >
               {Array.from({ length: index + 1 }, (_, r) => (
                 <i
                   key={r}
-                  className={styles.ripple}
+                  className={cn(
+                    styles.ripple,
+                    "absolute inset-0 rounded-full border-2 border-border-strong opacity-0",
+                  )}
                   style={{ "--r": r } as CSSProperties}
                 />
               ))}
@@ -182,7 +236,10 @@ export function PlanSteps() {
 export function CycleSpark() {
   return (
     <svg
-      className={cn(styles.spark, "motion-reduce:hidden")}
+      className={cn(
+        styles.spark,
+        "pointer-events-none absolute inset-0 z-1 size-full overflow-visible motion-reduce:hidden",
+      )}
       viewBox="0 0 380 330"
       preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"

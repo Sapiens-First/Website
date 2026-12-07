@@ -1,6 +1,5 @@
 .card {
   perspective: 1400px;
-  cursor: pointer;
   transition: translate 0.15s ease-out;
 }
 .card:hover {
@@ -8,8 +7,6 @@
 }
 
 .inner {
-  display: grid;
-  height: 100%;
   transform-style: preserve-3d;
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -18,7 +15,6 @@
 }
 
 .face {
-  grid-area: 1 / 1;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   transition: box-shadow 0.15s ease-out;

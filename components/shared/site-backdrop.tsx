@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { cn } from "@/lib/cn";
 import styles from "./site-backdrop.module.css";
 
 export function SiteBackdrop() {
@@ -33,7 +34,14 @@ export function SiteBackdrop() {
   }, []);
 
   return (
-    <div ref={ref} className={styles.backdrop} aria-hidden="true">
+    <div
+      ref={ref}
+      className={cn(
+        styles.backdrop,
+        "pointer-events-none fixed inset-0 -z-1 overflow-hidden bg-background",
+      )}
+      aria-hidden="true"
+    >
       <i />
       <i />
       <i />

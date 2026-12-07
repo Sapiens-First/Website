@@ -184,29 +184,43 @@ const dome = (r: number) =>
 function HeroHorizon() {
   return (
     <svg
-      className={styles.scene}
+      className="absolute inset-0 size-full"
+      stroke="var(--color-foreground)"
       viewBox="0 0 720 900"
       preserveAspectRatio="xMidYMax slice"
       aria-hidden="true"
     >
-      <rect className={styles.sky} width="720" height={H} />
+      <rect width="720" height={H} fill="var(--color-coral)" stroke="none" />
       {halos.map(([r, tone], i) => (
         <path
           key={r}
           className={styles.halo}
           d={dome(r)}
-          style={{ "--tone": tone, "--i": i } as CSSProperties}
+          stroke="none"
+          style={{ fill: tone, "--i": i } as CSSProperties}
         />
       ))}
-      <path className={styles.sun} d={dome(150)} />
-
-      <rect className={styles.ground} y={H} width="720" height={900 - H} />
-      <path className={styles.horizon} d={`M0 ${H}H720`} />
+      <path
+        className={styles.sun}
+        d={dome(150)}
+        fill="var(--color-yellow)"
+        strokeWidth="2.5"
+      />
+      <rect
+        y={H}
+        width="720"
+        height={900 - H}
+        fill="var(--color-background)"
+        stroke="none"
+      />
+      <path d={`M0 ${H}H720`} fill="none" strokeWidth="2.5" />
 
       {light.map(([y, w, h], i) => (
         <rect
           key={y}
           className={styles.light}
+          fill="var(--color-yellow)"
+          strokeWidth="2"
           x={SUN_X - w / 2}
           y={y}
           width={w}

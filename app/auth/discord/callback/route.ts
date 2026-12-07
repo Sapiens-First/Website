@@ -11,18 +11,16 @@ import {
   readDiscordLink,
   saveDiscordLink,
 } from "@/lib/members/discord";
-import { getAppUrl } from "@/lib/supabase/auth-server";
+import { getAppUrl, privateResponse } from "@/lib/supabase";
 
 export async function GET(request: NextRequest) {
-  const respond = (status: string) => {
-    const response = NextResponse.redirect(
-      new URL(`/dashboard?discord=${status}`, getAppUrl()),
-      303,
+  const respond = (status: string) =>
+    privateResponse(
+      NextResponse.redirect(
+        new URL(`/dashboard?discord=${status}`, getAppUrl()),
+        303,
+      ),
     );
-    response.headers.set("Cache-Control", "private, no-store");
-    response.headers.set("Referrer-Policy", "no-referrer");
-    return response;
-  };
   const config = discordConfig();
   if (!config) return respond("unavailable");
 

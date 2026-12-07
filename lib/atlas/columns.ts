@@ -3,7 +3,7 @@ import {
   type AtlasData,
   type AtlasRow,
   type Relationship,
-} from "./model";
+} from "@/lib/atlas/model";
 
 export const governanceColumns = {
   ID: "id",

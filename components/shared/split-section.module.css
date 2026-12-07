@@ -1,0 +1,28 @@
+.halo {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  --enter-scale: 0.6;
+  --breathe: 1.03;
+  animation: var(--animate-enter), var(--animate-breathe);
+  animation-duration: 1.6s, 14s;
+  animation-delay: calc(0.9s - var(--i) * 0.2s), calc(2.6s + var(--i) * 0.8s);
+}
+
+.sun {
+  --enter-opacity: 1;
+  --enter-y: 150px;
+  animation: var(--animate-enter);
+  animation-duration: 2.4s;
+  animation-delay: 0.2s;
+}
+
+.light {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  --enter-opacity: 1;
+  --enter-scale: 0 1;
+  --breathe: 0.86 1;
+  animation: var(--animate-enter), var(--animate-breathe);
+  animation-duration: 0.9s, 6.4s;
+  animation-delay: calc(1.2s + var(--i) * 0.12s), calc(2.4s + var(--i) * -0.5s);
+}

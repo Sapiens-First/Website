@@ -1,4 +1,4 @@
-import { createAuthSupabaseClient } from "@/lib/supabase/auth-server";
+import { createAuthSupabaseClient } from "@/lib/supabase";
 
 export async function GET() {
   const supabase = await createAuthSupabaseClient(true);

@@ -1,0 +1,96 @@
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.backdrop {
+  --p: 0;
+}
+@supports (animation-timeline: scroll()) {
+  .backdrop {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes scroll-progress {
+  to {
+    --p: 1;
+  }
+}
+.backdrop i {
+  position: absolute;
+  inset: -25%;
+  will-change: transform;
+  --float-x: 5%;
+  --float-y: 4%;
+  --float-scale: 1.1;
+  animation: var(--animate-float);
+}
+.backdrop i:nth-child(1) {
+  opacity: calc(1 - var(--p) * 0.7);
+  translate: calc(var(--p) * 12vw) calc(var(--p) * 30vh);
+  background: radial-gradient(
+    ellipse 38% 30% at 18% 22%,
+    color-mix(in oklch, var(--color-coral) 30%, transparent),
+    transparent 82%
+  );
+  animation-duration: 26s;
+}
+.backdrop i:nth-child(2) {
+  opacity: calc(0.35 + sin(var(--p) * 180deg + 40deg) * 0.65);
+  translate: calc(var(--p) * -10vw) calc(var(--p) * 18vh);
+  background: radial-gradient(
+    ellipse 34% 30% at 82% 18%,
+    color-mix(in oklch, var(--color-yellow) 30%, transparent),
+    transparent 82%
+  );
+  animation-duration: 30s;
+  animation-delay: -6s;
+  animation-direction: alternate-reverse;
+}
+.backdrop i:nth-child(3) {
+  opacity: sin(var(--p) * 180deg);
+  translate: 0 calc(var(--p) * -10vh);
+  background: radial-gradient(
+    ellipse 45% 35% at 40% 55%,
+    color-mix(in oklch, var(--color-peach) 70%, transparent),
+    transparent 82%
+  );
+  animation-duration: 34s;
+  animation-delay: -12s;
+}
+.backdrop i:nth-child(4) {
+  opacity: calc(var(--p) * 1.1);
+  translate: calc(var(--p) * -8vw) calc(var(--p) * -24vh);
+  background: radial-gradient(
+    ellipse 36% 34% at 88% 78%,
+    color-mix(in oklch, var(--color-blue) 18%, transparent),
+    transparent 82%
+  );
+  animation-duration: 28s;
+  animation-delay: -4s;
+  animation-direction: alternate-reverse;
+}
+.backdrop i:nth-child(5) {
+  opacity: clamp(0, calc(var(--p) * 1.6 - 0.4), 1);
+  translate: 0 calc(var(--p) * -18vh);
+  background: radial-gradient(
+    ellipse 34% 30% at 12% 88%,
+    color-mix(in oklch, var(--color-purple) 14%, transparent),
+    transparent 82%
+  );
+  animation-duration: 32s;
+  animation-delay: -16s;
+}
+.backdrop i:nth-child(6) {
+  opacity: 0.8;
+  translate: calc(-20vw + var(--p) * 45vw) 0;
+  background: radial-gradient(
+    ellipse 24% 20% at 50% 42%,
+    color-mix(in oklch, var(--color-pink) 12%, transparent),
+    transparent 82%
+  );
+  animation-duration: 22s;
+  animation-delay: -8s;
+}

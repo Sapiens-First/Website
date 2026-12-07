@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { campaigns } from "@/lib/campaigns";
 import { site } from "@/lib/site";
 
 const routes = [
@@ -10,10 +11,7 @@ const routes = [
   "/fellowship",
   "/circle",
   "/campaigns",
-  "/campaigns/citizens-dividend",
-  "/campaigns/freeze-ai",
-  "/campaigns/stop-1984",
-  "/campaigns/no-killer-robots",
+  ...Object.keys(campaigns).map((slug) => `/campaigns/${slug}`),
   "/no-tech-kings",
   "/no-tech-kings/act",
   "/join",
@@ -23,8 +21,7 @@ const routes = [
   "/policy",
   "/privacy",
   "/careers",
-  "/careers/builder",
-] as const;
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((path) => ({ url: `${site.url}${path}` }));

@@ -10,64 +10,28 @@ export type MyRole = {
   privileges: string;
   circleId: string;
   circleName: string;
-  parentName: string;
-  clickupUrl: string;
 };
 
-function missingMyRoles(error: { code?: string; message?: string }) {
-  const message = error.message ?? "";
-  return (
-    error.code === "PGRST202" ||
-    error.code === "42883" ||
-    /schema cache/i.test(message) ||
-    (/my_roles/i.test(message) &&
-      /does not exist|could not find/i.test(message))
-  );
-}
-
-function text(value: unknown) {
-  return typeof value === "string" ? value : "";
-}
-
-function httpsUrl(value: string) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" ? url.toString() : "";
-  } catch {
-    return "";
-  }
-}
+type MyRoleRow = {
+  governance_id: string;
+  name: string;
+  parent_circle_id: string | null;
+  parent_circle_name: string | null;
+  purpose: string | null;
+  accountabilities: string | null;
+  privileges: string | null;
+};
 
 export async function loadMyRoles(supabase: SupabaseClient): Promise<MyRole[]> {
   const { data, error } = await supabase.rpc("my_roles");
-  if (error) {
-    if (missingMyRoles(error)) return [];
-    throw new Error("We couldn't load your roles.");
-  }
-  if (!Array.isArray(data)) return [];
-  return data.flatMap((row) => {
-    if (!row || typeof row !== "object") return [];
-    const record = row as Record<string, unknown>;
-    const governanceId = record.governance_id ?? record.id;
-    const name = record.name;
-    if (
-      typeof governanceId !== "string" ||
-      typeof name !== "string" ||
-      !name.trim()
-    )
-      return [];
-    return [
-      {
-        governanceId,
-        name: name.trim(),
-        purpose: text(record.purpose),
-        accountabilities: text(record.accountabilities),
-        privileges: text(record.privileges),
-        circleId: text(record.parent_circle_id),
-        circleName: text(record.parent_circle_name),
-        parentName: "",
-        clickupUrl: httpsUrl(text(record.clickup_url || record.clickupUrl)),
-      },
-    ];
-  });
+  if (error) throw new Error("We couldn't load your roles.");
+  return ((data ?? []) as MyRoleRow[]).map((row) => ({
+    governanceId: row.governance_id,
+    name: row.name.trim(),
+    purpose: row.purpose ?? "",
+    accountabilities: row.accountabilities ?? "",
+    privileges: row.privileges ?? "",
+    circleId: row.parent_circle_id ?? "",
+    circleName: row.parent_circle_name ?? "",
+  }));
 }

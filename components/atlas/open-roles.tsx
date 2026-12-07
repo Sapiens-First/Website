@@ -1,0 +1,331 @@
+"use client";
+import { Badge } from "@/components/ui/badge";
+
+import { Button } from "@/components/ui/button";
+import { Heading } from "@/components/shared/heading";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import type { BuildOutRow } from "@/lib/atlas/build-out";
+import {
+  OPEN_ROLES_LIST_ID,
+  laterRoleCount,
+  matchesOpenRole,
+  openRolesExpanded,
+  openRolesHash,
+  priorityOpenRoles,
+  sortOpenRoles,
+  toOpenRoleItems,
+  type OpenRoleFilters,
+  type OpenRoleItem,
+} from "@/lib/atlas/open-roles";
+import {
+  ActiveChips,
+  filterChips,
+  OpenRolesToolbar,
+} from "@/components/atlas/open-roles-toolbar";
+import {
+  EmptyState,
+  RoleDetailDialog,
+  RoleRow,
+} from "@/components/atlas/role-row";
+import { MobileFilterDialog } from "@/components/atlas/mobile-filter-dialog";
+import { Text } from "@/components/shared/text";
+import { Input } from "@/components/ui/input";
+import { SearchIcon } from "lucide-react";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+const getHash = () => window.location.hash;
+const subscribeHash = (notify: () => void) => {
+  window.addEventListener("hashchange", notify);
+  return () => window.removeEventListener("hashchange", notify);
+};
+
+const DEFAULT_FILTERS: OpenRoleFilters = {
+  cities: [],
+  circles: [],
+  levels: [],
+  statuses: [],
+  region: "All",
+};
+
+function DraftNote() {
+  return (
+    <Text size="sm" tone="muted" className="mt-2">
+      Q1 2027 draft · cities and neighborhoods not final
+    </Text>
+  );
+}
+
+export function OpenRoles({
+  rows,
+  query,
+  apply = false,
+}: {
+  rows: BuildOutRow[];
+  query: string;
+  apply?: boolean;
+}) {
+  const items = useMemo(() => sortOpenRoles(toOpenRoleItems(rows)), [rows]);
+  const later = useMemo(() => laterRoleCount(rows), [rows]);
+  const [filters, setFilters] = useState<OpenRoleFilters>(DEFAULT_FILTERS);
+  const [selected, setSelected] = useState<OpenRoleItem | null>(null);
+  const [opener, setOpener] = useState<HTMLElement | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [visibleLimit, setVisibleLimit] = useState(30);
+  const [localQuery, setLocalQuery] = useState("");
+  const hash = useSyncExternalStore(subscribeHash, getHash, () => "");
+  const showAll = openRolesExpanded(hash);
+  const focusHeading = useRef(false);
+
+  const priority = useMemo(() => priorityOpenRoles(items), [items]);
+  const showingPriority = !showAll && priority.length > 0;
+  const activeQuery = showingPriority ? "" : localQuery || query;
+  const filtered = items.filter((item) =>
+    matchesOpenRole(
+      item,
+      showingPriority ? DEFAULT_FILTERS : filters,
+      activeQuery,
+    ),
+  );
+  const visible =
+    filtered.length > 100 ? filtered.slice(0, visibleLimit) : filtered;
+  const hasFilters = filterChips(filters).length > 0;
+
+  useEffect(() => {
+    if (!focusHeading.current) return;
+    focusHeading.current = false;
+    const heading = document.getElementById("openRolesHeading");
+    if (!(heading instanceof HTMLElement)) return;
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: "start" });
+    root.style.scrollBehavior = previous;
+  }, [showAll]);
+
+  function reveal(expanded: boolean) {
+    focusHeading.current = true;
+    const next = openRolesHash(expanded);
+    if (window.location.hash !== next) window.location.hash = next;
+  }
+
+  function update(next: Partial<OpenRoleFilters>) {
+    setFilters((current) => ({ ...current, ...next }));
+    setVisibleLimit(30);
+  }
+
+  function clearFilters() {
+    setFilters(DEFAULT_FILTERS);
+    setVisibleLimit(30);
+  }
+
+  return (
+    <section className="min-w-0" aria-labelledby="openRolesHeading">
+      <div className="mb-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <Heading
+              size="md"
+              className="scroll-mt-30 normal-case outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emphasis"
+              id="openRolesHeading"
+              tabIndex={-1}
+            >
+              {showingPriority ? "Priority roles" : "Open roles"}
+            </Heading>
+            {showingPriority ? null : (
+              <Badge tone="outline" className="shrink-0">
+                {items.length} open
+              </Badge>
+            )}
+          </div>
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="min-h-11 gap-2 px-2 text-sm normal-case"
+              >
+                <span
+                  className="grid size-7 place-items-center border border-border text-xs"
+                  aria-hidden="true"
+                >
+                  i
+                </span>
+                <span className="sr-only sm:not-sr-only">How roles open</span>
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent align="end" className="w-70 text-sm leading-6">
+              <p>
+                Roles open top-down: a role opens once the role above it is
+                filled.
+              </p>
+              <p className="mt-2 text-muted-foreground">
+                {later} more open up later.
+              </p>
+            </PopoverContent>
+          </Popover>
+        </div>
+        <DraftNote />
+        {showAll ? (
+          <Button
+            type="button"
+            variant="link"
+            size="sm"
+            className="mt-2 gap-1 decoration-primary"
+            aria-expanded={true}
+            aria-controls={OPEN_ROLES_LIST_ID}
+            onClick={() => reveal(false)}
+          >
+            Show priority roles only
+          </Button>
+        ) : null}
+      </div>
+
+      {showingPriority ? null : (
+        <div className="relative mb-3 max-w-85">
+          <SearchIcon
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          />
+          <Input
+            type="search"
+            aria-label="Search open roles"
+            value={localQuery}
+            onChange={(event) => setLocalQuery(event.target.value)}
+            placeholder="Search open roles…"
+            className="h-11 pl-9 text-sm"
+          />
+        </div>
+      )}
+
+      {showingPriority ? null : (
+        <OpenRolesToolbar
+          items={items}
+          filteredCount={filtered.length}
+          totalCount={items.length}
+          filters={filters}
+          onChange={update}
+          onClear={clearFilters}
+        />
+      )}
+
+      {showingPriority ? null : (
+        <div className="mb-4 sm:hidden">
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              size="sm"
+              className="min-h-11"
+              onClick={() => setFiltersOpen(true)}
+            >
+              <span aria-hidden="true">☰</span>
+              <span>Filters</span>
+            </Button>
+            {hasFilters ? (
+              <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-1">
+                <ActiveChips filters={filters} onChange={update} />
+              </div>
+            ) : null}
+          </div>
+        </div>
+      )}
+
+      {items.length === 0 ? (
+        <EmptyState kind="none" onClear={clearFilters} />
+      ) : filtered.length === 0 ? (
+        <EmptyState kind="filtered" onClear={clearFilters} />
+      ) : (
+        <div
+          id={OPEN_ROLES_LIST_ID}
+          className="overflow-visible sm:overflow-hidden sm:border sm:border-border sm:bg-card"
+        >
+          <div
+            className={`hidden gap-4 bg-muted px-4 py-3 text-xs font-bold tracking-widest text-muted-foreground uppercase lg:grid ${apply ? "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_248px_8.5rem]" : "grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_132px_248px_24px]"}`}
+          >
+            <div>Role</div>
+            <div>Where</div>
+            <div>Level</div>
+            <div>Status</div>
+            <div />
+          </div>
+          <div
+            className={
+              showingPriority
+                ? "sm:divide-y sm:divide-border max-sm:[&_[data-role]:last-child]:mb-0"
+                : "sm:divide-y sm:divide-border"
+            }
+          >
+            {(showingPriority ? priority : visible).map((item) => (
+              <RoleRow
+                key={item.id}
+                item={item}
+                apply={apply}
+                onOpen={(role, trigger) => {
+                  setOpener(trigger);
+                  setSelected(role);
+                }}
+              />
+            ))}
+          </div>
+          {showingPriority ? (
+            <Button
+              type="button"
+              variant="ghost"
+              className="min-h-11 w-full justify-between border-0 border-t border-border bg-card px-4 py-0 text-left font-bold normal-case max-sm:border max-sm:border-border"
+              aria-expanded={false}
+              aria-controls={OPEN_ROLES_LIST_ID}
+              onClick={() => reveal(true)}
+            >
+              <span>See all {items.length} open roles</span>
+              <svg
+                className="size-5 text-muted-foreground"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="m7.5 4 6 6-6 6-1.2-1.4 4.6-4.6-4.6-4.6L7.5 4Z" />
+              </svg>
+            </Button>
+          ) : null}
+        </div>
+      )}
+      {!showingPriority &&
+      filtered.length > 100 &&
+      visible.length < filtered.length ? (
+        <Button
+          type="button"
+          variant="secondary"
+          className="mt-4 min-h-11 px-5 py-0 font-bold normal-case"
+          onClick={() => setVisibleLimit((current) => current + 30)}
+        >
+          <span>Show 30 more</span>
+        </Button>
+      ) : null}
+
+      <RoleDetailDialog
+        item={selected}
+        opener={opener}
+        apply={apply}
+        onClose={() => setSelected(null)}
+      />
+      <MobileFilterDialog
+        open={filtersOpen}
+        items={items}
+        filteredCount={filtered.length}
+        filters={filters}
+        onChange={update}
+        onClear={clearFilters}
+        onClose={() => setFiltersOpen(false)}
+      />
+    </section>
+  );
+}

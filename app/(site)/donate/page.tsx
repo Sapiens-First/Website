@@ -1,0 +1,200 @@
+import { Card } from "@/components/ui/card";
+import { Section } from "@/components/shared/section";
+import { Heading } from "@/components/shared/heading";
+import type { Metadata } from "next";
+import { pageMetadata, site } from "@/lib/site";
+import { Button } from "@/components/ui/button";
+import { Container } from "@/components/shared/container";
+import Link from "next/link";
+import {
+  DonateCircle,
+  SeedCities,
+  PatronCircle,
+  Rise,
+} from "@/components/pages/donate";
+import { CountUp } from "@/components/pages/count-up";
+import { Eyebrow, Text } from "@/components/shared/text";
+export const metadata: Metadata = pageMetadata({
+  title: "Donate",
+  description:
+    "Help Sapiens First build political power for AI safety. Fund local groups, organizer training, and campaigns for a future where AI serves humanity.",
+  path: "/donate",
+});
+
+const donateButton =
+  "min-h-14 min-w-56 bg-yellow text-base shadow-hard-sm max-sm:w-full";
+const copyLink = "underline underline-offset-4 hover:text-emphasis";
+
+const progress = [
+  {
+    number: "300–400",
+    border: "border-border-strong",
+    text: (
+      <>
+        People at the{" "}
+        <a
+          className={copyLink}
+          href="https://sfstandard.com/2026/07/11/anti-ai-protest-openai-anthropic-google-san-francisco/"
+        >
+          San Francisco AI protest
+        </a>{" "}
+        we co-organized and fiscally sponsored.
+      </>
+    ),
+  },
+  {
+    number: "50+",
+    border: "border-blue",
+    text: "In-depth voter interviews to shape our first campaign.",
+  },
+  {
+    number: "8",
+    border: "border-primary",
+    text: (
+      <>
+        Volunteer Fellows, with an{" "}
+        <Link className={copyLink} href="/learn">
+          organizer guide
+        </Link>{" "}
+        for new local group leaders.
+      </>
+    ),
+  },
+];
+
+const giftTiers = [
+  { amount: "$1,000", text: "Funds one local group event." },
+  {
+    amount: "$5,000",
+    text: "Recruits and trains a local group's founding team.",
+  },
+  { amount: "$10,000", text: "Powers a local group's first campaign." },
+];
+
+export default function Page() {
+  return (
+    <main>
+      <Section spacing="compact" aria-labelledby="donate-heading">
+        <Container layout="split" className="items-center">
+          <div>
+            <Heading as="h1" size="display" id="donate-heading">
+              Help keep the future{" "}
+              <span className="ink-underline ink-underline-yellow">human.</span>
+            </Heading>
+            <Text size="lead" className="mt-6 max-w-lg">
+              We bring people together to act on AI. Help us build local groups,
+              train organizers, and win change.
+            </Text>
+          </div>
+          <div className="text-center">
+            <DonateCircle className="mx-auto hidden h-auto w-full max-w-78 sm:block" />
+            <Button
+              asChild
+              variant="secondary"
+              className={donateButton + " sm:mt-6"}
+            >
+              <Link href={site.donationUrl} target="_blank" rel="noopener">
+                Donate →
+              </Link>
+            </Button>
+          </div>
+        </Container>
+      </Section>
+      <Section spacing="compact" aria-labelledby="funding-heading">
+        <Card asChild className="block bg-yellow shadow-hard sm:p-10">
+          <Container>
+            <Heading size="md" id="funding-heading">
+              Support our local groups.
+            </Heading>
+            <div className="mt-8 grid items-center gap-8 sm:grid-cols-2 sm:gap-12">
+              <SeedCities className="mx-auto w-32 -rotate-4 sm:w-48" />
+              <div>
+                <dl className="divide-y divide-border">
+                  {giftTiers.map((tier) => (
+                    <div className="py-4 first:pt-0" key={tier.amount}>
+                      <Heading as="dt" size="md">
+                        {tier.amount}
+                      </Heading>
+                      <dd className="mt-1">{tier.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <Button
+                  asChild
+                  variant="secondary"
+                  className={donateButton + " mt-6"}
+                >
+                  <Link href={site.donationUrl} target="_blank" rel="noopener">
+                    Donate →
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </Container>
+        </Card>
+      </Section>
+      <Section spacing="compact" aria-labelledby="progress-heading">
+        <Container>
+          <Eyebrow tone="plain" className="mb-3">
+            Our story
+          </Eyebrow>
+          <Heading size="lg" className="max-w-xl" id="progress-heading">
+            Building a Statewide Movement.
+          </Heading>
+          <Rise className="mt-8 grid gap-8 sm:grid-cols-3">
+            {progress.map((item) => (
+              <div
+                className={"border-t-3 pt-5 " + item.border}
+                key={item.number}
+              >
+                <Heading as="strong" className="block">
+                  <CountUp value={item.number} />
+                </Heading>
+                <Text className="mt-4">{item.text}</Text>
+              </div>
+            ))}
+          </Rise>
+        </Container>
+      </Section>
+      <Section
+        spacing="compact"
+        className="overflow-hidden bg-accent"
+        aria-labelledby="giving-heading"
+      >
+        <Container layout="split">
+          <div>
+            <Heading size="lg" id="giving-heading">
+              Be a founding patron.
+            </Heading>
+            <PatronCircle className="mx-auto mt-8 w-64 sm:w-72 md:mx-0 md:mt-10" />
+          </div>
+          <Text as="div" className="space-y-5">
+            <p>
+              Founding Patrons are the small circle of donors giving $10,000 or
+              more who back that first year.
+            </p>
+            <p>
+              We&apos;d be happy to walk through our strategy and budget
+              directly.
+            </p>
+            <p>
+              Email{" "}
+              <a
+                className={copyLink + " wrap-anywhere"}
+                href="mailto:ops@sapiensfirst.org"
+              >
+                ops@sapiensfirst.org
+              </a>{" "}
+              to start a conversation.
+            </p>
+            <Text size="base" className="border-t border-border pt-5">
+              Sapiens First / Guardrail Project, Inc.
+              <br />
+              U.S. 501(c)(3) nonprofit · EIN 41-4917212.
+            </Text>
+          </Text>
+        </Container>
+      </Section>
+    </main>
+  );
+}

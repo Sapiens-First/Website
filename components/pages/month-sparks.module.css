@@ -1,0 +1,11 @@
+.month span[data-event]::after {
+  content: "";
+  position: absolute;
+  inset: 25%;
+  border-radius: 50%;
+  background: var(--ember);
+  box-shadow: var(--ember-glow);
+  --burst-rest: 0.15;
+  animation: var(--animate-burst);
+  animation-delay: calc(0.4s + var(--k) * 0.6s);
+}

@@ -1,11 +1,18 @@
 import { packEnclose, packSiblings } from "d3-hierarchy";
-import type { AtlasRow } from "./model";
+import type { AtlasRow } from "@/lib/atlas/model";
 
 const ATLAS_ORGANIZATION_ID = "sapiens-first";
-export const ATLAS_ORGANIZATION_NAME = "Sapiens First Movement";
+const ATLAS_ORGANIZATION_NAME = "Sapiens First Movement";
 const ANCHOR_NAME = "Sapiens First Global";
 
-const HUES = ["#ED3B91", "#1678EE", "#00A878", "#8B4DFF", "#FF7870", "#16344A"];
+const HUES = [
+  "var(--color-pink)",
+  "var(--color-blue)",
+  "var(--color-success)",
+  "var(--color-purple)",
+  "var(--color-coral)",
+  "var(--color-navy)",
+];
 
 type CircleKind = "outer" | "anchor" | "branch" | "nested" | "role";
 
@@ -38,7 +45,7 @@ function make(row: AtlasRow, kind: CircleKind = "nested"): PackedNode {
     y: 0,
     r: 0,
     depth: 0,
-    hue: "#18251F",
+    hue: "var(--color-foreground)",
     band: 21,
     kind: row.Type === "Role" ? "role" : kind,
   };
@@ -88,25 +95,6 @@ function roleCountOf(node: PackedNode): number {
 
 export function roleCount(node: PackedNode) {
   return roleCountOf(node);
-}
-
-export function circleFill(node: PackedNode) {
-  if (node.kind === "role") return "#fff";
-  if (node.kind === "outer") return "var(--color-paper)";
-  if (node.kind === "anchor")
-    return "color-mix(in srgb, var(--color-brand-yellow) 16%, var(--color-paper))";
-  const amount = node.kind === "branch" ? 9 : 15;
-  return `color-mix(in srgb, ${node.hue} ${amount}%, var(--color-paper))`;
-}
-
-export function circleStroke(node: PackedNode) {
-  if (node.kind === "outer")
-    return "color-mix(in srgb, var(--color-ink) 22%, transparent)";
-  if (node.kind === "role" || node.kind === "branch" || node.kind === "nested")
-    return `color-mix(in srgb, ${node.hue} 90%, var(--color-ink))`;
-  if (node.kind === "anchor")
-    return "color-mix(in srgb, #C99A00 80%, var(--color-ink))";
-  return `color-mix(in srgb, ${node.hue} 90%, var(--color-ink))`;
 }
 
 export function circleLayout(records: AtlasRow[]): CircleModel {
@@ -168,7 +156,7 @@ export function circleLayout(records: AtlasRow[]): CircleModel {
   });
   if (anchor) {
     anchor.kind = "anchor";
-    anchor.hue = "#FFC928";
+    anchor.hue = "var(--color-yellow)";
   }
   function kinds(node: PackedNode) {
     if (
@@ -197,4 +185,30 @@ export function circleLayout(records: AtlasRow[]): CircleModel {
     place(root, 0, 0);
   }
   return { nodes, root, branches, anchor, unplaced };
+}
+
+export function markerColor(node: PackedNode): string {
+  const source = node.kind === "role" ? node.parent : node;
+  if (!source || source.kind === "outer") return "var(--color-foreground)";
+  if (source.kind === "anchor" || source.row.Name === "Sapiens First Global")
+    return "var(--color-yellow)";
+  return source.hue || "var(--color-foreground)";
+}
+
+export function circlesOf(node: PackedNode) {
+  return node.children.filter((child) => child.row.Type === "Circle");
+}
+
+export function rolesOf(node: PackedNode) {
+  return node.children.filter((child) => child.row.Type === "Role");
+}
+
+export function ancestors(node: PackedNode) {
+  const chain: PackedNode[] = [];
+  let parent = node.parent;
+  while (parent && parent.kind !== "outer") {
+    chain.unshift(parent);
+    parent = parent.parent;
+  }
+  return chain;
 }

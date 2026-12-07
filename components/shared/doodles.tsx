@@ -1,0 +1,81 @@
+import { useId, type ComponentProps } from "react";
+import { cn } from "@/lib/cn";
+
+export function FunLayer({ className = "", ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none absolute inset-0 z-1 overflow-hidden",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export function Doodle({ className = "", ...props }: ComponentProps<"i">) {
+  return (
+    <i className={cn("absolute block leading-none", className)} {...props} />
+  );
+}
+
+export function Bird({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={cn(
+        "block h-auto w-7 fill-none stroke-current stroke-[1.8] [stroke-linecap:round]",
+        className,
+      )}
+      viewBox="0 0 24 12"
+    >
+      <path d="M1 9C4 2 8 2 12 7C16 2 20 2 23 9" />
+    </svg>
+  );
+}
+
+export function Moon({
+  size,
+  cutX = 27,
+  cutY = 27,
+}: {
+  size: number;
+  cutX?: number;
+  cutY?: number;
+}) {
+  const mask = useId();
+  return (
+    <svg className="block" viewBox="0 0 40 40" width={size} height={size}>
+      <mask id={mask}>
+        <rect width="40" height="40" fill="white" />
+        <circle cx={cutX} cy={cutY} r="14" fill="black" />
+      </mask>
+      <circle
+        cx="20"
+        cy="20"
+        r="16"
+        fill="currentColor"
+        mask={`url(#${mask})`}
+      />
+    </svg>
+  );
+}
+
+export const starClip =
+  "[clip-path:polygon(50%_0,61%_35%,98%_35%,68%_56%,80%_94%,50%_71%,20%_94%,32%_56%,2%_35%,39%_35%)]";
+function Shape({ size, clip }: { size: number; clip: string }) {
+  return (
+    <svg
+      className={cn("block", clip)}
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+    >
+      <rect width="24" height="24" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function Star({ size }: { size: number }) {
+  return <Shape size={size} clip={starClip} />;
+}

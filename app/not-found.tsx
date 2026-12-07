@@ -1,26 +1,38 @@
+import { Heading } from "@/components/shared/heading";
+import Link from "next/link";
 import type { Metadata } from "next";
-import { Container } from "@/components/layout/Container";
-import { ActionLink } from "@/components/ui/button";
-import { Deck, Kicker } from "@/components/ui/Text";
+import { Container } from "@/components/shared/container";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Text } from "@/components/shared/text";
+import SiteLayout from "./(site)/layout";
 
 export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <main className="border-b-2 border-ink bg-paper py-32 max-sm:py-20">
-      <Container width="content">
-        <Kicker>Error 404</Kicker>
-        <h1 className="text-6xl lg:text-8xl">Page not found.</h1>
-        <Deck className="mt-6 max-w-xl">
-          The page you&apos;re looking for has moved or doesn&apos;t exist.
-        </Deck>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <ActionLink href="/" variant="primary">
-            Back to home
-          </ActionLink>
-          <ActionLink href="/join">Join →</ActionLink>
-        </div>
-      </Container>
-    </main>
+    <SiteLayout>
+      <main className="border-b-2 border-border-strong bg-background py-32 max-sm:py-20">
+        <Container width="content">
+          <Badge tone="inverse" className="mb-5">
+            Error 404
+          </Badge>
+          <Heading as="h1" size="display">
+            Page not found.
+          </Heading>
+          <Text size="lead" className="mt-6 max-w-xl">
+            The page you&apos;re looking for has moved or doesn&apos;t exist.
+          </Text>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Button asChild variant="primary">
+              <Link href="/">Back to home</Link>
+            </Button>
+            <Button asChild>
+              <Link href="/join">Join →</Link>
+            </Button>
+          </div>
+        </Container>
+      </main>
+    </SiteLayout>
   );
 }

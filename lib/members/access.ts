@@ -3,25 +3,38 @@ import "server-only";
 import { cache } from "react";
 import {
   isAuthSessionMissingError,
+  type AuthError,
   type SupabaseClient,
 } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
-import { createAuthSupabaseClient } from "@/lib/supabase/auth-server";
-import { isProfileComplete, type ProfileField } from "./profile";
-import { memberReturnPath } from "./interests";
-import { hasAcceptedAgreement } from "./agreement";
+import { createAuthSupabaseClient } from "@/lib/supabase";
+import {
+  isProfileComplete,
+  profileColumns,
+  type ProfileField,
+  hasAcceptedAgreement,
+} from "@/lib/members/profile";
+export function memberReturnPath(value: unknown) {
+  return value === "/dashboard/profile" || value === "/atlas/me"
+    ? value
+    : "/dashboard";
+}
+
+export function isAuthOutage(error: AuthError | null) {
+  return (
+    !!error &&
+    !isAuthSessionMissingError(error) &&
+    error.status !== 401 &&
+    error.status !== 403
+  );
+}
 
 class AccountAuthenticationError extends Error {}
 
 const getCurrentAccount = cache(async () => {
   const supabase = await createAuthSupabaseClient(true);
   const { data, error } = await supabase.auth.getUser();
-  if (
-    error &&
-    !isAuthSessionMissingError(error) &&
-    error.status !== 401 &&
-    error.status !== 403
-  ) {
+  if (isAuthOutage(error)) {
     throw new AccountAuthenticationError(
       "Account authentication is temporarily unavailable.",
       { cause: error },
@@ -55,9 +68,7 @@ export async function requireAccountProfile(returnTo: string = "/dashboard") {
   if (!account) redirect(`/join?next=${encodeURIComponent(next)}`);
   const { data: profile, error } = await account.supabase
     .from("profiles")
-    .select(
-      "id,full_name,country_code,city,region,postal_code,phone,address,agreement_version",
-    )
+    .select(`id,${profileColumns}` as const)
     .eq("id", account.user.id)
     .maybeSingle();
   if (error) throw new Error("Your account profile could not be loaded.");

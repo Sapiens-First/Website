@@ -1,0 +1,177 @@
+.bird {
+  scale: var(--s);
+  --enter-x: var(--fx);
+  --enter-y: var(--fy);
+  --float-x: 10px;
+  --float-y: -8px;
+  animation: var(--animate-enter), var(--animate-float);
+  animation-duration: 2.6s, 5s;
+  animation-delay: calc(0.3s + var(--i) * 0.18s), calc(3s + var(--i) * -0.35s);
+}
+.bird svg {
+  transform-origin: 50% 70%;
+  animation: flap 0.9s ease-in-out calc(var(--i) * -0.13s) infinite alternate;
+}
+@keyframes flap {
+  to {
+    scale: 1 0.35;
+  }
+}
+
+.sun span {
+  background: var(--c);
+  --x: 0px;
+  --y: 0px;
+  --from-x: -9rem;
+  --from-y: -8rem;
+  translate: var(--x) var(--y);
+  animation: breathe 6s ease-in-out infinite alternate;
+}
+.sun span[data-area="0"] {
+  z-index: 2;
+}
+.sun span[data-area="1"] {
+  --x: 14px;
+  --y: -12px;
+  --from-x: 10rem;
+  --from-y: -6rem;
+  animation-delay: -2s;
+}
+.sun span[data-area="2"] {
+  --x: -14px;
+  --y: 14px;
+  --from-x: -8rem;
+  --from-y: 9rem;
+  animation-delay: -4s;
+}
+@keyframes breathe {
+  to {
+    translate: calc(var(--x) * 1.5) calc(var(--y) * 1.5);
+  }
+}
+
+[data-wait] .tag {
+  transition:
+    opacity 0.4s ease-out,
+    translate 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--i) * 0.2s);
+}
+[data-wait]:not([data-in]) .tag {
+  opacity: 0;
+  translate: 0 -1.5rem;
+}
+[data-wait] .sun span {
+  transition:
+    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease-out;
+  transition-delay: 0.5s;
+}
+[data-wait] .sun span[data-area="1"] {
+  transition-delay: 0.7s;
+}
+[data-wait] .sun span[data-area="2"] {
+  transition-delay: 0.9s;
+}
+[data-wait]:not([data-in]) .sun span {
+  opacity: 0;
+  transform: translate(var(--from-x), var(--from-y)) scale(0.35);
+}
+
+[data-wait] .card,
+[data-wait] .photo {
+  transition:
+    rotate 0.9s cubic-bezier(0.34, 1.56, 0.64, 1),
+    translate 0.9s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.4s ease-out;
+}
+[data-wait] .card[data-card="1"] {
+  transition-delay: 0.12s;
+}
+[data-wait] .photo {
+  transition-delay: 0.3s;
+}
+[data-wait]:not([data-in]) .card {
+  rotate: 0deg;
+  translate: 0 0;
+}
+[data-wait]:not([data-in]) .photo {
+  opacity: 0;
+  rotate: -8deg;
+  translate: 0 -2rem;
+}
+
+.step {
+  --start: calc(var(--i) * 0.7s);
+}
+.ripple {
+  --ripple-from: 0.45;
+  --ripple-to: calc(1.6 + var(--i) * 0.35);
+  animation: var(--animate-ripple);
+  animation-delay: calc(var(--start) + 1s + var(--r) * 0.45s);
+}
+[data-wait] .badge,
+[data-wait] .step h3,
+[data-wait] .arrow {
+  transition:
+    opacity 0.5s ease-out,
+    scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-wait] .badge {
+  transition-delay: var(--start);
+}
+[data-wait] .step h3 {
+  transition-delay: calc(var(--start) + 0.15s);
+}
+[data-wait] .arrow {
+  transition-delay: calc(var(--start) - 0.25s);
+}
+[data-wait]:not([data-in]) .badge {
+  opacity: 0;
+  scale: 0.3;
+}
+[data-wait]:not([data-in]) .step h3 {
+  opacity: 0;
+  translate: 0 0.75rem;
+}
+[data-wait]:not([data-in]) .arrow {
+  opacity: 0;
+  translate: -0.75rem 0;
+}
+@media (max-width: 639px) {
+  [data-wait]:not([data-in]) .arrow {
+    translate: -50% -0.75rem;
+  }
+}
+[data-wait]:not([data-in]) .ripple {
+  animation-play-state: paused;
+}
+
+.spark {
+  filter: drop-shadow(0 0 6px var(--color-yellow));
+}
+
+.node {
+  --lap: 6s;
+}
+.node::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 2px color-mix(in oklch, var(--color-yellow) 90%, transparent),
+    0 0 24px 4px color-mix(in oklch, var(--color-yellow) 70%, transparent);
+  opacity: 0;
+  --ripple-from: 1;
+  --ripple-to: 1.2;
+  animation: var(--animate-ripple);
+  animation-duration: var(--lap);
+}
+.node:nth-of-type(2)::after {
+  animation-delay: calc(var(--lap) / -3 * 2);
+}
+.node:nth-of-type(3)::after {
+  animation-delay: calc(var(--lap) / -3);
+}

@@ -2,11 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, DM_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import SiteHeader from "@/components/SiteHeader";
-import SiteFooter from "@/components/SiteFooter";
-import SiteBackdrop from "@/components/SiteBackdrop";
-import { CampaignChrome } from "@/components/redesign/CampaignChrome";
-import { SkipLink } from "@/components/redesign/SkipLink";
+import { SkipLink } from "@/components/shared/site-header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -27,10 +23,10 @@ export const metadata: Metadata = {
   manifest: "/favicons/site.webmanifest",
 };
 
-export const viewport: Viewport = { themeColor: "#fffdf5" };
+export const viewport: Viewport = { themeColor: site.themeColor };
 
 const barlow = Barlow_Condensed({
-  weight: ["400", "600", "700", "800"],
+  weight: ["400", "700", "800"],
   subsets: ["latin"],
   variable: "--font-barlow-condensed",
   fallback: ["Impact", "sans-serif"],
@@ -54,16 +50,7 @@ export default function RootLayout({
     >
       <body>
         <SkipLink />
-        <SiteBackdrop />
-        <CampaignChrome header={<SiteHeader />} footer={<SiteFooter />}>
-          <div
-            id="main"
-            tabIndex={-1}
-            className="flex min-w-0 flex-1 flex-col focus:outline-none"
-          >
-            {children}
-          </div>
-        </CampaignChrome>
+        {children}
         <Analytics />
         <SpeedInsights />
       </body>

@@ -1,5 +1,9 @@
-import type { AtlasRow } from "./model";
-import { deriveFillState, type FillRole, type FillState } from "./fill";
+import {
+  deriveFillState,
+  type FillRole,
+  type FillState,
+  type AtlasRow,
+} from "@/lib/atlas/model";
 import { q1Draft, type Q1Circle, type Q1Role } from "./q1-draft";
 
 export type BuildOutRow = {
@@ -29,11 +33,8 @@ export function roleDisplayTitle(
   return `${city} ${title}`;
 }
 
-export function readBuildOut(
-  live: readonly AtlasRow[] = [],
-  options?: { berkeley?: boolean },
-): BuildOutRow[] {
-  const draft = q1Draft(options);
+export function readBuildOut(live: readonly AtlasRow[] = []): BuildOutRow[] {
+  const draft = q1Draft();
   const liveCircles = live.filter(
     (row) => row.Type === "Circle" && row.Status === "Active",
   );

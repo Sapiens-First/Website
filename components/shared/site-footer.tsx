@@ -1,0 +1,111 @@
+import { Eyebrow, Text } from "@/components/shared/text";
+import Image from "next/image";
+import Link from "next/link";
+import flameLogo from "@/public/favicons/android-chrome-192x192.png";
+import { ExternalLink } from "@/components/shared/external-link";
+import { navGroups } from "@/lib/site";
+import { cn } from "@/lib/cn";
+import { Container } from "@/components/shared/container";
+
+const focusRing = "focus-visible:outline-blue";
+const footerLink = `${focusRing} text-sm font-bold text-foreground no-underline hover:underline`;
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-border bg-muted pt-10 pb-6">
+      <Container width="wide">
+        <div className="flex flex-wrap justify-between gap-x-12 gap-y-8">
+          <Link
+            href="/"
+            className={cn(
+              focusRing,
+              "inline-flex items-center gap-2 font-display text-xl leading-none font-extrabold text-foreground",
+            )}
+          >
+            <Image
+              src={flameLogo}
+              alt=""
+              width={40}
+              height={40}
+              className="size-10"
+            />
+            <span>Sapiens First</span>
+          </Link>
+          <div className="flex flex-wrap gap-x-12 gap-y-8">
+            {navGroups.map((group) => (
+              <div key={group.title} className="flex min-w-36 flex-col gap-1.5">
+                <Eyebrow as="h2" tone="plain" className="mb-1">
+                  {group.title}
+                </Eyebrow>
+                {group.links.map((link) =>
+                  link.external ? (
+                    <ExternalLink
+                      key={link.href}
+                      href={link.href}
+                      className={footerLink}
+                    >
+                      {link.label}
+                    </ExternalLink>
+                  ) : (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={footerLink}
+                    >
+                      {link.label}
+                    </Link>
+                  ),
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
+          <Text as="span" size="sm" tone="muted">
+            © {new Date().getFullYear()} Sapiens First. All rights reserved.
+          </Text>
+          <nav aria-label="Social media" className="flex gap-2">
+            <a
+              href="https://www.instagram.com/sapiensfirst.global/"
+              aria-label="Sapiens First on Instagram"
+              className="inline-flex size-10 items-center justify-center border border-border-strong focus-visible:outline-blue"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="size-4.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle
+                  cx="17.5"
+                  cy="6.5"
+                  r="1"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/company/sapiens-first/"
+              aria-label="Sapiens First on LinkedIn"
+              className="inline-flex size-10 items-center justify-center border border-border-strong focus-visible:outline-blue"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="size-4.5"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.74H4.98V9.19h2.95v9.55ZM6.45 7.89a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.29 10.85h-2.95v-4.65c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.5V9.19h2.83v1.3h.04c.39-.74 1.36-1.52 2.8-1.52 3 0 3.57 1.97 3.57 4.53v5.24Z" />
+              </svg>
+            </a>
+          </nav>
+        </div>
+      </Container>
+    </footer>
+  );
+}

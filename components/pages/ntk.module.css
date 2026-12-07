@@ -1,0 +1,199 @@
+.sky {
+  --rise: 0;
+  --sun-lift: calc((1 - var(--rise)) * 8rem);
+  --sun-scale: calc((6 + 7 * var(--rise)) / 13);
+}
+.sky > * {
+  will-change: opacity, transform;
+}
+.skyBase {
+  opacity: var(--rise);
+  background: linear-gradient(
+    in oklch to bottom,
+    var(--color-navy) 0%,
+    color-mix(in oklch, var(--color-purple) 38%, var(--color-navy)) 42%,
+    color-mix(in oklch, var(--color-pink) 62%, var(--color-navy)) 68%,
+    color-mix(in oklch, var(--color-coral) 85%, var(--color-pink)) 86%,
+    var(--color-glow) 100%
+  );
+}
+.zenith {
+  filter: blur(40px);
+  opacity: var(--rise);
+  background:
+    radial-gradient(
+      in oklch,
+      ellipse 50% 44% at 0% 20%,
+      color-mix(in oklch, var(--color-blue) 26%, transparent) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      in oklch,
+      ellipse 50% 44% at 100% 20%,
+      color-mix(in oklch, var(--color-blue-light) 20%, transparent) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      in oklch,
+      ellipse 40% 34% at 8% 82%,
+      color-mix(in oklch, var(--color-success) 14%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      in oklch,
+      ellipse 40% 34% at 92% 82%,
+      color-mix(in oklch, var(--color-purple) 22%, transparent) 0%,
+      transparent 70%
+    );
+}
+.horizon {
+  transform: scaleY(calc((22 + var(--rise) * 50) / 72));
+  transform-origin: 50% 100%;
+  filter: blur(32px);
+  opacity: var(--rise);
+  background: linear-gradient(
+    in oklch to top,
+    color-mix(in oklch, var(--color-glow) 60%, transparent) 0%,
+    color-mix(in oklch, var(--color-glow-soft) 42%, transparent) 18%,
+    color-mix(in oklch, var(--color-coral) 45%, transparent) 36%,
+    color-mix(in oklch, var(--color-pink) 33%, transparent) 56%,
+    transparent 100%
+  );
+}
+.bloom {
+  translate: -50% var(--sun-lift);
+  transform: scale(var(--sun-scale));
+  filter: blur(28px);
+  opacity: calc(var(--rise) * 0.85);
+  background: radial-gradient(
+    in oklch,
+    color-mix(in oklch, var(--color-glow-soft) 48%, transparent) 0%,
+    color-mix(in oklch, var(--color-glow) 40%, transparent) 26%,
+    color-mix(in oklch, var(--color-coral) 26%, transparent) 50%,
+    color-mix(in oklch, var(--color-pink) 12%, transparent) 70%,
+    transparent 80%
+  );
+  --breathe: 1.06;
+  animation: var(--animate-breathe);
+  animation-duration: 10s;
+}
+.sun {
+  translate: -50% var(--sun-lift);
+  transform: scale(var(--sun-scale));
+  filter: blur(1.5px);
+  opacity: clamp(0, calc((var(--rise) - 0.25) * 1.3), 0.9);
+  background: radial-gradient(
+    in oklch at 50% 46%,
+    var(--color-glow-soft) 0%,
+    var(--color-glow) 36%,
+    var(--color-glow) 58%,
+    var(--color-coral) 74%,
+    color-mix(in oklch, var(--color-coral) 40%, transparent) 84%,
+    transparent 91%
+  );
+  box-shadow: 0 0 4rem color-mix(in oklch, var(--color-glow) 38%, transparent);
+}
+.rays {
+  translate: -50% var(--sun-lift);
+  transform: scale(calc(0.5 + var(--rise) * 0.5));
+  transform-origin: 50% 100%;
+  opacity: calc(var(--rise) * var(--rise) * 0.5);
+  filter: blur(7px);
+  mix-blend-mode: screen;
+  color: var(--color-glow-soft);
+}
+.rays path {
+  --twinkle: 0.35;
+  animation: var(--animate-twinkle);
+  animation-duration: var(--dur, 9s);
+  animation-delay: var(--delay, 0s);
+}
+.vignette {
+  opacity: calc(1 - var(--rise) * 0.5);
+  background:
+    radial-gradient(
+      in oklch,
+      ellipse 68% 62% at 50% 40%,
+      transparent 18%,
+      color-mix(in oklch, var(--color-background) 60%, transparent) 100%
+    ),
+    linear-gradient(
+      in oklch to bottom,
+      color-mix(in oklch, var(--color-background) 55%, transparent) 0%,
+      transparent 26%
+    );
+}
+
+.bar {
+  --rise: 0;
+  --sky-top: color-mix(
+    in oklch,
+    var(--color-navy) calc(var(--rise) * 100%),
+    var(--color-background)
+  );
+  background: color-mix(in oklch, var(--sky-top) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+}
+@supports (animation-timeline: scroll()) {
+  .bar {
+    animation: bar-frost linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 120px;
+  }
+}
+
+@keyframes bar-frost {
+  from {
+    border-bottom-color: transparent;
+    background-color: transparent;
+    backdrop-filter: blur(0) saturate(1);
+  }
+}
+
+.mapPoster {
+  background:
+    radial-gradient(
+      ellipse at 50% 120%,
+      color-mix(in oklch, var(--color-yellow) 16%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(
+        color-mix(in oklch, var(--color-foreground) 7%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 2.5rem 2.5rem,
+    linear-gradient(
+        90deg,
+        color-mix(in oklch, var(--color-foreground) 7%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 2.5rem 2.5rem;
+}
+.pin {
+  box-shadow: 0 0 0 0.45rem
+    color-mix(in oklch, var(--color-yellow) 16%, transparent);
+  --twinkle: 0.35;
+  animation: var(--animate-twinkle);
+  animation-duration: 3.2s;
+  animation-delay: calc(var(--i) * -0.37s);
+}
+
+.rise {
+  --enter-y: 22px;
+  animation: var(--animate-enter);
+  animation-duration: 0.95s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-delay: var(--d, 0s);
+}
+.stage[data-reveal] [data-inview] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.stage[data-reveal] [data-inview][data-in] {
+  opacity: 1;
+  transform: none;
+}

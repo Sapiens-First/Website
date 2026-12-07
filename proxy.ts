@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { getAuthConfig } from "@/lib/supabase/auth-server";
+import { getAuthConfig, privateResponse } from "@/lib/supabase";
+import { contentSecurityPolicy } from "@/lib/site";
 
 export async function proxy(request: NextRequest) {
   const { url, key, secure } = getAuthConfig();
@@ -31,9 +32,12 @@ export async function proxy(request: NextRequest) {
     },
   });
   await supabase.auth.getClaims();
-  response.headers.set("Cache-Control", "private, no-store");
-  response.headers.set("Referrer-Policy", "no-referrer");
-  return response;
+  response.headers.set("X-Frame-Options", "DENY");
+  response.headers.set(
+    "Content-Security-Policy",
+    contentSecurityPolicy("'none'"),
+  );
+  return privateResponse(response);
 }
 
 export const config = {
@@ -43,5 +47,6 @@ export const config = {
     "/onboarding/:path*",
     "/agreement/:path*",
     "/dashboard/:path*",
+    "/atlas/me",
   ],
 };

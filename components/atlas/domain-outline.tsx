@@ -1,0 +1,352 @@
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Fragment, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  domainHierarchy,
+  recordHref,
+  type AtlasData,
+  type AtlasRow,
+  type HierarchyNode,
+} from "@/lib/atlas/model";
+import { RecordLink, TypeIcon } from "./record-details";
+import { cn } from "@/lib/cn";
+import { Eyebrow, Text } from "@/components/shared/text";
+
+const bandClasses = [
+  "font-display text-xl font-bold",
+  "font-display text-lg font-bold",
+  "text-base font-bold",
+  "text-sm font-medium",
+];
+
+const bands: Record<string, number> = {
+  Mission: 0,
+  Pillar: 1,
+  Objective: 1,
+  Program: 2,
+  Domain: 3,
+  "Product/Service": 3,
+  Project: 3,
+};
+const labels: Record<string, string> = {
+  Mission: "Mission",
+  Pillar: "Strategic pillar",
+  Objective: "Strategic pillar",
+  Program: "Program",
+  Domain: "Product / service",
+  "Product/Service": "Product / service",
+  Project: "Project",
+};
+export function DomainOutline({
+  data,
+  selected,
+  matches,
+  query,
+  clearSearch,
+  expanded,
+  setExpanded,
+}: {
+  data: AtlasData;
+  selected: string;
+  matches: AtlasRow[];
+  query: string;
+  clearSearch: () => void;
+  expanded: Set<string>;
+  setExpanded: (next: Set<string>) => void;
+}) {
+  const { nodes, root, unplaced } = useMemo(
+    () => domainHierarchy(data.domains),
+    [data],
+  );
+  const tree = useRef<HTMLUListElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const matched = new Set(matches.map((row) => row.ID)),
+    visible = new Set<string>();
+  if (query)
+    for (const id of matched) {
+      let node = nodes.get(id);
+      const seen = new Set<string>();
+      while (node && !seen.has(node.row.ID)) {
+        seen.add(node.row.ID);
+        visible.add(node.row.ID);
+        node = node.parent;
+      }
+    }
+  const chain: HierarchyNode[] = [];
+  let ancestor = nodes.get(selected);
+  while (ancestor) {
+    chain.unshift(ancestor);
+    ancestor = ancestor.parent;
+  }
+  function toggle(id: string, open = !expanded.has(id)) {
+    const next = new Set(expanded);
+    if (open) next.add(id);
+    else next.delete(id);
+    setExpanded(next);
+  }
+  function keyboard(
+    event: KeyboardEvent<HTMLDivElement>,
+    node: HierarchyNode,
+    open: boolean,
+  ) {
+    const rows = Array.from(
+      tree.current?.querySelectorAll<HTMLDivElement>("[data-outline-row]") ||
+        [],
+    );
+    const index = rows.indexOf(event.currentTarget);
+    let target: HTMLDivElement | undefined;
+    if (event.key === "ArrowDown") target = rows[index + 1];
+    else if (event.key === "ArrowUp") target = rows[index - 1];
+    else if (event.key === "Home") target = rows[0];
+    else if (event.key === "End") target = rows.at(-1);
+    else if (event.key === "ArrowRight") {
+      if (!open && node.children.length) toggle(node.row.ID, true);
+      else if (node.children.length) target = rows[index + 1];
+    } else if (event.key === "ArrowLeft") {
+      if (open && node.children.length && !query) toggle(node.row.ID, false);
+      else target = rows.find((row) => row.dataset.id === node.parent?.row.ID);
+    } else if (event.key === "Enter" || event.key === " ")
+      window.location.assign(recordHref(node.row.ID, "outline"));
+    else return;
+    event.preventDefault();
+    target?.focus();
+  }
+  function highlighted(name: string) {
+    const index = query ? name.toLowerCase().indexOf(query) : -1;
+    return index < 0 ? (
+      name
+    ) : (
+      <>
+        {name.slice(0, index)}
+        <mark className="px-px text-inherit [background:color-mix(in_srgb,var(--color-coral)_45%,transparent)]">
+          {name.slice(index, index + query.length)}
+        </mark>
+        {name.slice(index + query.length)}
+      </>
+    );
+  }
+  function branch(node: HierarchyNode, depth: number) {
+    if (query && !visible.has(node.row.ID)) return null;
+    const open = query ? true : expanded.has(node.row.ID);
+    return (
+      <li
+        key={node.row.ID}
+        role="treeitem"
+        data-id={node.row.ID}
+        aria-expanded={node.children.length ? open : undefined}
+        aria-level={depth + 1}
+        aria-selected={selected === node.row.ID}
+      >
+        <div
+          className={cn(
+            "flex cursor-default items-baseline gap-2 px-2 py-1.5 transition-colors duration-150 hover:bg-subtle focus-visible:-outline-offset-1 focus-visible:outline-emphasis",
+            selected === node.row.ID && "bg-primary/8 inset-shadow-bar",
+          )}
+          data-outline-row
+          data-id={node.row.ID}
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.target === event.currentTarget)
+              keyboard(event, node, open);
+          }}
+        >
+          {node.children.length ? (
+            <Button
+              variant="ghost"
+              size="icon"
+              className={cn(
+                "size-4.5 flex-none border-0 text-foreground transition-transform duration-150 before:text-base before:leading-none before:content-['›'] hover:bg-transparent sm:size-4.5",
+                open && "rotate-90",
+              )}
+              type="button"
+              aria-label={`${open ? "Collapse" : "Expand"} ${node.row.Name}`}
+              onClick={(event) => {
+                toggle(node.row.ID);
+                event.currentTarget.parentElement?.focus();
+              }}
+            />
+          ) : (
+            <span
+              className="inline-flex size-4 flex-none items-center justify-center before:size-1 before:rounded-full before:content-[''] before:[background:color-mix(in_srgb,var(--color-foreground)_40%,transparent)]"
+              aria-hidden="true"
+            />
+          )}
+          <a
+            href={recordHref(node.row.ID, "outline")}
+            className={cn(
+              "inline-flex min-w-0 items-center wrap-anywhere no-underline hover:text-emphasis",
+              bandClasses[bands[node.row.Type] ?? 3],
+            )}
+          >
+            <TypeIcon type={node.row.Type} />
+            {highlighted(node.row.Name)}
+          </a>
+          <Eyebrow
+            as="span"
+            tone="plain"
+            className="ml-auto flex-none pl-2.5 whitespace-nowrap"
+          >
+            {labels[node.row.Type] || node.row.Type}
+            {!open && node.children.length ? ` · ${node.children.length}` : ""}
+          </Eyebrow>
+        </div>
+        {open && node.children.length > 0 && (
+          <ul
+            role="group"
+            className={cn(
+              "ml-2 list-none border-l border-l-border pl-5",
+              depth === 0 && "space-y-0.5",
+            )}
+          >
+            {node.children.map((child) => branch(child, depth + 1))}
+          </ul>
+        )}
+      </li>
+    );
+  }
+  return (
+    <Card size="sm" tone="subtle" className="block min-w-0 px-2.5 py-1.5">
+      {chain.length > 0 && (
+        <nav
+          className="mx-1 mt-1 mb-0.5 font-body text-xs leading-loose font-bold tracking-normal wrap-anywhere text-foreground [&_a]:text-inherit [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-emphasis"
+          aria-label="Domain hierarchy"
+        >
+          {chain.map((node, i) => (
+            <Fragment key={node.row.ID}>
+              {i > 0 && (
+                <span className={"mx-2 my-0 font-normal text-foreground"}>
+                  ›
+                </span>
+              )}
+              {i === chain.length - 1 ? (
+                <span className={"font-extrabold"} aria-current="page">
+                  {node.row.Name}
+                </span>
+              ) : (
+                <RecordLink id={node.row.ID} format="outline" />
+              )}
+            </Fragment>
+          ))}
+        </nav>
+      )}
+      <div className={"flex justify-end px-1 pt-1 pb-0.5"}>
+        <Popover open={menuOpen} onOpenChange={setMenuOpen}>
+          <PopoverTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-7 text-base sm:size-7"
+              aria-label="More actions"
+            >
+              ⋯
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent align="end" className="w-auto min-w-36 gap-0 p-1">
+            {(
+              [
+                ["Expand all", () => new Set(nodes.keys())],
+                ["Collapse all", () => new Set<string>()],
+              ] as const
+            ).map(([label, next]) => (
+              <Button
+                key={label}
+                variant="ghost"
+                size="sm"
+                className="justify-start font-bold normal-case"
+                onClick={() => {
+                  setExpanded(next());
+                  setMenuOpen(false);
+                }}
+              >
+                {label}
+              </Button>
+            ))}
+          </PopoverContent>
+        </Popover>
+      </div>
+      {!root ? (
+        <p>
+          No Mission record is recorded yet. Use the table to review the domains
+          records.
+        </p>
+      ) : (
+        <>
+          {query && (
+            <Text size="caption" className="mx-1 mt-2.5 mb-1">
+              {matches.length} search{" "}
+              {matches.length === 1 ? "result" : "results"}
+            </Text>
+          )}
+          {query && !matches.length ? (
+            <div className="px-2 py-5">
+              <Text size="sm" className="mb-3">
+                No Atlas items match “{query}”.
+              </Text>
+              <Button size="sm" onClick={clearSearch}>
+                Clear search
+              </Button>
+            </div>
+          ) : (
+            <ul
+              ref={tree}
+              className="list-none space-y-2.5"
+              role="tree"
+              aria-label="Domains hierarchy"
+            >
+              {query
+                ? root.children.map((child) => branch(child, 0))
+                : branch(root, 0)}
+            </ul>
+          )}
+          {!query && (
+            <Text size="caption" className="mx-1 mt-2.5 mb-1">
+              Select the chevron to expand a branch, or a name to read its
+              purpose and responsibilities.
+            </Text>
+          )}
+        </>
+      )}
+      {unplaced.length > 0 && (
+        <Accordion
+          type="single"
+          collapsible
+          className="border-t border-border py-3.5"
+        >
+          <AccordionItem value="unplaced">
+            <AccordionTrigger className="flex-none justify-start gap-2 text-xs font-bold">
+              Uncategorized
+              <Badge tone="outline">{unplaced.length}</Badge>
+            </AccordionTrigger>
+            <AccordionContent className="[&_a]:flex [&_a]:items-center [&_a]:gap-2 [&_a]:p-1.5 [&_a:hover]:bg-subtle [&_a:hover]:text-emphasis">
+              <Text size="caption" className="mt-2.5">
+                These records have no Parent ID chain that resolves back to the
+                Mission record. They are shown here rather than silently
+                dropped.
+              </Text>
+              <ul className="list-none">
+                {unplaced.map((node) => (
+                  <li key={node.row.ID} className="mt-0.5 text-sm">
+                    <RecordLink id={node.row.ID} format="outline" />
+                    <span> · {node.row.Type}</span>
+                  </li>
+                ))}
+              </ul>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      )}
+    </Card>
+  );
+}

@@ -2,9 +2,7 @@ import "server-only";
 
 import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { createServiceSupabaseClient } from "@/lib/supabase/server";
-import { getAppUrl } from "@/lib/supabase/auth-server";
-
+import { createServiceSupabaseClient, getAppUrl } from "@/lib/supabase";
 const api = "https://discord.com/api/v10";
 export const discordCookie = "sf-discord";
 export const discordCookiePath = "/auth/discord";

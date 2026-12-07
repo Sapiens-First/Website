@@ -160,8 +160,12 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle, color-mix(in oklch, var(--color-foreground) 55%, transparent) 1px, transparent 1.3px) 0 0 /
-      6px 6px,
+    radial-gradient(
+        circle,
+        color-mix(in oklch, var(--color-foreground) 55%, transparent) 1px,
+        transparent 1.3px
+      )
+      0 0 / 6px 6px,
     color-mix(in oklch, var(--color-foreground) 10%, transparent);
   mask: url(/assets/usa-ca.svg) center / contain no-repeat;
 }

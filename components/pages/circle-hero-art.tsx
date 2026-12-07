@@ -94,7 +94,12 @@ export function CircleHeroArt() {
               ></path>
             </g>
           ))}
-          <circle cx="305" cy="340" r="116" fill="var(--color-foreground)"></circle>
+          <circle
+            cx="305"
+            cy="340"
+            r="116"
+            fill="var(--color-foreground)"
+          ></circle>
           <circle
             cx="300"
             cy="332"

@@ -103,7 +103,8 @@
   height: var(--s);
   border-radius: 50%;
   background: var(--color-white);
-  box-shadow: 0 0 calc(var(--s) * 3) color-mix(in oklch, var(--color-white) 70%, transparent);
+  box-shadow: 0 0 calc(var(--s) * 3)
+    color-mix(in oklch, var(--color-white) 70%, transparent);
   animation: var(--animate-twinkle);
   animation-duration: 4.4s;
   animation-delay: var(--d);

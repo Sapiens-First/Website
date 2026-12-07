@@ -10,41 +10,43 @@ Two themes share the same token names. The Sapiens First values sit in `@theme`;
 
 ## Semantic tokens
 
-| Token                                    | Use                                | Sapiens First               | No Tech Kings       |
-| ---------------------------------------- | ---------------------------------- | --------------------------- | ------------------- |
-| background / foreground                  | Page canvas and body text          | #FFFDF5 / #18251F           | #070707 / #FFFDF5   |
+| Token                                    | Use                                | Sapiens First               | No Tech Kings        |
+| ---------------------------------------- | ---------------------------------- | --------------------------- | -------------------- |
+| background / foreground                  | Page canvas and body text          | #FFFDF5 / #18251F           | #070707 / #FFFDF5    |
 | card (+ -foreground)                     | Raised surfaces                    | #FFFFFF                     | 60% #070707, blurred |
-| popover (+ -foreground)                  | Menus and dropdowns                | #FFFFFF                     | #121212             |
-| muted / muted-foreground                 | Alternate sections, secondary copy | #FFF3D6 / #59665E           | #1A1A18 / 76% paper |
-| subtle                                   | Skeletons, chips, hover tints      | 5% ink                      | 5% paper            |
-| inverse / inverse-foreground             | Dark blocks on light pages         | #18251F / #FFFDF5           | #FFFDF5 / #070707   |
-| primary (+ -foreground, -hover, -border) | Main actions, Join                 | #FF7870                     | #FFC928             |
-| secondary (+ -foreground)                | Donate and second actions          | #FFC928                     | #FFFDF5             |
-| accent (+ -foreground)                   | Pale coral tags and hovers         | #FFE8E3                     | 12% paper           |
-| emphasis                                 | Readable red text, eyebrows        | #B53236                     | #FFC928             |
-| link / link-hover                        | Text links                         | #18251F / #B53236           | #FFC928 / #FFFDF5   |
-| highlight                                | Marker underline                   | #FFC928                     | #FFC928             |
-| border / border-strong                   | Hairlines and outlines             | #DBD7C7 / #18251F           | 16% paper / #FFFDF5 |
-| frame                                    | Card outlines and FAQ rules        | #18251F                     | 16% paper           |
-| input, ring                              | Form outlines and focus            | #18251F                     | 40% paper, #FFC928  |
-| destructive                              | Errors                             | #B53236                     | #FFB4A8             |
-| success (+ -foreground, -muted)          | Success states                     | #00A878 / #006C4B / #E6F2EA | same                |
+| popover (+ -foreground)                  | Menus and dropdowns                | #FFFFFF                     | #121212              |
+| muted / muted-foreground                 | Alternate sections, secondary copy | #FFF3D6 / #59665E           | #1A1A18 / 76% paper  |
+| subtle                                   | Skeletons, chips, hover tints      | 5% ink                      | 5% paper             |
+| inverse / inverse-foreground             | Dark blocks on light pages         | #18251F / #FFFDF5           | #FFFDF5 / #070707    |
+| primary (+ -foreground, -hover, -border) | Main actions, Join                 | #FF7870                     | #FFC928              |
+| secondary (+ -foreground)                | Donate and second actions          | #FFC928                     | #FFFDF5              |
+| accent (+ -foreground)                   | Pale coral tags and hovers         | #FFE8E3                     | 12% paper            |
+| emphasis                                 | Readable red text, eyebrows        | #B53236                     | #FFC928              |
+| link / link-hover                        | Text links                         | #18251F / #B53236           | #FFC928 / #FFFDF5    |
+| highlight                                | Marker underline                   | #FFC928                     | #FFC928              |
+| border / border-strong                   | Hairlines and outlines             | #DBD7C7 / #18251F           | 16% paper / #FFFDF5  |
+| frame                                    | Card outlines and FAQ rules        | #18251F                     | 16% paper            |
+| input, ring                              | Form outlines and focus            | #18251F                     | 40% paper, #FFC928   |
+| destructive                              | Errors                             | #B53236                     | #FFB4A8              |
+| success (+ -foreground, -muted)          | Success states                     | #00A878 / #006C4B / #E6F2EA | same                 |
 
 ## Type and shape tokens
 
-| Token                  | Use                   | Sapiens First | No Tech Kings     |
-| ---------------------- | --------------------- | ------------- | ----------------- |
+| Token                   | Use                    | Sapiens First             | No Tech Kings         |
+| ----------------------- | ---------------------- | ------------------------- | --------------------- |
 | font-display, font-body | Heading and body fonts | Barlow Condensed, DM Sans | NTK display, NTK sans |
-| font-weight-heading    | h1, h2 and `Heading`  | 800           | 400               |
-| leading-heading        | Heading line height   | 1             | 0.88              |
-| text-shadow-heading    | Heading shadow        | none          | soft drop shadow  |
-| blur-card              | Card backdrop blur    | 0             | 8px               |
+| font-weight-heading     | h1, h2 and `Heading`   | 800                       | 400                   |
+| leading-heading         | Heading line height    | 1                         | 0.88                  |
+| text-shadow-heading     | Heading shadow         | none                      | soft drop shadow      |
+| blur-card               | Card backdrop blur     | 0                         | 8px                   |
 
 Corners are square everywhere. The radius scale is removed from the theme, so `rounded-sm` to `rounded-3xl` do not exist; `rounded-full` is kept only for true circles such as dots, avatars and illustrations.
 
 Font weights are limited to four: `font-normal`, `font-medium`, `font-bold` and `font-extrabold`; other weights are removed from the theme. Body copy uses `<Text>` (sizes `lead`, `lg`, default, `base`, `sm`, `caption`; tone `muted`) and page widths use `<Container>` (`narrow`, `content`, `wide`, `site`; `layout="split"` for two columns).
 
-Shadows: `shadow-hard-sm`, `shadow-hard`, `shadow-hard-lg` and `shadow-hard-xl` are offset ink shadows; add any color class to tint them (`shadow-hard shadow-yellow`). `inset-shadow-bar` marks a selected or hovered row. Buttons: `primary`, `secondary`, `outline`, `ghost`, `link` (`size="sm"` for inline actions), `discord`, `pill`; segmented choices use `ToggleGroup`.
+Shadows: `shadow-hard-sm`, `shadow-hard`, `shadow-hard-lg` and `shadow-hard-xl` are offset ink shadows; add any color class to tint them (`shadow-hard shadow-yellow`). `inset-shadow-bar` marks a selected or hovered row. Buttons: `primary`, `secondary`, `outline`, `ghost`, `link` (`size="sm"` for inline actions), `discord`, `pill`; choices use `ToggleGroup` (`variant="segment"` for view switches, `variant="chip"` for answer or filter chips; `type="single"` behaves as a radio group).
+
+Forms: wrap each control in `Field` with a `FieldLabel` (and `FieldDescription` for help text); use `orientation="horizontal"` for a checkbox and its label. Group related controls in `FieldSet` with a `FieldLegend` (`variant="label"` for a small inline legend). Disclosure: `Collapsible` for a single show/hide, `Accordion` for a list, `Popover` for help text. Loading states use `Skeleton` blocks sized like the content they stand in for.
 
 ## Decorative palette
 

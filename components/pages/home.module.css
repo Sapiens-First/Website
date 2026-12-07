@@ -53,7 +53,8 @@
   height: var(--s);
   border-radius: 50%;
   background: var(--color-white);
-  box-shadow: 0 0 calc(var(--s) * 3) color-mix(in oklch, var(--color-white) 70%, transparent);
+  box-shadow: 0 0 calc(var(--s) * 3)
+    color-mix(in oklch, var(--color-white) 70%, transparent);
   opacity: 0.9;
   animation: var(--animate-twinkle);
   animation-duration: 4.2s;
@@ -89,14 +90,27 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 62% 38%, color-mix(in oklch, var(--color-black) 8%, transparent) 0 9%, transparent 10%),
+    radial-gradient(
+      circle at 62% 38%,
+      color-mix(in oklch, var(--color-black) 8%, transparent) 0 9%,
+      transparent 10%
+    ),
     radial-gradient(
       circle at 38% 62%,
       color-mix(in oklch, var(--color-black) 7%, transparent) 0 13%,
       transparent 14%
     ),
-    radial-gradient(circle at 70% 70%, color-mix(in oklch, var(--color-black) 6%, transparent) 0 6%, transparent 7%),
-    radial-gradient(circle at 36% 32%, var(--color-background), var(--color-muted) 55%, var(--color-border));
+    radial-gradient(
+      circle at 70% 70%,
+      color-mix(in oklch, var(--color-black) 6%, transparent) 0 6%,
+      transparent 7%
+    ),
+    radial-gradient(
+      circle at 36% 32%,
+      var(--color-background),
+      var(--color-muted) 55%,
+      var(--color-border)
+    );
 }
 .moon::after {
   content: "";
@@ -278,7 +292,11 @@
   width: calc(var(--s) + 2px);
   height: calc(var(--s) + 2px);
   border-radius: 50%;
-  background: radial-gradient(circle, var(--color-muted), var(--color-yellow) 60%);
+  background: radial-gradient(
+    circle,
+    var(--color-muted),
+    var(--color-yellow) 60%
+  );
   box-shadow:
     0 0 calc(var(--s) * 2) var(--color-yellow),
     0 0 calc(var(--s) * 4) var(--color-coral);

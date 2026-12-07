@@ -3,6 +3,20 @@
 import { Eyebrow, Text } from "@/components/shared/text";
 import { Button } from "@/components/ui/button";
 import {
+  Field,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   Accordion,
   AccordionContent,
   AccordionItem,
@@ -10,7 +24,7 @@ import {
 } from "@/components/ui/accordion";
 import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Container } from "@/components/shared/container";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -83,9 +97,7 @@ function RangeDial({
   return (
     <div className="border-t border-border py-3">
       <div className="mb-2 flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-sm leading-snug font-bold">
-          {label}
-        </label>
+        <FieldLabel htmlFor={id}>{label}</FieldLabel>
         <output
           htmlFor={id}
           className="shrink-0 font-display text-xl leading-none font-bold tabular-nums"
@@ -127,11 +139,16 @@ function CountDial({
   max: number;
   onChange: (value: number) => void;
 }) {
+  const id = useId();
   return (
-    <label className="flex items-center justify-between gap-3 border-t border-border py-3 text-sm leading-snug font-bold">
-      <span>{label}</span>
-      <input
-        className="w-24 border-2 border-border-strong bg-card px-2 py-1.5 text-right tabular-nums"
+    <Field
+      orientation="horizontal"
+      className="justify-between border-t border-border py-3"
+    >
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <Input
+        id={id}
+        className="h-10 w-24 px-2 text-right tabular-nums"
         type="number"
         min={min}
         max={max}
@@ -146,7 +163,7 @@ function CountDial({
           )
         }
       />
-    </label>
+    </Field>
   );
 }
 
@@ -768,13 +785,11 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                 <>
                   <div className="mt-5 grid gap-3 lg:grid-cols-2">
                     {triggerEvents.map((event, index) => (
-                      <fieldset
-                        className="border-2 border-border-strong bg-card p-4"
+                      <FieldSet
+                        className="gap-0 border-2 border-border-strong bg-card p-4"
                         key={event.id}
                       >
-                        <legend className="font-display text-xl font-bold uppercase">
-                          Event {index + 1}
-                        </legend>
+                        <FieldLegend>Event {index + 1}</FieldLegend>
                         <div className="mb-2 flex justify-end">
                           <Button
                             variant="link"
@@ -791,10 +806,13 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                             Remove
                           </Button>
                         </div>
-                        <label className="block text-sm font-bold">
-                          Event label
-                          <input
-                            className="mt-1 w-full border-2 border-border-strong p-2 font-body font-normal"
+                        <Field>
+                          <FieldLabel htmlFor={`trigger-${event.id}-name`}>
+                            Event label
+                          </FieldLabel>
+                          <Input
+                            id={`trigger-${event.id}-name`}
+                            className="h-10"
                             type="text"
                             maxLength={48}
                             value={event.name}
@@ -806,26 +824,38 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                               )
                             }
                           />
-                        </label>
+                        </Field>
                         <div className="mt-3 grid gap-x-5 sm:grid-cols-2">
-                          <label className="block text-sm font-bold">
-                            Starts
-                            <select
-                              className="mt-1 w-full border-2 border-border-strong bg-card p-2"
-                              value={event.month}
-                              onChange={(input) => {
-                                const month = Number(input.currentTarget.value);
+                          <Field className="py-3">
+                            <FieldLabel htmlFor={`trigger-${event.id}-month`}>
+                              Starts
+                            </FieldLabel>
+                            <Select
+                              value={String(event.month)}
+                              onValueChange={(value) => {
+                                const month = Number(value);
                                 updateTrigger(event.id, "month", month);
                                 setSelectedMonth(month);
                               }}
                             >
-                              {monthNames.map((month, monthIndex) => (
-                                <option key={month} value={monthIndex + 1}>
-                                  {month}
-                                </option>
-                              ))}
-                            </select>
-                          </label>
+                              <SelectTrigger
+                                id={`trigger-${event.id}-month`}
+                                size="sm"
+                              >
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {monthNames.map((month, monthIndex) => (
+                                  <SelectItem
+                                    key={month}
+                                    value={String(monthIndex + 1)}
+                                  >
+                                    {month}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          </Field>
                           <RangeDial
                             id={`trigger-${event.id}-duration`}
                             label="Attention spike lasts"
@@ -877,7 +907,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                             updateTrigger(event.id, "trainingMultiplier", value)
                           }
                         />
-                      </fieldset>
+                      </FieldSet>
                     ))}
                   </div>
 
@@ -934,12 +964,12 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                 .
               </Text>
             </Section>
-            <label
-              className="mt-2 block text-xs font-bold text-muted-foreground"
+            <FieldLabel
               htmlFor="journey-month"
+              className="mt-2 block text-xs text-muted-foreground"
             >
               Use the slider to choose a month
-            </label>
+            </FieldLabel>
             <input
               id="journey-month"
               className="mt-2 h-2 w-full cursor-pointer accent-blue"
@@ -948,7 +978,6 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
               max={12}
               step={1}
               value={selectedMonth}
-              aria-label="Choose a month to inspect"
               onChange={(event) =>
                 setSelectedMonth(Number(event.currentTarget.value))
               }
@@ -1113,10 +1142,10 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                   </div>
 
                   <div className="grid gap-x-8 gap-y-7 md:grid-cols-2 lg:grid-cols-3">
-                    <fieldset>
-                      <legend className="mb-1 font-display text-xl font-bold uppercase">
+                    <FieldSet className="gap-0">
+                      <FieldLegend className="mb-1">
                         Invite & return
-                      </legend>
+                      </FieldLegend>
                       <RangeDial
                         label="Invitations per organizer / quarter"
                         value={assumptions.invitationsPerOrganizer}
@@ -1148,12 +1177,12 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                         output={percent(assumptions.actionToRepeat)}
                         onChange={(value) => update("actionToRepeat", value)}
                       />
-                    </fieldset>
+                    </FieldSet>
 
-                    <fieldset>
-                      <legend className="mb-1 font-display text-xl font-bold uppercase">
+                    <FieldSet className="gap-0">
+                      <FieldLegend className="mb-1">
                         Recruit & train
-                      </legend>
+                      </FieldLegend>
                       <RangeDial
                         label="Repeat person → ongoing member role"
                         value={assumptions.repeatToMember}
@@ -1194,12 +1223,12 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                           update("organizerRetention", value)
                         }
                       />
-                    </fieldset>
+                    </FieldSet>
 
-                    <fieldset>
-                      <legend className="mb-1 font-display text-xl font-bold uppercase">
+                    <FieldSet className="gap-0">
+                      <FieldLegend className="mb-1">
                         Starting size & capacity
-                      </legend>
+                      </FieldLegend>
                       <CountDial
                         label="Active participants at start"
                         value={assumptions.startingPeople}
@@ -1232,7 +1261,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                         output={count(assumptions.peoplePerCircle)}
                         onChange={(value) => update("peoplePerCircle", value)}
                       />
-                    </fieldset>
+                    </FieldSet>
                   </div>
 
                   <Text

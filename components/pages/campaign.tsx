@@ -15,6 +15,7 @@ import { campaigns, type CampaignId } from "@/lib/campaigns";
 import { saveCampaignSignature } from "@/app/(site)/campaigns/actions";
 import { Alert } from "@/components/ui/alert";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
 type Campaign = {
@@ -225,17 +226,19 @@ function CampaignSignatureForm({
         <form action={action} aria-busy={sending}>
           <input type="hidden" name="campaignId" value={campaignId} />
           <div className="mb-4 grid gap-4 sm:grid-cols-2">
-            <label className="block">
-              Email address *
+            <Field>
+              <FieldLabel htmlFor={`${campaignId}-email`}>
+                Email address *
+              </FieldLabel>
               <Input
+                id={`${campaignId}-email`}
                 name="email"
                 type="email"
                 autoComplete="email"
                 maxLength={254}
                 required
-                className="mt-1"
               />
-            </label>
+            </Field>
             {(
               [
                 ["name", "Name", 120, "name"],
@@ -243,32 +246,49 @@ function CampaignSignatureForm({
                 ["phone", "Phone", 30, "tel"],
               ] as const
             ).map(([field, label, maxLength, autoComplete]) => (
-              <label key={field} className="block">
-                {label}
+              <Field key={field}>
+                <FieldLabel htmlFor={`${campaignId}-${field}`}>
+                  {label}
+                </FieldLabel>
                 <Input
+                  id={`${campaignId}-${field}`}
                   name={field}
                   type={field === "phone" ? "tel" : "text"}
                   maxLength={maxLength}
                   autoComplete={autoComplete}
-                  className="mt-1"
                 />
-              </label>
+              </Field>
             ))}
           </div>
-          <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed">
-            <Checkbox name="agreed" required className="mt-0.5" />
-            <span>
+          <Field orientation="horizontal" className="items-start">
+            <Checkbox
+              id={`${campaignId}-agreed`}
+              name="agreed"
+              required
+              className="mt-0.5"
+            />
+            <FieldLabel
+              htmlFor={`${campaignId}-agreed`}
+              className="text-sm font-normal"
+            >
               I support the {title} call above and agree to have my signature
               recorded by Sapiens First. *
-            </span>
-          </label>
-          <label className="mt-3 flex min-h-11 items-start gap-3 text-sm leading-relaxed">
-            <Checkbox name="updates" className="mt-0.5" />
-            <span>
+            </FieldLabel>
+          </Field>
+          <Field orientation="horizontal" className="mt-3 items-start">
+            <Checkbox
+              id={`${campaignId}-updates`}
+              name="updates"
+              className="mt-0.5"
+            />
+            <FieldLabel
+              htmlFor={`${campaignId}-updates`}
+              className="text-sm font-normal"
+            >
               Email me updates and ways to take action for this campaign.
               (Optional)
-            </span>
-          </label>
+            </FieldLabel>
+          </Field>
           <Button
             className="mt-4 min-h-12 w-full"
             variant="primary"

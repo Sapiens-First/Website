@@ -11,11 +11,9 @@ import { Container } from "@/components/shared/container";
 
 export default function NoTechKingsError({
   error,
-  reset,
   retry,
 }: {
   error: unknown;
-  reset: () => void;
   retry: () => void;
 }) {
   useEffect(() => {
@@ -23,7 +21,6 @@ export default function NoTechKingsError({
   }, [error]);
 
   const failure = volunteerFailureState();
-  const again = retry ?? reset;
   return (
     <Container
       as="main"
@@ -42,7 +39,7 @@ export default function NoTechKingsError({
           {volunteerFallbackLink.label}
         </a>
       </Alert>
-      <Button variant="secondary" className="mt-4" onClick={() => again()}>
+      <Button variant="secondary" className="mt-4" onClick={() => retry()}>
         Try again
       </Button>
     </Container>

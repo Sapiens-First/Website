@@ -8,12 +8,13 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { Accordion } from "@/components/ui/accordion";
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import { ChevronDownIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useWide } from "@/components/shared/in-view";
 
@@ -144,42 +145,42 @@ export function BuilderToc() {
   }
 
   return (
-    <Accordion
-      type="single"
-      collapsible
-      value={desktop || open ? "toc" : ""}
-      onValueChange={(value) => setOpen(value === "toc")}
+    <Collapsible
+      open={desktop || open}
+      onOpenChange={setOpen}
       className="max-lg:border-y max-lg:border-border max-lg:py-1"
     >
-      <AccordionItem value="toc">
-        <AccordionTrigger
-          disabled={desktop}
-          className="py-3 text-base font-bold disabled:opacity-100 lg:[&>svg]:hidden"
-        >
-          On this page
-        </AccordionTrigger>
-        <AccordionContent>
-          <nav aria-label="Job description sections">
-            <ul className="mt-2 mb-5 list-none">
-              {sections.map((section) => (
-                <li className="text-base" key={section.id}>
-                  <a
-                    href={`#${section.id}`}
-                    className="block border-l-2 border-border px-3 py-2 font-bold transition-colors duration-200 hover:bg-muted aria-[current=location]:border-emphasis aria-[current=location]:bg-muted"
-                    aria-current={
-                      activeId === section.id ? "location" : undefined
-                    }
-                    onClick={() => navigate(section.id)}
-                  >
-                    {section.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
+      <CollapsibleTrigger
+        disabled={desktop}
+        className="group flex w-full cursor-pointer items-center justify-between py-3 text-left font-bold disabled:cursor-default"
+      >
+        On this page
+        <ChevronDownIcon
+          aria-hidden="true"
+          className="size-4 transition-transform group-data-[state=open]:rotate-180 lg:hidden"
+        />
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <nav aria-label="Job description sections">
+          <ul className="mt-2 mb-5 list-none">
+            {sections.map((section) => (
+              <li className="text-base" key={section.id}>
+                <a
+                  href={`#${section.id}`}
+                  className="block border-l-2 border-border px-3 py-2 font-bold transition-colors duration-200 hover:bg-muted aria-[current=location]:border-emphasis aria-[current=location]:bg-muted"
+                  aria-current={
+                    activeId === section.id ? "location" : undefined
+                  }
+                  onClick={() => navigate(section.id)}
+                >
+                  {section.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </CollapsibleContent>
+    </Collapsible>
   );
 }
 

@@ -8,6 +8,7 @@ import { acceptAgreement } from "@/app/(site)/agreement/actions";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { FieldLabel } from "@/components/ui/field";
 import {
   AGREEMENT_VERSION,
   commitments,
@@ -115,7 +116,7 @@ function AgreementForm({
         </a>
         .
       </Text>
-      <label className="mt-8 flex cursor-pointer items-start gap-4 border-2 border-border-strong bg-card p-4 has-checked:bg-yellow sm:p-5">
+      <FieldLabel className="mt-8 flex cursor-pointer items-start gap-4 border-2 border-border-strong bg-card p-4 text-base has-checked:bg-yellow sm:p-5">
         <Checkbox
           name="agree"
           value="yes"
@@ -124,10 +125,8 @@ function AgreementForm({
           aria-describedby={state.error ? "agreement-error" : undefined}
           className="mt-0.5 size-6"
         />
-        <span className="leading-snug font-bold">
-          I agree to the Sapiens First member agreement.
-        </span>
-      </label>
+        I agree to the Sapiens First member agreement.
+      </FieldLabel>
       {state.error && (
         <Alert
           id="agreement-error"

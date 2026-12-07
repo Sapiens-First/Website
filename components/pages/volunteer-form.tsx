@@ -25,7 +25,13 @@ import { Heading } from "@/components/shared/heading";
 import { Eyebrow, Text } from "@/components/shared/text";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 const empty = {
   message: "",
@@ -55,14 +61,17 @@ function ChoiceList({
       <ul className="list-none divide-y divide-border">
         {choices.map((choice) => (
           <li key={choice.id}>
-            <label className="flex min-h-11 items-center gap-3 py-1.5 text-base leading-snug">
+            <Field orientation="horizontal">
               <Checkbox
+                id={`role-${choice.id}`}
                 name="role"
                 value={choice.id}
                 defaultChecked={selected.has(choice.id)}
               />
-              <span>{choice.label}</span>
-            </label>
+              <FieldLabel htmlFor={`role-${choice.id}`}>
+                {choice.label}
+              </FieldLabel>
+            </Field>
           </li>
         ))}
       </ul>
@@ -131,10 +140,10 @@ export function VolunteerForm({
             ["email", volunteerCopy.email, "email", "email", 254, ""],
           ] as const
         ).map(([name, label, type, autoComplete, maxLength, help]) => (
-          <div key={name} className="mt-4">
-            <Label htmlFor={name}>
+          <Field key={name} className="mt-4">
+            <FieldLabel htmlFor={name}>
               {label} <span className="text-emphasis">*</span>
-            </Label>
+            </FieldLabel>
             <Input
               id={name}
               name={name}
@@ -144,61 +153,46 @@ export function VolunteerForm({
               autoComplete={autoComplete}
               inputMode={type === "tel" ? "tel" : undefined}
               aria-describedby={help ? `${name}-help` : undefined}
-              className="mt-1"
             />
             {help ? (
-              <p
-                id={`${name}-help`}
-                className="mt-1 text-sm text-muted-foreground"
-              >
-                {help}
-              </p>
+              <FieldDescription id={`${name}-help`}>{help}</FieldDescription>
             ) : null}
-          </div>
+          </Field>
         ))}
 
-        <fieldset className="mt-4">
-          <legend className="font-bold">
+        <FieldSet className="mt-5 gap-1">
+          <FieldLegend variant="label">
             {volunteerCopy.join} <span className="text-emphasis">*</span>
-          </legend>
-          <Text size="sm" tone="muted" className="mt-1">
-            {volunteerCopy.joinHelp}
-          </Text>
-          <ul className="m-0 mt-1 list-none">
-            {joinOptions.map((option) => (
-              <li key={option}>
-                <label className="flex min-h-11 items-center gap-3 text-base">
-                  <Checkbox name="join" value={option} />
-                  <span>{option}</span>
-                </label>
-              </li>
-            ))}
-          </ul>
-          <Label htmlFor="joinOther" className="mt-1 block text-sm">
-            If you chose Other, tell us how
-          </Label>
-          <Input
-            id="joinOther"
-            name="joinOther"
-            maxLength={160}
-            className="mt-1"
-          />
-        </fieldset>
+          </FieldLegend>
+          <FieldDescription>{volunteerCopy.joinHelp}</FieldDescription>
+          {joinOptions.map((option) => (
+            <Field key={option} orientation="horizontal">
+              <Checkbox id={`join-${option}`} name="join" value={option} />
+              <FieldLabel htmlFor={`join-${option}`}>{option}</FieldLabel>
+            </Field>
+          ))}
+          <Field>
+            <FieldLabel htmlFor="joinOther">
+              If you chose Other, tell us how
+            </FieldLabel>
+            <Input id="joinOther" name="joinOther" maxLength={160} />
+          </Field>
+        </FieldSet>
 
-        <fieldset className="mt-5">
-          <legend className="font-bold">
+        <FieldSet className="mt-5 gap-1">
+          <FieldLegend variant="label">
             {volunteerCopy.role}{" "}
             <span className="font-normal text-muted-foreground">
               (optional)
             </span>
-          </legend>
-          <Text size="sm" tone="muted" className="mt-1">
+          </FieldLegend>
+          <FieldDescription>
             {ROLE_HELP_LEAD}
             <a href={ROLE_HELP_URL} className="underline">
               {ROLE_LINK_TEXT}
             </a>
             .
-          </Text>
+          </FieldDescription>
           <Accordion
             type="single"
             collapsible
@@ -232,25 +226,19 @@ export function VolunteerForm({
               </AccordionContent>
             </AccordionItem>
           </Accordion>
-        </fieldset>
+        </FieldSet>
 
-        <div className="mt-4">
-          <Label htmlFor={elseId}>{volunteerCopy.else}</Label>
+        <Field className="mt-4">
+          <FieldLabel htmlFor={elseId}>{volunteerCopy.else}</FieldLabel>
           <Textarea
             id={elseId}
             name="anything"
             rows={4}
             maxLength={2000}
             aria-describedby={`${elseId}-help`}
-            className="mt-1"
           />
-          <p
-            id={`${elseId}-help`}
-            className="mt-1 text-sm text-muted-foreground"
-          >
-            {volunteerCopy.elseHelp}
-          </p>
-        </div>
+          <FieldDescription id={`${elseId}-help`}></FieldDescription>
+        </Field>
 
         {state.message ? (
           <Alert variant="destructive" className="mt-3 font-bold">

@@ -4,56 +4,52 @@ import { Eyebrow, Text } from "@/components/shared/text";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
-import { useState } from "react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import type { MyRole } from "@/lib/atlas/me";
 import { Container } from "@/components/shared/container";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 
-function Duties({
-  id,
-  accountabilities,
-}: {
-  id: string;
-  accountabilities: string;
-}) {
-  const [open, setOpen] = useState(false);
+function Duties({ accountabilities }: { accountabilities: string }) {
   const entries = accountabilities
     .split(/\n|;\s*/)
     .map((item) => item.trim())
     .filter(Boolean);
-  const listId = `duties-${id}`;
   return (
-    <div>
-      <Button
-        type="button"
-        aria-expanded={open}
-        aria-controls={listId}
-        variant="link"
-        size="sm"
-        className="gap-1.5 text-foreground no-underline"
-        onClick={() => setOpen((value) => !value)}
-      >
-        <span
-          className={open ? "inline-block rotate-90" : "inline-block"}
-          aria-hidden="true"
+    <Collapsible>
+      <CollapsibleTrigger asChild>
+        <Button
+          variant="link"
+          size="sm"
+          className="group gap-1.5 text-foreground no-underline"
         >
-          ›
-        </span>
-        {entries.length}{" "}
-        {entries.length === 1 ? "accountability" : "accountabilities"}
-      </Button>
-      <ul id={listId} hidden={!open} className="list-none">
-        {entries.map((entry) => (
-          <li
-            key={entry}
-            className="relative mt-2 pl-4.5 text-sm leading-normal text-foreground before:absolute before:top-[0.7em] before:left-0.5 before:size-1.5 before:rounded-full before:bg-inverse/40"
+          <span
+            className="inline-block group-data-[state=open]:rotate-90"
+            aria-hidden="true"
           >
-            {entry}
-          </li>
-        ))}
-      </ul>
-    </div>
+            ›
+          </span>
+          {entries.length}{" "}
+          {entries.length === 1 ? "accountability" : "accountabilities"}
+        </Button>
+      </CollapsibleTrigger>
+      <CollapsibleContent asChild>
+        <ul className="list-none">
+          {entries.map((entry) => (
+            <li
+              key={entry}
+              className="relative mt-2 pl-4.5 text-sm leading-normal text-foreground before:absolute before:top-[0.7em] before:left-0.5 before:size-1.5 before:rounded-full before:bg-inverse/40"
+            >
+              {entry}
+            </li>
+          ))}
+        </ul>
+      </CollapsibleContent>
+    </Collapsible>
   );
 }
 
@@ -278,10 +274,7 @@ export function MyRolesView({
                           {role.purpose || "Purpose not documented."}
                         </Text>
                         <div className="relative z-1 mt-1 flex w-full flex-col gap-2 border-t border-border pt-3 text-xs text-muted-foreground max-sm:justify-between sm:flex-row sm:items-center">
-                          <Duties
-                            id={role.governanceId}
-                            accountabilities={role.accountabilities}
-                          />
+                          <Duties accountabilities={role.accountabilities} />
                           <p className="flex w-full items-center justify-between gap-3 font-bold sm:w-auto">
                             <Link
                               href={`/atlas#governance/circles/${role.governanceId}`}

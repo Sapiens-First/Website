@@ -21,7 +21,8 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Heading } from "@/components/shared/heading";
-import { Label } from "@/components/ui/label";
+import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -371,10 +372,8 @@ export function EmailGovernor() {
           noValidate
           className="grid gap-x-3 gap-y-4 sm:grid-cols-2"
         >
-          <div className="grid gap-1.5 sm:col-span-2">
-            <Label htmlFor={`${id}-name`} className={fieldLabel}>
-              Name
-            </Label>
+          <Field className="sm:col-span-2">
+            <FieldLabel htmlFor={`${id}-name`}>Name</FieldLabel>
             <Input
               id={`${id}-name`}
               value={name}
@@ -384,11 +383,9 @@ export function EmailGovernor() {
               required
               {...fieldProps("name")}
             />
-          </div>
-          <div className="grid gap-1.5">
-            <Label htmlFor={`${id}-email`} className={fieldLabel}>
-              Email
-            </Label>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor={`${id}-email`}>Email</FieldLabel>
             <Input
               id={`${id}-email`}
               type="email"
@@ -399,11 +396,9 @@ export function EmailGovernor() {
               required
               {...fieldProps("email")}
             />
-          </div>
-          <div className="grid gap-1.5">
-            <Label htmlFor={`${id}-zip`} className={fieldLabel}>
-              ZIP code
-            </Label>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor={`${id}-zip`}>ZIP code</FieldLabel>
             <Input
               id={`${id}-zip`}
               value={zip}
@@ -414,15 +409,17 @@ export function EmailGovernor() {
               required
               {...fieldProps("zip")}
             />
-          </div>
-          <label className="flex cursor-pointer items-start gap-3 text-base font-medium sm:col-span-2">
+          </Field>
+          <Field orientation="horizontal" className="sm:col-span-2">
             <Checkbox
+              id={`${id}-updates`}
               checked={updates}
               onCheckedChange={(checked) => setUpdates(checked === true)}
-              className="mt-0.5"
             />
-            <span>Keep me posted about No Tech Kings and Sapiens First.</span>
-          </label>
+            <FieldLabel htmlFor={`${id}-updates`}>
+              Keep me posted about No Tech Kings and Sapiens First.
+            </FieldLabel>
+          </Field>
           <Text
             size="caption"
             tone="muted"
@@ -463,7 +460,6 @@ export function EmailGovernor() {
         <Choice
           legend="How do you want to write it?"
           hideLegend
-          name={`${id}-mode`}
           value={mode}
           options={[
             { value: "help", label: "Help me write it" },
@@ -473,13 +469,13 @@ export function EmailGovernor() {
         />
 
         {mode === "help" ? (
-          <div className="grid gap-2">
-            <Label htmlFor={`${id}-story`} className={cn(fieldLabel, "block")}>
-              Why does this matter to you?{" "}
-              <span className="mt-1 block text-sm font-medium tracking-normal normal-case">
-                Optional, but it makes your email count.
-              </span>
-            </Label>
+          <Field>
+            <FieldLabel htmlFor={`${id}-story`}>
+              Why does this matter to you?
+            </FieldLabel>
+            <FieldDescription>
+              Optional, but it makes your email count.
+            </FieldDescription>
             <Textarea
               id={`${id}-story`}
               className="min-h-24"
@@ -497,15 +493,13 @@ export function EmailGovernor() {
                 {body.trim() ? "Write a different draft" : "Write my email →"}
               </Button>
             </div>
-          </div>
+          </Field>
         ) : null}
 
         {showCompose ? (
           <div className="mt-6 grid gap-4">
-            <div className="grid gap-1.5">
-              <Label htmlFor={`${id}-subject`} className={fieldLabel}>
-                Subject
-              </Label>
+            <Field>
+              <FieldLabel htmlFor={`${id}-subject`}>Subject</FieldLabel>
               <Input
                 id={`${id}-subject`}
                 value={subject}
@@ -513,11 +507,9 @@ export function EmailGovernor() {
                 maxLength={150}
                 autoComplete="off"
               />
-            </div>
-            <div className="grid gap-1.5">
-              <Label htmlFor={`${id}-body`} className={fieldLabel}>
-                Message
-              </Label>
+            </Field>
+            <Field>
+              <FieldLabel htmlFor={`${id}-body`}>Message</FieldLabel>
               <Textarea
                 id={`${id}-body`}
                 ref={bodyRef}
@@ -526,12 +518,12 @@ export function EmailGovernor() {
                 onChange={(e) => setBody(e.target.value)}
                 aria-describedby={bodyError ? `${id}-body-error` : undefined}
               />
-              <Text size="sm" tone="muted">
+              <FieldDescription>
                 {mode === "help"
                   ? "Edit anything. Emails in your own words carry the most weight."
                   : "Write in the space after the greeting. The request and your signature are already in."}
-              </Text>
-            </div>
+              </FieldDescription>
+            </Field>
           </div>
         ) : null}
 
@@ -562,7 +554,6 @@ export function EmailGovernor() {
         {!isPhone ? (
           <Choice
             legend="Open in"
-            name={`${id}-app`}
             value={app}
             options={apps}
             onChange={setApp}
@@ -656,46 +647,36 @@ export function EmailGovernor() {
   );
 }
 
-const fieldLabel =
-  "text-xs font-bold tracking-widest text-muted-foreground uppercase";
 function Choice<T extends string>({
   legend,
   hideLegend = false,
-  name,
   value,
   options,
   onChange,
 }: {
   legend: string;
   hideLegend?: boolean;
-  name: string;
   value: T;
   options: readonly { value: T; label: string }[];
   onChange: (value: T) => void;
 }) {
   return (
-    <fieldset className="mb-5 flex flex-wrap gap-2">
-      <legend
-        className={cn(fieldLabel, "mb-1.5 w-full", hideLegend && "sr-only")}
+    <Field className="mb-5">
+      {hideLegend ? null : <FieldLabel>{legend}</FieldLabel>}
+      <ToggleGroup
+        type="single"
+        variant="chip"
+        aria-label={legend}
+        value={value}
+        onValueChange={(next) => next && onChange(next as T)}
       >
-        {legend}
-      </legend>
-      {options.map((option) => (
-        <label key={option.value} className="relative cursor-pointer">
-          <input
-            type="radio"
-            name={name}
-            value={option.value}
-            checked={value === option.value}
-            onChange={() => onChange(option.value)}
-            className="peer absolute inset-0 cursor-pointer opacity-0"
-          />
-          <span className="inline-flex min-h-11.5 items-center border-2 border-input px-4.5 text-sm font-bold transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-ring hover:border-foreground">
+        {options.map((option) => (
+          <ToggleGroupItem key={option.value} value={option.value}>
             {option.label}
-          </span>
-        </label>
-      ))}
-    </fieldset>
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+    </Field>
   );
 }
 

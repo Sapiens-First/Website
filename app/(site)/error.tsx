@@ -20,26 +20,24 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <main className="border-b-2 border-border-strong bg-background py-32 max-sm:py-20">
-      <Container width="content">
-        <Badge tone="inverse" className="mb-5">
-          Error
-        </Badge>
-        <Heading as="h1" size="display">
-          Something went wrong.
-        </Heading>
-        <Text size="lead" className="mt-6 max-w-xl">
-          This page couldn&apos;t load. Try again, or head back home.
-        </Text>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Button variant="primary" onClick={retry}>
-            Try again
-          </Button>
-          <Button asChild>
-            <Link href="/">Back to home</Link>
-          </Button>
-        </div>
-      </Container>
-    </main>
+    <Container as="main" width="content" className="py-32 max-sm:py-20">
+      <Badge tone="inverse" className="mb-5">
+        Error
+      </Badge>
+      <Heading as="h1" size="display">
+        Something went wrong.
+      </Heading>
+      <Text size="lead" className="mt-6 max-w-xl">
+        This page couldn&apos;t load. Try again, or head back home.
+      </Text>
+      <div className="mt-10 flex flex-wrap gap-3">
+        <Button variant="primary" onClick={() => retry()}>
+          Try again
+        </Button>
+        <Button asChild>
+          <Link href="/">Back to home</Link>
+        </Button>
+      </div>
+    </Container>
   );
 }

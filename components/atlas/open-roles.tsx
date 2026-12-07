@@ -36,6 +36,13 @@ import {
 } from "@/components/atlas/role-row";
 import { MobileFilterDialog } from "@/components/atlas/mobile-filter-dialog";
 import { Text } from "@/components/shared/text";
+import { Input } from "@/components/ui/input";
+import { SearchIcon } from "lucide-react";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 const getHash = () => window.location.hash;
 const subscribeHash = (notify: () => void) => {
   window.addEventListener("hashchange", notify);
@@ -72,7 +79,6 @@ export function OpenRoles({
   const [filters, setFilters] = useState<OpenRoleFilters>(DEFAULT_FILTERS);
   const [selected, setSelected] = useState<OpenRoleItem | null>(null);
   const [opener, setOpener] = useState<HTMLElement | null>(null);
-  const [helpOpen, setHelpOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [visibleLimit, setVisibleLimit] = useState(30);
   const [localQuery, setLocalQuery] = useState("");
@@ -113,15 +119,6 @@ export function OpenRoles({
     if (window.location.hash !== next) window.location.hash = next;
   }
 
-  useEffect(() => {
-    if (!helpOpen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setHelpOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [helpOpen]);
-
   function update(next: Partial<OpenRoleFilters>) {
     setFilters((current) => ({ ...current, ...next }));
     setVisibleLimit(30);
@@ -156,40 +153,32 @@ export function OpenRoles({
               </Badge>
             )}
           </div>
-          <div className="relative">
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              className="min-h-11 gap-2 px-2 text-sm normal-case"
-              aria-expanded={helpOpen}
-              aria-controls="how-roles-open"
-              onClick={() => setHelpOpen((current) => !current)}
-            >
-              <span
-                className="grid size-7 place-items-center border border-border text-xs"
-                aria-hidden="true"
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="min-h-11 gap-2 px-2 text-sm normal-case"
               >
-                i
-              </span>
-              <span className="sr-only sm:not-sr-only">How roles open</span>
-            </Button>
-            {helpOpen ? (
-              <div
-                id="how-roles-open"
-                role="note"
-                className="absolute right-0 z-30 mt-2 w-70 border border-border bg-card p-4 text-sm leading-6 shadow-hard"
-              >
-                <p>
-                  Roles open top-down: a role opens once the role above it is
-                  filled.
-                </p>
-                <p className="mt-2 text-muted-foreground">
-                  {later} more open up later.
-                </p>
-              </div>
-            ) : null}
-          </div>
+                <span
+                  className="grid size-7 place-items-center border border-border text-xs"
+                  aria-hidden="true"
+                >
+                  i
+                </span>
+                <span className="sr-only sm:not-sr-only">How roles open</span>
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent align="end" className="w-70 text-sm leading-6">
+              <p>
+                Roles open top-down: a role opens once the role above it is
+                filled.
+              </p>
+              <p className="mt-2 text-muted-foreground">
+                {later} more open up later.
+              </p>
+            </PopoverContent>
+          </Popover>
         </div>
         <DraftNote />
         {showAll ? (
@@ -208,38 +197,20 @@ export function OpenRoles({
       </div>
 
       {showingPriority ? null : (
-        <label className="relative mb-3 flex max-w-85 items-center">
-          <span className="sr-only">Search open roles</span>
-          <svg
-            className="pointer-events-none absolute left-3 text-muted-foreground"
-            width="15"
-            height="15"
-            viewBox="0 0 16 16"
-            fill="none"
+        <div className="relative mb-3 max-w-85">
+          <SearchIcon
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
-          >
-            <circle
-              cx="7"
-              cy="7"
-              r="5.25"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M11 11L14.5 14.5"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </svg>
-          <input
+          />
+          <Input
             type="search"
+            aria-label="Search open roles"
             value={localQuery}
             onChange={(event) => setLocalQuery(event.target.value)}
             placeholder="Search open roles…"
-            className="h-11 w-full border border-border bg-card pr-3 pl-8 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-emphasis focus:ring-3 focus:ring-primary/22"
+            className="h-11 pl-9 text-sm"
           />
-        </label>
+        </div>
       )}
 
       {showingPriority ? null : (

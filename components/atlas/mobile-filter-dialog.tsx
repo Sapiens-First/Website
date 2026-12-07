@@ -7,6 +7,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { RegionToggle } from "@/components/atlas/open-roles-toolbar";
+import { FieldLabel } from "@/components/ui/field";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   buildCircleOptions,
   buildCityOptions,
@@ -91,66 +93,41 @@ export function MobileFilterDialog({
           <Eyebrow tone="muted" className="mt-5">
             Level
           </Eyebrow>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {buildLevelOptions(items).map((option) => {
-              const checked = filters.levels.includes(option.value);
-              return (
-                <label
-                  key={option.value}
-                  className="inline-flex min-h-11 items-center border border-border bg-card px-3 text-sm font-bold has-checked:border-border-strong has-checked:bg-yellow"
-                >
-                  <input
-                    className="sr-only"
-                    type="checkbox"
-                    checked={checked}
-                    onChange={() =>
-                      onChange({
-                        levels: checked
-                          ? filters.levels.filter(
-                              (item) => item !== option.value,
-                            )
-                          : [...filters.levels, option.value as RoleLevel],
-                      })
-                    }
-                  />
-                  <span>{option.label}</span>
-                </label>
-              );
-            })}
-          </div>
+          <ToggleGroup
+            type="multiple"
+            variant="chip"
+            aria-label="Level"
+            className="mt-2"
+            value={filters.levels}
+            onValueChange={(levels) =>
+              onChange({ levels: levels as RoleLevel[] })
+            }
+          >
+            {buildLevelOptions(items).map((option) => (
+              <ToggleGroupItem key={option.value} value={option.value}>
+                {option.label}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
           <Eyebrow tone="muted" className="mt-5">
             Status
           </Eyebrow>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {buildStatusOptions(items).map((option) => {
-              const checked = filters.statuses.includes(option.value);
-              return (
-                <label
-                  key={option.value}
-                  className="inline-flex min-h-11 items-center border border-border bg-card px-3 text-sm font-bold has-checked:border-border-strong has-checked:bg-yellow"
-                >
-                  <input
-                    className="sr-only"
-                    type="checkbox"
-                    checked={checked}
-                    onChange={() =>
-                      onChange({
-                        statuses: checked
-                          ? filters.statuses.filter(
-                              (item) => item !== option.value,
-                            )
-                          : [
-                              ...filters.statuses,
-                              option.value as OpeningStatus,
-                            ],
-                      })
-                    }
-                  />
-                  <span>{option.label}</span>
-                </label>
-              );
-            })}
-          </div>
+          <ToggleGroup
+            type="multiple"
+            variant="chip"
+            aria-label="Status"
+            className="mt-2"
+            value={filters.statuses}
+            onValueChange={(statuses) =>
+              onChange({ statuses: statuses as OpeningStatus[] })
+            }
+          >
+            {buildStatusOptions(items).map((option) => (
+              <ToggleGroupItem key={option.value} value={option.value}>
+                {option.label}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
         </div>
         <div className="flex shrink-0 items-center gap-3 border-t border-border p-4">
           <Button variant="ghost" onClick={onClear} className="text-emphasis">
@@ -199,9 +176,9 @@ function OptionSearch({
         aria-label={`${label} options`}
       >
         {options.map((option) => (
-          <label
+          <FieldLabel
             key={option.value}
-            className="flex min-h-11 items-center gap-3 px-2 text-sm"
+            className="flex min-h-11 items-center gap-3 px-2 font-normal"
           >
             <Checkbox
               checked={selected.includes(option.value)}
@@ -209,7 +186,7 @@ function OptionSearch({
             />
             <span className="min-w-0 flex-1 truncate">{option.label}</span>
             <span className="text-muted-foreground">{option.count}</span>
-          </label>
+          </FieldLabel>
         ))}
       </div>
     </div>

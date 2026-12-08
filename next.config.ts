@@ -50,7 +50,7 @@ const nextConfig: NextConfig = {
       { source: "/careers.html", destination: "/careers", permanent: true },
       {
         source: "/careers/builder.html",
-        destination: "/careers/builder",
+        destination: "/careers",
         permanent: true,
       },
       { source: "/circle.html", destination: "/circle", permanent: true },
@@ -69,7 +69,7 @@ const nextConfig: NextConfig = {
       { source: "/learn.html", destination: "/learn", permanent: true },
       {
         source: "/membership.html",
-        destination: "/membership",
+        destination: "/dashboard",
         permanent: true,
       },
       { source: "/policy.html", destination: "/policy", permanent: true },

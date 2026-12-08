@@ -1,28 +1,40 @@
 # Sapiens First website
 
-The public site is a Next.js App Router application using React and TypeScript. Content pages are statically generated; campaign signatures use a Server Action. Styling is Tailwind CSS v4.
+The public website of [Sapiens First](https://sapiensfirst.org): campaigns, membership, the Atlas of our roles and work, and the No Tech Kings campaign. Built with Next.js, TypeScript, Tailwind CSS and Supabase, deployed on Vercel.
 
-## Local development
+## Quick start
+
+Requires Node.js 24.
 
 ```bash
-npm install
+npm ci
+cp .env.example .env.local
 npm run dev
 ```
 
-Open `http://localhost:3000`. Run `npm run build` for a production build, `npm run lint` for ESLint, `npm run typecheck` for TypeScript, and `npm run format` to format the source.
+Open `http://localhost:3000`. The site runs without any environment variables; Atlas, sign-in and forms need Supabase values, which maintainers provide when a change needs them.
 
-Copy `.env.example` to `.env.local` and set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `APP_URL` (the website origin, such as `http://localhost:3000`). Use the deployed origin for `APP_URL` in Vercel and allow its `/auth/callback` URL in Supabase Auth.
+## Checks
 
-Membership is currently free: sign in with Google, complete your profile, accept the member agreement, then open the dashboard. Name, country, postal code and phone are required. Account pages verify identity on the server and use the member's Supabase session and profile permissions.
+```bash
+npm run format:check
+npm run lint
+npm test
+npm run build
+npm run typecheck
+```
 
-## Brand colors
+Every pull request runs these in CI.
 
-Palette C and the logo/favicons share the [brand color guide](docs/brand-colors.md). Preview website changes on localhost for Rohan’s approval before batch publication.
+## Documentation
 
-## Current data sources
+- [Contributing](CONTRIBUTING.md): how to propose a change
+- [Architecture](docs/architecture.md): folders, routes, rendering and data flow
+- [Design system](docs/design-system.md): tokens, components and frontend rules
+- [Backend](docs/backend.md): Server Actions, Supabase, auth and security
+- [Content](docs/content.md): campaigns, copy and images
+- [Database](docs/database.md): Atlas data and editing
 
-Use the [Atlas editing guide](docs/database.md) for the Supabase schema, staff permissions, and agent-assisted edits.
+## License
 
-Campaign detail pages collect public signatures through a Server Action that calls the `sign_campaign` function in Supabase (see [the migration](supabase/migrations/20261031100423_campaign_signatures.sql)). The No Tech Kings volunteer form is controlled by flags described in [volunteer writes](docs/volunteer-writes.md).
-
-The public [Atlas](https://sapiensfirst.org/atlas) reads from Supabase. Membership, Fellowship, and Start a Circle interest forms are open to everyone and stored in Supabase. Campaign signatures are open to everyone and stored in Supabase. `/learn` redirects to the docs site. Donations go to Zeffy.
+[MIT](LICENSE)

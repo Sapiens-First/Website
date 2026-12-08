@@ -1,0 +1,48 @@
+name: Suggest a change
+description: Something broken, wrong text, a new idea or a campaign
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping. Plain words are perfect; no technical detail needed.
+        Just a question? Email ops@sapiensfirst.org instead.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change is this?
+      options:
+        - Something is broken
+        - Text or content is wrong or out of date
+        - How something looks
+        - A new page, section or feature
+        - A new campaign or a change to one
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      description: Paste the link, or write "new page"
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change, and why?
+      description: Who asked for it, who it helps, any deadline
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots, mockups or wording
+      description: Drag images here, or paste the exact text you want
+  - type: dropdown
+    id: who
+    attributes:
+      label: Who will make the change?
+      options:
+        - Please make it for me
+        - I'll open a pull request myself
+        - I'd like help making it myself
+    validations:
+      required: true

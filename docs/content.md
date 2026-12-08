@@ -1,0 +1,46 @@
+# Content
+
+Most copy lives in the page that shows it. Shared or structured content lives in `lib/`.
+
+## Where content lives
+
+| Content                            | File                                                          |
+| ---------------------------------- | ------------------------------------------------------------- |
+| Campaigns                          | `lib/campaigns.ts`                                            |
+| No Tech Kings copy and FAQ         | `lib/no-tech-kings/copy.ts`                                   |
+| No Tech Kings dates and links      | `lib/no-tech-kings/config.ts`                                 |
+| Email to the Governor templates    | `lib/no-tech-kings/act.ts`                                    |
+| Member agreement                   | `lib/members/profile.ts` (`commitments`, `AGREEMENT_VERSION`) |
+| Navigation, social links, calendar | `lib/site.ts`                                                 |
+| Page copy                          | The page in `app/` or its component in `components/pages`     |
+| Images                             | `public/assets`                                               |
+
+## Add a campaign
+
+A campaign needs both code and a database change, in the same pull request.
+
+1. Add an entry to `campaigns` in `lib/campaigns.ts`. The key is the URL slug (`/campaigns/your-slug`); fill every field the other campaigns have: title, objective, summary, metrics, headline, description, demand, intro, three points and the letter paragraphs.
+2. Add a migration in `supabase/migrations` that allows the new slug in the `campaign_signatures.campaign_id` check constraint. Without it, every signature for the new campaign fails.
+3. Run `npm test`. A test checks that the slugs in `lib/campaigns.ts` match the database constraint.
+4. Open a pull request with a screenshot of the new page. The campaign page, the campaigns list and the sitemap pick it up automatically.
+
+Campaign text is a public demand made in Sapiens First's name, so maintainers review wording as closely as code.
+
+## Edit copy
+
+- Keep sentences short and plain. Use the existing voice: direct, hopeful, specific.
+- Use typographic apostrophes and quotes (`’`, `“ ”`) and an en dash for ranges.
+- Body copy goes in `Text`, headings in `Heading`, small labels in `Eyebrow` (see [design system](design-system.md)).
+- Changing the member agreement means bumping `AGREEMENT_VERSION`, which asks every member to agree again. Do this only with maintainer approval.
+
+## Pages, metadata and SEO
+
+- Every page exports `metadata` built with `pageMetadata()` from `lib/site.ts` (title, description, canonical path, Open Graph).
+- Private pages set `robots: { index: false, follow: false }`.
+- A new public page is added to `app/sitemap.ts`, and to `navGroups` in `lib/site.ts` if it belongs in the menu.
+
+## Images
+
+- Put files in `public/assets`, compressed (WebP or optimized JPEG; SVG for line art).
+- Show them with `next/image` and meaningful `alt` text, or `alt=""` when the image is decorative.
+- Only use photos you have the right to publish. Get consent from people who are recognizable.

@@ -69,7 +69,7 @@ const nextConfig: NextConfig = {
       { source: "/learn.html", destination: "/learn", permanent: true },
       {
         source: "/membership.html",
-        destination: "/dashboard",
+        destination: "/join",
         permanent: true,
       },
       { source: "/policy.html", destination: "/policy", permanent: true },

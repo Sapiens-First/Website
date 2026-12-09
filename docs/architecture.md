@@ -56,6 +56,7 @@ Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]`
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`  | Atlas, forms, sign-in                                                                                                                        |
 | `SUPABASE_SECRET_KEY`                       | Volunteer form writes and Discord links (server only)                                                                                        |
 | `APP_URL`                                   | Sign-in redirects; the site origin, such as `http://localhost:3000`                                                                          |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`  | Google sign-in. Server only, and the same client configured in Supabase Auth                                                                 |
 | `DISCORD_*`                                 | Linking member accounts to Discord                                                                                                           |
 | `VOLUNTEER_FORM_SECRET`, `VOLUNTEER_WRITES` | The on-site volunteer form. It writes only in production when `VOLUNTEER_WRITES` is `on`; otherwise the page sends people to the Google Form |
 

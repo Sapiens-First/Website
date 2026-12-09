@@ -3,26 +3,35 @@
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { memberReturnPath } from "@/lib/members/access";
-import { createAuthSupabaseClient, getAppUrl } from "@/lib/supabase";
+import {
+  googleAuthorizeUrl,
+  googleConfig,
+  googleCookie,
+  googleCookiePath,
+  googlePair,
+} from "@/lib/members/google";
+import { getAppUrl } from "@/lib/supabase";
 
 export async function signInWithGoogle(formData: FormData) {
   const next = memberReturnPath(formData.get("next"));
-  (await cookies()).set("member-return", next, {
+  const secure = new URL(getAppUrl()).protocol === "https:";
+  const jar = await cookies();
+  jar.set("member-return", next, {
     httpOnly: true,
     sameSite: "lax",
-    secure: new URL(getAppUrl()).protocol === "https:",
+    secure,
     path: "/",
     maxAge: 1800,
   });
-  const supabase = await createAuthSupabaseClient();
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: "google",
-    options: {
-      redirectTo: `${getAppUrl()}/auth/callback`,
-      skipBrowserRedirect: true,
-    },
+  const config = googleConfig();
+  if (!config) redirect(`/join?error=signin&next=${encodeURIComponent(next)}`);
+  const { state, nonce } = googlePair();
+  jar.set(googleCookie, `${state}.${nonce}`, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure,
+    path: googleCookiePath,
+    maxAge: 1800,
   });
-  if (error || !data.url)
-    redirect(`/join?error=signin&next=${encodeURIComponent(next)}`);
-  redirect(data.url);
+  redirect(googleAuthorizeUrl(config, state, nonce));
 }

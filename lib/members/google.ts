@@ -1,6 +1,6 @@
 import "server-only";
 
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { getAppUrl } from "@/lib/supabase";
 
 export const googleCookie = "sf-google";
@@ -37,7 +37,7 @@ export function googleAuthorizeUrl(
     response_type: "code",
     scope: "openid email profile",
     state,
-    nonce,
+    nonce: createHash("sha256").update(nonce).digest("hex"),
   })}`;
 }
 

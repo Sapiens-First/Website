@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import {
@@ -216,8 +217,10 @@ describe("signInWithGoogle", () => {
     expect(url.searchParams.get("response_type")).toBe("code");
     expect(url.searchParams.get("scope")).toBe("openid email profile");
     expect(jar.values.get("member-return")).toBe("/atlas/me");
-    expect(jar.values.get(googleCookie)).toBe(
-      `${url.searchParams.get("state")}.${url.searchParams.get("nonce")}`,
+    const [state, nonce] = jar.values.get(googleCookie)?.split(".") ?? [];
+    expect(url.searchParams.get("state")).toBe(state);
+    expect(url.searchParams.get("nonce")).toBe(
+      createHash("sha256").update(nonce).digest("hex"),
     );
     expect(jar.options.get("member-return")).toMatchObject({
       httpOnly: true,

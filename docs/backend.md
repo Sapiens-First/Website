@@ -25,10 +25,10 @@ The module imports `server-only`, so it can never reach the browser. Use the lea
 
 ## Auth and membership
 
-Sign-in is Google OAuth through Supabase Auth.
+Sign-in is Google OAuth. Google returns to this site, and Supabase Auth opens the member session from Google's ID token. The Google client is the same one configured in Supabase, so an existing member stays the same account.
 
-1. `/join` posts to `signInWithGoogle` (`app/auth/actions.ts`), which stores the return path in a short-lived cookie and redirects to Google.
-2. `/auth/callback` exchanges the code for a session, makes sure a `profiles` row exists and sends the member to onboarding.
+1. `/join` posts to `signInWithGoogle` (`app/auth/actions.ts`), which stores the return path and a one-time state, then redirects to Google with this site's `/auth/callback` as the return address.
+2. `/auth/callback` checks the state, exchanges Google's code for an ID token, opens the Supabase session with `signInWithIdToken`, makes sure a `profiles` row exists and sends the member to onboarding.
 3. `getMembershipAccess()` (`lib/members/access.ts`) guards member pages: signed in → profile complete → current agreement accepted. It redirects to the missing step.
 4. Return paths go through `memberReturnPath`, which only allows a fixed list, so redirects cannot leave the site.
 

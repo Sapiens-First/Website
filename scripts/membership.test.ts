@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import {
@@ -32,6 +33,7 @@ import {
   isProfileComplete,
   validateProfile,
 } from "@/lib/members/profile";
+import { googleCookie } from "@/lib/members/google";
 import { signInWithGoogle } from "@/app/auth/actions";
 import { GET as authCallback } from "@/app/auth/callback/route";
 import { POST as signOut } from "@/app/auth/signout/route";
@@ -82,6 +84,9 @@ function signedIn(options: Parameters<typeof fakeSupabase>[0] = {}) {
 beforeEach(() => {
   vi.clearAllMocks();
   vi.stubEnv("APP_URL", origin);
+  vi.stubEnv("GOOGLE_CLIENT_ID", "google-client");
+  vi.stubEnv("GOOGLE_CLIENT_SECRET", "google-secret");
+  vi.unstubAllGlobals();
   jar.reset();
   signedIn({ tables: { profiles: { data: member } } });
 });
@@ -197,24 +202,40 @@ describe("getMembershipAccess", () => {
 
 describe("signInWithGoogle", () => {
   it("remembers a safe return path and redirects to Google", async () => {
-    await expect(signInWithGoogle(form({ next: "/atlas/me" }))).rejects.toEqual(
-      new Redirect("https://accounts.google.com/o/oauth2"),
+    const error = await signInWithGoogle(form({ next: "/atlas/me" })).catch(
+      (caught: unknown) => caught,
     );
+    expect(error).toBeInstanceOf(Redirect);
+    const url = new URL((error as Redirect).url);
+    expect(`${url.origin}${url.pathname}`).toBe(
+      "https://accounts.google.com/o/oauth2/v2/auth",
+    );
+    expect(url.searchParams.get("client_id")).toBe("google-client");
+    expect(url.searchParams.get("redirect_uri")).toBe(
+      `${origin}/auth/callback`,
+    );
+    expect(url.searchParams.get("response_type")).toBe("code");
+    expect(url.searchParams.get("scope")).toBe("openid email profile");
     expect(jar.values.get("member-return")).toBe("/atlas/me");
+    const [state, nonce] = jar.values.get(googleCookie)?.split(".") ?? [];
+    expect(url.searchParams.get("state")).toBe(state);
+    expect(url.searchParams.get("nonce")).toBe(
+      createHash("sha256").update(nonce).digest("hex"),
+    );
     expect(jar.options.get("member-return")).toMatchObject({
       httpOnly: true,
       secure: true,
       sameSite: "lax",
+      path: "/",
       maxAge: 1800,
     });
-    expect(supabase.auth.signInWithOAuth).toHaveBeenCalledWith(
-      expect.objectContaining({
-        provider: "google",
-        options: expect.objectContaining({
-          redirectTo: `${origin}/auth/callback`,
-        }),
-      }),
-    );
+    expect(jar.options.get(googleCookie)).toMatchObject({
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+      path: "/auth/callback",
+      maxAge: 1800,
+    });
   });
 
   it("replaces an unsafe return path", async () => {
@@ -225,10 +246,7 @@ describe("signInWithGoogle", () => {
   });
 
   it("returns to join when Google sign-in cannot start", async () => {
-    supabase.auth.signInWithOAuth.mockResolvedValueOnce({
-      data: { url: null },
-      error: new Error("down"),
-    });
+    vi.stubEnv("GOOGLE_CLIENT_ID", "");
     await expect(signInWithGoogle(form({}))).rejects.toEqual(
       new Redirect("/join?error=signin&next=%2Fdashboard"),
     );
@@ -239,40 +257,66 @@ describe("auth callback", () => {
   const callback = (query: string) =>
     authCallback(new NextRequest(`${origin}/auth/callback${query}`));
 
-  beforeEach(() => jar.set("member-return", "/atlas/me"));
+  beforeEach(() => {
+    jar.set("member-return", "/atlas/me");
+    jar.set(googleCookie, "state-value.nonce-value");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => Response.json({ id_token: "google-id-token" })),
+    );
+  });
 
   it("creates the profile and continues to onboarding", async () => {
-    const response = await callback("?code=abc");
+    const response = await callback("?code=abc&state=state-value");
     expect(response.status).toBe(303);
     expect(response.headers.get("location")).toBe(
       `${origin}/onboarding?next=%2Fatlas%2Fme`,
     );
     expect(response.headers.get("cache-control")).toBe("private, no-store");
-    expect(supabase.auth.exchangeCodeForSession).toHaveBeenCalledWith("abc");
+    expect(supabase.auth.signInWithIdToken).toHaveBeenCalledWith({
+      provider: "google",
+      token: "google-id-token",
+      nonce: "nonce-value",
+    });
     expect(methods(supabase.queries.profiles)).toContainEqual({
       method: "upsert",
       args: [{ id: user.id }, { onConflict: "id", ignoreDuplicates: true }],
     });
     expect(chains(supabase.queries.profiles)).toEqual([["upsert"]]);
     expect(jar.values.has("member-return")).toBe(false);
+    expect(jar.values.has(googleCookie)).toBe(false);
   });
 
-  it.each(["", "?error=access_denied&code=abc"])(
-    "returns to join when Google sends %j",
-    async (query) => {
-      const response = await callback(query);
-      expect(response.headers.get("location")).toBe(
-        `${origin}/join?error=callback&next=%2Fatlas%2Fme`,
-      );
-      expect(supabase.auth.exchangeCodeForSession).not.toHaveBeenCalled();
-    },
-  );
+  it.each([
+    "",
+    "?error=access_denied&code=abc&state=state-value",
+    "?code=abc&state=other",
+  ])("returns to join when Google sends %j", async (query) => {
+    const response = await callback(query);
+    expect(response.headers.get("location")).toBe(
+      `${origin}/join?error=callback&next=%2Fatlas%2Fme`,
+    );
+    expect(supabase.auth.signInWithIdToken).not.toHaveBeenCalled();
+  });
 
   it("returns to join when the code exchange fails", async () => {
-    supabase.auth.exchangeCodeForSession.mockResolvedValueOnce({
-      error: new Error("bad code"),
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(null, { status: 400 })),
+    );
+    const response = await callback("?code=abc&state=state-value");
+    expect(response.headers.get("location")).toBe(
+      `${origin}/join?error=callback&next=%2Fatlas%2Fme`,
+    );
+    expect(supabase.auth.signInWithIdToken).not.toHaveBeenCalled();
+  });
+
+  it("returns to join when the session cannot be opened", async () => {
+    supabase.auth.signInWithIdToken.mockResolvedValueOnce({
+      data: { user: null, session: null },
+      error: new Error("bad token"),
     });
-    const response = await callback("?code=abc");
+    const response = await callback("?code=abc&state=state-value");
     expect(response.headers.get("location")).toBe(
       `${origin}/join?error=callback&next=%2Fatlas%2Fme`,
     );
@@ -280,7 +324,7 @@ describe("auth callback", () => {
 
   it("reports a profile that cannot be created", async () => {
     signedIn({ tables: { profiles: { error: { code: "500" } } } });
-    const response = await callback("?code=abc");
+    const response = await callback("?code=abc&state=state-value");
     expect(response.headers.get("location")).toBe(
       `${origin}/join?error=profile&next=%2Fatlas%2Fme`,
     );

@@ -88,9 +88,8 @@ export function fakeSupabase({
   const client = {
     auth: {
       getUser: vi.fn(async () => ({ data: { user }, error: userError })),
-      exchangeCodeForSession: vi.fn(async () => ({ error: null as unknown })),
-      signInWithOAuth: vi.fn(async () => ({
-        data: { url: "https://accounts.google.com/o/oauth2" as string | null },
+      signInWithIdToken: vi.fn(async () => ({
+        data: { user: null, session: null },
         error: null as unknown,
       })),
       signOut: vi.fn(async () => ({ error: null as unknown })),

@@ -18,7 +18,7 @@ The site is a Next.js 16 App Router application in TypeScript, styled with Tailw
 | `components/members`        | Join, onboarding, agreement and dashboard                                                          |
 | `lib`                       | Server and shared logic: Supabase clients, validation, site config, campaign content, Atlas model  |
 | `supabase/migrations`       | SQL migrations for the database (see [database](database.md))                                      |
-| `scripts`                   | Vitest tests, one file per feature, and the shared mocks in `fakes.ts`                             |
+| `scripts`                   | Vitest tests, one file per feature, the shared mocks in `fakes.ts`, and the brand-color check      |
 | `proxy.ts`                  | Request proxy (Next 16's middleware) that refreshes the Supabase session on account routes         |
 | `instrumentation-client.ts` | Vercel BotID setup for pages whose forms post                                                      |
 

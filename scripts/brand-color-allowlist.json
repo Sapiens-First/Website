@@ -1,0 +1,59 @@
+{
+  "description": "Paths are repo-relative. A colors list allows only those values in the matched files. Omit colors to allow every off-palette color there. knownIssues are still reported.",
+  "entries": [
+    {
+      "path": "components/members/join-view.tsx",
+      "colors": ["#4285f4", "#34a853", "#fbbc05", "#ea4335"],
+      "reason": "Google mark colors"
+    },
+    {
+      "path": "components/pages/circle-hero-art.tsx",
+      "colors": ["#efb98e", "#794b38", "#d89266", "#ad7050"],
+      "reason": "Illustration skin tones"
+    },
+    {
+      "path": "app/globals.css",
+      "colors": [
+        "#fff2e0",
+        "#d8401f",
+        "rgb(255 106 44 / 0.8)",
+        "rgb(224 72 30 / 0.45)"
+      ],
+      "reason": "Ember gradient stops"
+    },
+    {
+      "path": "app/globals.css",
+      "colors": [
+        "#070707",
+        "rgb(7 7 7 / 0.6)",
+        "#121212",
+        "#1a1a18",
+        "rgba(255, 253, 245, 0.76)",
+        "rgb(255 253 245 / 0.05)",
+        "rgba(255, 253, 245, 0.12)",
+        "rgba(255, 253, 245, 0.16)",
+        "rgba(255, 253, 245, 0.4)",
+        "#ffb4a8",
+        "rgb(0 0 0 / 0.1)"
+      ],
+      "reason": "No Tech Kings theme values outside @theme"
+    },
+    {
+      "path": "app/no-tech-kings/opengraph-image.tsx",
+      "colors": ["#8d3a32"],
+      "reason": "Open Graph image"
+    }
+  ],
+  "knownIssues": [
+    {
+      "path": "components/pages/home.module.css",
+      "color": "#8f867f",
+      "reason": "Home page asteroid illustration."
+    },
+    {
+      "path": "components/pages/home.module.css",
+      "color": "#47403c",
+      "reason": "Home page asteroid illustration."
+    }
+  ]
+}

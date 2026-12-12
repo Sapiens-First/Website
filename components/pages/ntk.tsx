@@ -1,14 +1,18 @@
 import Image from "next/image";
 import crown from "@/public/assets/three-point-crown.svg";
 import Link from "next/link";
+import { Faq, FaqItem } from "@/components/shared/faq";
 import { ExternalLink } from "@/components/shared/external-link";
+import { NtkInvolved } from "@/components/pages/ntk-involved";
 import {
+  NtkShare,
+  NtkSignup,
   NtkScene,
   NtkStage,
   NtkMenu,
   type BarLink,
 } from "@/components/pages/ntk-parts";
-import { ntkCopy, redesignCopy } from "@/lib/no-tech-kings/copy";
+import { ntkCopy, ntkFaq, redesignCopy } from "@/lib/no-tech-kings/copy";
 import { Button } from "@/components/ui/button";
 import { Heading } from "@/components/shared/heading";
 import { Eyebrow, Text } from "@/components/shared/text";
@@ -25,7 +29,12 @@ export function NtkPage() {
       <NtkSky />
       <NtkHeader
         logoHref="#top"
-        nav={[]}
+        nav={[
+          { label: "Demand", href: "#demand" },
+          { label: "Get Involved", href: "#involved" },
+          { label: "Email Newsom", href: "/no-tech-kings/act" },
+          { label: "FAQ", href: "#faq" },
+        ]}
         cta={{ label: ntkCopy.heroCta, href: "/join" }}
       />
 
@@ -40,6 +49,7 @@ export function NtkPage() {
               priority
             />
             <Eyebrow
+              tone="plain"
               className={cn(styles.rise, "mb-3.5")}
               style={{ "--d": ".1s" } as React.CSSProperties}
             >
@@ -80,6 +90,102 @@ export function NtkPage() {
                 <Link href="/join">{ntkCopy.heroCta} →</Link>
               </Button>
             </div>
+          </div>
+        </NtkScene>
+
+        <NtkScene left className="pb-24 sm:pb-40" id="demand">
+          <div className="w-full max-w-6xl" data-inview>
+            <Heading size="md" className="text-primary">
+              {ntkCopy.demandTitle}
+            </Heading>
+            <div className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
+              {ntkCopy.demands.map((demand) => (
+                <article key={demand.title}>
+                  <Heading as="h3">{demand.title}</Heading>
+                  <Text className="mt-4 max-w-136 text-balance">
+                    {demand.body}
+                  </Text>
+                </article>
+              ))}
+            </div>
+            <Button
+              asChild
+              variant="primary"
+              size="lg"
+              className="mt-10 h-14 px-8 max-sm:w-full"
+            >
+              <Link href="/no-tech-kings/act">{ntkCopy.demandCta} →</Link>
+            </Button>
+          </div>
+        </NtkScene>
+
+        <NtkScene left className="flex-col items-center pb-20" id="involved">
+          <div className="w-full max-w-6xl" data-inview>
+            <Heading size="xl">{ntkCopy.involvedTitle}</Heading>
+            <Text className="mt-4 max-w-136 text-balance">
+              {ntkCopy.involvedLede}
+            </Text>
+            <NtkInvolved />
+          </div>
+          <div className="mt-24 w-full max-w-6xl sm:mt-40" id="faq" data-inview>
+            <Heading size="xl">{ntkFaq.title}</Heading>
+            <Text className="mt-4 max-w-136 text-balance">{ntkFaq.lede}</Text>
+            <Faq className="mt-9 max-w-4xl border-2 bg-card px-4 backdrop-blur-card sm:px-7">
+              {ntkFaq.items.map((item, i) => (
+                <FaqItem
+                  key={item.question}
+                  number={i + 1}
+                  question={item.question}
+                >
+                  {item.answer.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                  {"links" in item && item.links ? (
+                    <p className="flex flex-wrap gap-x-5 gap-y-1.5 font-bold text-primary *:hover:underline">
+                      {item.links.map((link) =>
+                        "external" in link && link.external ? (
+                          <ExternalLink key={link.href} href={link.href}>
+                            {link.label} ↗
+                          </ExternalLink>
+                        ) : link.href.startsWith("#") ? (
+                          <a key={link.href} href={link.href}>
+                            {link.label} ↑
+                          </a>
+                        ) : (
+                          <Link key={link.href} href={link.href}>
+                            {link.label} →
+                          </Link>
+                        ),
+                      )}
+                    </p>
+                  ) : null}
+                </FaqItem>
+              ))}
+            </Faq>
+          </div>
+          <div
+            className="mt-24 w-full max-w-6xl text-center sm:mt-40"
+            id="signup"
+            data-inview
+          >
+            <figure className="mx-auto mt-6 max-w-xl">
+              <blockquote>
+                <Text size="lead" className="text-balance text-shadow-lg">
+                  “{ntkCopy.quote}”
+                </Text>
+              </blockquote>
+              <Eyebrow as="span" className="mt-3.5 block">
+                — {ntkCopy.quoteBy}
+              </Eyebrow>
+            </figure>
+            <Heading size="md" className="mt-14">
+              {ntkCopy.stayTitle}
+            </Heading>
+            <Text size="base" tone="muted" className="mt-2">
+              {ntkCopy.stayBody}
+            </Text>
+            <NtkSignup />
+            <NtkShare />
           </div>
         </NtkScene>
       </main>

@@ -67,7 +67,7 @@ export const ntkCopy = {
   ],
   demandCta: "Email Governor Newsom",
   involvedTitle: "Get Involved",
-  involvedLede: "Find your people, show up, and lend a hand.",
+  involvedLede: "Find your people and lend a hand.",
   involved: {
     map: {
       label: "Map",
@@ -78,24 +78,6 @@ export const ntkCopy = {
       load: "Explore the map",
       loadNote: "Loads an interactive map from Padlet.",
       open: "Open full map",
-    },
-    calendar: {
-      label: "Calendar",
-      title: "Come to an event",
-      body: "Meetings, trainings, and actions.",
-      windowTitle: "Upcoming events",
-      iframeTitle: "Sapiens First public events calendar",
-      note: "Times in Pacific",
-      add: "Add to Google Calendar",
-      full: "Full calendar",
-    },
-    volunteer: {
-      label: "Volunteer",
-      title: "Lend a hand",
-      body: "Tell us a little about you and how you'd like to help.",
-      windowTitle: "Volunteer",
-      iframeTitle: "No Tech Kings get-involved form",
-      open: "Open in a new tab",
     },
   },
   stayTitle: "Stay in the loop",

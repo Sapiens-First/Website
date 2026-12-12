@@ -10,13 +10,7 @@ import {
   FieldSet,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Combobox } from "@/components/ui/combobox";
 import {
   Accordion,
   AccordionContent,
@@ -583,7 +577,7 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
         <Container className="py-10 sm:py-14 lg:py-16">
           <div className="grid items-end gap-8 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-              <Badge tone="inverse" className="mb-5">
+              <Badge tone="inverse" className="mb-5 w-fit">
                 Sapiens First · movement growth model
               </Badge>
               <Heading as="h1" size="display" className="max-w-4xl">
@@ -818,31 +812,24 @@ export function GrowthJourney({ children }: { children: ReactNode }) {
                                 >
                                   Starts
                                 </FieldLabel>
-                                <Select
+                                <Combobox
+                                  id={`trigger-${event.id}-month`}
+                                  label="Starts"
+                                  size="sm"
                                   value={String(event.month)}
                                   onValueChange={(value) => {
                                     const month = Number(value);
                                     updateTrigger(event.id, "month", month);
                                     setSelectedMonth(month);
                                   }}
-                                >
-                                  <SelectTrigger
-                                    id={`trigger-${event.id}-month`}
-                                    size="sm"
-                                  >
-                                    <SelectValue />
-                                  </SelectTrigger>
-                                  <SelectContent>
-                                    {monthNames.map((month, monthIndex) => (
-                                      <SelectItem
-                                        key={month}
-                                        value={String(monthIndex + 1)}
-                                      >
-                                        {month}
-                                      </SelectItem>
-                                    ))}
-                                  </SelectContent>
-                                </Select>
+                                  options={monthNames.map(
+                                    (month, monthIndex) => ({
+                                      value: String(monthIndex + 1),
+                                      label: month,
+                                    }),
+                                  )}
+                                  searchPlaceholder="Search months"
+                                />
                               </Field>
                               <RangeDial
                                 id={`trigger-${event.id}-duration`}

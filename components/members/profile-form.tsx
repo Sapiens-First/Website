@@ -13,13 +13,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Combobox } from "@/components/ui/combobox";
 import { saveProfile } from "@/app/(site)/onboarding/actions";
 import {
   profileFields,
@@ -59,7 +53,7 @@ export function ProfileForm({
     message: "",
   };
   const [state, formAction, pending] = useActionState(action, initialState);
-  const [country, setCountry] = useState(initialValues.country_code || "");
+  const [country, setCountry] = useState(initialValues.country_code || "US");
   const summary = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (state.message) summary.current?.focus();
@@ -83,7 +77,7 @@ export function ProfileForm({
             {state.message}
           </Alert>
         )}
-        <div className="mt-6 grid gap-6 sm:grid-cols-2">
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
           {(Object.keys(profileFields) as ProfileField[]).map((field) => {
             const definition = profileFields[field];
             const error = state.errors[field];
@@ -102,7 +96,7 @@ export function ProfileForm({
             return (
               <div
                 key={field}
-                className={field === "address" ? "sm:col-span-2" : undefined}
+                className={field === "address" ? "md:col-span-2" : undefined}
               >
                 <Label htmlFor={field}>
                   {definition.label}
@@ -118,29 +112,23 @@ export function ProfileForm({
                   )}
                 </Label>
                 {field === "country_code" ? (
-                  <Select
+                  <Combobox
+                    id={props.id}
                     name={props.name}
-                    autoComplete={props.autoComplete}
+                    label={definition.label}
                     required={required}
+                    invalid={Boolean(error)}
+                    describedBy={props["aria-describedby"]}
                     value={country}
                     onValueChange={setCountry}
-                  >
-                    <SelectTrigger
-                      id={props.id}
-                      aria-invalid={props["aria-invalid"]}
-                      aria-describedby={props["aria-describedby"]}
-                      className="mt-2 w-full"
-                    >
-                      <SelectValue placeholder="Choose your country" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {countries.map(({ code, name }) => (
-                        <SelectItem value={code} key={code}>
-                          {name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                    options={countries.map(({ code, name }) => ({
+                      value: code,
+                      label: name,
+                    }))}
+                    placeholder="Choose your country"
+                    searchPlaceholder="Search countries"
+                    className="mt-2"
+                  />
                 ) : (
                   <Input
                     {...props}

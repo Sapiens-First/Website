@@ -52,7 +52,7 @@ export const redesignCopy = {
 
 export const ntkCopy = {
   heroStatus: "Postponed",
-  lede: "This protest is postponed. Join us on Discord and we’ll share what comes next.",
+  lede: "Join us on Discord to get involved.",
   heroCta: "Join Discord",
   demandTitle: "We demand the California Governor:",
   demands: [

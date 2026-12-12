@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contentSecurityPolicy, pageMetadata } from "@/lib/site";
+import { contentSecurityPolicy, navGroups, pageMetadata } from "@/lib/site";
 
 describe("contentSecurityPolicy", () => {
   it("locks down framing, plugins and base URLs", () => {
@@ -17,6 +17,21 @@ describe("contentSecurityPolicy", () => {
     expect(frames).toBe(
       "frame-src https://calendar.google.com https://padlet.com https://docs.google.com",
     );
+  });
+});
+
+describe("navGroups", () => {
+  it("lists Join Discord at /join once in the menu", () => {
+    const involved = navGroups.find((group) => group.title === "Get Involved");
+    expect(involved?.links).toContainEqual({
+      label: "Join Discord",
+      href: "/join",
+    });
+    const hrefs = navGroups.flatMap((group) =>
+      group.links.map((link) => link.href),
+    );
+    expect(hrefs.filter((href) => href === "/join")).toEqual(["/join"]);
+    expect(hrefs).not.toContain("/no-tech-kings/volunteer");
   });
 });
 

@@ -24,7 +24,7 @@ The site is a Next.js 16 App Router application in TypeScript, styled with Tailw
 
 ## Rendering
 
-Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]` is prerendered for each campaign in `lib/campaigns.ts`, and `/atlas` revalidates every 60 seconds. Account pages (`/join`, `/onboarding`, `/agreement`, `/dashboard`, `/atlas/me`) and `/no-tech-kings/volunteer` render per request. Keep a page static unless it reads cookies, headers or search params. Environment variables are read at build time, so changing one needs a redeploy.
+Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]` is prerendered for each campaign in `lib/campaigns.ts`, and `/atlas` revalidates every 60 seconds. Account pages (`/join`, `/onboarding`, `/agreement`, `/dashboard`, `/atlas/me`) render per request. `/no-tech-kings/volunteer` redirects to `/join`. Keep a page static unless it reads cookies, headers or search params. Environment variables are read at build time, so changing one needs a redeploy.
 
 ## Features
 
@@ -37,7 +37,7 @@ Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]`
 | Atlas                                      | `app/(site)/atlas`, `components/atlas`, `lib/atlas`                                                     |
 | No Tech Kings                              | `app/no-tech-kings`, `lib/no-tech-kings`, `components/pages/ntk*.tsx`                                   |
 | Email to the Governor                      | `app/no-tech-kings/act`, `lib/no-tech-kings/act.ts`, `components/pages/email-governor.tsx`              |
-| Volunteer form                             | `app/no-tech-kings/volunteer`, `lib/no-tech-kings/volunteer*.ts`, `components/pages/volunteer-form.tsx` |
+| Volunteer form                             | `/no-tech-kings/volunteer` redirects to `/join`. Campaign embed: `components/pages/volunteer-form.tsx`, `lib/no-tech-kings/volunteer*.ts` |
 | Journey model                              | `app/(site)/journey`, `lib/journey-model.ts`, `components/pages/growth-journey.tsx`                     |
 | SEO and sharing                            | `pageMetadata()` in `lib/site.ts`, `app/sitemap.ts`, `app/robots.ts`, `app/no-tech-kings/*-image.tsx`   |
 | Errors and loading                         | `error.tsx`, `loading.tsx` and `not-found.tsx` in `app`                                                 |
@@ -58,6 +58,6 @@ Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]`
 | `APP_URL`                                   | Sign-in redirects; the site origin, such as `http://localhost:3000`                                                                          |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`  | Google sign-in. Server only, and the same client configured in Supabase Auth                                                                 |
 | `DISCORD_*`                                 | Linking member accounts to Discord                                                                                                           |
-| `VOLUNTEER_FORM_SECRET`, `VOLUNTEER_WRITES` | The on-site volunteer form. It writes only in production when `VOLUNTEER_WRITES` is `on`; otherwise the page sends people to the Google Form |
+| `VOLUNTEER_FORM_SECRET`, `VOLUNTEER_WRITES` | The campaign-page volunteer form. It writes only in production when `VOLUNTEER_WRITES` is `on`; otherwise that page embeds the Google Form. `/no-tech-kings/volunteer` redirects to `/join` |
 
 Copy `.env.example` to `.env.local`. Without Supabase variables the site still builds and runs; Atlas and forms show that they are unavailable. No variable is exposed to the browser, so none uses the `NEXT_PUBLIC_` prefix.

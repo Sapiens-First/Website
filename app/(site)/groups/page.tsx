@@ -60,7 +60,7 @@ export default function GroupsPage() {
               </Text>
             </div>
             <Button asChild className="bg-background">
-              <Link href={links.volunteerPage}>Start a local group</Link>
+              <Link href="/join">Join Discord</Link>
             </Button>
           </Card>
         </Container>

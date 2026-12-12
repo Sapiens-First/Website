@@ -449,8 +449,8 @@ const stats = [
     className: "bg-accent text-foreground",
   },
   {
-    value: "73%",
-    text: "Of Americans favor stronger AI oversight",
+    value: "83%",
+    text: "Of voters want to slow or pause advanced AI",
     className: "bg-blue-light text-foreground",
   },
   {

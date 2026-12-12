@@ -51,7 +51,7 @@ export const navGroups: readonly {
   {
     title: "Get Involved",
     links: [
-      { label: "Volunteer", href: "/no-tech-kings/volunteer" },
+      { label: "Join Discord", href: "/join" },
       { label: "Calendar", href: "/calendar" },
       { label: "Local Groups", href: "/groups" },
       { label: "Donate", href: "/donate" },

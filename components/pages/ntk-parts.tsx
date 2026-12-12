@@ -1,8 +1,7 @@
 "use client";
 
-import { Heading } from "@/components/shared/heading";
-import { Eyebrow, Text } from "@/components/shared/text";
-import { ntkFontVars, campaignConfig } from "@/lib/no-tech-kings/config";
+import { Text } from "@/components/shared/text";
+import { ntkFontVars } from "@/lib/no-tech-kings/config";
 import {
   useState,
   useActionState,
@@ -10,7 +9,6 @@ import {
   useId,
   useRef,
   type ReactNode,
-  useSyncExternalStore,
 } from "react";
 import { MenuIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -30,40 +28,6 @@ import { Label } from "@/components/ui/label";
 import { Section } from "@/components/shared/section";
 import { cn } from "@/lib/cn";
 import styles from "./ntk.module.css";
-
-const when = `${campaignConfig.eventDateLabel.replace(/, \d{4}$/, "")} · ${campaignConfig.eventTimeLabel}`;
-
-export function NtkCountdown({ className }: { className?: string }) {
-  const state = useCountdown();
-  if (state.kind !== "live") return null;
-  const units = [
-    [state.days, "Days"],
-    [state.hours, "Hours"],
-    [state.minutes, "Minutes"],
-  ] as const;
-  return (
-    <div
-      className={`flex justify-center gap-2 sm:gap-3.5 ${className ?? ""}`}
-      role="timer"
-      aria-label={`${state.days} days, ${state.hours} hours, ${state.minutes} minutes until ${when}`}
-    >
-      {units.map(([amount, unit]) => (
-        <div
-          key={unit}
-          className="min-w-21 border-2 border-input bg-background/45 px-3 pt-3.5 pb-3 text-center sm:min-w-32 sm:pt-4.5 sm:pb-4"
-          aria-hidden="true"
-        >
-          <Heading as="strong" size="md" className="block">
-            {amount}
-          </Heading>
-          <Eyebrow as="span" tone="muted" className="mt-2 block">
-            {unit}
-          </Eyebrow>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export type BarLink = { label: string; href: string };
 
@@ -356,36 +320,4 @@ export function NtkScene({
       {...props}
     />
   );
-}
-
-const start = Date.parse(campaignConfig.eventStart);
-
-const hideAfter = Date.parse(campaignConfig.hideCountdownAfter);
-
-function snapshot() {
-  const now = Date.now();
-  if (now >= hideAfter) return "hidden";
-  if (now >= start) return "date";
-  const remaining = start - now;
-  const days = Math.floor(remaining / 86400000);
-  const hours = Math.floor((remaining % 86400000) / 3600000);
-  const minutes = Math.floor((remaining % 3600000) / 60000);
-  return `live:${days}:${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
-}
-
-function subscribe(onChange: () => void) {
-  const id = window.setInterval(onChange, 30000);
-  return () => window.clearInterval(id);
-}
-
-type CountdownState =
-  | { kind: "hidden" }
-  | { kind: "date" }
-  | { kind: "live"; days: string; hours: string; minutes: string };
-
-function useCountdown(): CountdownState {
-  const value = useSyncExternalStore(subscribe, snapshot, () => "date");
-  if (value === "hidden" || value === "date") return { kind: value };
-  const [, days, hours, minutes] = value.split(":");
-  return { kind: "live", days, hours, minutes };
 }

@@ -3,7 +3,7 @@ import { reportUrl } from "@/lib/no-tech-kings/act";
 export const campaignMeta = {
   title: "No Tech Kings",
   description:
-    "We are the Human Revolution. December 14, 2026 tea party outside Anthropic in San Francisco. We are fighting the tech oligarchy and bringing Big Tech under human control.",
+    "The No Tech Kings protest is postponed. Join Sapiens First on Discord. We are fighting the tech oligarchy and bringing Big Tech under human control.",
 } as const;
 
 export const redesignCopy = {
@@ -28,15 +28,16 @@ export const redesignCopy = {
   actBody:
     "Declare a State of Emergency and halt the development of superintelligence until it is under human control.",
   event:
-    "To launch, we’re holding a tea party outside of Anthropic on December 14th. Come drink, mingle, and declare revolution against the Tech Oligarchy!",
+    "The launch gathering is postponed. Join us on Discord and we’ll share what comes next.",
   hostTitle: "Host a Tea Party",
   hostBody:
     "We build power by empowering ordinary people to take action on Big Tech. This starts with tea parties: a chance to socialize, share your concerns about AI, learn about how we can make change together.",
   humans: "Humans, not dinosaurs.",
   sanFrancisco: "San Francisco",
   declarationTitle: "We believe in a pro-human future.",
-  declarationDate: "December 14th",
-  declarationLaunch: "On December 14th, we are launching No Tech Kings.",
+  declarationDate: "Postponed",
+  declarationLaunch:
+    "The launch gathering is postponed. The campaign continues.",
   parallelKicker: "Boston, then San Francisco",
   heroCredit: "Photograph from sapiensfirst.org (homepage).",
   parkCredit:
@@ -50,10 +51,9 @@ export const redesignCopy = {
 } as const;
 
 export const ntkCopy = {
-  heroDate: "December 14 at 11 AM PT",
-  lede: "We demand that Governor Newsom take a stand on Big Tech.",
-  heroNote: "Details coming soon.",
-  heroMore: "More ways to help",
+  heroStatus: "Postponed",
+  lede: "Join us on Discord to get involved.",
+  heroCta: "Join Discord",
   demandTitle: "We demand the California Governor:",
   demands: [
     {
@@ -101,9 +101,9 @@ export const ntkCopy = {
   stayTitle: "Stay in the loop",
   stayBody: "Get campaign updates by email.",
   startHere: {
-    label: "Start here · Free",
-    title: "Volunteer with No Tech Kings",
-    body: "Tell us where you are and how you’d like to help the campaign.",
+    label: "Next step · Free",
+    title: "Join Discord",
+    body: "The protest is postponed. Join Sapiens First and we’ll share what comes next.",
   },
   quote: "It always seems impossible until it is done.",
   quoteBy: "Nelson Mandela",
@@ -130,12 +130,11 @@ export const ntkFaq = {
       ],
     },
     {
-      question: "What’s happening on December 14?",
+      question: "Is the protest still happening?",
       answer: [
-        "Our launch: a tea party outside Anthropic in San Francisco, starting at 11 AM PT. Come drink tea, meet people who share your worries about AI, and declare that the future belongs to people, not tech kings.",
-        "Check the calendar for the latest details.",
+        "It is postponed. There is no set date. Join us on Discord and we’ll share what comes next.",
       ],
-      links: [{ label: "See the calendar", href: "/calendar" }],
+      links: [{ label: "Join Discord", href: "/join" }],
     },
     {
       question: "Why outside Anthropic?",
@@ -191,7 +190,7 @@ export const ntkFaq = {
         "Yes. What happens in California sets the pace for everyone, and anyone can write to Governor Newsom. Find or start a group near you on the map, or tell us how you’d like to help.",
       ],
       links: [
-        { label: "Volunteer", href: "/no-tech-kings/volunteer" },
+        { label: "Join Discord", href: "/join" },
         { label: "Find a local group", href: "#involved" },
       ],
     },

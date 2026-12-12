@@ -7,7 +7,6 @@ import Link from "next/link";
 import { ChevronRightIcon } from "lucide-react";
 import { INTERIM_LEAD_STATUS, type OpenRoleItem } from "@/lib/atlas/open-roles";
 import { cn } from "@/lib/cn";
-import { volunteerApplyPath } from "@/lib/no-tech-kings/volunteer";
 import { Heading } from "@/components/shared/heading";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -41,10 +40,10 @@ function StatusPill({ outgoing }: { outgoing: boolean }) {
   return outgoing ? <ReplacementPill /> : <OpenPill />;
 }
 
-function RoleApplyLink({ id, className }: { id: string; className?: string }) {
+function RoleApplyLink({ className }: { className?: string }) {
   return (
-    <Link href={volunteerApplyPath(id)} className={className}>
-      I&apos;m interested
+    <Link href="/join" className={className}>
+      Join Discord
     </Link>
   );
 }
@@ -123,7 +122,6 @@ export function RoleRow({
       </span>
       {apply ? (
         <RoleApplyLink
-          id={item.id}
           className={cn(
             end,
             "relative z-2 inline-flex min-h-11 items-center self-center pl-2 text-sm leading-tight font-bold whitespace-nowrap text-foreground underline underline-offset-3",
@@ -196,7 +194,7 @@ export function RoleDetailDialog({
             <div className="mt-4 flex flex-wrap gap-2">
               {apply ? (
                 <Button asChild variant="secondary">
-                  <RoleApplyLink id={item.id} />
+                  <RoleApplyLink />
                 </Button>
               ) : null}
               <Button asChild>

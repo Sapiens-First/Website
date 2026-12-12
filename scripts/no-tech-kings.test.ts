@@ -3,6 +3,7 @@ import {
   asClient,
   fakeSupabase,
   form,
+  Redirect,
   requestHeaders,
   type FakeSupabase,
 } from "./fakes";
@@ -35,9 +36,14 @@ import {
 } from "@/lib/no-tech-kings/volunteer";
 import { recordGovernorEmail } from "@/app/no-tech-kings/act/actions";
 import { submitVolunteer } from "@/app/no-tech-kings/volunteer/actions";
+import volunteerPage from "@/app/no-tech-kings/volunteer/page";
 
 vi.mock("next/font/google", async () => (await import("./fakes")).nextFont);
 vi.mock("next/headers", async () => (await import("./fakes")).nextHeaders);
+vi.mock(
+  "next/navigation",
+  async () => (await import("./fakes")).nextNavigation,
+);
 vi.mock("@/lib/supabase", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/supabase")>()),
   createPublicSupabaseClient: vi.fn(),
@@ -286,6 +292,12 @@ describe("acceptVolunteer", () => {
     expect(volunteerFormLive("on")).toBe(true);
     expect(volunteerFormLive("off")).toBe(false);
     expect(volunteerFormLive(undefined)).toBe(false);
+  });
+});
+
+describe("volunteer page", () => {
+  it("redirects /no-tech-kings/volunteer to /join", () => {
+    expect(() => volunteerPage()).toThrow(new Redirect("/join"));
   });
 });
 

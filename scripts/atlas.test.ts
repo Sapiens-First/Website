@@ -1,9 +1,13 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { AuthRetryableFetchError } from "@supabase/supabase-js";
 import { asClient, fakeSupabase } from "./fakes";
 import { createAuthSupabaseClient } from "@/lib/supabase";
 import { loadHolderNames } from "@/app/(site)/atlas/actions";
 import { loadMyRoles } from "@/lib/atlas/me";
+import { RoleRow } from "@/components/atlas/role-row";
+import type { OpenRoleItem } from "@/lib/atlas/open-roles";
 import {
   activeRelationshipOrFilter,
   domainColumns,
@@ -279,5 +283,33 @@ describe("loadMyRoles", () => {
     const supabase = fakeSupabase();
     supabase.rpc.mockResolvedValue({ data: null, error: { code: "500" } });
     await expect(loadMyRoles(asClient(supabase))).rejects.toThrow("roles");
+  });
+});
+
+const openRole: OpenRoleItem = {
+  id: "G-12",
+  title: "Chapter Lead",
+  circleId: "G-2",
+  circleTitle: "Berkeley",
+  chapterId: "G-2",
+  chapterTitle: "Berkeley",
+  place: "Berkeley",
+  region: "NorCal",
+  level: "Chapter lead",
+  summary: "Lead the Berkeley chapter",
+  purpose: "Welcome local volunteers",
+  accountabilities: ["Host the first gathering"],
+  recentlyAssumed: false,
+  outgoing: false,
+};
+
+describe("open role apply link", () => {
+  it("sends interested people to /join", () => {
+    const html = renderToStaticMarkup(
+      createElement(RoleRow, { item: openRole, onOpen: () => {}, apply: true }),
+    );
+    expect(html).toContain('href="/join"');
+    expect(html).toContain("Join Discord");
+    expect(html).not.toContain("/no-tech-kings/volunteer");
   });
 });

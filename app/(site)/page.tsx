@@ -79,7 +79,7 @@ export default function Page() {
               size="lead"
               className="relative z-2 mt-8 mb-7 max-w-md font-bold max-sm:my-6 lg:my-10 lg:max-w-xl"
             >
-              Stand up to Big Tech and fight for democracy.
+              Stand up to Big Tech and protect our future.
             </Text>
             <div className="relative z-2 flex flex-wrap gap-3 lg:gap-4">
               <Button asChild variant="primary" size="lg">

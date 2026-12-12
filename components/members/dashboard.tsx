@@ -1,10 +1,10 @@
-import { Eyebrow, Text } from "@/components/shared/text";
+// import { Eyebrow, Text } from "@/components/shared/text";
 import { Card } from "@/components/ui/card";
 import { Heading } from "@/components/shared/heading";
-import Link from "next/link";
+// import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container } from "@/components/shared/container";
-import { cn } from "@/lib/cn";
+// import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import {
   connectDiscord,
@@ -19,6 +19,7 @@ import {
   type DiscordMember,
 } from "@/lib/members/discord";
 
+/*
 const nextSteps = [
   {
     title: "Come to a gathering",
@@ -42,6 +43,7 @@ const nextSteps = [
     tone: "bg-muted",
   },
 ] as const;
+*/
 
 export function MemberWelcome({
   name,
@@ -61,12 +63,13 @@ export function MemberWelcome({
             : "Welcome to Sapiens First."}
         </Heading>
         {notice}
-        {community}
 
         <section className="mt-12" aria-labelledby="next-steps">
           <Heading size="md" id="next-steps">
             Your next steps
           </Heading>
+          {community}
+          {/*
           <ol className="mt-5 grid gap-4 md:grid-cols-3">
             {nextSteps.map((step, index) => (
               <li
@@ -91,6 +94,7 @@ export function MemberWelcome({
               </li>
             ))}
           </ol>
+          */}
         </section>
       </Container>
     </main>

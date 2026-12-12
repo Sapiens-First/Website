@@ -34,6 +34,12 @@ import {
   volunteerFormLive,
   type RoleChoice,
 } from "@/lib/no-tech-kings/volunteer";
+import {
+  campaignMeta,
+  ntkCopy,
+  ntkFaq,
+  redesignCopy,
+} from "@/lib/no-tech-kings/copy";
 import { recordGovernorEmail } from "@/app/no-tech-kings/act/actions";
 import { submitVolunteer } from "@/app/no-tech-kings/volunteer/actions";
 import volunteerPage from "@/app/no-tech-kings/volunteer/page";
@@ -292,6 +298,25 @@ describe("acceptVolunteer", () => {
     expect(volunteerFormLive("on")).toBe(true);
     expect(volunteerFormLive("off")).toBe(false);
     expect(volunteerFormLive(undefined)).toBe(false);
+  });
+});
+
+describe("postponed campaign page", () => {
+  it("keeps the Discord hero and drops the protest logistics", () => {
+    expect(ntkCopy.heroStatus).toBe("Postponed");
+    expect(ntkCopy.lede).toBe("Join us on Discord to get involved.");
+    expect(ntkCopy.heroCta).toBe("Join Discord");
+    expect(ntkCopy.startHere.title).toBe("Join Discord");
+    const text = JSON.stringify({
+      campaignMeta,
+      ntkCopy,
+      ntkFaq,
+      redesignCopy,
+    });
+    expect(text).not.toMatch(/December 14/i);
+    expect(text).not.toMatch(/11 AM/);
+    expect(text).not.toContain("/no-tech-kings/volunteer");
+    expect(text).not.toContain("500 Howard");
   });
 });
 

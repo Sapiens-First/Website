@@ -37,7 +37,7 @@ Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]`
 | Atlas                                      | `app/(site)/atlas`, `components/atlas`, `lib/atlas`                                                     |
 | No Tech Kings                              | `app/no-tech-kings`, `lib/no-tech-kings`, `components/pages/ntk*.tsx`                                   |
 | Email to the Governor                      | `app/no-tech-kings/act`, `lib/no-tech-kings/act.ts`, `components/pages/email-governor.tsx`              |
-| Volunteer form                             | `/no-tech-kings/volunteer` redirects to `/join`. Campaign embed: `components/pages/volunteer-form.tsx`, `lib/no-tech-kings/volunteer*.ts` |
+| Volunteer form                             | `/no-tech-kings` and `/no-tech-kings/volunteer` send people to `/join`. Form code remains in `components/pages/volunteer-form.tsx` and `lib/no-tech-kings/volunteer*.ts` |
 | Journey model                              | `app/(site)/journey`, `lib/journey-model.ts`, `components/pages/growth-journey.tsx`                     |
 | SEO and sharing                            | `pageMetadata()` in `lib/site.ts`, `app/sitemap.ts`, `app/robots.ts`, `app/no-tech-kings/*-image.tsx`   |
 | Errors and loading                         | `error.tsx`, `loading.tsx` and `not-found.tsx` in `app`                                                 |
@@ -58,6 +58,6 @@ Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]`
 | `APP_URL`                                   | Sign-in redirects; the site origin, such as `http://localhost:3000`                                                                          |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`  | Google sign-in. Server only, and the same client configured in Supabase Auth                                                                 |
 | `DISCORD_*`                                 | Linking member accounts to Discord                                                                                                           |
-| `VOLUNTEER_FORM_SECRET`, `VOLUNTEER_WRITES` | The campaign-page volunteer form. It writes only in production when `VOLUNTEER_WRITES` is `on`; otherwise that page embeds the Google Form. `/no-tech-kings/volunteer` redirects to `/join` |
+| `VOLUNTEER_FORM_SECRET`, `VOLUNTEER_WRITES` | Volunteer form writes, only in production when `VOLUNTEER_WRITES` is `on`. `/no-tech-kings` and `/no-tech-kings/volunteer` send people to `/join` instead of showing the form |
 
 Copy `.env.example` to `.env.local`. Without Supabase variables the site still builds and runs; Atlas and forms show that they are unavailable. No variable is exposed to the browser, so none uses the `NEXT_PUBLIC_` prefix.

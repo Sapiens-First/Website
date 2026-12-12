@@ -9,13 +9,6 @@ export const links = {
   groupsMapEmbed: "https://padlet.com/embed/s025maulwsvpdofp4are",
 } as const;
 
-export const campaignConfig = {
-  eventStart: "2026-12-14T19:00:00Z",
-  hideCountdownAfter: "2026-12-16T08:00:00Z",
-  eventDateLabel: "December 14, 2026",
-  eventTimeLabel: "11 AM PT",
-} as const;
-
 const ntkDisplay = Archivo_Black({
   weight: "400",
   subsets: ["latin"],

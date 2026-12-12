@@ -8,7 +8,7 @@ Most copy lives in the page that shows it. Shared or structured content lives in
 | ---------------------------------- | ------------------------------------------------------------- |
 | Campaigns                          | `lib/campaigns.ts`                                            |
 | No Tech Kings copy and FAQ         | `lib/no-tech-kings/copy.ts`                                   |
-| No Tech Kings dates and links      | `lib/no-tech-kings/config.ts`                                 |
+| No Tech Kings links                | `lib/no-tech-kings/config.ts`                                 |
 | Email to the Governor templates    | `lib/no-tech-kings/act.ts`                                    |
 | Member agreement                   | `lib/members/profile.ts` (`commitments`, `AGREEMENT_VERSION`) |
 | Navigation, social links, calendar | `lib/site.ts`                                                 |

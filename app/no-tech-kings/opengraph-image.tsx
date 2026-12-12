@@ -54,7 +54,7 @@ export default async function Image() {
             fontWeight: 800,
           }}
         >
-          DECEMBER 14, 2026
+          POSTPONED
         </div>
         <div
           style={{
@@ -111,7 +111,7 @@ export default async function Image() {
           fontWeight: 800,
         }}
       >
-        <div style={{ display: "flex" }}>Outside Anthropic, San Francisco</div>
+        <div style={{ display: "flex" }}>Join us on Discord</div>
         <div style={{ display: "flex", color: "#ffc928" }}>
           A campaign of Sapiens First
         </div>

@@ -385,6 +385,12 @@ describe("saveProfile", () => {
     expect(supabase.from).not.toHaveBeenCalled();
   });
 
+  it("requires a country when none is selected", async () => {
+    const state = await save({ ...complete, country_code: "" });
+    expect(state.errors.country_code).toBe("Country is required.");
+    expect(supabase.from).not.toHaveBeenCalled();
+  });
+
   it("rejects repeated fields", async () => {
     const state = await save({ ...complete, full_name: ["Ada", "Eve"] });
     expect(state.errors.full_name).toBeDefined();

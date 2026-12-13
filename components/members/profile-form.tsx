@@ -53,7 +53,7 @@ export function ProfileForm({
     message: "",
   };
   const [state, formAction, pending] = useActionState(action, initialState);
-  const [country, setCountry] = useState(initialValues.country_code || "US");
+  const [country, setCountry] = useState(initialValues.country_code);
   const summary = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (state.message) summary.current?.focus();

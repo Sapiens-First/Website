@@ -1,9 +1,6 @@
 import { Archivo_Black, Inter } from "next/font/google";
 
 export const links = {
-  volunteerPage: "/no-tech-kings/volunteer",
-  getInvolvedForm:
-    "https://docs.google.com/forms/d/e/1FAIpQLSfQdMLDf8RlSK69MELH9Vq61YEHuzmzdovLWWkxDtjWyLiGWg/viewform",
   groupsMap:
     "https://padlet.com/benaisafety/ai-safety-groups-s025maulwsvpdofp4are",
   groupsMapEmbed: "https://padlet.com/embed/s025maulwsvpdofp4are",

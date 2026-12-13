@@ -76,7 +76,7 @@ Add the value to `@theme static`, add the No Tech Kings value if it differs, and
 - `Button`: `primary`, `secondary`, `outline`, `ghost`, `link`; sizes `sm`, default, `lg`, `icon`. Use `asChild` with `Link`. `buttonVariants` gives a button look to a non-button element.
 - `Badge`: `accent`, `yellow`, `purple`, `inverse`, `outline`, `success`; `size="lg"` for the large home section labels.
 - `ToggleGroup`: `variant="segment"` for view switches, `variant="chip"` for answer and filter chips.
-- Forms: wrap each control in `Field` with `FieldLabel` (and `FieldDescription`); group with `FieldSet` and `FieldLegend`.
+- Forms: wrap each control in `Field` with `FieldLabel` (and `FieldDescription`); group with `FieldSet` and `FieldLegend`. Choices use `Combobox`: a search field and a scrolling list, in a bottom sheet on a phone and a popover from `sm` up. Typing narrows the list.
 - Disclosure: `Collapsible` for one show/hide, `Accordion` for a list, `Popover` for help text, `Sheet` for side panels, `AlertDialog` for confirmations.
 - Loading: `Skeleton` blocks sized like the content they replace.
 

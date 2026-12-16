@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/site";
 import { loadPublicAtlas } from "@/lib/atlas/data";
 import { AtlasExplorer } from "@/components/atlas/atlas-explorer";
 import { AtlasRolesLink, HoldersProvider } from "@/components/atlas/holders";
-import { Text } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import { Container } from "@/components/shared/container";
 
 export const metadata: Metadata = pageMetadata({
@@ -59,17 +59,15 @@ export default async function Page() {
           <Heading as="h1" className="mb-2.5 normal-case" id="atlas-title">
             How the movement works.
           </Heading>
-          <Text className="max-w-[56ch]">
+          <Text className="max-w-xl">
             Our circles and roles, and what each one is for. Signed-in members
             can also see who fills each role.
           </Text>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3.5">
             <Accordion type="single" collapsible>
-              <AccordionItem value="item" className="group border-0">
-                <AccordionTrigger className="group/how inline-flex min-h-11 w-max flex-none items-center justify-start text-xs font-bold tracking-wide text-emphasis group-data-[state=open]:mb-4">
-                  <span className="border-b border-primary/55 pb-0.5 underline underline-offset-2 group-hover/how:border-current">
-                    How Atlas works
-                  </span>
+              <AccordionItem value="item">
+                <AccordionTrigger className="min-h-11 flex-none justify-start">
+                  <Eyebrow as="span">How Atlas works</Eyebrow>
                 </AccordionTrigger>
                 <AccordionContent>
                   <Text size="sm" className="my-3.5 max-w-3xl">

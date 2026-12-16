@@ -208,7 +208,7 @@ export function Circles({
   const tipPoint = tip?.parent === focus ? project(tip) : null;
 
   return (
-    <div>
+    <div className="min-w-0 flex-1">
       <nav
         className="flex min-h-6 flex-wrap items-center gap-1.5 text-xs font-bold text-muted-foreground"
         aria-label="Circle hierarchy"
@@ -251,7 +251,7 @@ export function Circles({
       </nav>
       <div
         ref={chartRef}
-        className="relative mx-auto mt-2 aspect-square w-full overflow-hidden lg:max-w-[max(26rem,calc(100vh-12rem))]"
+        className="relative mx-auto mt-2 aspect-square w-full overflow-hidden lg:max-w-xl"
       >
         {scale > 0 && (
           <svg
@@ -279,9 +279,7 @@ export function Circles({
                       r={r}
                       {...style}
                       aria-hidden="true"
-                      className={
-                        node === focus ? undefined : "pointer-events-none"
-                      }
+                      className="pointer-events-none"
                     />
                   );
                 const isRole = node.row.type === "Role";

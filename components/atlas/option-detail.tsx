@@ -79,14 +79,9 @@ export function OptionOverview({ root }: { root: PackedNode }) {
       </Text>
       <div className="my-1.5 flex gap-7">
         {(["Circle", "Role"] as const).map((type) => (
-          <div key={type}>
-            <Heading as="strong" size="md" className="block">
-              {countInside(root, type)}
-            </Heading>
-            <Text as="span" size="sm" tone="muted">
-              {type.toLowerCase()}s
-            </Text>
-          </div>
+          <Heading key={type} as="strong" size="md">
+            {plural(countInside(root, type), type.toLowerCase())}
+          </Heading>
         ))}
       </div>
       <Eyebrow as="h3" tone="muted" className={sub}>

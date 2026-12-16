@@ -83,10 +83,10 @@ export function AtlasExplorer({ rows }: { rows: AtlasRow[] }) {
           }}
         />
       </div>
-      <div className="grid items-start gap-12 *:min-w-0 lg:grid-cols-[minmax(0,1fr)_25rem]">
+      <div className="flex items-start gap-12">
         <Circles root={root} nodes={nodes} selected={selected} />
         <aside
-          className="sticky top-39.5 hidden max-h-[calc(100vh-11.125rem)] overflow-auto border border-border bg-card shadow-xs lg:block"
+          className="sticky top-39.5 hidden max-h-120 w-100 shrink-0 overflow-auto border border-border bg-card lg:block"
           aria-label="Details"
         >
           {(wide && detail) || <OptionOverview root={root} />}
@@ -97,7 +97,7 @@ export function AtlasExplorer({ rows }: { rows: AtlasRow[] }) {
           side="bottom"
           showCloseButton={false}
           aria-describedby={undefined}
-          className="max-h-[88vh] gap-0 overflow-auto overscroll-contain"
+          className="max-h-7/8 gap-0 overflow-auto overscroll-contain"
         >
           <SheetTitle className="sr-only">{selected?.row.name}</SheetTitle>
           {detail}

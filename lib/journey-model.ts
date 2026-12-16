@@ -1,6 +1,6 @@
 export const PARTICIPATION_GOAL = 100_000;
 
-const monthLabels = [
+export const monthNames = [
   "Oct ’26",
   "Nov ’26",
   "Dec ’26",
@@ -85,9 +85,7 @@ export const growthPresets: Record<GrowthPreset, GrowthAssumptions> = {
 
 export type MonthlyGrowthPoint = {
   monthIndex: number;
-  month: string;
   date: string;
-  quarter: number;
   participants: number;
   members: number;
   organizers: number;
@@ -95,7 +93,6 @@ export type MonthlyGrowthPoint = {
   netNewParticipants: number;
   invitations: number;
   actions: number;
-  repeatDemand: number;
   repeats: number;
   followUpShortfall: number;
   newMembers: number;
@@ -107,11 +104,10 @@ export type MonthlyGrowthPoint = {
 };
 
 const atMonthEnd = (monthIndex: number) => {
-  const month = monthLabels[monthIndex - 1];
   const year = monthIndex <= 3 ? 2026 : 2027;
   const monthNumber = monthIndex <= 3 ? monthIndex + 9 : monthIndex - 3;
   const lastDay = new Date(year, monthNumber, 0).getDate();
-  return `${month.slice(0, 3)} ${lastDay}, ${year}`;
+  return `${monthNames[monthIndex - 1].slice(0, 3)} ${lastDay}, ${year}`;
 };
 
 export function simulateGrowth(
@@ -144,9 +140,7 @@ export function simulateGrowth(
   const points: MonthlyGrowthPoint[] = [
     {
       monthIndex: 0,
-      month: "Start",
       date: "Oct 1, 2026 · starting point",
-      quarter: 0,
       participants,
       members,
       organizers,
@@ -154,7 +148,6 @@ export function simulateGrowth(
       netNewParticipants: 0,
       invitations: 0,
       actions: 0,
-      repeatDemand: 0,
       repeats: 0,
       followUpShortfall: 0,
       newMembers: 0,
@@ -236,9 +229,7 @@ export function simulateGrowth(
 
     points.push({
       monthIndex,
-      month: monthLabels[monthIndex - 1],
       date: `${atMonthEnd(monthIndex)} · modeled`,
-      quarter: Math.ceil(monthIndex / 3),
       participants,
       members,
       organizers,
@@ -246,7 +237,6 @@ export function simulateGrowth(
       netNewParticipants: participants - previousParticipants,
       invitations,
       actions,
-      repeatDemand,
       repeats,
       followUpShortfall,
       newMembers,

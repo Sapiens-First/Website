@@ -1,5 +1,4 @@
 export const governor = {
-  name: "Gavin Newsom",
   lastName: "Newsom",
   email: "leg.unit@gov.ca.gov",
 } as const;

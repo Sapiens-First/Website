@@ -54,7 +54,6 @@
   --color-ring: #18251f;
   --color-destructive: #b53236;
   --color-success: #00a878;
-  --color-success-foreground: #006c4b;
   --color-frame: #18251f;
 
   --font-display: var(--font-barlow-condensed), sans-serif;
@@ -79,7 +78,6 @@
   --shadow-hard: 4px 4px 0 var(--color-border-strong);
   --shadow-hard-lg: 6px 6px 0 var(--color-border-strong);
   --shadow-hard-xl: 12px 12px 0 var(--color-border-strong);
-  --inset-shadow-bar: inset 3px 0 0 var(--color-emphasis);
   --text-shadow-glow:
     0 0 18px color-mix(in oklch, var(--color-coral) 70%, transparent),
     0 0 48px color-mix(in oklch, var(--color-coral) 35%, transparent);

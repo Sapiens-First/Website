@@ -1,6 +1,6 @@
 "use client";
 
-import { Text } from "@/components/shared/text";
+import { LockIcon } from "lucide-react";
 import {
   createContext,
   useContext,
@@ -9,40 +9,28 @@ import {
   type ReactNode,
 } from "react";
 import { loadHolderNames } from "@/app/(site)/atlas/actions";
-import { type AtlasRow, type AtlasLookups } from "@/lib/atlas/model";
-type HolderSession = {
-  signedIn: boolean;
-  names: Record<string, string[]> | null;
-};
+import { Text } from "@/components/shared/text";
 
-const empty: HolderSession = { signedIn: false, names: null };
+type HolderSession = Awaited<ReturnType<typeof loadHolderNames>>;
 
-const HoldersContext = createContext<HolderSession>(empty);
+const signedOut: HolderSession = { signedIn: false, names: null };
+
+const HoldersContext = createContext(signedOut);
 
 export function HoldersProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<HolderSession>(empty);
+  const [session, setSession] = useState(signedOut);
   useEffect(() => {
     let current = true;
     loadHolderNames()
       .then((next) => {
         if (current) setSession(next);
       })
-      .catch(() => {
-        if (current) setSession(empty);
-      });
+      .catch(() => {});
     return () => {
       current = false;
     };
   }, []);
-  return (
-    <HoldersContext.Provider value={session}>
-      {children}
-    </HoldersContext.Provider>
-  );
-}
-
-function useHolderSession() {
-  return useContext(HoldersContext);
+  return <HoldersContext value={session}>{children}</HoldersContext>;
 }
 
 export function useHolders() {
@@ -50,7 +38,7 @@ export function useHolders() {
 }
 
 export function AtlasRolesLink() {
-  const { signedIn } = useHolderSession();
+  const { signedIn } = useContext(HoldersContext);
   return (
     <a
       href="/atlas/me"
@@ -61,21 +49,7 @@ export function AtlasRolesLink() {
   );
 }
 
-function Lock() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-      <rect x="2" y="5" width="8" height="6" rx="1.5" fill="currentColor" />
-      <path
-        d="M4 5V3.6a2 2 0 0 1 4 0V5"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        fill="none"
-      />
-    </svg>
-  );
-}
-
-export function AssigneeChip({ row }: { row: AtlasRow }) {
+export function AssigneeChip({ id }: { id: string }) {
   const holders = useHolders();
   if (!holders) {
     return (
@@ -83,44 +57,20 @@ export function AssigneeChip({ row }: { row: AtlasRow }) {
         className="inline-flex items-center gap-1.5 bg-subtle px-2.5 py-1 text-xs font-bold text-muted-foreground"
         title="Names are visible to signed-in members"
       >
-        <Lock />
+        <LockIcon className="size-3" aria-hidden="true" />
         Redacted
       </span>
     );
   }
-  const names = holders[row.ID] ?? [];
-  if (!names.length) {
-    return (
-      <Text as="span" size="sm" tone="muted" className="font-bold">
-        Unfilled
-      </Text>
-    );
-  }
+  const names = holders[id];
   return (
-    <Text as="span" size="sm" className="font-bold">
-      {names.join(", ")}
+    <Text
+      as="span"
+      size="sm"
+      tone={names ? "inherit" : "muted"}
+      className="font-bold"
+    >
+      {names ? names.join(", ") : "Unfilled"}
     </Text>
   );
-}
-
-const AtlasLookupsContext = createContext<AtlasLookups | null>(null);
-
-export function AtlasLookupsProvider({
-  value,
-  children,
-}: {
-  value: AtlasLookups;
-  children: ReactNode;
-}) {
-  return (
-    <AtlasLookupsContext.Provider value={value}>
-      {children}
-    </AtlasLookupsContext.Provider>
-  );
-}
-
-export function useAtlasLookups() {
-  const value = useContext(AtlasLookupsContext);
-  if (!value) throw new Error("Atlas lookup context is missing.");
-  return value;
 }

@@ -8,18 +8,18 @@ Each action lives in an `actions.ts` file next to the route that uses it and sta
 
 1. **Validate.** Read each field with `readEmail` and `readText` from `lib/validation.ts` (they reject arrays, objects, hidden characters and over-long values). Return a friendly message on the first problem.
 2. **Check for bots.** Call `passesBotCheck()` from `lib/supabase.ts`. It runs Vercel BotID in production and allows everything elsewhere. Add the page path to `instrumentation-client.ts` so the browser attaches the BotID token.
-3. **Write through a database function.** Call a Supabase RPC (`sign_campaign`, `register_interest`, `submit_volunteer`) rather than inserting into a table. The function owns the insert and the table stays closed to the public.
+3. **Write through a database function.** Call a Supabase RPC (`sign_campaign`, `register_interest`) rather than inserting into a table. The function owns the insert and the table stays closed to the public.
 4. **Log and answer.** Log failures with `logDatabaseError` (code and message only, never user data) and return a generic retry message.
 
 Actions return a plain state object (`{ message, saved }` or similar) for `useActionState`. They never throw for expected errors.
 
 ## Supabase clients (`lib/supabase.ts`)
 
-| Client                          | Key                          | Use                                                                   |
-| ------------------------------- | ---------------------------- | --------------------------------------------------------------------- |
-| `createPublicSupabaseClient()`  | Publishable                  | Public reads (Atlas) and public RPCs (signatures, interest)           |
-| `createAuthSupabaseClient()`    | Publishable + session cookie | Anything done as the signed-in member; row-level security applies     |
-| `createServiceSupabaseClient()` | Secret                       | Only where a member cannot act alone: volunteer writes, Discord links |
+| Client                          | Key                          | Use                                                               |
+| ------------------------------- | ---------------------------- | ----------------------------------------------------------------- |
+| `createPublicSupabaseClient()`  | Publishable                  | Public reads (Atlas) and public RPCs (signatures, interest)       |
+| `createAuthSupabaseClient()`    | Publishable + session cookie | Anything done as the signed-in member; row-level security applies |
+| `createServiceSupabaseClient()` | Secret                       | Only where a member cannot act alone: Discord links               |
 
 The module imports `server-only`, so it can never reach the browser. Use the least powerful client that works. Never pass a service client into code that handles user-chosen IDs.
 

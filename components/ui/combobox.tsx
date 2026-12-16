@@ -24,7 +24,7 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/cn";
 
-export type ComboboxOption = { value: string; label: string };
+type ComboboxOption = { value: string; label: string };
 
 function searchValue(option: ComboboxOption) {
   return `${option.label} ${option.value}`;
@@ -35,7 +35,6 @@ function OptionList({
   options,
   value,
   searchPlaceholder,
-  emptyLabel,
   listClassName,
   onSelect,
 }: {
@@ -43,7 +42,6 @@ function OptionList({
   options: ComboboxOption[];
   value: string;
   searchPlaceholder: string;
-  emptyLabel: string;
   listClassName?: string;
   onSelect: (value: string) => void;
 }) {
@@ -60,7 +58,7 @@ function OptionList({
         autoComplete="off"
       />
       <CommandList className={cn("mt-2 overscroll-contain", listClassName)}>
-        <CommandEmpty>{emptyLabel}</CommandEmpty>
+        <CommandEmpty>No matches.</CommandEmpty>
         {options.map((option) => {
           const selected = option.value === value;
           return (
@@ -131,7 +129,6 @@ export function Combobox({
   options,
   placeholder = "Choose",
   searchPlaceholder = "Search",
-  emptyLabel = "No matches.",
   required,
   invalid,
   describedBy,
@@ -146,7 +143,6 @@ export function Combobox({
   options: ComboboxOption[];
   placeholder?: string;
   searchPlaceholder?: string;
-  emptyLabel?: string;
   required?: boolean;
   invalid?: boolean;
   describedBy?: string;
@@ -176,7 +172,6 @@ export function Combobox({
       options={options}
       value={value}
       searchPlaceholder={searchPlaceholder}
-      emptyLabel={emptyLabel}
       listClassName={
         wide
           ? "max-h-[min(18rem,calc(var(--radix-popover-content-available-height,50dvh)-5.5rem))]"

@@ -15,11 +15,9 @@ const reasons = [
 export function JoinView({
   next,
   message,
-  googleAction = signInWithGoogle,
 }: {
   next: string;
   message: string | null;
-  googleAction?: (form: FormData) => void | Promise<void>;
 }) {
   return (
     <main
@@ -57,7 +55,7 @@ export function JoinView({
         <p className="mt-6 max-w-lg font-bold">Membership is currently free.</p>
 
         <div className="mt-8 max-w-lg space-y-5" id="signup">
-          <form action={googleAction}>
+          <form action={signInWithGoogle}>
             <input type="hidden" name="next" value={next} />
             <Button
               type="submit"

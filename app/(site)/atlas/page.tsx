@@ -10,17 +10,16 @@ import type { Metadata } from "next";
 import { Badge } from "@/components/ui/badge";
 import { pageMetadata } from "@/lib/site";
 import { loadPublicAtlas } from "@/lib/atlas/data";
-import { atlasPreviewExtras } from "@/lib/atlas/model";
 import { AtlasExplorer } from "@/components/atlas/atlas-explorer";
 import { AtlasRolesLink, HoldersProvider } from "@/components/atlas/holders";
-import { Text } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import { Container } from "@/components/shared/container";
 
 export const metadata: Metadata = pageMetadata({
   title: "Atlas",
-  description: "Explore Sapiens First's work, roles and responsibilities.",
+  description: "Explore Sapiens First's circles, roles and responsibilities.",
   path: "/atlas",
-  ogDescription: "A map of our work and who is responsible for it.",
+  ogDescription: "A map of our circles and roles, and what each one is for.",
 });
 
 export const revalidate = 60;
@@ -41,89 +40,65 @@ export default async function Page() {
       </Container>
     );
   }
-  const data = await loadPublicAtlas();
-  const mission = data.domains.find((row) => row.Type === "Mission")?.Purpose;
+  const rows = await loadPublicAtlas();
   return (
-    <>
-      <Container
-        as="main"
-        className="pb-8 **:focus-visible:outline-emphasis [&_#record-title]:focus-visible:outline-none [&_a]:underline-offset-2"
-      >
-        <HoldersProvider>
-          <Section
-            spacing="none"
-            className="border-b-0 pt-10 pb-6"
-            id="atlas-hero"
-            aria-labelledby="atlas-title"
-          >
-            <Badge tone="inverse" className="mb-3.5">
-              Atlas
-            </Badge>
-            <Heading as="h1" className="mb-2.5 normal-case" id="atlas-title">
-              How the movement works.
-            </Heading>
-            <Text className="max-w-[56ch]">
-              Our circles and roles, and what each one is for. Signed-in members
-              can also see who fills each role.
-              {mission ? (
-                <Text as="span" size="sm" tone="muted" className="mt-1.5 block">
-                  Our mission: {mission}
-                </Text>
-              ) : null}
-            </Text>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3.5">
-              <Accordion type="single" collapsible>
-                <AccordionItem value="item" className="group border-0">
-                  <AccordionTrigger className="group/how inline-flex min-h-11 w-max flex-none items-center justify-start text-xs font-bold tracking-wide text-emphasis group-data-[state=open]:mb-4">
-                    <span className="border-b border-primary/55 pb-0.5 underline underline-offset-2 group-hover/how:border-current">
-                      How Atlas works
-                    </span>
-                  </AccordionTrigger>
-                  <AccordionContent>
-                    <Text size="sm" className="my-3.5 max-w-3xl">
-                      <strong>Roles</strong> lists responsibilities and access.
-                      Circles group roles that share a purpose.{" "}
-                      <strong>Domains</strong> maps our work.{" "}
-                      <strong>People</strong> shows who fills each role.
-                    </Text>
-                    <Heading as="h3" size="title" className="mt-5">
-                      From mission to projects
-                    </Heading>
-                    <Text size="sm" className="my-3.5 max-w-3xl">
-                      Mission leads to pillars, then programs, then projects and
-                      products. Planning windows run from three years for the
-                      mission to three months for projects. These are planning
-                      guides, not deadlines.
-                    </Text>
-                    <Heading as="h3" size="title" className="mt-5">
-                      Reading a role
-                    </Heading>
-                    <Text size="sm" className="my-3.5 max-w-3xl">
-                      <strong>Purpose</strong> says why the role exists.{" "}
-                      <strong>Accountabilities</strong> lists its ongoing work.{" "}
-                      <strong>Privileges</strong> records what access it has. If
-                      access details are missing, they have not been written
-                      down yet.
-                    </Text>
-                    <Text size="sm" className="my-3.5 max-w-3xl">
-                      Linked work shows who is responsible. It does not by
-                      itself grant formal Holacracy authority or system access.
-                    </Text>
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-              <AtlasRolesLink />
-            </div>
-          </Section>
+    <Container
+      as="main"
+      className="pb-8 **:focus-visible:outline-emphasis [&_#record-title]:focus-visible:outline-none [&_a]:underline-offset-2"
+    >
+      <HoldersProvider>
+        <Section
+          spacing="none"
+          className="border-b-0 pt-10 pb-6"
+          id="atlas-hero"
+          aria-labelledby="atlas-title"
+        >
+          <Badge tone="inverse" className="mb-3.5">
+            Atlas
+          </Badge>
+          <Heading as="h1" className="mb-2.5 normal-case" id="atlas-title">
+            How the movement works.
+          </Heading>
+          <Text className="max-w-xl">
+            Our circles and roles, and what each one is for. Signed-in members
+            can also see who fills each role.
+          </Text>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3.5">
+            <Accordion type="single" collapsible>
+              <AccordionItem value="item">
+                <AccordionTrigger className="min-h-11 flex-none justify-start">
+                  <Eyebrow as="span">How Atlas works</Eyebrow>
+                </AccordionTrigger>
+                <AccordionContent>
+                  <Text size="sm" className="my-3.5 max-w-3xl">
+                    A <strong>circle</strong> is a team with a shared purpose.
+                    It holds roles and can hold smaller circles. A{" "}
+                    <strong>role</strong> is a set of responsibilities.
+                  </Text>
+                  <Text size="sm" className="my-3.5 max-w-3xl">
+                    Select a circle to look inside it, and select the space
+                    around it to go back out. Select a role to read what it
+                    does.
+                  </Text>
+                  <Heading as="h3" size="title" className="mt-5">
+                    Reading a role
+                  </Heading>
+                  <Text size="sm" className="my-3.5 max-w-3xl">
+                    <strong>Purpose</strong> says why the role exists.{" "}
+                    <strong>Accountabilities</strong> lists its ongoing work.{" "}
+                    <strong>Privileges</strong> records what access it has. If
+                    access details are missing, they have not been written down
+                    yet.
+                  </Text>
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+            <AtlasRolesLink />
+          </div>
+        </Section>
 
-          <AtlasExplorer
-            data={data}
-            today={new Date().toISOString().slice(0, 10)}
-            preview={atlasPreviewExtras()}
-            apply
-          />
-        </HoldersProvider>
-      </Container>
-    </>
+        <AtlasExplorer rows={rows} />
+      </HoldersProvider>
+    </Container>
   );
 }

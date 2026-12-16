@@ -1,13 +1,9 @@
 "use client";
 
+import { useId, useState, type ComponentProps, type ReactNode } from "react";
+import { useHolders } from "@/components/atlas/holders";
 import { Eyebrow, Text } from "@/components/shared/text";
-import {
-  useMemo,
-  useId,
-  useState,
-  type ComponentProps,
-  type ReactNode,
-} from "react";
+import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -15,111 +11,89 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { circleLayout, markerColor } from "@/lib/atlas/circles";
-import { plural, type AtlasRow, type FillState } from "@/lib/atlas/model";
+import type { PackedNode } from "@/lib/atlas/circles";
+import { plural } from "@/lib/atlas/model";
 import { cn } from "@/lib/cn";
-import { Button } from "@/components/ui/button";
+
+const rowList = "m-0 list-none border-t border-border p-0";
 
 export function OptionSearch({
-  records,
-  query,
-  setQuery,
+  nodes,
+  onSelect,
 }: {
-  records: AtlasRow[];
-  query: string;
-  setQuery: (value: string) => void;
+  nodes: ReadonlyMap<string, PackedNode>;
+  onSelect: (id: string) => void;
 }) {
-  const model = useMemo(() => circleLayout(records), [records]);
+  const [query, setQuery] = useState("");
+  const holders = useHolders();
   const text = query.trim().toLowerCase();
+  const named = (node: PackedNode) =>
+    node.row.name.toLowerCase().includes(text);
   const hits = text
-    ? records
-        .filter(
-          (row) =>
-            row.Name.toLowerCase().includes(text) ||
-            (row.Purpose || "").toLowerCase().includes(text),
+    ? [...nodes.values()]
+        .filter(({ row }) =>
+          [
+            row.name,
+            row.purpose,
+            row.accountabilities,
+            ...(holders?.[row.id] ?? []),
+          ]
+            .join(" ")
+            .toLowerCase()
+            .includes(text),
         )
-        .sort(
-          (a, b) =>
-            Number(b.Name.toLowerCase().includes(text)) -
-            Number(a.Name.toLowerCase().includes(text)),
-        )
+        .sort((a, b) => Number(named(b)) - Number(named(a)))
     : [];
   return (
     <Command
       shouldFilter={false}
       label="Search roles and circles"
-      data-atlas-search
-      className={searchBar}
+      className="relative sm:max-w-95"
       onKeyDown={(event) => {
-        if (event.key !== "Escape") return;
+        if (event.key !== "Escape" || !query) return;
         event.stopPropagation();
         setQuery("");
       }}
     >
       <CommandInput
-        id="q"
         value={query}
         onValueChange={setQuery}
         placeholder="Search roles and circles…"
       />
-      {text ? (
-        <CommandList className="absolute inset-x-0 top-[calc(100%+0.375rem)] z-30 max-h-[min(60vh,26rem)] border border-border bg-popover p-1.5 shadow-hard max-sm:inset-x-4">
+      {text && (
+        <CommandList className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-96 border border-border bg-popover p-1.5 shadow-hard">
           <Eyebrow tone="muted" className="px-2.5 pt-2 pb-1.5">
             {plural(hits.length, "match")}
           </Eyebrow>
           <CommandEmpty className="px-2.5 py-3.5 text-left">
             No matches. Try another search.
           </CommandEmpty>
-          {hits.map((row) => {
-            const node = model.nodes.get(row.ID);
-            const parent = node?.parent;
-            const parentName =
-              parent && parent.kind !== "outer"
-                ? parent.row.Name
-                : "Sapiens First Movement";
-            return (
-              <CommandItem
-                key={row.ID}
-                value={row.ID}
-                className="gap-2.5 px-2.5 text-base"
-                onSelect={() => {
-                  setQuery("");
-                  openHit(row.ID);
-                }}
+          {hits.map((node) => (
+            <CommandItem
+              key={node.row.id}
+              value={node.row.id}
+              className="gap-2.5 px-2.5 text-base"
+              onSelect={() => {
+                setQuery("");
+                onSelect(node.row.id);
+              }}
+            >
+              <Marker color={node.hue} />
+              <span className="font-bold">{node.row.name}</span>
+              <Text
+                as="span"
+                size="caption"
+                tone="muted"
+                className="ml-auto text-right"
               >
-                <Marker
-                  color={node ? markerColor(node) : "var(--color-foreground)"}
-                />
-                <span className="font-bold">{row.Name}</span>
-                <Text
-                  as="span"
-                  size="caption"
-                  tone="muted"
-                  className="ml-auto text-right"
-                >
-                  {row.Type} · {parentName}
-                </Text>
-              </CommandItem>
-            );
-          })}
+                {node.row.type} · {node.parent?.row.name}
+              </Text>
+            </CommandItem>
+          ))}
         </CommandList>
-      ) : null}
+      )}
     </Command>
   );
-}
-
-function openHit(id: string) {
-  const onQuiet = /#governance\/quiet(\/|$)/.test(window.location.hash);
-  window.location.hash = `#governance/${onQuiet ? "quiet" : "chart"}/${id}`;
-}
-
-const searchBar =
-  "relative min-w-0 max-w-95 flex-[1_1_13.75rem] max-sm:sticky max-sm:top-16 max-sm:z-20 max-sm:-mx-4 max-sm:mb-5 max-sm:max-w-none max-sm:border-b max-sm:border-border max-sm:bg-background max-sm:px-4 max-sm:py-2.5";
-
-const rowList = "m-0 list-none border-t border-border p-0";
-
-export function SearchBar({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn(searchBar, className)} {...props} />;
 }
 
 export function Marker({ color }: { color: string }) {
@@ -148,19 +122,6 @@ export function RowLink({ className, ...props }: ComponentProps<"a">) {
   );
 }
 
-export function FillLabel({ fill }: { fill: FillState }) {
-  return (
-    <Eyebrow
-      as="span"
-      tone="muted"
-      data-fill={fill}
-      className="ml-auto data-[fill=filled]:text-foreground data-[fill=open]:text-emphasis"
-    >
-      {fill === "filled" ? "Filled" : fill === "open" ? "Open" : "Roadmap"}
-    </Eyebrow>
-  );
-}
-
 export function SeeAllList<T>({
   items,
   noun,
@@ -180,15 +141,13 @@ export function SeeAllList<T>({
 }) {
   const listId = useId();
   const long = items.length > 6;
-  const [mode, setMode] = useState<"auto" | "open" | "closed">("auto");
-  const [seenForce, setSeenForce] = useState(false);
-  if (forceOpen && !seenForce) {
-    setSeenForce(true);
-    setMode("open");
-  } else if (!forceOpen && seenForce) {
-    setSeenForce(false);
+  const [expanded, setExpanded] = useState(forceOpen);
+  const [wasForced, setWasForced] = useState(forceOpen);
+  if (forceOpen !== wasForced) {
+    setWasForced(forceOpen);
+    if (forceOpen) setExpanded(true);
   }
-  const open = !long || mode === "open" || (mode === "auto" && forceOpen);
+  const open = !long || expanded;
   const [live, setLive] = useState("");
   return (
     <div>
@@ -219,7 +178,7 @@ export function SeeAllList<T>({
           aria-controls={listId}
           onClick={() => {
             const next = !open;
-            setMode(next ? "open" : "closed");
+            setExpanded(next);
             setLive(
               next
                 ? `Showing all ${plural(items.length, noun)}`

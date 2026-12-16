@@ -13,20 +13,11 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   );
 }
 
-function FieldLegend({
-  className,
-  variant = "legend",
-  ...props
-}: React.ComponentProps<"legend"> & { variant?: "legend" | "label" }) {
+function FieldLegend({ className, ...props }: React.ComponentProps<"legend">) {
   return (
     <legend
       data-slot="field-legend"
-      className={cn(
-        variant === "legend"
-          ? "font-display text-xl font-bold uppercase"
-          : "text-sm leading-snug font-bold",
-        className,
-      )}
+      className={cn("font-display text-xl font-bold uppercase", className)}
       {...props}
     />
   );

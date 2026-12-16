@@ -18,7 +18,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { campaignMeta, ntkCopy, redesignCopy } from "@/lib/no-tech-kings/copy";
+import { campaignMeta, ntkCopy } from "@/lib/no-tech-kings/copy";
 import Link from "next/link";
 import { saveInterest } from "@/app/(site)/interest-actions";
 import type { Interest } from "@/lib/members/profile";
@@ -134,7 +134,7 @@ export function NtkSignup() {
         tabIndex={-1}
         className="mx-auto mt-8 max-w-152 text-lg font-medium text-balance"
       >
-        {redesignCopy.signupSuccess}
+        {ntkCopy.signupSuccess}
       </p>
     );
   }
@@ -182,7 +182,7 @@ export function NtkSignup() {
         tone="muted"
         className="mx-auto mt-3.5 max-w-md text-shadow-md"
       >
-        {redesignCopy.signupPrivacy}{" "}
+        {ntkCopy.signupPrivacy}{" "}
         <Link href="/privacy" className="font-bold underline">
           Privacy
         </Link>

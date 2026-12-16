@@ -1,323 +1,211 @@
 "use client";
 
-import { Card } from "@/components/ui/card";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  circleLayout,
-  markerColor,
-  roleCount,
+  ancestors,
+  circlesOf,
+  countInside,
+  nodeHref,
+  rolesOf,
   type PackedNode,
 } from "@/lib/atlas/circles";
-import type { FillState, AtlasData } from "@/lib/atlas/model";
-import {
-  FillLabel,
-  Marker,
-  RowLink,
-  SeeAllList,
-} from "@/components/atlas/option-search";
-import { Sapling } from "@/components/atlas/atlas-chart";
+import { plural } from "@/lib/atlas/model";
+import { Marker, RowLink, SeeAllList } from "@/components/atlas/option-search";
 import { Eyebrow, Text } from "@/components/shared/text";
-import { useHolders } from "@/components/atlas/holders";
-import { useWide } from "@/components/shared/in-view";
-let measurer: CanvasRenderingContext2D | null | undefined;
-const widths = new Map<string, number>();
 
-type FontVar = "--font-dm-sans" | "--font-barlow-condensed";
+type Viewport = { x: number; y: number; width: number };
+type Font = "--font-dm-sans" | "--font-barlow-condensed";
+type Label = { lines: string[]; size: number };
 
-function measure(
-  text: string,
-  size: number,
-  weight: number,
-  family: FontVar = "--font-dm-sans",
-) {
-  if (typeof document === "undefined") return text.length * size * 0.56;
-  if (measurer === undefined) {
-    measurer = document.createElement("canvas").getContext("2d");
-    document.fonts.addEventListener("loadingdone", () => widths.clear());
-  }
-  if (!measurer) return text.length * size * 0.56;
-  const key = `${family} ${weight} ${size}|${text}`;
-  let width = widths.get(key);
-  if (width === undefined) {
-    const stack = getComputedStyle(document.documentElement)
-      .getPropertyValue(family)
-      .trim();
-    measurer.font = `${weight} ${size}px ${stack || "sans-serif"}`;
-    width = measurer.measureText(text).width;
-    widths.set(key, width);
-  }
+const LINE_HEIGHT = 1.1;
+const ZOOM_MS = 380;
+const MIN_VIEW = 200;
+
+const textWidths = new Map<string, number>();
+let canvas: CanvasRenderingContext2D | null = null;
+
+function textWidth(text: string, size: number, font: Font) {
+  const key = `${font} ${size} ${text}`;
+  const known = textWidths.get(key);
+  if (known !== undefined) return known;
+  canvas ??= document.createElement("canvas").getContext("2d");
+  if (!canvas) return Infinity;
+  const family = getComputedStyle(document.documentElement).getPropertyValue(
+    font,
+  );
+  canvas.font = `700 ${size}px ${family}`;
+  const { width } = canvas.measureText(text);
+  textWidths.set(key, width);
   return width;
 }
 
-function wrap(
-  text: string,
-  size: number,
-  maxWidth: number,
-  weight = 600,
-  family?: FontVar,
-) {
-  const words = text.split(/\s+/);
+function wrap(text: string, size: number, font: Font, maxWidth: number) {
   const lines: string[] = [];
-  let line = "";
-  for (const word of words) {
-    const next = line ? `${line} ${word}` : word;
-    if (measure(next, size, weight, family) <= maxWidth) line = next;
-    else {
-      if (!line) return null;
-      lines.push(line);
-      line = word;
-    }
+  for (const word of text.split(/\s+/)) {
+    const joined = lines.length ? `${lines.at(-1)} ${word}` : word;
+    if (textWidth(joined, size, font) <= maxWidth) lines.splice(-1, 1, joined);
+    else if (textWidth(word, size, font) <= maxWidth) lines.push(word);
+    else return null;
   }
-  if (line) lines.push(line);
-  return lines.every((item) => measure(item, size, weight, family) <= maxWidth)
-    ? lines
-    : null;
+  return lines;
 }
 
-function pathFor(node: PackedNode) {
-  const names: string[] = [];
-  let current = node.parent;
-  while (current && current.kind !== "outer") {
-    names.unshift(current.row.Name);
-    current = current.parent;
+function fitLabel(
+  text: string,
+  font: Font,
+  sizes: number[],
+  maxWidth: number,
+  maxHeight: number,
+): Label | null {
+  for (const size of sizes) {
+    const lines = wrap(text, size, font, maxWidth);
+    if (lines && lines.length * size * LINE_HEIGHT <= maxHeight)
+      return { lines, size };
   }
-  return names.join(" › ");
-}
-
-function matchesQuery(
-  node: PackedNode,
-  queryText: string,
-  holders: Record<string, string[]> | null,
-) {
-  const fields = [node.row.Name, node.row.Purpose, node.row.Accountabilities];
-  if (holders) fields.push(...(holders[node.row.ID] ?? []));
-  return fields.join(" ").toLowerCase().includes(queryText);
-}
-
-function insideFocus(node: PackedNode, focus: PackedNode) {
-  for (
-    let current: PackedNode | undefined = node;
-    current;
-    current = current.parent
-  ) {
-    if (current === focus) return true;
-  }
-  return false;
-}
-
-type DrawKind = "outer" | "context" | "focus" | "circle" | "role" | "ghost";
-
-function kindOf(node: PackedNode, focus: PackedNode): DrawKind | null {
-  if (node.kind === "outer") return "outer";
-  const rel = node.depth - focus.depth;
-  if (!insideFocus(node, focus)) return rel <= 0 ? "context" : null;
-  if (node === focus) return "focus";
-  if (rel === 1) return node.kind === "role" ? "role" : "circle";
-  if (rel === 2 && node.kind !== "role") return "ghost";
   return null;
 }
 
-function quietStyle(node: PackedNode, focus: PackedNode) {
+function roleLabel(node: PackedNode, r: number) {
+  return fitLabel(
+    node.row.name,
+    "--font-dm-sans",
+    [14, 13, 12, 11],
+    r * 1.8,
+    r * 1.5,
+  );
+}
+
+function circleLabel(node: PackedNode, r: number) {
+  return fitLabel(
+    node.row.name.toUpperCase(),
+    "--font-barlow-condensed",
+    [18, 16, 14, 13, 12],
+    r * 1.7,
+    r * 1.3 - 16,
+  );
+}
+
+function LabelLines({ label, x, y }: { label: Label; x: number; y: number }) {
+  return label.lines.map((line, index) => (
+    <tspan
+      key={index}
+      x={x}
+      y={y + (index - (label.lines.length - 1) / 2) * label.size * LINE_HEIGHT}
+    >
+      {line}
+    </tspan>
+  ));
+}
+
+function circleStyle(node: PackedNode, focus: PackedNode) {
+  const line = (alpha: number) =>
+    `color-mix(in srgb, var(--color-foreground) ${alpha}%, transparent)`;
   const tint = (alpha: number) =>
-    `color-mix(in srgb, var(--color-foreground) ${alpha * 100}%, transparent)`;
-  const hue = node.kind === "anchor" ? "var(--color-yellow)" : node.hue;
-  switch (kindOf(node, focus)) {
-    case "outer":
-      return { fill: "none", stroke: tint(0.12), width: 1 };
-    case "context":
-      return { fill: "none", stroke: tint(0.1), width: 1 };
-    case "focus":
-      return {
-        fill: `color-mix(in srgb, ${hue} 4%, var(--color-background))`,
-        stroke: tint(0.22),
-        width: 1,
-      };
-    case "circle":
-      return {
-        fill: `color-mix(in srgb, ${hue} ${node.kind === "anchor" ? 10 : 8}%, var(--color-background))`,
-        stroke: tint(0.38),
-        width: 1,
-      };
-    case "role":
-      return { fill: "var(--color-card)", stroke: tint(0.28), width: 1 };
-    default:
-      return { fill: "none", stroke: tint(0.16), width: 1 };
-  }
+    `color-mix(in srgb, ${node.hue} ${alpha}%, var(--color-background))`;
+  if (node.depth > 0 && node === focus)
+    return { fill: tint(4), stroke: line(22) };
+  if (node.parent === focus)
+    return node.row.type === "Role"
+      ? { fill: "var(--color-card)", stroke: line(28) }
+      : { fill: tint(10), stroke: line(38) };
+  return { fill: "none", stroke: line(14) };
 }
 
-function focusOf(root: PackedNode | null, selected: PackedNode | undefined) {
-  if (!root) return null;
-  if (!selected || selected === root) return root;
-  if (selected.row.Type === "Role") return selected.parent ?? root;
-  return selected;
-}
-
-function viewFor(node: PackedNode, size: number): [number, number, number] {
-  return [node.x, node.y, Math.max(node.r * 2 * 1.04, size / 2.2)];
+function isDrawn(node: PackedNode, focus: PackedNode) {
+  return (
+    node.depth <= focus.depth ||
+    node.parent === focus ||
+    (node.parent?.parent === focus && node.row.type === "Circle")
+  );
 }
 
 export function Circles({
-  data,
+  root,
+  nodes,
   selected,
-  query,
-  hashBase = "#governance/quiet",
-  marks,
-  saplings,
 }: {
-  data: AtlasData;
-  selected: string;
-  query: string;
-  hashBase?: string;
-  marks?: Readonly<Record<string, FillState>>;
-  saplings?: ReadonlySet<string>;
+  root: PackedNode;
+  nodes: ReadonlyMap<string, PackedNode>;
+  selected: PackedNode | undefined;
 }) {
-  const url = (id: string) => `${hashBase}/${id}`;
-  const holders = useHolders();
-  const model = useMemo(() => circleLayout(data.governance), [data.governance]);
-  const nodes = useMemo(
-    () =>
-      [...model.nodes.values()].sort((a, b) => a.depth - b.depth || b.r - a.r),
-    [model],
-  );
-  const { root } = model;
-  const selectedNode = model.nodes.get(selected);
-  const focus = focusOf(root, selectedNode);
+  const current = selected ?? root;
+  const focus =
+    current.row.type === "Role" ? (current.parent ?? root) : current;
   const chartRef = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState(720);
-  const [view, setView] = useState<[number, number, number] | null>(null);
-  const tipRef = useRef<HTMLDivElement>(null);
-  const showTip = (x: number, y: number, text: string) => {
-    const tip = tipRef.current;
-    if (!tip) return;
-    tip.textContent = text;
-    tip.style.left = `${x}px`;
-    tip.style.top = `${y}px`;
-    tip.hidden = false;
-  };
-  const hideTip = () => {
-    if (tipRef.current) tipRef.current.hidden = true;
-  };
-  const narrow = !useWide("(min-width: 40rem)");
-  const viewRef = useRef<[number, number, number] | null>(null);
+  const viewRef = useRef<Viewport | null>(null);
+  const [size, setSize] = useState(0);
+  const [view, setView] = useState<Viewport | null>(null);
+  const [tip, setTip] = useState<PackedNode | null>(null);
 
   useEffect(() => {
     const element = chartRef.current;
     if (!element) return;
-    const update = () => {
-      const width = element.clientWidth;
-      const next = Math.round(
-        window.innerWidth >= 1024
-          ? Math.min(width, Math.max(420, window.innerHeight - 190))
-          : width,
-      );
-      setSize(next);
+    const observer = new ResizeObserver(() => setSize(element.clientWidth));
+    let active = true;
+    document.fonts.ready.then(() => {
+      if (active) observer.observe(element);
+    });
+    return () => {
+      active = false;
+      observer.disconnect();
     };
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(element);
-    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!focus || !size) return;
-    const target = viewFor(focus, size);
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const target = {
+      x: focus.x,
+      y: focus.y,
+      width: Math.max(focus.r * 2.08, MIN_VIEW),
+    };
     const from = viewRef.current;
-    if (!from || reduce) {
-      viewRef.current = target;
-      setView(target);
-      return;
-    }
     let frame = 0;
     let started = 0;
-    const step = (now: number) => {
-      if (!started) started = now;
-      const t = Math.min(1, (now - started) / 380);
-      const eased = 1 - (1 - t) ** 4;
-      const width = Math.exp(
-        Math.log(from[2]) + (Math.log(target[2]) - Math.log(from[2])) * eased,
-      );
-      const next: [number, number, number] = [
-        from[0] + (target[0] - from[0]) * eased,
-        from[1] + (target[1] - from[1]) * eased,
-        width,
-      ];
+    const show = (next: Viewport) => {
       viewRef.current = next;
       setView(next);
+    };
+    const step = (now: number) => {
+      started ||= now;
+      const t = Math.min(1, (now - started) / ZOOM_MS);
+      const eased = 1 - (1 - t) ** 4;
+      show(
+        from
+          ? {
+              x: from.x + (target.x - from.x) * eased,
+              y: from.y + (target.y - from.y) * eased,
+              width: from.width * (target.width / from.width) ** eased,
+            }
+          : target,
+      );
       if (t < 1) frame = requestAnimationFrame(step);
     };
-    frame = requestAnimationFrame(step);
+    if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches)
+      show(target);
+    else frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [focus, size]);
+  }, [focus]);
 
-  const statusText = !focus
-    ? ""
-    : selectedNode?.kind === "role"
-      ? `${selectedNode.row.Name} selected, in ${selectedNode.parent?.kind === "outer" ? "Sapiens First Movement" : (selectedNode.parent?.row.Name ?? "Sapiens First Movement")}`
-      : focus.kind === "outer"
-        ? "Showing all circles"
-        : `Showing ${focus.row.Name}: ${focus.children.filter((child) => child.row.Type === "Circle").length} circles, ${focus.children.filter((child) => child.row.Type === "Role").length} roles`;
+  const scale = view ? size / view.width : 0;
+  const project = (node: PackedNode) => ({
+    x: view ? (node.x - view.x) * scale + size / 2 : 0,
+    y: view ? (node.y - view.y) * scale + size / 2 : 0,
+    r: node.r * scale,
+  });
 
-  if (!root || !focus) {
-    return (
-      <p>No root circle is recorded yet. Use the table to review the roles.</p>
-    );
-  }
-
-  const current = view ?? viewFor(focus, size || 640);
-  const scale = size > 0 ? size / current[2] : 1;
-  const trail = (() => {
-    const chain: PackedNode[] = [];
-    let node: PackedNode | undefined = selectedNode ?? focus;
-    const seen = new Set<string>();
-    while (node && !seen.has(node.row.ID)) {
-      seen.add(node.row.ID);
-      chain.unshift(node);
-      node = node.parent;
+  const labels = new Map<PackedNode, Label>();
+  if (scale > 0)
+    for (const node of focus.children) {
+      const { r } = project(node);
+      const label =
+        node.row.type === "Role" ? roleLabel(node, r) : circleLabel(node, r);
+      if (label) labels.set(node, label);
     }
-    return chain;
-  })();
-  const zoomOut = focus.parent
-    ? focus.parent.kind === "outer"
-      ? hashBase
-      : url(focus.parent.row.ID)
-    : "";
+  const roles = rolesOf(focus);
+  const rolesFit = roles.every((role) => labels.has(role));
+  if (!rolesFit) roles.forEach((role) => labels.delete(role));
 
-  function screen(node: PackedNode) {
-    return {
-      x: (node.x - current[0]) * scale + size / 2,
-      y: (node.y - current[1]) * scale + size / 2,
-      r: node.r * scale,
-    };
-  }
-
-  const queryText = query.trim().toLowerCase();
-  const searchHits = queryText
-    ? nodes.filter(
-        (node) =>
-          node.kind !== "outer" && matchesQuery(node, queryText, holders),
-      )
-    : [];
-  const showing = focus.children.filter(
-    (child) => child.kind === "role" || child.row.Type === "Circle",
-  );
-  const roleSizes = narrow ? [13, 12, 11] : [14, 13, 12, 11];
-  const roleFit = (node: PackedNode) => {
-    const point = screen(node);
-    if (point.r < 22) return null;
-    for (const sizeOption of roleSizes) {
-      const wrapped = wrap(node.row.Name, sizeOption, point.r * 1.8);
-      if (wrapped && wrapped.length * sizeOption * 1.15 <= point.r * 1.5) {
-        return { lines: wrapped, size: sizeOption };
-      }
-    }
-    return null;
-  };
-  const roleKids = showing.filter((child) => child.kind === "role");
-  const labelRoles =
-    roleKids.length > 0 && roleKids.every((child) => roleFit(child));
+  const trail = [...ancestors(current), current];
+  const tipPoint = tip?.parent === focus ? project(tip) : null;
 
   return (
     <div>
@@ -325,36 +213,34 @@ export function Circles({
         className="flex min-h-6 flex-wrap items-center gap-1.5 text-xs font-bold text-muted-foreground"
         aria-label="Circle hierarchy"
       >
-        {trail.map((node, index) => {
-          const label = node.depth === 0 ? "All circles" : node.row.Name;
-          const last = index === trail.length - 1;
+        {trail.map((node) => {
+          const label = node === root ? "All circles" : node.row.name;
           return (
             <span
-              key={node.row.ID}
+              key={node.row.id}
               className="inline-flex items-center gap-1.5"
             >
-              {index > 0 && (
+              {node !== root && (
                 <span aria-hidden="true" className="opacity-50">
                   ›
                 </span>
               )}
-              {last ? (
+              {node === current ? (
                 <span
                   id={
-                    node === focus && node.depth > 0
-                      ? `atlas-node-${node.row.ID}`
+                    node === focus && node !== root
+                      ? `atlas-node-${node.row.id}`
                       : undefined
                   }
-                  tabIndex={node === focus && node.depth > 0 ? -1 : undefined}
-                  className="font-bold"
+                  tabIndex={node === focus && node !== root ? -1 : undefined}
                   aria-current="page"
                 >
                   {label}
                 </span>
               ) : (
                 <a
-                  href={node.depth === 0 ? hashBase : url(node.row.ID)}
-                  className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline decoration-border underline-offset-3 hover:text-emphasis"
+                  href={nodeHref(node)}
+                  className="inline-flex min-h-11 items-center text-sm underline decoration-border underline-offset-3 hover:text-emphasis"
                 >
                   {label}
                 </a>
@@ -363,301 +249,159 @@ export function Circles({
           );
         })}
       </nav>
-      {queryText && (
-        <Card size="sm" tone="subtle" className="mt-3 block px-4 py-3">
-          {searchHits.length > 0 ? (
-            <>
-              <Text size="sm" className="font-bold">
-                {searchHits.length}{" "}
-                {searchHits.length === 1 ? "match" : "matches"}
-              </Text>
-              <ul className="m-0 mt-2 list-none">
-                {searchHits.slice(0, 12).map((node) => (
-                  <li key={node.row.ID}>
-                    <a
-                      href={url(node.row.ID)}
-                      className="flex min-h-11 items-center gap-2 text-base text-foreground no-underline"
-                    >
-                      <span
-                        className="size-2.5 shrink-0 rounded-full"
-                        style={{ background: node.hue }}
-                      />
-                      <span>{node.row.Name}</span>
-                      <Text as="span" size="caption" tone="muted">
-                        {pathFor(node)}
-                      </Text>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <Text size="sm">
-              No circles or roles match &quot;{query}&quot;. Try another word,
-              or use the list below.
-            </Text>
-          )}
-        </Card>
-      )}
-      {focus.kind === "outer" && !narrow && (
-        <Eyebrow tone="muted" className="mt-2" aria-hidden="true">
-          Sapiens First Movement
-        </Eyebrow>
-      )}
       <div
         ref={chartRef}
-        id="atlas-chart"
-        className="relative mt-2 overflow-hidden"
+        className="relative mx-auto mt-2 aspect-square w-full overflow-hidden lg:max-w-[max(26rem,calc(100vh-12rem))]"
       >
-        {size > 0 && (
+        {scale > 0 && (
           <svg
-            width={size}
-            height={size}
             viewBox={`0 0 ${size} ${size}`}
             role="group"
-            aria-label={`${root.row.Name}: nested governance circles`}
-            className="mx-auto block max-w-full touch-manipulation"
-            onClick={() => {
-              if (zoomOut) window.location.hash = zoomOut;
+            aria-label={`${root.row.name}: nested circles`}
+            className="block size-full touch-manipulation"
+            onClick={(event) => {
+              if (event.target === event.currentTarget && focus.parent)
+                window.location.hash = nodeHref(focus.parent);
             }}
           >
-            {nodes.map((node) => {
-              const kind = kindOf(node, focus);
-              if (!kind) return null;
-              const point = screen(node);
-              if (point.r < 1) return null;
-              const role = kind === "role";
-              const fitted = role && labelRoles ? roleFit(node) : null;
-              const lines = fitted?.lines ?? null;
-              const labelSize = fitted?.size ?? 0;
-              const circleText =
-                kind === "circle"
-                  ? (() => {
-                      for (const sizeOption of [18, 16, 14, 13, 12]) {
-                        const wrapped = wrap(
-                          node.row.Name.toUpperCase(),
-                          sizeOption,
-                          point.r * 1.7,
-                          700,
-                          "--font-barlow-condensed",
-                        );
-                        if (
-                          wrapped &&
-                          wrapped.length <= 2 &&
-                          wrapped.length * sizeOption * 1.05 + 16 <=
-                            point.r * 1.3
-                        ) {
-                          return { lines: wrapped, size: sizeOption };
-                        }
+            {[root, ...nodes.values()]
+              .filter((node) => isDrawn(node, focus))
+              .sort((a, b) => a.depth - b.depth)
+              .map((node) => {
+                const { x, y, r } = project(node);
+                const style = circleStyle(node, focus);
+                if (node.parent !== focus)
+                  return (
+                    <circle
+                      key={node.row.id}
+                      cx={x}
+                      cy={y}
+                      r={r}
+                      {...style}
+                      aria-hidden="true"
+                      className={
+                        node === focus ? undefined : "pointer-events-none"
                       }
-                      return null;
-                    })()
-                  : null;
-              const dim =
-                role &&
-                queryText &&
-                ![node.row.Name, node.row.Purpose, node.row.Accountabilities]
-                  .join(" ")
-                  .toLowerCase()
-                  .includes(queryText);
-              const showRing = selectedNode === node && node !== focus;
-              const labelHidden = role ? !lines : !circleText;
-              const look = quietStyle(node, focus);
-              const interactive = kind === "circle" || kind === "role";
-              return (
-                <g
-                  key={node.row.ID}
-                  className={dim ? "opacity-28" : undefined}
-                  onClick={(event) => {
-                    if (node.depth === 0) return;
-                    event.stopPropagation();
-                  }}
-                >
-                  {interactive ? (
+                    />
+                  );
+                const isRole = node.row.type === "Role";
+                const isSelected = node === current;
+                const label = labels.get(node);
+                return (
+                  <g key={node.row.id}>
                     <a
-                      id={`atlas-node-${node.row.ID}`}
-                      href={url(node.row.ID)}
-                      role="button"
-                      tabIndex={node.parent === focus ? 0 : -1}
-                      aria-label={`${role ? "Role" : "Circle"}: ${node.row.Name}, in ${node.parent?.kind === "outer" ? "Sapiens First Movement" : (node.parent?.row.Name ?? "Sapiens First Movement")}, ${role ? "view responsibilities" : "explore circle"}`}
-                      aria-pressed={selectedNode === node}
-                      className="group cursor-pointer focus:outline-none focus-visible:[&_.ring]:opacity-100"
-                      onMouseEnter={(event) => {
-                        if (!labelHidden) return;
-                        const bounds =
-                          chartRef.current?.getBoundingClientRect();
-                        if (!bounds) return;
-                        showTip(
-                          event.clientX - bounds.left,
-                          event.clientY - bounds.top - point.r - 8,
-                          node.row.Name,
-                        );
-                      }}
-                      onMouseLeave={hideTip}
-                      onFocus={() => {
-                        if (!labelHidden) return;
-                        showTip(point.x, point.y - point.r - 8, node.row.Name);
-                      }}
-                      onBlur={hideTip}
+                      id={`atlas-node-${node.row.id}`}
+                      href={nodeHref(node)}
+                      aria-label={`${node.row.type}: ${node.row.name}, in ${focus.row.name}, ${isRole ? "view responsibilities" : "explore circle"}`}
+                      aria-current={isSelected ? "true" : undefined}
+                      className="group cursor-pointer focus:outline-none"
+                      onMouseEnter={() => setTip(label ? null : node)}
+                      onMouseLeave={() => setTip(null)}
+                      onFocus={() => setTip(label ? null : node)}
+                      onBlur={() => setTip(null)}
                     >
                       <circle
-                        cx={point.x}
-                        cy={point.y}
-                        r={Math.max(point.r, 22)}
+                        cx={x}
+                        cy={y}
+                        r={Math.max(r, 22)}
                         fill="transparent"
                       />
                       <circle
-                        className="group-hover:stroke-muted-foreground"
-                        cx={point.x}
-                        cy={point.y}
-                        r={point.r}
-                        fill={
-                          showRing && role ? "var(--color-muted)" : look.fill
-                        }
+                        cx={x}
+                        cy={y}
+                        r={r}
+                        fill={isSelected ? "var(--color-muted)" : style.fill}
                         stroke={
-                          showRing ? "var(--color-emphasis)" : look.stroke
+                          isSelected ? "var(--color-emphasis)" : style.stroke
                         }
-                        strokeWidth={showRing ? 1.5 : look.width}
-                        vectorEffect="non-scaling-stroke"
+                        className="group-hover:stroke-muted-foreground"
                       />
                       <circle
-                        cx={point.x}
-                        cy={point.y}
-                        r={point.r + 3}
+                        cx={x}
+                        cy={y}
+                        r={r + 3}
                         fill="none"
                         stroke="var(--color-emphasis)"
                         strokeWidth={2}
-                        opacity={0}
-                        className="pointer-events-none ring"
-                        vectorEffect="non-scaling-stroke"
+                        className="pointer-events-none opacity-0 group-focus-visible:opacity-100"
                       />
                     </a>
-                  ) : (
-                    <circle
-                      cx={point.x}
-                      cy={point.y}
-                      r={point.r}
-                      fill={look.fill}
-                      stroke={look.stroke}
-                      strokeWidth={look.width}
-                      aria-hidden={kind === "ghost" ? true : undefined}
-                      vectorEffect="non-scaling-stroke"
-                    />
-                  )}
-                  {role && lines && (
-                    <text
-                      className="pointer-events-none fill-foreground font-body font-bold"
-                      fontSize={labelSize}
-                      textAnchor="middle"
-                    >
-                      {lines.map((line, index) => (
-                        <tspan
-                          key={line}
-                          x={point.x}
-                          y={
-                            point.y +
-                            (index - (lines.length - 1) / 2) * labelSize * 1.15
-                          }
+                    {label &&
+                      (isRole ? (
+                        <text
+                          className="pointer-events-none fill-foreground font-body font-bold"
+                          fontSize={label.size}
+                          textAnchor="middle"
                         >
-                          {line}
-                        </tspan>
-                      ))}
-                    </text>
-                  )}
-                  {circleText && (
-                    <text
-                      className="pointer-events-none fill-foreground font-display font-bold uppercase"
-                      fontSize={circleText.size}
-                      textAnchor="middle"
-                      stroke="var(--color-background)"
-                      strokeWidth={4}
-                      paintOrder="stroke"
-                    >
-                      {circleText.lines.map((line, index) => (
-                        <tspan
-                          key={line}
-                          x={point.x}
-                          y={
-                            point.y +
-                            (index - (circleText.lines.length - 1) / 2) *
-                              circleText.size *
-                              1.05 -
-                            8
-                          }
+                          <LabelLines label={label} x={x} y={y} />
+                        </text>
+                      ) : (
+                        <text
+                          className="pointer-events-none fill-foreground font-display font-bold"
+                          fontSize={label.size}
+                          textAnchor="middle"
+                          stroke="var(--color-background)"
+                          strokeWidth={4}
+                          paintOrder="stroke"
                         >
-                          {line}
-                        </tspan>
+                          <LabelLines label={label} x={x} y={y - 8} />
+                          <tspan
+                            x={x}
+                            y={
+                              y +
+                              ((label.lines.length - 1) / 2) *
+                                label.size *
+                                LINE_HEIGHT +
+                              16
+                            }
+                            fontSize={12}
+                            className="fill-muted-foreground font-normal"
+                          >
+                            {plural(countInside(node, "Role"), "role")}
+                          </tspan>
+                        </text>
                       ))}
-                      <tspan
-                        x={point.x}
-                        y={
-                          point.y +
-                          ((circleText.lines.length - 1) / 2) *
-                            circleText.size *
-                            1.05 +
-                          16
-                        }
-                        fontSize={12}
-                        fontWeight={400}
-                        fill="var(--color-muted-foreground)"
-                        stroke="none"
-                      >
-                        {roleCount(node)}{" "}
-                        {roleCount(node) === 1 ? "role" : "roles"}
-                      </tspan>
-                    </text>
-                  )}
-                </g>
-              );
-            })}
+                  </g>
+                );
+              })}
           </svg>
         )}
-        <div
-          ref={tipRef}
-          hidden
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-full bg-inverse px-2 py-1 text-xs font-bold text-inverse-foreground"
-        />
+        {tip && tipPoint && (
+          <div
+            className="pointer-events-none absolute -translate-x-1/2 -translate-y-full bg-inverse px-2 py-1 text-xs font-bold text-inverse-foreground"
+            style={{ left: tipPoint.x, top: tipPoint.y - tipPoint.r - 8 }}
+          >
+            {tip.row.name}
+          </div>
+        )}
       </div>
-      {showing.length > 0 && (
+      {focus.children.length > 0 && (
         <div className="mt-4.5 border-t border-border pt-3.5">
           <Eyebrow tone="muted">
-            Inside{" "}
-            {focus.kind === "outer" ? "Sapiens First Movement" : focus.row.Name}{" "}
-            ({showing.length})
+            Inside {focus.row.name} ({focus.children.length})
           </Eyebrow>
           <SeeAllList
-            items={showing}
-            noun={
-              showing.every((child) => child.kind === "role") ? "role" : "item"
-            }
-            itemKey={(child) => child.row.ID}
+            key={focus.row.id}
+            items={focus.children}
+            noun={circlesOf(focus).length ? "item" : "role"}
+            itemKey={(child) => child.row.id}
             listClassName="mt-2"
-            forceOpen={showing
-              .slice(5)
-              .some((child) => child.row.ID === selected)}
+            forceOpen={focus.children.slice(5).includes(current)}
             renderItem={(child) => (
               <RowLink
-                href={url(child.row.ID)}
-                data-opt-id={child.row.ID}
-                aria-current={selectedNode === child ? "true" : undefined}
+                href={nodeHref(child)}
+                aria-current={child === current ? "true" : undefined}
               >
-                {child.row.Type === "Circle" ? (
-                  <Marker color={markerColor(child)} />
-                ) : null}
-                {child.row.Name}
-                {saplings?.has(child.row.ID) ? <Sapling /> : null}
-                {marks?.[child.row.ID] ? (
-                  <FillLabel fill={marks[child.row.ID]} />
-                ) : null}
-                {child.row.Type === "Circle" ? (
+                {child.row.type === "Circle" && <Marker color={child.hue} />}
+                {child.row.name}
+                {child.row.type === "Circle" ? (
                   <Text
                     as="span"
                     size="caption"
                     tone="muted"
                     className="ml-auto"
                   >
-                    {roleCount(child)}{" "}
-                    {roleCount(child) === 1 ? "role" : "roles"}
+                    {plural(countInside(child, "Role"), "role")}
                   </Text>
                 ) : (
                   <Text
@@ -676,13 +420,15 @@ export function Circles({
         </div>
       )}
       <p className="sr-only" role="status" aria-live="polite">
-        {statusText}
-        {queryText ? ` ${searchHits.length} matches.` : ""}
+        {current === root
+          ? "Showing all circles"
+          : current === focus
+            ? `Showing ${focus.row.name}: ${plural(circlesOf(focus).length, "circle")}, ${plural(roles.length, "role")}`
+            : `${current.row.name} selected, in ${focus.row.name}`}
       </p>
       <Text size="caption" tone="muted" className="mt-2">
-        {roleKids.length > 0 && !labelRoles
-          ? "Names are in the list below. Sizes show containment, not importance."
-          : "Sizes show containment, not importance."}
+        {rolesFit ? "" : "Names are in the list below. "}
+        Sizes show containment, not importance.
       </Text>
     </div>
   );

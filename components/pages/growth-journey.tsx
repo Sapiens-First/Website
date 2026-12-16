@@ -31,22 +31,8 @@ import {
   type MonthlyGrowthPoint,
   type GrowthPreset,
   type TriggerEvent,
+  monthNames,
 } from "@/lib/journey-model";
-
-const monthNames = [
-  "Oct ’26",
-  "Nov ’26",
-  "Dec ’26",
-  "Jan ’27",
-  "Feb ’27",
-  "Mar ’27",
-  "Apr ’27",
-  "May ’27",
-  "Jun ’27",
-  "Jul ’27",
-  "Aug ’27",
-  "Sep ’27",
-];
 
 type ChartMode = "cumulative" | "monthly";
 

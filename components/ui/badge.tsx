@@ -13,7 +13,6 @@ const badgeVariants = cva(
         purple: "bg-purple text-white",
         inverse: "bg-inverse text-inverse-foreground",
         outline: "border-2 border-border-strong bg-card text-foreground",
-        success: "bg-success/15 text-success-foreground",
       },
       size: {
         default: "px-2.5 py-1.5 text-xs",

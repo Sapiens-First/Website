@@ -8,12 +8,7 @@ import {
   isZip,
   writeTemplate,
 } from "@/lib/no-tech-kings/act";
-import {
-  campaignMeta,
-  ntkCopy,
-  ntkFaq,
-  redesignCopy,
-} from "@/lib/no-tech-kings/copy";
+import { campaignMeta, ntkCopy, ntkFaq } from "@/lib/no-tech-kings/copy";
 import { recordGovernorEmail } from "@/app/no-tech-kings/act/actions";
 import volunteerPage from "@/app/no-tech-kings/volunteer/page";
 
@@ -138,7 +133,6 @@ describe("postponed campaign page", () => {
       campaignMeta,
       ntkCopy,
       ntkFaq,
-      redesignCopy,
     });
     expect(text).not.toMatch(/December 14/i);
     expect(text).not.toMatch(/11 AM/);

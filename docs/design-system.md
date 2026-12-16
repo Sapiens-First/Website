@@ -32,7 +32,7 @@ All tokens live in `app/globals.css`: base values in `@theme static`, shadows in
 | frame                            | Card outlines and FAQ rules        |
 | input, ring                      | Form outlines and focus            |
 | destructive                      | Errors                             |
-| success (+ -foreground)          | Success states                     |
+| success                          | Success states                     |
 
 Values for both themes are in `app/globals.css`. Text on card, popover and accent uses `foreground`; text on secondary uses `primary-foreground`; text on inverse uses `inverse-foreground`. Tints are opacity on a base token (`bg-success/10`, `bg-blue/15`), not new tokens.
 
@@ -46,7 +46,7 @@ Fonts, heading weight, heading line height, heading shadow and card blur are tok
 
 - Weights: `font-normal`, `font-medium`, `font-bold`, `font-extrabold` only.
 - Corners are square. The radius scale is removed; `rounded-full` is kept only for true circles (dots, avatars).
-- Shadows: `shadow-hard-sm`, `shadow-hard`, `shadow-hard-lg`, `shadow-hard-xl` are offset ink shadows. Add a color class to tint one (`shadow-hard shadow-yellow`). `inset-shadow-bar` marks a selected row.
+- Shadows: `shadow-hard-sm`, `shadow-hard`, `shadow-hard-lg`, `shadow-hard-xl` are offset ink shadows. Add a color class to tint one (`shadow-hard shadow-yellow`).
 
 ### Adding or changing a token
 
@@ -74,7 +74,7 @@ Add the value to `@theme static`, add the No Tech Kings value if it differs, and
 
 - `Card`: any box inside a band. `size="sm"` for tighter padding, `tone="subtle"` for the light hairline used in Atlas, `asChild` to render as `article`, `li` and so on. Never use `Section` as a box.
 - `Button`: `primary`, `secondary`, `outline`, `ghost`, `link`; sizes `sm`, default, `lg`, `icon`. Use `asChild` with `Link`. `buttonVariants` gives a button look to a non-button element.
-- `Badge`: `accent`, `yellow`, `purple`, `inverse`, `outline`, `success`; `size="lg"` for the large home section labels.
+- `Badge`: `accent`, `yellow`, `purple`, `inverse`, `outline`; `size="lg"` for the large home section labels.
 - `ToggleGroup`: `variant="segment"` for view switches, `variant="chip"` for answer and filter chips.
 - Forms: wrap each control in `Field` with `FieldLabel` (and `FieldDescription`); group with `FieldSet` and `FieldLegend`. Choices use `Combobox`: a search field and a scrolling list, in a bottom sheet on a phone and a popover from `sm` up. Typing narrows the list.
 - Disclosure: `Collapsible` for one show/hide, `Accordion` for a list, `Popover` for help text, `Sheet` for side panels, `AlertDialog` for confirmations.

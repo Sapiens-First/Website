@@ -12,7 +12,7 @@ import {
   NtkMenu,
   type BarLink,
 } from "@/components/pages/ntk-parts";
-import { ntkCopy, ntkFaq, redesignCopy } from "@/lib/no-tech-kings/copy";
+import { ntkCopy, ntkFaq } from "@/lib/no-tech-kings/copy";
 import { Button } from "@/components/ui/button";
 import { Heading } from "@/components/shared/heading";
 import { Eyebrow, Text } from "@/components/shared/text";
@@ -272,12 +272,12 @@ export function NtkFooter({ logoHref }: { logoHref: string }) {
         <div>
           <Logo href={logoHref} />
           <Text size="sm" tone="muted" className="mt-2.5 max-w-88">
-            {redesignCopy.campaignBefore}
+            {ntkCopy.campaignBefore}
             <Link
               href="/"
               className="font-bold text-foreground hover:text-primary"
             >
-              {redesignCopy.campaignName}
+              {ntkCopy.campaignName}
             </Link>
             .
           </Text>

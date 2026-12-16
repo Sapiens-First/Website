@@ -2,13 +2,9 @@
 
 import { useEffect, useRef } from "react";
 
-export function CountUp({
-  value,
-  duration = 1400,
-}: {
-  value: string;
-  duration?: number;
-}) {
+const DURATION = 1400;
+
+export function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -33,7 +29,7 @@ export function CountUp({
         io.disconnect();
         const start = performance.now();
         const tick = (now: number) => {
-          const t = Math.min(1, (now - start) / duration);
+          const t = Math.min(1, (now - start) / DURATION);
           render(1 - (1 - t) ** 3);
           if (t < 1) frame = requestAnimationFrame(tick);
         };
@@ -47,7 +43,7 @@ export function CountUp({
       cancelAnimationFrame(frame);
       el.textContent = value;
     };
-  }, [value, duration]);
+  }, [value]);
 
   return (
     <>

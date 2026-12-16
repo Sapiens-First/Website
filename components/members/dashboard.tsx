@@ -1,10 +1,7 @@
-// import { Eyebrow, Text } from "@/components/shared/text";
 import { Card } from "@/components/ui/card";
 import { Heading } from "@/components/shared/heading";
-// import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container } from "@/components/shared/container";
-// import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import {
   connectDiscord,
@@ -18,32 +15,6 @@ import {
   type DiscordLink,
   type DiscordMember,
 } from "@/lib/members/discord";
-
-/*
-const nextSteps = [
-  {
-    title: "Come to a gathering",
-    body: "Meet organizers and other members at an open event.",
-    href: "/calendar",
-    cta: "See events",
-    tone: "bg-accent",
-  },
-  {
-    title: "Learn the basics",
-    body: "Our story, strategy and how we organize.",
-    href: "/learn",
-    cta: "Start learning",
-    tone: "bg-blue/15",
-  },
-  {
-    title: "Go further",
-    body: "Fellows lead a project for 5–10 hours a week.",
-    href: "/fellowship",
-    cta: "About the Fellowship",
-    tone: "bg-muted",
-  },
-] as const;
-*/
 
 export function MemberWelcome({
   name,
@@ -69,32 +40,6 @@ export function MemberWelcome({
             Your next steps
           </Heading>
           {community}
-          {/*
-          <ol className="mt-5 grid gap-4 md:grid-cols-3">
-            {nextSteps.map((step, index) => (
-              <li
-                key={step.href}
-                className={cn(
-                  "flex flex-col border-2 border-border-strong p-5",
-                  step.tone,
-                )}
-              >
-                <Eyebrow as="span" tone="muted">
-                  Step {index + 1}
-                </Eyebrow>
-                <Heading as="h3" size="sm" className="mt-1">
-                  {step.title}
-                </Heading>
-                <Text size="base" className="mt-2 flex-1">
-                  {step.body}
-                </Text>
-                <Button asChild variant="link" className="mt-4 self-start">
-                  <Link href={step.href}>{step.cta} →</Link>
-                </Button>
-              </li>
-            ))}
-          </ol>
-          */}
         </section>
       </Container>
     </main>

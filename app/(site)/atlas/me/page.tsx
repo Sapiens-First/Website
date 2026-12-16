@@ -48,20 +48,19 @@ export default async function Page() {
   }
   if (!account) redirect("/join?next=/atlas/me");
   const signedIn = await requireAccountProfile("/atlas/me");
-  const [roles, atlas] = await Promise.all([
+  const [roles, rows] = await Promise.all([
     loadMyRoles(signedIn.supabase),
     loadPublicAtlas(),
   ]);
-  const model = circleLayout(atlas.governance);
+  const { nodes } = circleLayout(rows);
   const decorated = roles.map((role) => {
-    const node = model.nodes.get(role.governanceId);
-    const circle = node?.parent;
+    const node = nodes.get(role.governanceId);
+    const circle = nodes.get(role.circleId);
     const above = circle?.parent;
     return {
       ...role,
-      hue: circle?.hue || node?.hue || "var(--color-pink)",
-      circleName: role.circleName || circle?.row.Name || "",
-      parentName: above && above.kind !== "outer" ? above.row.Name : "",
+      hue: circle?.hue ?? node?.hue ?? "var(--color-pink)",
+      parentName: above?.parent ? above.row.name : "",
     };
   });
   return (

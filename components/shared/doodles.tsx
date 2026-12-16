@@ -34,21 +34,13 @@ export function Bird({ className = "" }: { className?: string }) {
   );
 }
 
-export function Moon({
-  size,
-  cutX = 27,
-  cutY = 27,
-}: {
-  size: number;
-  cutX?: number;
-  cutY?: number;
-}) {
+export function Moon({ size }: { size: number }) {
   const mask = useId();
   return (
     <svg className="block" viewBox="0 0 40 40" width={size} height={size}>
       <mask id={mask}>
         <rect width="40" height="40" fill="white" />
-        <circle cx={cutX} cy={cutY} r="14" fill="black" />
+        <circle cx="27" cy="27" r="14" fill="black" />
       </mask>
       <circle
         cx="20"

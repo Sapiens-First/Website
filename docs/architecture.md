@@ -14,7 +14,7 @@ The site is a Next.js 16 App Router application in TypeScript, styled with Tailw
 | `components/ui`             | shadcn primitives                                                                                  |
 | `components/shared`         | Components reused across pages                                                                     |
 | `components/pages`          | Components used by a single page                                                                   |
-| `components/atlas`          | The Atlas explorer                                                                                 |
+| `components/atlas`          | The Atlas circles view, its details panel and search                                               |
 | `components/members`        | Join, onboarding, agreement and dashboard                                                          |
 | `lib`                       | Server and shared logic: Supabase clients, validation, site config, campaign content, Atlas model  |
 | `supabase/migrations`       | SQL migrations for the database (see [database](database.md))                                      |

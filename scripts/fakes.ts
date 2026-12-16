@@ -4,7 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 type Result = { data?: unknown; error?: unknown };
 type Call = { method: string; args: unknown[] };
-export type Query = { calls: Call[] };
+type Query = { calls: Call[] };
 
 const migrations = new URL("../supabase/migrations/", import.meta.url);
 
@@ -149,8 +149,6 @@ export const jar = {
   },
 };
 
-export const requestHeaders = new Headers();
-
 export class Redirect extends Error {
   constructor(readonly url: string) {
     super(`Redirected to ${url}`);
@@ -159,7 +157,7 @@ export class Redirect extends Error {
 
 export const nextHeaders = {
   cookies: async () => jar,
-  headers: async () => requestHeaders,
+  headers: async () => new Headers(),
 };
 
 export const nextNavigation = {

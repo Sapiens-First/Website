@@ -2,7 +2,7 @@
 
 import { Card } from "@/components/ui/card";
 import { Heading } from "@/components/shared/heading";
-import { type ComponentProps, useActionState } from "react";
+import { useActionState } from "react";
 import { Container } from "@/components/shared/container";
 import { Badge } from "@/components/ui/badge";
 import { acceptAgreement } from "@/app/(site)/agreement/actions";
@@ -19,13 +19,7 @@ import {
 } from "@/lib/members/profile";
 import { Text } from "@/components/shared/text";
 
-export function AgreementView({
-  next,
-  action,
-}: {
-  next: string;
-  action?: ComponentProps<typeof AgreementForm>["action"];
-}) {
+export function AgreementView({ next }: { next: string }) {
   return (
     <main className="py-12 sm:py-20">
       <Container width="content">
@@ -42,25 +36,16 @@ export function AgreementView({
           Sapiens First is a peaceful, people-first movement. These commitments
           come from our core values, and every member makes them.
         </Text>
-        <AgreementForm next={next} action={action} />
+        <AgreementForm next={next} />
       </Container>
     </main>
   );
 }
 
-type Action = (
-  previous: { error: string | null },
-  form: FormData,
-) => Promise<{ error: string | null }>;
-
-function AgreementForm({
-  next,
-  action = acceptAgreement,
-}: {
-  next: string;
-  action?: Action;
-}) {
-  const [state, formAction, pending] = useActionState(action, { error: null });
+function AgreementForm({ next }: { next: string }) {
+  const [state, formAction, pending] = useActionState(acceptAgreement, {
+    error: null,
+  });
   return (
     <form action={formAction} className="mt-10">
       <input type="hidden" name="next" value={next} />

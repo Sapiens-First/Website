@@ -16,7 +16,7 @@ export async function loadHolderNames(): Promise<{
   for (const row of data) {
     if (!row || typeof row !== "object") continue;
     const record = row as Record<string, unknown>;
-    const id = record.governance_id ?? record.id;
+    const id = record.governance_id;
     const name = record.holder_name;
     if (typeof id !== "string" || typeof name !== "string") continue;
     const cleaned = name.trim();

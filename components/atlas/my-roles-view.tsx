@@ -7,6 +7,7 @@ import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import type { MyRole } from "@/lib/atlas/me";
+import { lines, plural } from "@/lib/atlas/model";
 import { Container } from "@/components/shared/container";
 import {
   Collapsible,
@@ -14,11 +15,10 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 
+type ShownRole = MyRole & { hue: string; parentName: string };
+
 function Duties({ accountabilities }: { accountabilities: string }) {
-  const entries = accountabilities
-    .split(/\n|;\s*/)
-    .map((item) => item.trim())
-    .filter(Boolean);
+  const entries = lines(accountabilities);
   return (
     <Collapsible>
       <CollapsibleTrigger asChild>
@@ -33,8 +33,7 @@ function Duties({ accountabilities }: { accountabilities: string }) {
           >
             ›
           </span>
-          {entries.length}{" "}
-          {entries.length === 1 ? "accountability" : "accountabilities"}
+          {plural(entries.length, "accountability")}
         </Button>
       </CollapsibleTrigger>
       <CollapsibleContent asChild>
@@ -60,14 +59,11 @@ export function MyRolesView({
 }: {
   name: string;
   email: string;
-  roles: (MyRole & { hue: string; parentName: string })[];
+  roles: ShownRole[];
 }) {
   const first = name.trim().split(/\s+/)[0] || "there";
   const initial = (name.trim()[0] || email.trim()[0] || "?").toUpperCase();
-  const groups = new Map<
-    string,
-    (MyRole & { hue: string; parentName: string })[]
-  >();
+  const groups = new Map<string, ShownRole[]>();
   for (const role of roles) {
     const key = role.circleId || role.circleName || role.governanceId;
     const list = groups.get(key) ?? [];
@@ -116,7 +112,7 @@ export function MyRolesView({
           </span>
           <div>
             <p className="font-bold text-foreground">{name || email}</p>
-            <Text size="sm" tone="muted">
+            <Text as="div" size="sm" tone="muted">
               {email} ·{" "}
               <form action="/auth/signout" method="post" className="inline">
                 <Button
@@ -228,7 +224,7 @@ export function MyRolesView({
                         tone="muted"
                         className="col-start-2 row-start-1"
                       >
-                        {group.length} {group.length === 1 ? "role" : "roles"}
+                        {plural(group.length, "role")}
                       </Text>
                     </div>
                   )}
@@ -258,7 +254,7 @@ export function MyRolesView({
                           </Eyebrow>
                           <Heading as="h3" size="md">
                             <Link
-                              href={`/atlas#governance/circles/${role.governanceId}`}
+                              href={`/atlas#${role.governanceId}`}
                               className="text-foreground no-underline after:absolute after:inset-0"
                             >
                               {role.name}
@@ -276,7 +272,7 @@ export function MyRolesView({
                             <Duties accountabilities={role.accountabilities} />
                             <p className="flex w-full items-center justify-between gap-3 font-bold sm:w-auto">
                               <Link
-                                href={`/atlas#governance/circles/${role.governanceId}`}
+                                href={`/atlas#${role.governanceId}`}
                                 aria-label={`Show ${role.name} on the map`}
                                 className="inline-flex min-h-11 items-center text-foreground underline underline-offset-2"
                               >

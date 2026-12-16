@@ -7,7 +7,6 @@ export type MyRole = {
   name: string;
   purpose: string;
   accountabilities: string;
-  privileges: string;
   circleId: string;
   circleName: string;
 };
@@ -19,7 +18,6 @@ type MyRoleRow = {
   parent_circle_name: string | null;
   purpose: string | null;
   accountabilities: string | null;
-  privileges: string | null;
 };
 
 export async function loadMyRoles(supabase: SupabaseClient): Promise<MyRole[]> {
@@ -30,7 +28,6 @@ export async function loadMyRoles(supabase: SupabaseClient): Promise<MyRole[]> {
     name: row.name.trim(),
     purpose: row.purpose ?? "",
     accountabilities: row.accountabilities ?? "",
-    privileges: row.privileges ?? "",
     circleId: row.parent_circle_id ?? "",
     circleName: row.parent_circle_name ?? "",
   }));

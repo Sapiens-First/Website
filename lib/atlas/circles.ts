@@ -1,8 +1,6 @@
 import { packEnclose, packSiblings } from "d3-hierarchy";
 import type { AtlasRow } from "@/lib/atlas/model";
 
-const ATLAS_ORGANIZATION_ID = "sapiens-first";
-const ATLAS_ORGANIZATION_NAME = "Sapiens First Movement";
 const ANCHOR_NAME = "Sapiens First Global";
 
 const HUES = [
@@ -14,8 +12,6 @@ const HUES = [
   "var(--color-navy)",
 ];
 
-type CircleKind = "outer" | "anchor" | "branch" | "nested" | "role";
-
 export type PackedNode = {
   row: AtlasRow;
   children: PackedNode[];
@@ -25,19 +21,9 @@ export type PackedNode = {
   r: number;
   depth: number;
   hue: string;
-  band: number;
-  kind: CircleKind;
 };
 
-type CircleModel = {
-  nodes: Map<string, PackedNode>;
-  root: PackedNode | null;
-  branches: PackedNode[];
-  anchor: PackedNode | null;
-  unplaced: PackedNode[];
-};
-
-function make(row: AtlasRow, kind: CircleKind = "nested"): PackedNode {
+function createNode(row: AtlasRow): PackedNode {
   return {
     row,
     children: [],
@@ -46,20 +32,22 @@ function make(row: AtlasRow, kind: CircleKind = "nested"): PackedNode {
     r: 0,
     depth: 0,
     hue: "var(--color-foreground)",
-    band: 21,
-    kind: row.Type === "Role" ? "role" : kind,
   };
 }
 
-function layout(node: PackedNode) {
+function paint(node: PackedNode, hue: string) {
+  node.hue = hue;
+  node.children.forEach((child) => paint(child, hue));
+}
+
+function pack(node: PackedNode, depth: number) {
+  node.depth = depth;
   if (!node.children.length) {
-    node.r = node.row.Type === "Role" ? 20 : 34;
+    node.r = node.row.type === "Role" ? 20 : 34;
     return;
   }
-  node.children.forEach(layout);
-  const gap = node.children.every((child) => child.row.Type === "Role")
-    ? 8
-    : 14;
+  node.children.forEach((child) => pack(child, depth + 1));
+  const gap = circlesOf(node).length ? 14 : 8;
   const disks = node.children.map((child) => ({
     r: child.r + gap / 2,
     x: 0,
@@ -72,143 +60,76 @@ function layout(node: PackedNode) {
     disk.child.x = disk.x - enclosed.x;
     disk.child.y = disk.y - enclosed.y;
   }
-  node.r = enclosed.r + node.band;
+  const band = depth === 0 ? 16 : depth === 1 ? 30 : 26;
+  node.r = enclosed.r + band;
 }
 
-function place(node: PackedNode, x: number, y: number) {
-  node.x = x;
-  node.y = y;
-  for (const child of node.children) place(child, x + child.x, y + child.y);
-}
-
-function paint(node: PackedNode, hue: string) {
-  node.hue = hue;
-  node.children.forEach((child) => paint(child, hue));
-}
-
-function roleCountOf(node: PackedNode): number {
-  return node.children.reduce(
-    (sum, child) => sum + roleCountOf(child),
-    node.row.Type === "Role" ? 1 : 0,
-  );
-}
-
-export function roleCount(node: PackedNode) {
-  return roleCountOf(node);
-}
-
-export function circleLayout(records: AtlasRow[]): CircleModel {
-  const nodes = new Map<string, PackedNode>();
-  for (const row of records) nodes.set(row.ID, make(row));
-  const roots: PackedNode[] = [];
-  const unplaced: PackedNode[] = [];
-  for (const node of nodes.values()) {
-    const parent = nodes.get(node.row["Parent Circle ID"]);
-    if (parent?.row.Type === "Circle") {
-      node.parent = parent;
-      parent.children.push(node);
-    } else if (!node.row["Parent Circle ID"] && node.row.Type === "Circle") {
-      roots.push(node);
-    } else unplaced.push(node);
+function place(node: PackedNode) {
+  for (const child of node.children) {
+    child.x += node.x;
+    child.y += node.y;
+    place(child);
   }
+}
 
-  let root: PackedNode | null = null;
-  if (roots.length) {
-    root = make(
-      {
-        ID: ATLAS_ORGANIZATION_ID,
-        Name: ATLAS_ORGANIZATION_NAME,
-        Type: "Circle",
-        Status: "Active",
-        Purpose: "",
-        "Parent Circle ID": "",
-      },
-      "outer",
-    );
-    root.kind = "outer";
-    root.children = [...roots];
-    for (const child of roots) child.parent = root;
-    nodes.set(root.row.ID, root);
-  }
-
-  function depths(node: PackedNode, depth: number) {
-    node.depth = depth;
-    node.band = depth === 0 ? 16 : depth === 1 ? 30 : 26;
-    node.children.forEach((child) => depths(child, depth + 1));
-  }
-  if (root) depths(root, 0);
-
-  const anchor =
-    root?.children.find(
-      (child) => child.row.Type === "Circle" && child.row.Name === ANCHOR_NAME,
-    ) ?? null;
-  const branches: PackedNode[] = [];
-  for (const child of root?.children ?? []) {
-    if (anchor && child === anchor) {
-      for (const sub of child.children)
-        if (sub.row.Type === "Circle") branches.push(sub);
-    } else if (child.row.Type === "Circle") branches.push(child);
-  }
-  branches.sort((a, b) => a.row.ID.localeCompare(b.row.ID));
-  branches.forEach((branch, index) => {
-    branch.kind = "branch";
-    paint(branch, HUES[index % HUES.length]);
+export function circleLayout(rows: AtlasRow[]) {
+  const root = createNode({
+    id: "sapiens-first",
+    name: "Sapiens First Movement",
+    type: "Circle",
+    parent_circle_id: null,
+    purpose: null,
+    accountabilities: null,
+    privileges: null,
+    definition_note: null,
   });
-  if (anchor) {
-    anchor.kind = "anchor";
-    anchor.hue = "var(--color-yellow)";
+  const nodes = new Map(rows.map((row) => [row.id, createNode(row)]));
+  for (const node of nodes.values()) {
+    node.parent = nodes.get(node.row.parent_circle_id ?? "") ?? root;
+    node.parent.children.push(node);
   }
-  function kinds(node: PackedNode) {
-    if (
-      node.kind !== "outer" &&
-      node.kind !== "anchor" &&
-      node.kind !== "branch"
-    ) {
-      if (node.row.Type === "Role") node.kind = "role";
-      else if (node !== root) node.kind = "nested";
-    }
-    if (node.kind === "branch") {
-      node.children.forEach((child) => {
-        if (child.row.Type === "Circle") child.kind = "nested";
-        child.children.forEach((nested) => {
-          if (nested.row.Type === "Circle" && nested.kind === "nested") {
-          }
-        });
-      });
-    }
-    node.children.forEach(kinds);
-  }
-  if (root) kinds(root);
 
-  if (root) {
-    layout(root);
-    place(root, 0, 0);
-  }
-  return { nodes, root, branches, anchor, unplaced };
-}
+  const anchor = circlesOf(root).find(
+    (circle) => circle.row.name === ANCHOR_NAME,
+  );
+  if (anchor) anchor.hue = "var(--color-yellow)";
+  circlesOf(root)
+    .flatMap((circle) => (circle === anchor ? circlesOf(circle) : circle))
+    .sort((a, b) => a.row.id.localeCompare(b.row.id))
+    .forEach((branch, index) => paint(branch, HUES[index % HUES.length]));
 
-export function markerColor(node: PackedNode): string {
-  const source = node.kind === "role" ? node.parent : node;
-  if (!source || source.kind === "outer") return "var(--color-foreground)";
-  if (source.kind === "anchor" || source.row.Name === "Sapiens First Global")
-    return "var(--color-yellow)";
-  return source.hue || "var(--color-foreground)";
+  pack(root, 0);
+  place(root);
+  return { root, nodes };
 }
 
 export function circlesOf(node: PackedNode) {
-  return node.children.filter((child) => child.row.Type === "Circle");
+  return node.children.filter((child) => child.row.type === "Circle");
 }
 
 export function rolesOf(node: PackedNode) {
-  return node.children.filter((child) => child.row.Type === "Role");
+  return node.children.filter((child) => child.row.type === "Role");
+}
+
+export function countInside(node: PackedNode, type: AtlasRow["type"]): number {
+  return node.children.reduce(
+    (sum, child) =>
+      sum + (child.row.type === type ? 1 : 0) + countInside(child, type),
+    0,
+  );
 }
 
 export function ancestors(node: PackedNode) {
   const chain: PackedNode[] = [];
-  let parent = node.parent;
-  while (parent && parent.kind !== "outer") {
+  for (let parent = node.parent; parent; parent = parent.parent)
     chain.unshift(parent);
-    parent = parent.parent;
-  }
   return chain;
+}
+
+export function nodeHref(node: PackedNode) {
+  return node.depth === 0 ? "#circles" : `#${node.row.id}`;
+}
+
+export function hashId(hash: string) {
+  return hash.replace(/^#(.*\/)?/, "");
 }

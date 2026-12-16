@@ -13,6 +13,7 @@ import { OptionDetail, OptionOverview } from "@/components/atlas/option-detail";
 import { OptionSearch } from "@/components/atlas/option-search";
 import { useWide } from "@/components/shared/in-view";
 import { Section } from "@/components/shared/section";
+import { Card } from "@/components/ui/card";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { circleLayout, hashId } from "@/lib/atlas/circles";
 import type { AtlasRow } from "@/lib/atlas/model";
@@ -47,10 +48,11 @@ export function AtlasExplorer({ rows }: { rows: AtlasRow[] }) {
       return;
     }
     document.getElementById("record-title")?.focus({ preventScroll: true });
+    if (selected?.row.type !== "Role") return;
     const bounds = target?.getBoundingClientRect();
     if (bounds && (bounds.top < 150 || bounds.bottom > window.innerHeight - 16))
       target?.scrollIntoView({ block: "center" });
-  }, [id, open]);
+  }, [id, open, selected]);
 
   useEffect(() => {
     if (!open) return;
@@ -85,12 +87,15 @@ export function AtlasExplorer({ rows }: { rows: AtlasRow[] }) {
       </div>
       <div className="flex items-start gap-12">
         <Circles root={root} nodes={nodes} selected={selected} />
-        <aside
-          className="sticky top-39.5 hidden max-h-120 w-100 shrink-0 overflow-auto border border-border bg-card lg:block"
-          aria-label="Details"
+        <Card
+          asChild
+          tone="subtle"
+          className="sticky top-39.5 hidden max-h-120 w-100 shrink-0 gap-0 overflow-auto p-0 lg:flex"
         >
-          {(wide && detail) || <OptionOverview root={root} />}
-        </aside>
+          <aside aria-label="Details">
+            {(wide && detail) || <OptionOverview root={root} />}
+          </aside>
+        </Card>
       </div>
       <Sheet open={open && !wide} onOpenChange={close}>
         <SheetContent

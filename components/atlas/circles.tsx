@@ -10,6 +10,7 @@ import {
   type PackedNode,
 } from "@/lib/atlas/circles";
 import { plural } from "@/lib/atlas/model";
+import { Badge } from "@/components/ui/badge";
 import { Marker, RowLink, SeeAllList } from "@/components/atlas/option-search";
 import { Eyebrow, Text } from "@/components/shared/text";
 
@@ -209,45 +210,49 @@ export function Circles({
 
   return (
     <div className="min-w-0 flex-1">
-      <nav
-        className="flex min-h-6 flex-wrap items-center gap-1.5 text-xs font-bold text-muted-foreground"
-        aria-label="Circle hierarchy"
-      >
-        {trail.map((node) => {
-          const label = node === root ? "All circles" : node.row.name;
-          return (
-            <span
-              key={node.row.id}
-              className="inline-flex items-center gap-1.5"
-            >
-              {node !== root && (
-                <span aria-hidden="true" className="opacity-50">
-                  ›
-                </span>
-              )}
-              {node === current ? (
-                <span
-                  id={
-                    node === focus && node !== root
-                      ? `atlas-node-${node.row.id}`
-                      : undefined
-                  }
-                  tabIndex={node === focus && node !== root ? -1 : undefined}
-                  aria-current="page"
-                >
-                  {label}
-                </span>
-              ) : (
-                <a
-                  href={nodeHref(node)}
-                  className="inline-flex min-h-11 items-center text-sm underline decoration-border underline-offset-3 hover:text-emphasis"
-                >
-                  {label}
-                </a>
-              )}
-            </span>
-          );
-        })}
+      <nav aria-label="Circle hierarchy">
+        <Text
+          as="div"
+          size="caption"
+          tone="muted"
+          className="flex min-h-6 flex-wrap items-center gap-1.5 font-bold"
+        >
+          {trail.map((node) => {
+            const label = node === root ? "All circles" : node.row.name;
+            return (
+              <span
+                key={node.row.id}
+                className="inline-flex items-center gap-1.5"
+              >
+                {node !== root && (
+                  <span aria-hidden="true" className="opacity-50">
+                    ›
+                  </span>
+                )}
+                {node === current ? (
+                  <span
+                    id={
+                      node === focus && node !== root
+                        ? `atlas-node-${node.row.id}`
+                        : undefined
+                    }
+                    tabIndex={node === focus && node !== root ? -1 : undefined}
+                    aria-current="page"
+                  >
+                    {label}
+                  </span>
+                ) : (
+                  <a
+                    href={nodeHref(node)}
+                    className="inline-flex min-h-11 items-center underline decoration-border underline-offset-3 hover:text-emphasis"
+                  >
+                    {label}
+                  </a>
+                )}
+              </span>
+            );
+          })}
+        </Text>
       </nav>
       <div
         ref={chartRef}
@@ -365,12 +370,13 @@ export function Circles({
           </svg>
         )}
         {tip && tipPoint && (
-          <div
-            className="pointer-events-none absolute -translate-x-1/2 -translate-y-full bg-inverse px-2 py-1 text-xs font-bold text-inverse-foreground"
+          <Badge
+            tone="inverse"
+            className="pointer-events-none absolute -translate-x-1/2 -translate-y-full"
             style={{ left: tipPoint.x, top: tipPoint.y - tipPoint.r - 8 }}
           >
             {tip.row.name}
-          </div>
+          </Badge>
         )}
       </div>
       {focus.children.length > 0 && (

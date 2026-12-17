@@ -1,5 +1,6 @@
 import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { Text } from "@/components/shared/text";
@@ -32,9 +33,29 @@ export default function Page() {
           <Heading size="title" className="mb-5" id="open-roles">
             Open roles
           </Heading>
-          <Text tone="muted" className="border-t border-t-border py-7">
-            No open roles right now.
-          </Text>
+          <ul className="list-none border-t border-border" role="list">
+            <li className="border-b border-border" role="listitem">
+              <Link
+                className="group -mx-4 block px-4 py-7 transition-colors hover:bg-subtle sm:-mx-6 sm:px-6"
+                href="/careers/communications-gtm-lead"
+              >
+                <Heading
+                  as="h3"
+                  className="group-hover:text-emphasis"
+                  size="md"
+                >
+                  Communications / GTM Lead (Contract)
+                </Heading>
+                <Text className="mt-3" tone="muted">
+                  Remote · India · 40 hours/week · 3 months ·
+                  ₹60,000–₹70,000/month
+                </Text>
+                <Text className="mt-4 font-bold" size="sm">
+                  View role →
+                </Text>
+              </Link>
+            </li>
+          </ul>
         </Section>
       </Container>
     </>

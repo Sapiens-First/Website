@@ -34,7 +34,7 @@ const barlow = Barlow_Condensed({
 const dmSans = DM_Sans({
   style: ["normal", "italic"],
   axes: ["opsz"],
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-dm-sans",
   fallback: ["system-ui", "sans-serif"],
 });

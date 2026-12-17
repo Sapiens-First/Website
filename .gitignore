@@ -3,4 +3,5 @@ node_modules/
 out/
 *.tsbuildinfo
 .env*.local
+campaigns/california-must-lead/*.csv
 next-env.d.ts

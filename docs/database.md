@@ -1,6 +1,6 @@
 # Atlas editing guide
 
-Supabase is the source for all data in Sapiens First. The public Atlas page shows circles and roles from `atlas_governance`. Those rows refresh from a shared cache about every 60 seconds. Who fills a role is loaded per request for signed-in members and is not part of that cache. Refresh the website to check a public edit.
+Supabase is the source for all data in Sapiens First, except the `/action` campaign, whose sign-ups and call logs are stored in Convex. The public Atlas page shows circles and roles from `atlas_governance`. Those rows refresh from a shared cache about every 60 seconds. Who fills a role is loaded per request for signed-in members and is not part of that cache. Refresh the website to check a public edit.
 
 ## What lives where
 

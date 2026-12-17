@@ -328,6 +328,20 @@
     return i < 0 ? state.steps.length : i;
   }
 
+  // ---------- "I sent my email": confirm they pressed Send before it's counted ----------
+  const sentDialog = document.getElementById("sent-dialog");
+  function confirmSent() {
+    if (typeof sentDialog.showModal !== "function") { // old browser without <dialog>
+      if (window.confirm("Did you send your email outside this app? This page can't send your email for you.")) advance("becerra", true);
+      return;
+    }
+    sentDialog.showModal();
+  }
+  sentDialog.addEventListener("click", (e) => {
+    if (e.target === sentDialog || e.target.closest("[data-close]")) sentDialog.close();
+    else if (e.target.closest("#sent-yes")) { sentDialog.close(); advance("becerra", true); }
+  });
+
   // ---------- after the last step: a pop-up pointing to sapiensfirst.org/join ----------
   const signupDialog = document.getElementById("signup-dialog");
   let signupOffered = false; // once a visit
@@ -523,6 +537,7 @@
       return copyText(t, "Message copied");
     }
     const next = e.target.closest("[data-next]");
+    if (next && next.dataset.next === "becerra" && next.dataset.mark === "1") return confirmSent();
     if (next) advance(next.dataset.next, next.dataset.mark === "1");
   });
 

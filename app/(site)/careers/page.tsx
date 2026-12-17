@@ -37,14 +37,14 @@ export default function Page() {
             <li className="border-b border-border" role="listitem">
               <Link
                 className="group -mx-4 block px-4 py-7 transition-colors hover:bg-subtle sm:-mx-6 sm:px-6"
-                href="/careers/communications-gtm-lead"
+                href="/careers/digital-media-communications-manager"
               >
                 <Heading
                   as="h3"
                   className="group-hover:text-emphasis"
                   size="md"
                 >
-                  Communications / GTM Lead (Contract)
+                  Digital Media & Communications Manager
                 </Heading>
                 <Text className="mt-3" tone="muted">
                   Remote · India · 40 hours/week · 3 months ·

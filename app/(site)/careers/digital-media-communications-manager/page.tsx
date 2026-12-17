@@ -9,10 +9,10 @@ import { cn } from "@/lib/cn";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Communications / GTM Lead (Contract)",
+  title: "Digital Media & Communications Manager",
   description:
     "Sapiens First has more to say than our team can film, edit and pitch by hand. You’ll build the media engine that changes that, and own how the movement looks, sounds and grows.",
-  path: "/careers/communications-gtm-lead",
+  path: "/careers/digital-media-communications-manager",
 });
 
 const copyLink = "underline underline-offset-4 hover:text-emphasis";
@@ -121,7 +121,7 @@ export default function Page() {
         </Button>
         <header className="border-b border-border pb-10">
           <Heading as="h1" className="relative z-2" size="lg">
-            Communications / GTM Lead (Contract)
+            Digital Media & Communications Manager
           </Heading>
           <Text className="mt-5 font-bold">
             Remote · India · 40 hours/week · 3 months · ₹60,000–₹70,000/month

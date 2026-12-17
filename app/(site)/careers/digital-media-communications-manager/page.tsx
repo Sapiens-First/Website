@@ -124,7 +124,7 @@ export default function Page() {
             Digital Media & Communications Manager
           </Heading>
           <Text className="mt-5 font-bold">
-            Remote · India · 40 hours/week · 3 months · ₹60,000–₹70,000/month
+            Remote · India · 40 hours/week · 3 months · ₹60,000–₹80,000/month
           </Text>
           <Text className="mt-6">
             Sapiens First has more to say than our team can film, edit and pitch
@@ -286,7 +286,7 @@ export default function Page() {
               <li role="listitem">
                 <Text as="span">
                   <strong className="font-bold">Pay:</strong>{" "}
-                  ₹60,000–₹70,000/month (approx. $625–$730 USD).
+                  ₹60,000–₹80,000/month (approx. $625–$835 USD).
                 </Text>
               </li>
               <li role="listitem">

@@ -48,7 +48,7 @@ export default function Page() {
                 </Heading>
                 <Text className="mt-3" tone="muted">
                   Remote · India · 40 hours/week · 3 months ·
-                  ₹60,000–₹70,000/month
+                  ₹60,000–₹80,000/month
                 </Text>
                 <Text className="mt-4 font-bold" size="sm">
                   View role →

@@ -332,7 +332,7 @@
   const sentDialog = document.getElementById("sent-dialog");
   function confirmSent() {
     if (typeof sentDialog.showModal !== "function") { // old browser without <dialog>
-      if (window.confirm("Did you send your email outside this app? This page can't send your email for you.")) advance("becerra", true);
+      if (window.confirm("Did you send your email from your own email? This page can't send your email for you.")) advance("becerra", true);
       return;
     }
     sentDialog.showModal();

@@ -120,9 +120,9 @@
 
   function nextButton(key) {
     const mark = loggable(key) && !state.done[key];
-    const already = state.done[key] ? `<span class="done-note"><span aria-hidden="true">✓</span> ${key === "becerra" ? "Done" : "Called"}. Thank you!</span>` : "";
+    const already = state.done[key] ? `<span class="done-note"><span aria-hidden="true">✓</span> ${key === "becerra" ? "Sent" : "Called"}. Thank you!</span>` : "";
     return `<div class="call-actions step-actions">
-      <button type="button" class="btn btn-red step-done" data-next="${key}" data-mark="${mark ? 1 : 0}">${mark ? "Done" : "Next"} <span aria-hidden="true">→</span></button>
+      <button type="button" class="btn btn-red step-done" data-next="${key}" data-mark="${mark ? 1 : 0}">${mark ? (key === "becerra" ? "I sent my email" : "Done") : "Next"} <span aria-hidden="true">→</span></button>
       ${already}
     </div>`;
   }
@@ -151,6 +151,7 @@
       </div>
       <div class="call-body">
         <p class="email-how"><strong>Write two to three sentences</strong> asking Governor-elect Becerra, as soon as he enters office, to call a special session dedicated to AI safety, pass AB 1, SB 27, SB 11, and SB 13, and freeze frontier AI development.</p>
+        <p class="step-tip"><strong>This page does not send your email.</strong> Open it in your email app or Gmail, press Send there, then come back and tap “I sent my email”.</p>
         <div class="email-form">
           <div class="field"><label for="em-to">To</label><input id="em-to" type="text" value="${escapeHtml(elect.email)}" readonly></div>
           <div class="field"><label for="em-subject">Subject</label><input id="em-subject" type="text" value="${escapeHtml(state.email.subject)}"></div>
@@ -327,6 +328,20 @@
     return i < 0 ? state.steps.length : i;
   }
 
+  // ---------- "I sent my email": confirm they pressed Send before it's counted ----------
+  const sentDialog = document.getElementById("sent-dialog");
+  function confirmSent() {
+    if (typeof sentDialog.showModal !== "function") { // old browser without <dialog>
+      if (window.confirm("Did you send your email from your own email? This page can't send your email for you.")) advance("becerra", true);
+      return;
+    }
+    sentDialog.showModal();
+  }
+  sentDialog.addEventListener("click", (e) => {
+    if (e.target === sentDialog || e.target.closest("[data-close]")) sentDialog.close();
+    else if (e.target.closest("#sent-yes")) { sentDialog.close(); advance("becerra", true); }
+  });
+
   // ---------- after the last step: a pop-up pointing to sapiensfirst.org/join ----------
   const signupDialog = document.getElementById("signup-dialog");
   let signupOffered = false; // once a visit
@@ -494,6 +509,11 @@
         return;
       }
       report("click", "becerra"); // counted in the Call Clicks tab
+      const m = document.getElementById("em-msg");
+      if (m && mail.hasAttribute("data-need-body")) {
+        m.className = "form-msg ok";
+        m.textContent = "Your email is ready in your email app. Press Send there, then tap “I sent my email” below.";
+      }
       return; // the link itself opens the email app (or Gmail in a new tab)
     }
     const chip = e.target.closest(".chip");
@@ -517,6 +537,7 @@
       return copyText(t, "Message copied");
     }
     const next = e.target.closest("[data-next]");
+    if (next && next.dataset.next === "becerra" && next.dataset.mark === "1") return confirmSent();
     if (next) advance(next.dataset.next, next.dataset.mark === "1");
   });
 

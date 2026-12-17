@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Digital Media & Communications Manager",
+  title: "Digital Media & Communications Manager (Contract)",
   description:
     "Sapiens First has more to say than our team can film, edit and pitch by hand. You’ll build the media engine that changes that, and own how the movement looks, sounds and grows.",
   path: "/careers/digital-media-communications-manager",
@@ -23,7 +23,7 @@ const hiringSteps: { title: string; detail?: string }[] = [
   { title: "Call with the Executive Director", detail: "30 min" },
   {
     title: "Paid work trial",
-    detail: "~3 hrs · $70 ($50 labor + $20 tokens)",
+    detail: "About 3 hours · $70 total (time and AI tool costs)",
   },
   { title: "Panel interview" },
   { title: "Offer" },
@@ -121,7 +121,7 @@ export default function Page() {
         </Button>
         <header className="border-b border-border pb-10">
           <Heading as="h1" className="relative z-2" size="lg">
-            Digital Media & Communications Manager
+            Digital Media & Communications Manager (Contract)
           </Heading>
           <Text className="mt-5 font-bold">
             Remote · India · 40 hours/week · 3 months · ₹60,000–₹80,000/month
@@ -194,28 +194,37 @@ export default function Page() {
               >
                 <li role="listitem">
                   <Text as="span">
-                    Build our Media Studio: fully automate the creation of
-                    videos, mainly of our Executive Director and also of local
-                    leaders in the Sapiens First community.
+                    <strong className="font-bold">
+                      Build our Media Studio:
+                    </strong>{" "}
+                    fully automate the creation of videos, mainly of our
+                    Executive Director and also of local leaders in the Sapiens
+                    First community.
                   </Text>
                 </li>
                 <li role="listitem">
                   <Text as="span">
-                    Promote our programs: find the moments to drive people into
-                    Membership, Leadership Development and Advocacy.
+                    <strong className="font-bold">Promote our programs:</strong>{" "}
+                    find the moments to drive people into Membership, Leadership
+                    Development and Advocacy.
                   </Text>
                 </li>
                 <li role="listitem">
                   <Text as="span">
-                    Sharpen our earned media: improve how we pitch, respond and
-                    measure press for our campaigns, including non-violent
-                    direct action.
+                    <strong className="font-bold">
+                      Sharpen our earned media:
+                    </strong>{" "}
+                    improve how we pitch, respond and measure press for our
+                    campaigns, including non-violent direct action.
                   </Text>
                 </li>
                 <li role="listitem">
                   <Text as="span">
-                    Build media partnerships: find creators, outlets and
-                    organizations whose audiences can speed up our recruitment.
+                    <strong className="font-bold">
+                      Build media partnerships:
+                    </strong>{" "}
+                    find creators, outlets and organizations whose audiences can
+                    speed up our recruitment.
                   </Text>
                 </li>
               </ol>
@@ -286,7 +295,7 @@ export default function Page() {
               <li role="listitem">
                 <Text as="span">
                   <strong className="font-bold">Pay:</strong>{" "}
-                  ₹60,000–₹80,000/month (approx. $625–$835 USD).
+                  ₹60,000–₹80,000/month (approx. $625–$833 USD).
                 </Text>
               </li>
               <li role="listitem">

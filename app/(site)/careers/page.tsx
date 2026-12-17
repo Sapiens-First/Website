@@ -44,7 +44,7 @@ export default function Page() {
                   className="group-hover:text-link-hover"
                   size="title"
                 >
-                  Digital Media & Communications Manager
+                  Digital Media & Communications Manager (Contract)
                 </Heading>
                 <Text className="mt-3" tone="muted">
                   Remote · India · 40 hours/week · 3 months ·

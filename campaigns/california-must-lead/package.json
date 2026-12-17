@@ -5,9 +5,11 @@
   "scripts": {
     "dev": "convex dev",
     "deploy": "convex deploy",
-    "vendor": "cp node_modules/convex/dist/browser.bundle.js assets/js/vendor/convex.js"
+    "vendor": "cp node_modules/convex/dist/browser.bundle.js assets/js/vendor/convex.js",
+    "host": "sh tools/build_dist.sh && npx convex deploy -y && npx @convex-dev/static-hosting upload --prod --no-spa"
   },
   "dependencies": {
+    "@convex-dev/static-hosting": "^0.2.2",
     "convex": "^1.52.0"
   },
   "devDependencies": {

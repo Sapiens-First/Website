@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/careers/digital-media-communications-manager",
 });
 
-const copyLink = "underline underline-offset-4 hover:text-emphasis";
+const copyLink = "text-link underline underline-offset-4 hover:text-link-hover";
 
 const hiringSteps: { title: string; detail?: string }[] = [
   { title: "Application", detail: "10 min" },
@@ -317,10 +317,7 @@ export default function Page() {
           <Text>
             We review applications on a rolling basis and may not be able to
             reply to every one. If you need an accommodation, email{" "}
-            <a
-              className={cn(copyLink, "font-bold")}
-              href="mailto:hr@sapiensfirst.org"
-            >
+            <a className={copyLink} href="mailto:hr@sapiensfirst.org">
               hr@sapiensfirst.org
             </a>
             .

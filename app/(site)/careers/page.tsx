@@ -41,8 +41,8 @@ export default function Page() {
               >
                 <Heading
                   as="h3"
-                  className="group-hover:text-emphasis"
-                  size="md"
+                  className="group-hover:text-link-hover"
+                  size="title"
                 >
                   Digital Media & Communications Manager
                 </Heading>
@@ -50,7 +50,10 @@ export default function Page() {
                   Remote · India · 40 hours/week · 3 months ·
                   ₹60,000–₹80,000/month
                 </Text>
-                <Text className="mt-4 font-bold" size="sm">
+                <Text
+                  className="mt-4 text-link underline underline-offset-4 group-hover:text-link-hover"
+                  size="sm"
+                >
                   View role →
                 </Text>
               </Link>

@@ -10,6 +10,16 @@ describe("contentSecurityPolicy", () => {
     expect(policy).toContain("default-src 'self'");
   });
 
+  it("lets the special session page reach Convex and its fonts", () => {
+    const policy = contentSecurityPolicy("'self'");
+    expect(policy).toContain(
+      "connect-src 'self' https://deafening-lobster-487.convex.cloud wss://deafening-lobster-487.convex.cloud",
+    );
+    expect(policy).toContain("https://fonts.googleapis.com");
+    expect(policy).toContain("https://fonts.gstatic.com");
+    expect(policy).not.toContain("wary-curlew-825");
+  });
+
   it("allows only the embeds the site uses", () => {
     const frames = contentSecurityPolicy("'self'")
       .split("; ")
@@ -31,6 +41,7 @@ describe("navGroups", () => {
       group.links.map((link) => link.href),
     );
     expect(hrefs.filter((href) => href === "/join")).toEqual(["/join"]);
+    expect(hrefs).toContain("/action");
     expect(hrefs).not.toContain("/no-tech-kings/volunteer");
   });
 });

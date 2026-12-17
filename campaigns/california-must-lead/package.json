@@ -1,0 +1,16 @@
+{
+  "name": "california-must-lead",
+  "private": true,
+  "description": "Backend for aispecialsession.org (Convex). The site itself is static; see README.md.",
+  "scripts": {
+    "dev": "convex dev",
+    "deploy": "convex deploy",
+    "vendor": "cp node_modules/convex/dist/browser.bundle.js assets/js/vendor/convex.js"
+  },
+  "dependencies": {
+    "convex": "^1.52.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

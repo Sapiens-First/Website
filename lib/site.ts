@@ -52,6 +52,7 @@ export const navGroups: readonly {
     title: "Get Involved",
     links: [
       { label: "Join Discord", href: "/join" },
+      { label: "Special Session", href: "/action" },
       { label: "Calendar", href: "/calendar" },
       { label: "Local Groups", href: "/groups" },
       { label: "Donate", href: "/donate" },
@@ -95,15 +96,26 @@ export const publicCalendar = {
   subscriptionUrl: `webcal://calendar.google.com/calendar/ical/${encodedId}/public/basic.ics`,
 } as const;
 
+const actionConvexUrl = "https://deafening-lobster-487.convex.cloud";
+const actionConvexDevUrl = "https://wary-curlew-825.convex.cloud";
+
+function actionConnectSrc() {
+  const urls = [actionConvexUrl];
+  if (process.env.NODE_ENV === "development") urls.push(actionConvexDevUrl);
+  return urls
+    .flatMap((url) => [url, url.replace("https://", "wss://")])
+    .join(" ");
+}
+
 export function contentSecurityPolicy(frameAncestors: "'self'" | "'none'") {
   const dev = process.env.NODE_ENV === "development";
   return [
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
-    "style-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "img-src 'self' data: blob: https:",
-    "font-src 'self'",
-    "connect-src 'self'",
+    "font-src 'self' https://fonts.gstatic.com",
+    `connect-src 'self' ${actionConnectSrc()}`,
     "frame-src https://calendar.google.com https://padlet.com https://docs.google.com",
     `form-action 'self' https://accounts.google.com https://discord.com ${process.env.SUPABASE_URL ?? ""}`.trim(),
     "base-uri 'self'",

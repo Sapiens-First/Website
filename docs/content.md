@@ -14,6 +14,7 @@ Most copy lives in the page that shows it. Shared or structured content lives in
 | Navigation, social links, calendar | `lib/site.ts`                                                 |
 | Page copy                          | The page in `app/` or its component in `components/pages`     |
 | Images                             | `public/assets`                                               |
+| California special session         | `public/action` (static pages at `/action`)                   |
 
 ## Add a campaign
 

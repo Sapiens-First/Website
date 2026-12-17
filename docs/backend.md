@@ -41,7 +41,7 @@ Members link Discord from the dashboard. `connectDiscord` stores a random state 
 ## Security
 
 - **Headers** (`next.config.ts`, `proxy.ts`): `nosniff`, referrer policy, permissions policy and a Content-Security-Policy built by `contentSecurityPolicy()` in `lib/site.ts`. Account routes add `frame-ancestors 'none'`, `X-Frame-Options: DENY` and `Cache-Control: private, no-store`.
-- **Content-Security-Policy:** scripts, styles, fonts and connections are same-origin; frames are limited to Google Calendar, Padlet and Google Forms; forms may only post to the site, Google, Discord and Supabase. Adding a new embed or third-party script means updating that function.
+- **Content-Security-Policy:** scripts and connections are same-origin, plus the Convex deployment used by `/action` and the Google Fonts files that campaign loads. Frames are limited to Google Calendar, Padlet and Google Forms. Forms may only post to the site, Google, Discord and Supabase. Adding a new embed or third-party script means updating that function.
 - **Bot protection:** every public form action calls `passesBotCheck()`. `next.config.ts` must stay wrapped in `withBotId`.
 - **Database:** every table has row-level security. Public writes go through `security definer` functions with an empty `search_path`, and private helpers live in non-public schemas.
 - **Secrets:** only in Vercel and `.env.local`, never in code, logs or URLs.

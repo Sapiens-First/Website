@@ -1,6 +1,6 @@
 # Architecture
 
-The site is a Next.js 16 App Router application in TypeScript, styled with Tailwind CSS v4 and deployed on Vercel. Supabase (Postgres and Auth) is the source of all data. There is no separate API server: pages read data on the server, and forms write through Server Actions.
+The site is a Next.js 16 App Router application in TypeScript, styled with Tailwind CSS v4 and deployed on Vercel. Supabase (Postgres and Auth) is the source of all data, except the California special-session pages at `/action`. Those pages are static files in `public/action`, and their sign-ups and call logs go to Convex. There is no separate API server for the rest of the site: pages read data on the server, and forms write through Server Actions.
 
 ## Folders
 
@@ -18,6 +18,8 @@ The site is a Next.js 16 App Router application in TypeScript, styled with Tailw
 | `components/members`        | Join, onboarding, agreement and dashboard                                                          |
 | `lib`                       | Server and shared logic: Supabase clients, validation, site config, campaign content, Atlas model  |
 | `supabase/migrations`       | SQL migrations for the database (see [database](database.md))                                      |
+| `public/action`             | The California special-session campaign, served at `/action`                                        |
+| `campaigns/california-must-lead` | Convex functions for that campaign. Deploy with `npx convex deploy` from that folder; the Next.js build does not deploy them |
 | `scripts`                   | Vitest tests, one file per feature, and the shared mocks in `fakes.ts`                             |
 | `proxy.ts`                  | Request proxy (Next 16's middleware) that refreshes the Supabase session on account routes         |
 | `instrumentation-client.ts` | Vercel BotID setup for pages whose forms post                                                      |
@@ -35,6 +37,7 @@ Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]`
 | Sign-in, onboarding, agreement, dashboard  | `app/auth`, `app/(site)/{join,onboarding,agreement,dashboard}`, `lib/members`, `components/members`   |
 | Discord linking                            | `app/(site)/dashboard/discord-actions.ts`, `app/auth/discord`, `lib/members/discord.ts`               |
 | Atlas                                      | `app/(site)/atlas`, `components/atlas`, `lib/atlas`                                                   |
+| California special session                 | `public/action`, `campaigns/california-must-lead`                                                     |
 | No Tech Kings                              | `app/no-tech-kings`, `lib/no-tech-kings`, `components/pages/ntk*.tsx`                                 |
 | Email to the Governor                      | `app/no-tech-kings/act`, `lib/no-tech-kings/act.ts`, `components/pages/email-governor.tsx`            |
 | Journey model                              | `app/(site)/journey`, `lib/journey-model.ts`, `components/pages/growth-journey.tsx`                   |

@@ -33,7 +33,7 @@ Before finishing, run `npm run format:check`, `npm run lint`, `npm test`, `npm r
 - **Design system only.** Use tokens and the components in `components/ui` and `components/shared`. No hex colors, arbitrary values or hand-rolled type sizes in pages. Extend a component variant instead of copying classes.
 - **Server first.** Server Components by default; `"use client"` only where state or browser APIs are needed.
 - **Public forms** validate input, call `passesBotCheck()`, and write through a Supabase database function. See [backend](docs/backend.md).
-- **Data:** Supabase is the source of all data. A schema change ships as a migration in the same pull request. Never use the service client where the member's own session works.
+- **Data:** Supabase is the source of all data, except `/action`, which stores sign-ups and call logs in Convex (`campaigns/california-must-lead`). A Supabase schema change ships as a migration in the same pull request. Never use the service client where the member's own session works.
 - **Secrets** never go in code, logs, URLs or tests.
 - **Keep it minimal.** Strict TypeScript with no `any`, no code comments, no tiny helper files, no new dependencies without a clear need. Kebab-case file names.
 - **Keep docs true.** If a change makes a guide wrong, update the guide in the same pull request.

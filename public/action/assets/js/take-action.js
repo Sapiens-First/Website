@@ -120,9 +120,9 @@
 
   function nextButton(key) {
     const mark = loggable(key) && !state.done[key];
-    const already = state.done[key] ? `<span class="done-note"><span aria-hidden="true">✓</span> ${key === "becerra" ? "Done" : "Called"}. Thank you!</span>` : "";
+    const already = state.done[key] ? `<span class="done-note"><span aria-hidden="true">✓</span> ${key === "becerra" ? "Sent" : "Called"}. Thank you!</span>` : "";
     return `<div class="call-actions step-actions">
-      <button type="button" class="btn btn-red step-done" data-next="${key}" data-mark="${mark ? 1 : 0}">${mark ? "Done" : "Next"} <span aria-hidden="true">→</span></button>
+      <button type="button" class="btn btn-red step-done" data-next="${key}" data-mark="${mark ? 1 : 0}">${mark ? (key === "becerra" ? "I sent my email" : "Done") : "Next"} <span aria-hidden="true">→</span></button>
       ${already}
     </div>`;
   }
@@ -151,6 +151,7 @@
       </div>
       <div class="call-body">
         <p class="email-how"><strong>Write two to three sentences</strong> asking Governor-elect Becerra, as soon as he enters office, to call a special session dedicated to AI safety, pass AB 1, SB 27, SB 11, and SB 13, and freeze frontier AI development.</p>
+        <p class="step-tip"><strong>This page does not send your email.</strong> Open it in your email app or Gmail, press Send there, then come back and tap “I sent my email”.</p>
         <div class="email-form">
           <div class="field"><label for="em-to">To</label><input id="em-to" type="text" value="${escapeHtml(elect.email)}" readonly></div>
           <div class="field"><label for="em-subject">Subject</label><input id="em-subject" type="text" value="${escapeHtml(state.email.subject)}"></div>
@@ -494,6 +495,11 @@
         return;
       }
       report("click", "becerra"); // counted in the Call Clicks tab
+      const m = document.getElementById("em-msg");
+      if (m && mail.hasAttribute("data-need-body")) {
+        m.className = "form-msg ok";
+        m.textContent = "Your email is ready in your email app. Press Send there, then tap “I sent my email” below.";
+      }
       return; // the link itself opens the email app (or Gmail in a new tab)
     }
     const chip = e.target.closest(".chip");

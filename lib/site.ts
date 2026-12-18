@@ -37,7 +37,7 @@ export function pageMetadata({
 }
 
 export const actionCall = {
-  href: "/action/take-action",
+  href: "/action",
   label: "Take action",
   prompt: "Ask Governor-elect Becerra to call a special session on AI safety.",
 } as const;

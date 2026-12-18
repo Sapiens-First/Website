@@ -86,7 +86,7 @@ describe("action open graph image", () => {
 
 describe("actionCall", () => {
   it("sends the current campaign call to action to the special session", () => {
-    expect(actionCall.href).toBe("/action/take-action");
+    expect(actionCall.href).toBe("/action");
     expect(actionCall.label).toBe("Take action");
     expect(actionCall.prompt).toContain("Becerra");
     expect(actionCall.prompt).toContain("special session");

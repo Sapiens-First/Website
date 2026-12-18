@@ -48,7 +48,6 @@ export const navGroups: readonly {
       { label: "Our Story", href: "/about" },
       { label: "Careers", href: "/careers" },
       { label: "Human Charter", href: "/human-charter" },
-      { label: "No Tech Kings", href: "/no-tech-kings" },
     ],
   },
   {

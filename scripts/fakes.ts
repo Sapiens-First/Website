@@ -166,11 +166,6 @@ export const nextNavigation = {
   },
 };
 
-export const nextFont = {
-  Archivo_Black: () => ({ variable: "" }),
-  Inter: () => ({ variable: "" }),
-};
-
 export function form(entries: Record<string, string | string[]>) {
   const data = new FormData();
   for (const [name, value] of Object.entries(entries))

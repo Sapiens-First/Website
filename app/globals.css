@@ -83,40 +83,6 @@
     0 0 48px color-mix(in oklch, var(--color-coral) 35%, transparent);
 }
 
-[data-theme="ntk"] {
-  --color-background: #070707;
-  --color-foreground: #fffdf5;
-  --color-card: rgb(7 7 7 / 0.6);
-  --color-popover: #121212;
-  --color-muted: #1a1a18;
-  --color-muted-foreground: rgba(255, 253, 245, 0.76);
-  --color-subtle: rgb(255 253 245 / 0.05);
-  --color-inverse: #fffdf5;
-  --color-inverse-foreground: #070707;
-  --color-primary: #ffc928;
-  --color-primary-foreground: #18251f;
-  --color-primary-border: #ffc928;
-  --color-secondary: #fffdf5;
-  --color-accent: rgba(255, 253, 245, 0.12);
-  --color-emphasis: #ffc928;
-  --color-link: #ffc928;
-  --color-link-hover: #fffdf5;
-  --color-border: rgba(255, 253, 245, 0.16);
-  --color-border-strong: #fffdf5;
-  --color-input: rgba(255, 253, 245, 0.4);
-  --color-ring: #ffc928;
-  --color-destructive: #ffb4a8;
-  --color-frame: rgba(255, 253, 245, 0.16);
-  --font-display: var(--ntk-display), "Arial Black", sans-serif;
-  --font-body: var(--ntk-sans), system-ui, sans-serif;
-  --font-weight-heading: 400;
-  --leading-heading: 0.88;
-  --text-shadow-heading:
-    0 1px 2px rgb(0 0 0 / 0.1), 0 3px 2px rgb(0 0 0 / 0.1),
-    0 4px 8px rgb(0 0 0 / 0.1);
-  --blur-card: 8px;
-}
-
 @layer base {
   *,
   ::before,

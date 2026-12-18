@@ -41,7 +41,7 @@ describe("navGroups", () => {
     );
     expect(hrefs.filter((href) => href === "/join")).toEqual(["/join"]);
     expect(hrefs).toContain("/action");
-    expect(hrefs).not.toContain("/no-tech-kings/volunteer");
+    expect(hrefs).not.toContain("/no-tech-kings");
   });
 });
 

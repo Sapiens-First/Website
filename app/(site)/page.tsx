@@ -20,7 +20,6 @@ import {
   StepNetwork,
   InvolvedFire,
   StatGrid,
-  NtkFeature,
 } from "@/components/pages/home";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -51,7 +50,7 @@ const steps = [
 export const metadata: Metadata = pageMetadata({
   title: { absolute: "Sapiens First — Building the Pro-Human Movement" },
   description:
-    "Sapiens First is building the pro-human movement. Stand up to Big Tech, fight for democracy, and join our No Tech Kings campaign.",
+    "Sapiens First is building the pro-human movement. Stand up to Big Tech, fight for democracy, and push California to call a special session on AI safety.",
   path: "/",
 });
 
@@ -220,9 +219,6 @@ export default function Page() {
                 We imagine a world where technology serves the people, not just
                 a rich few.
               </Text>
-            </div>
-            <div className="mt-5 max-sm:mt-4">
-              <NtkFeature />
             </div>
           </Container>
         </Section>

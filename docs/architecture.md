@@ -7,7 +7,6 @@ The site is a Next.js 16 App Router application in TypeScript, styled with Tailw
 | Path                        | What lives there                                                                                   |
 | --------------------------- | -------------------------------------------------------------------------------------------------- |
 | `app/(site)`                | Pages that share the Sapiens First header and footer (`layout.tsx`), plus their `actions.ts` files |
-| `app/no-tech-kings`         | The No Tech Kings campaign, with its own theme, header and footer                                  |
 | `app/auth`                  | Route handlers for Google and Discord sign-in callbacks, sign-out and the header account lookup    |
 | `app/layout.tsx`            | Root HTML, fonts, analytics                                                                        |
 | `app/globals.css`           | Design tokens and base styles (see [design system](design-system.md))                              |
@@ -25,7 +24,7 @@ The site is a Next.js 16 App Router application in TypeScript, styled with Tailw
 
 ## Rendering
 
-Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]` is prerendered for each campaign in `lib/campaigns.ts`, and `/atlas` revalidates every 60 seconds. Account pages (`/join`, `/onboarding`, `/agreement`, `/dashboard`, `/atlas/me`) render per request. `/no-tech-kings/volunteer` redirects to `/join`. Keep a page static unless it reads cookies, headers or search params. Environment variables are read at build time, so changing one needs a redeploy.
+Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]` is prerendered for each campaign in `lib/campaigns.ts`, and `/atlas` revalidates every 60 seconds. Account pages (`/join`, `/onboarding`, `/agreement`, `/dashboard`, `/atlas/me`) render per request. `/no-tech-kings` and everything under it redirect to `/action`. Keep a page static unless it reads cookies, headers or search params. Environment variables are read at build time, so changing one needs a redeploy.
 
 ## Features
 
@@ -37,10 +36,8 @@ Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]`
 | Discord linking                            | `app/(site)/dashboard/discord-actions.ts`, `app/auth/discord`, `lib/members/discord.ts`               |
 | Atlas                                      | `app/(site)/atlas`, `components/atlas`, `lib/atlas`                                                   |
 | California special session                 | `app/(site)/action`, `lib/action`, `components/pages/action*.tsx`, `campaigns/california-must-lead`   |
-| No Tech Kings                              | `app/no-tech-kings`, `lib/no-tech-kings`, `components/pages/ntk*.tsx`                                 |
-| Email to the Governor                      | `app/no-tech-kings/act`, `lib/no-tech-kings/act.ts`, `components/pages/email-governor.tsx`            |
 | Journey model                              | `app/(site)/journey`, `lib/journey-model.ts`, `components/pages/growth-journey.tsx`                   |
-| SEO and sharing                            | `pageMetadata()` in `lib/site.ts`, `app/sitemap.ts`, `app/robots.ts`, `app/no-tech-kings/*-image.tsx` |
+| SEO and sharing                            | `pageMetadata()` in `lib/site.ts`, `app/sitemap.ts`, `app/robots.ts` |
 | Errors and loading                         | `error.tsx`, `loading.tsx` and `not-found.tsx` in `app`                                               |
 
 ## Request flow

@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/learn", destination: site.docsUrl, permanent: false },
+      { source: "/no-tech-kings", destination: "/action", permanent: false },
+      {
+        source: "/no-tech-kings/:path*",
+        destination: "/action",
+        permanent: false,
+      },
       { source: "/action/index.html", destination: "/action", permanent: true },
       {
         source: "/action/:page(take-action|more-info|call-newsom).html",

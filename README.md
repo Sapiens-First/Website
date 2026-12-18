@@ -1,6 +1,6 @@
 # Sapiens First website
 
-The public website of [Sapiens First](https://sapiensfirst.org): campaigns, membership, the Atlas of our roles and work, and the No Tech Kings campaign. Built with Next.js, TypeScript, Tailwind CSS and Supabase, deployed on Vercel.
+The public website of [Sapiens First](https://sapiensfirst.org): campaigns, membership, the Atlas of our roles and work, and the special session campaign. Built with Next.js, TypeScript, Tailwind CSS and Supabase, deployed on Vercel.
 
 ## Quick start
 

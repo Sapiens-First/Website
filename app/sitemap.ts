@@ -12,8 +12,6 @@ const routes = [
   "/circle",
   "/campaigns",
   ...Object.keys(campaigns).map((slug) => `/campaigns/${slug}`),
-  "/no-tech-kings",
-  "/no-tech-kings/act",
   "/action",
   "/action/take-action",
   "/action/more-info",

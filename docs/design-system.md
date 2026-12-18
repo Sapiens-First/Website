@@ -7,11 +7,10 @@ Every page is built from the tokens in `app/globals.css` and the components in `
 - **Tokens, not values.** Colors, fonts, weights, radius and shadows come from theme tokens. Tailwind's default palette, radius scale and extra weights are switched off, so only our tokens exist as classes.
 - **Components, not class strings.** Text uses `Text`, `Eyebrow` or `Heading`; boxes use `Card`; bands use `Section`; actions use `Button`; labels use `Badge`. A page only adds layout classes (grid, flex, gap, margin, width) on top.
 - **One place per decision.** Variants live in the component's `cva` definition. If two pages need the same new look, add a variant; do not copy classes.
-- **Themes are invisible to components.** Sapiens First and No Tech Kings share the same token names. Components never check the theme.
 
 ## Tokens
 
-All tokens live in `app/globals.css`: base values in `@theme static`, shadows in `@theme inline`, and the No Tech Kings overrides under `[data-theme="ntk"]`.
+All tokens live in `app/globals.css`: base values in `@theme static` and shadows in `@theme inline`.
 
 ### Semantic colors
 
@@ -34,15 +33,15 @@ All tokens live in `app/globals.css`: base values in `@theme static`, shadows in
 | destructive                      | Errors                             |
 | success                          | Success states                     |
 
-Values for both themes are in `app/globals.css`. Text on card, popover and accent uses `foreground`; text on secondary uses `primary-foreground`; text on inverse uses `inverse-foreground`. Tints are opacity on a base token (`bg-success/10`, `bg-blue/15`), not new tokens.
+Values are in `app/globals.css`. Text on card, popover and accent uses `foreground`; text on secondary uses `primary-foreground`; text on inverse uses `inverse-foreground`. Tints are opacity on a base token (`bg-success/10`, `bg-blue/15`), not new tokens.
 
 ### Decorative palette
 
-The same in both themes, for illustrations, charts and accent blocks: coral, yellow, blue, blue-light, purple, pink, peach, navy, glow, glow-soft, ember, white, black and discord. Use them for art and brand blocks, not for meaning (errors, success, links).
+For illustrations, charts and accent blocks: coral, yellow, blue, blue-light, purple, pink, peach, navy, glow, glow-soft, ember, white, black and discord. Use them for art and brand blocks, not for meaning (errors, success, links).
 
 ### Type, shape and depth
 
-Fonts, heading weight, heading line height, heading shadow and card blur are tokens too, so the No Tech Kings theme can change them without touching components.
+Fonts, heading weight, heading line height, heading shadow and card blur are tokens too.
 
 - Weights: `font-normal`, `font-medium`, `font-bold`, `font-extrabold` only.
 - Corners are square. The radius scale is removed; `rounded-full` is kept only for true circles (dots, avatars).
@@ -50,7 +49,7 @@ Fonts, heading weight, heading line height, heading shadow and card blur are tok
 
 ### Adding or changing a token
 
-Add the value to `@theme static`, add the No Tech Kings value if it differs, and add a row above. Never add a hex value in a component; the only exceptions are photography, illustration skin tones, third-party logos and Open Graph images, which cannot read CSS variables.
+Add the value to `@theme static` and add a row above. Never add a hex value in a component; the only exceptions are photography, illustration skin tones, third-party logos and Open Graph images, which cannot read CSS variables.
 
 ## Components
 

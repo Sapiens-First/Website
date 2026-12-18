@@ -7,9 +7,6 @@ Most copy lives in the page that shows it. Shared or structured content lives in
 | Content                            | File                                                          |
 | ---------------------------------- | ------------------------------------------------------------- |
 | Campaigns                          | `lib/campaigns.ts`                                            |
-| No Tech Kings copy and FAQ         | `lib/no-tech-kings/copy.ts`                                   |
-| No Tech Kings links                | `lib/no-tech-kings/config.ts`                                 |
-| Email to the Governor templates    | `lib/no-tech-kings/act.ts`                                    |
 | Member agreement                   | `lib/members/profile.ts` (`commitments`, `AGREEMENT_VERSION`) |
 | Navigation, social links, calendar | `lib/site.ts`                                                 |
 | Page copy                          | The page in `app/` or its component in `components/pages`     |

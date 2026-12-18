@@ -41,6 +41,7 @@ export const actionCall = {
   label: "Take action",
   prompt:
     "Tell Becerra: call a special session and freeze frontier AI development.",
+  shortPrompt: "Tell Becerra: freeze frontier AI.",
 } as const;
 
 type NavLink = { label: string; href: string; external?: boolean };

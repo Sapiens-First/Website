@@ -91,6 +91,10 @@ describe("actionCall", () => {
     expect(actionCall.prompt).toContain("Becerra");
     expect(actionCall.prompt).toContain("special session");
     expect(actionCall.prompt).toContain("freeze frontier AI");
+    expect(actionCall.shortPrompt).toContain("Becerra");
+    expect(actionCall.shortPrompt.length).toBeLessThan(
+      actionCall.prompt.length,
+    );
   });
 });
 

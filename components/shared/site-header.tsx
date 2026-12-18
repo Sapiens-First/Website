@@ -29,15 +29,20 @@ function ActionBanner() {
   return (
     <Link
       href={actionCall.href}
-      className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b-2 border-border-strong bg-primary px-4 py-2.5 text-center text-primary-foreground focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-foreground"
+      className="sticky top-16 z-30 flex h-10 items-center justify-center gap-3 border-b-2 border-border-strong bg-primary px-4 text-primary-foreground focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-foreground sm:top-18"
     >
-      <Text as="span" size="sm" className="font-bold text-primary-foreground">
-        {actionCall.prompt}
+      <Text
+        as="span"
+        size="sm"
+        className="min-w-0 truncate font-bold text-primary-foreground"
+      >
+        <span className="md:hidden">{actionCall.shortPrompt}</span>
+        <span className="max-md:hidden">{actionCall.prompt}</span>
       </Text>
       <Text
         as="span"
         size="sm"
-        className="font-display font-extrabold tracking-wide text-primary-foreground uppercase"
+        className="shrink-0 font-display font-extrabold tracking-wide whitespace-nowrap text-primary-foreground uppercase"
       >
         {actionCall.label} <span aria-hidden="true">→</span>
       </Text>
@@ -89,7 +94,6 @@ export function SiteHeader() {
 
   return (
     <>
-      {!isCurrent(path, "/action") && <ActionBanner />}
       <header
         data-scrolled={scrolled ? "" : undefined}
         className="sticky top-0 z-40 flex h-16 items-center gap-2 border-b border-border bg-background px-4 transition-[background-color,box-shadow] duration-300 data-scrolled:bg-background/85 data-scrolled:shadow-md data-scrolled:shadow-foreground/8 data-scrolled:backdrop-blur-md sm:h-18 sm:gap-3 sm:px-6 lg:px-10"
@@ -252,6 +256,7 @@ export function SiteHeader() {
           </SheetContent>
         </Sheet>
       </header>
+      {!isCurrent(path, "/action") && <ActionBanner />}
     </>
   );
 }

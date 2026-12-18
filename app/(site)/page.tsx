@@ -2,7 +2,7 @@ import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/site";
+import { actionCall, pageMetadata } from "@/lib/site";
 import {
   HeroArt,
   HeroCopy,
@@ -20,6 +20,7 @@ import {
   StepNetwork,
   InvolvedFire,
   StatGrid,
+  ActionFeature,
 } from "@/components/pages/home";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -50,7 +51,7 @@ const steps = [
 export const metadata: Metadata = pageMetadata({
   title: { absolute: "Sapiens First — Building the Pro-Human Movement" },
   description:
-    "Sapiens First is building the pro-human movement. Stand up to Big Tech, fight for democracy, and push California to call a special session on AI safety.",
+    "Sapiens First is building the pro-human movement. Stand up to Big Tech, fight for democracy, and ask Governor-elect Becerra to call a special session on AI safety.",
   path: "/",
 });
 
@@ -64,19 +65,6 @@ export default function Page() {
             className="isolate before:pointer-events-none before:absolute before:top-[16%] before:right-[-20%] before:z-0 before:aspect-1000/589 before:w-[112%] before:-rotate-9 before:content-[''] before:[background:radial-gradient(circle,color-mix(in_srgb,var(--color-coral)_25%,transparent)_1px,transparent_1.3px)_0_0/5px_5px,color-mix(in_srgb,var(--color-coral)_5.5%,transparent)] before:[mask:url(/assets/us.svg)_center/contain_no-repeat] max-sm:before:top-[13%] max-sm:before:right-[-26%] max-sm:before:w-[120%]"
           >
             <HeroEmbers />
-            <Button
-              asChild
-              variant="announcement"
-              size="sm"
-              className="relative z-2 mb-6 w-max max-w-full lg:mb-8"
-            >
-              <Link href="/action">
-                <span>
-                  <strong>New:</strong> Tell Becerra to call a special session
-                  on AI safety →
-                </span>
-              </Link>
-            </Button>
             <Heading
               as="h1"
               size="display"
@@ -95,10 +83,10 @@ export default function Page() {
             </Text>
             <div className="relative z-2 flex flex-wrap gap-3 lg:gap-4">
               <Button asChild variant="primary" size="lg">
-                <Link href="/join">Join as member →</Link>
+                <Link href={actionCall.href}>{actionCall.label} →</Link>
               </Button>
               <Button asChild variant="secondary" size="lg">
-                <Link href="/donate">Donate →</Link>
+                <Link href="/join">Join as member →</Link>
               </Button>
             </div>
             <a
@@ -219,6 +207,9 @@ export default function Page() {
                 We imagine a world where technology serves the people, not just
                 a rich few.
               </Text>
+            </div>
+            <div className="mt-5 max-sm:mt-4">
+              <ActionFeature />
             </div>
           </Container>
         </Section>

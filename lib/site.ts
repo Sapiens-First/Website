@@ -35,6 +35,14 @@ export function pageMetadata({
   };
 }
 
+export const actionCall = {
+  href: "/action",
+  label: "Take action",
+  prompt:
+    "Tell Becerra: call a special session and freeze frontier AI development.",
+  shortPrompt: "Tell Becerra: freeze frontier AI.",
+} as const;
+
 type NavLink = { label: string; href: string; external?: boolean };
 
 export const navGroups: readonly {

@@ -4,14 +4,14 @@ Most copy lives in the page that shows it. Shared or structured content lives in
 
 ## Where content lives
 
-| Content                            | File                                                          |
-| ---------------------------------- | ------------------------------------------------------------- |
-| Campaigns                          | `lib/campaigns.ts`                                            |
-| Member agreement                   | `lib/members/profile.ts` (`commitments`, `AGREEMENT_VERSION`) |
-| Navigation, social links, calendar | `lib/site.ts`                                                 |
-| Page copy                          | The page in `app/` or its component in `components/pages`     |
-| Images                             | `public/assets`                                               |
-| California special session         | `app/(site)/action`; config, call scripts and links in `lib/action/campaign.ts`; legislators in `lib/action/legislators.json` |
+| Content                                                 | File                                                                                                                          |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Campaigns                                               | `lib/campaigns.ts`                                                                                                            |
+| Member agreement                                        | `lib/members/profile.ts` (`commitments`, `AGREEMENT_VERSION`)                                                                 |
+| Navigation, social links, calendar, current action call | `lib/site.ts` (`actionCall` links to `/action`)                                                                               |
+| Page copy                                               | The page in `app/` or its component in `components/pages`                                                                     |
+| Images                                                  | `public/assets`                                                                                                               |
+| California special session                              | `app/(site)/action`; config, call scripts and links in `lib/action/campaign.ts`; legislators in `lib/action/legislators.json` |
 
 ## Add a campaign
 

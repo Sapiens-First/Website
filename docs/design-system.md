@@ -33,11 +33,11 @@ All tokens live in `app/globals.css`: base values in `@theme static` and shadows
 | destructive                      | Errors                             |
 | success                          | Success states                     |
 
-Values for both themes are in `app/globals.css`. Text on card, popover and accent uses `foreground`; text on secondary uses `primary-foreground`; text on inverse uses `inverse-foreground`. Tints are opacity on a base token (`bg-success/10`, `bg-blue/15`), not new tokens.
+Values are in `app/globals.css`. Text on card, popover and accent uses `foreground`; text on secondary uses `primary-foreground`; text on inverse uses `inverse-foreground`. Tints are opacity on a base token (`bg-success/10`, `bg-blue/15`), not new tokens.
 
 ### Decorative palette
 
-The same in both themes, for illustrations, charts and accent blocks: coral, yellow, blue, blue-light, purple, pink, peach, navy, glow, glow-soft, ember, white, black and discord. Use them for art and brand blocks, not for meaning (errors, success, links).
+For illustrations, charts and accent blocks: coral, yellow, blue, blue-light, purple, pink, peach, navy, glow, glow-soft, ember, white, black and discord. Use them for art and brand blocks, not for meaning (errors, success, links).
 
 ### Type, shape and depth
 

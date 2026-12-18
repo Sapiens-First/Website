@@ -7,6 +7,8 @@ export const site = {
     "https://www.zeffy.com/en-US/donation-form/support-sapiens-first",
 } as const;
 
+export const atlasPublic: boolean = false;
+
 export function pageMetadata({
   title,
   description,
@@ -70,7 +72,7 @@ export const navGroups: readonly {
   {
     title: "Resources",
     links: [
-      { label: "Atlas", href: "/atlas" },
+      ...(atlasPublic ? [{ label: "Atlas", href: "/atlas" }] : []),
       { label: "Policy", href: "/policy" },
       { label: "Privacy", href: "/privacy" },
     ],

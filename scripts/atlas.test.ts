@@ -187,6 +187,28 @@ describe("loadHolderNames", () => {
   });
 });
 
+describe("public routes", () => {
+  it("answers /atlas and /atlas/me with not found", async () => {
+    const atlas = await import("@/app/(site)/atlas/page");
+    const mine = await import("@/app/(site)/atlas/me/page");
+    const loading = await import("@/app/(site)/atlas/me/loading");
+    await expect(atlas.default()).rejects.toMatchObject({
+      digest: "NEXT_HTTP_ERROR_FALLBACK;404",
+    });
+    await expect(mine.default()).rejects.toMatchObject({
+      digest: "NEXT_HTTP_ERROR_FALLBACK;404",
+    });
+    expect(() => loading.default()).toThrow(
+      expect.objectContaining({ digest: "NEXT_HTTP_ERROR_FALLBACK;404" }),
+    );
+    expect(atlas.metadata.robots).toEqual({ index: false, follow: false });
+    expect(mine.metadata.robots).toEqual({ index: false, follow: false });
+    expect(JSON.stringify(atlas.metadata)).not.toContain("Atlas");
+    expect(JSON.stringify(mine.metadata)).not.toContain("/atlas");
+    expect(mine.dynamic).toBe("force-static");
+  });
+});
+
 describe("loadMyRoles", () => {
   it("maps the roles and fills missing text", async () => {
     const supabase = fakeSupabase();

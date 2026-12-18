@@ -30,7 +30,7 @@ Sign-in is Google OAuth. Google returns to this site, and Supabase Auth opens th
 1. `/join` posts to `signInWithGoogle` (`app/auth/actions.ts`), which stores the return path and a one-time state, then redirects to Google with this site's `/auth/callback` as the return address.
 2. `/auth/callback` checks the state, exchanges Google's code for an ID token, opens the Supabase session with `signInWithIdToken`, makes sure a `profiles` row exists and sends the member to onboarding.
 3. `getMembershipAccess()` (`lib/members/access.ts`) guards member pages: signed in → profile complete → current agreement accepted. It redirects to the missing step.
-4. Return paths go through `memberReturnPath`, which only allows a fixed list, so redirects cannot leave the site.
+4. Return paths go through `memberReturnPath`, which only allows a fixed list, so redirects cannot leave the site. `/atlas/me` is on that list only while `atlasPublic` is `true`.
 
 Always verify the user on the server with `getUser()`; never trust a client-side flag. Sign-out is a `POST` that checks the request origin.
 

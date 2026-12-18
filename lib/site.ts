@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 export const site = {
   url: "https://sapiensfirst.org",
   themeColor: "#fffdf5",
-  docsUrl: "https://docs.sapiensfirst.org",
   donationUrl:
     "https://www.zeffy.com/en-US/donation-form/support-sapiens-first",
 } as const;
@@ -71,11 +70,6 @@ export const navGroups: readonly {
   {
     title: "Resources",
     links: [
-      {
-        label: "Learn ↗",
-        href: site.docsUrl,
-        external: true,
-      },
       { label: "Atlas", href: "/atlas" },
       { label: "Policy", href: "/policy" },
       { label: "Privacy", href: "/privacy" },

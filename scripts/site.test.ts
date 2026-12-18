@@ -1,6 +1,8 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { contentSecurityPolicy, navGroups, pageMetadata } from "@/lib/site";
+
+const removedApp = /sapiens[\s_-]?os/i;
 
 describe("contentSecurityPolicy", () => {
   it("locks down framing, plugins and base URLs", () => {
@@ -42,6 +44,41 @@ describe("navGroups", () => {
     expect(hrefs.filter((href) => href === "/join")).toEqual(["/join"]);
     expect(hrefs).toContain("/action");
     expect(hrefs).not.toContain("/no-tech-kings");
+    expect(hrefs).not.toContain("/app");
+    expect(
+      navGroups
+        .flatMap((group) => group.links.map((link) => link.label))
+        .join("\n"),
+    ).not.toMatch(removedApp);
+  });
+});
+
+describe("removed learning app", () => {
+  it("is absent from pages, copy, sitemap and downloads", async () => {
+    const sitemap = (await import("@/app/sitemap")).default;
+    expect(sitemap().map((entry) => new URL(entry.url).pathname)).not.toContain(
+      "/app",
+    );
+
+    const hits: string[] = [];
+    const visit = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const full = `${dir}/${entry.name}`;
+        if (removedApp.test(entry.name)) hits.push(full);
+        if (entry.isDirectory()) {
+          visit(full);
+          continue;
+        }
+        if (!/\.(tsx?|jsx?|md|json|css|svg|html|txt|xml)$/.test(entry.name)) {
+          continue;
+        }
+        if (removedApp.test(readFileSync(full, "utf8"))) hits.push(full);
+      }
+    };
+    for (const root of ["app", "components", "lib", "docs", "public"]) {
+      visit(root);
+    }
+    expect(hits).toEqual([]);
   });
 });
 

@@ -1,9 +1,19 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getAuthConfig, privateResponse } from "@/lib/supabase";
-import { contentSecurityPolicy } from "@/lib/site";
+import { atlasPublic, contentSecurityPolicy } from "@/lib/site";
 
 export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  if (
+    !atlasPublic &&
+    (pathname === "/atlas" || pathname.startsWith("/atlas/"))
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/404";
+    return NextResponse.rewrite(url);
+  }
+  if (pathname === "/atlas") return NextResponse.next();
   const { url, key, secure } = getAuthConfig();
   let response = NextResponse.next({ request });
   const supabase = createServerClient(url, key, {
@@ -47,6 +57,7 @@ export const config = {
     "/onboarding/:path*",
     "/agreement/:path*",
     "/dashboard/:path*",
-    "/atlas/me",
+    "/atlas",
+    "/atlas/:path*",
   ],
 };

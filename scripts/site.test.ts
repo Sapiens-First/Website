@@ -1,6 +1,16 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
-import { contentSecurityPolicy, navGroups, pageMetadata } from "@/lib/site";
+import robots from "@/app/robots";
+import sitemap from "@/app/sitemap";
+import { proxy } from "@/proxy";
+import {
+  contentSecurityPolicy,
+  navGroups,
+  pageMetadata,
+  site,
+} from "@/lib/site";
 
 describe("contentSecurityPolicy", () => {
   it("locks down framing, plugins and base URLs", () => {
@@ -42,6 +52,47 @@ describe("navGroups", () => {
     expect(hrefs.filter((href) => href === "/join")).toEqual(["/join"]);
     expect(hrefs).toContain("/action");
     expect(hrefs).not.toContain("/no-tech-kings");
+    expect(hrefs.filter((href) => href.startsWith("/atlas"))).toEqual([]);
+  });
+});
+
+describe("unpublished atlas", () => {
+  function sourceFiles(dir: string): string[] {
+    return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      if (entry.name === "atlas") return [];
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) return sourceFiles(path);
+      return entry.name.endsWith(".ts") || entry.name.endsWith(".tsx")
+        ? [path]
+        : [];
+    });
+  }
+
+  it("is omitted from search results and rewritten to the site 404", async () => {
+    const paths = sitemap().map((entry) => new URL(entry.url).pathname);
+    expect(paths.filter((path) => path.startsWith("/atlas"))).toEqual([]);
+    expect(robots()).toEqual({
+      rules: { userAgent: "*", allow: "/", disallow: "/atlas" },
+      sitemap: `${site.url}/sitemap.xml`,
+    });
+    const hidden = await Promise.all(
+      ["/atlas", "/atlas/me", "/atlas/nope"].map((path) =>
+        proxy(new NextRequest(`https://sapiensfirst.org${path}`)),
+      ),
+    );
+    for (const response of hidden) {
+      expect(response.headers.get("x-middleware-rewrite")).toBe(
+        "https://sapiensfirst.org/404",
+      );
+    }
+  });
+
+  it("is not linked from public pages or shared chrome", () => {
+    const link = /href\s*[:=]\s*[{"'`]\/atlas/;
+    const linked = ["app", "components"]
+      .flatMap(sourceFiles)
+      .filter((path) => link.test(readFileSync(path, "utf8")));
+    expect(linked).toEqual([]);
   });
 });
 

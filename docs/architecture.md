@@ -24,7 +24,7 @@ The site is a Next.js 16 App Router application in TypeScript, styled with Tailw
 
 ## Rendering
 
-Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]` is prerendered for each campaign in `lib/campaigns.ts`, and `/atlas` revalidates every 60 seconds. Account pages (`/join`, `/onboarding`, `/agreement`, `/dashboard`, `/atlas/me`) render per request. `/no-tech-kings` and everything under it redirect to `/action`. Keep a page static unless it reads cookies, headers or search params. Environment variables are read at build time, so changing one needs a redeploy.
+Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]` is prerendered for each campaign in `lib/campaigns.ts`. Account pages (`/join`, `/onboarding`, `/agreement`, `/dashboard`) render per request. Atlas is withheld while `atlasPublic` in `lib/site.ts` is `false`. `proxy.ts` rewrites `/atlas` and everything under it to the site 404 before the page renders, the pages call `notFound()` as well, and the menu, footer, sitemap and robots file omit them. To publish Atlas, set `atlasPublic` to `true` and set `dynamic` in `app/(site)/atlas/me/page.tsx` back to `"force-dynamic"`. The proxy already matches those routes: once the flag is on, `/atlas/me` refreshes the session and `/atlas` is served as a normal page. When it is public, `/atlas` revalidates every 60 seconds and `/atlas/me` renders per request. `/no-tech-kings` and everything under it redirect to `/action`. Keep a page static unless it reads cookies, headers or search params. Environment variables are read at build time, so changing one needs a redeploy.
 
 ## Features
 
@@ -45,7 +45,7 @@ Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]`
 1. **Static pages** are served from Vercel's cache. Interactive parts hydrate as client components.
 2. **Forms** call a Server Action next to the route; see [backend](backend.md) for the pattern every action follows.
 3. **Account routes** pass through `proxy.ts`, which refreshes the Supabase session cookie and marks the response private. The page then verifies the user on the server with `getMembershipAccess()` and redirects to join, onboarding or the agreement if a step is missing.
-4. **Atlas** loads public rows through a 60-second cache. Holder names load per request for signed-in members (see [database](database.md)).
+4. **Atlas** is unpublished. `proxy.ts` rewrites `/atlas` and `/atlas/me` to the site 404. The circles, roles and holder-name code stay in `app/(site)/atlas`, `components/atlas` and `lib/atlas`. When `atlasPublic` is `true`, public rows load through a 60-second cache and holder names load per request for signed-in members (see [database](database.md)).
 
 ## Environment variables
 

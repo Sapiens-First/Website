@@ -7,24 +7,30 @@ import {
 import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
-import { pageMetadata } from "@/lib/site";
+import { atlasPublic, pageMetadata } from "@/lib/site";
 import { loadPublicAtlas } from "@/lib/atlas/data";
 import { AtlasExplorer } from "@/components/atlas/atlas-explorer";
 import { AtlasRolesLink, HoldersProvider } from "@/components/atlas/holders";
 import { Eyebrow, Text } from "@/components/shared/text";
 import { Container } from "@/components/shared/container";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Atlas",
-  description: "Explore Sapiens First's circles, roles and responsibilities.",
-  path: "/atlas",
-  ogDescription: "A map of our circles and roles, and what each one is for.",
-});
+export const metadata: Metadata = atlasPublic
+  ? pageMetadata({
+      title: "Atlas",
+      description:
+        "Explore Sapiens First's circles, roles and responsibilities.",
+      path: "/atlas",
+      ogDescription:
+        "A map of our circles and roles, and what each one is for.",
+    })
+  : { robots: { index: false, follow: false } };
 
 export const revalidate = 60;
 
 export default async function Page() {
+  if (!atlasPublic) notFound();
   if (!process.env.SUPABASE_URL || !process.env.SUPABASE_PUBLISHABLE_KEY) {
     return (
       <Container as="main" width="narrow" className="pt-20 pb-16">

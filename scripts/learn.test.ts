@@ -3,21 +3,42 @@ import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 import { learnPublic } from "@/lib/flags";
 import { navGroups } from "@/lib/navigation";
+import { siteRoutes } from "@/lib/routes";
 import { site } from "@/lib/site";
 import { config, isHiddenPath, proxy } from "../proxy";
 import { sourceFiles } from "./test-utils";
 
+const learnRoute = siteRoutes.find((route) => route.path === "/learn");
+
 describe("learn and the handbook", () => {
-  it("stays out of the menu and footer", () => {
+  it("is listed in the registry for the menu and sitemap", () => {
+    expect(learnRoute?.nav).toEqual({
+      group: "Resources",
+      label: "Learn",
+      order: 0,
+    });
+    expect(learnRoute?.sitemap).toBeDefined();
+    expect(learnRoute?.published).toBe(learnPublic);
+  });
+
+  it("appears in the menu and footer only while published", () => {
     const resources = navGroups.find((group) => group.title === "Resources");
     const hrefs = navGroups.flatMap((group) =>
       group.links.map((link) => link.href),
     );
-    expect(resources?.links).not.toContainEqual(
-      expect.objectContaining({ href: "/learn" }),
-    );
-    expect(hrefs).not.toContain("/learn");
-    expect(hrefs.join("\n")).not.toContain("docs.sapiensfirst.org");
+    if (learnPublic) {
+      expect(resources?.links).toContainEqual({
+        label: "Learn",
+        href: "/learn",
+      });
+      expect(hrefs).toContain("/learn");
+    } else {
+      expect(resources?.links).not.toContainEqual(
+        expect.objectContaining({ href: "/learn" }),
+      );
+      expect(hrefs).not.toContain("/learn");
+      expect(hrefs.join("\n")).not.toContain("docs.sapiensfirst.org");
+    }
   });
 
   it("is not linked from pages or config", () => {
@@ -56,10 +77,10 @@ describe("learn and the handbook", () => {
     }
   });
 
-  it("leaves /learn out of the sitemap", async () => {
+  it("lists /learn in the sitemap only while published", async () => {
     const { default: sitemap } = await import("@/app/sitemap");
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toContain(`${site.url}/about`);
-    expect(urls.some((url) => url.includes("/learn"))).toBe(false);
+    expect(urls.some((url) => url.includes("/learn"))).toBe(learnPublic);
   });
 });

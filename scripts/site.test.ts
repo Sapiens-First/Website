@@ -111,7 +111,11 @@ describe("unpublished atlas", () => {
     const paths = sitemap().map((entry) => new URL(entry.url).pathname);
     expect(paths.filter((path) => path.startsWith("/atlas"))).toEqual([]);
     expect(robots()).toEqual({
-      rules: { userAgent: "*", allow: "/", disallow: "/atlas" },
+      rules: {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/atlas", "/campaigns"],
+      },
       sitemap: `${site.url}/sitemap.xml`,
     });
     const hidden = await Promise.all(
@@ -146,10 +150,7 @@ function sourceFiles(dir: string): string[] {
 describe("learn and the handbook", () => {
   it("stays out of the menu and footer", () => {
     const resources = navGroups.find((group) => group.title === "Resources");
-    expect(resources?.links.map((link) => link.label)).toEqual([
-      "Policy",
-      "Privacy",
-    ]);
+    expect(resources?.links.map((link) => link.label)).toEqual(["Privacy"]);
     const hrefs = navGroups.flatMap((group) =>
       group.links.map((link) => link.href),
     );

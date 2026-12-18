@@ -9,6 +9,8 @@ export const site = {
 
 export const atlasPublic: boolean = false;
 
+export const campaignsPublic: boolean = false;
+
 export function pageMetadata({
   title,
   description,
@@ -47,6 +49,8 @@ export const actionCall = {
 
 type NavLink = { label: string; href: string; external?: boolean };
 
+export const policyPublished: boolean = false;
+
 export const navGroups: readonly {
   title: string;
   links: readonly NavLink[];
@@ -73,7 +77,7 @@ export const navGroups: readonly {
     title: "Resources",
     links: [
       ...(atlasPublic ? [{ label: "Atlas", href: "/atlas" }] : []),
-      { label: "Policy", href: "/policy" },
+      ...(policyPublished ? [{ label: "Policy", href: "/policy" }] : []),
       { label: "Privacy", href: "/privacy" },
     ],
   },

@@ -1,7 +1,13 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path/posix";
+import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { FunctionArgs } from "convex/server";
 import { api } from "@/convex/_generated/api";
 import { campaignId } from "@/convex/schema";
+import sitemap from "@/app/sitemap";
+import { config, proxy } from "../proxy";
+import { campaignsPublic } from "@/lib/site";
 import { backend, convex, form } from "./fakes";
 import { passesBotCheck } from "@/lib/validation";
 import { campaigns, type CampaignId } from "@/lib/campaigns";
@@ -146,5 +152,58 @@ describe("saveCampaignSignature", () => {
       throw new Error("down");
     });
     expect(await sign(signature)).toEqual(failed);
+  });
+});
+
+function sourceFiles(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    if (entry.name === "campaigns" || entry.name === "_policy") return [];
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return sourceFiles(path);
+    return /\.(ts|tsx)$/.test(entry.name) ? [path] : [];
+  });
+}
+
+describe("unpublished campaigns", () => {
+  it("stays unpublished", () => {
+    expect(campaignsPublic).toBe(false);
+  });
+
+  it("is omitted from the sitemap and rewritten to the site 404", async () => {
+    const paths = sitemap().map((entry) => new URL(entry.url).pathname);
+    expect(paths.filter((path) => path.startsWith("/campaigns"))).toEqual([]);
+    expect(config.matcher).toEqual(
+      expect.arrayContaining(["/campaigns", "/campaigns/:path*"]),
+    );
+    expect(readFileSync("proxy.ts", "utf8")).toContain(
+      'if (pathname === "/campaigns" || pathname.startsWith("/campaigns/"))',
+    );
+    const hidden = await Promise.all(
+      [
+        "/campaigns",
+        "/campaigns/stop-1984",
+        "/campaigns/citizens-dividend",
+        "/campaigns/nope",
+      ].map((path) =>
+        proxy(new NextRequest(`https://sapiensfirst.org${path}`)),
+      ),
+    );
+    for (const response of hidden) {
+      expect(response.headers.get("x-middleware-rewrite")).toBe(
+        "https://sapiensfirst.org/404",
+      );
+    }
+  });
+
+  it("is not linked from public pages", () => {
+    const link = /href\s*[:=]\s*[{"'`]\/campaigns/;
+    const linked = ["app", "components"]
+      .flatMap(sourceFiles)
+      .filter((path) => path !== "components/pages/campaign.tsx")
+      .filter((path) => link.test(readFileSync(path, "utf8")));
+    expect(linked.toSorted()).toEqual(["app/(site)/circle/page.tsx"]);
+    expect(readFileSync("app/(site)/circle/page.tsx", "utf8")).toContain(
+      "campaignsPublic",
+    );
   });
 });

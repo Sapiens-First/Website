@@ -8,7 +8,7 @@ import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, policyPublished } from "@/lib/site";
 import { CycleNodes } from "@/components/pages/cycle-nodes";
 import {
   HeroFlock,
@@ -120,9 +120,11 @@ export default function Page() {
                 building the political power to make sure it reshapes them for
                 the better.
               </Text>
-              <Button asChild variant="link" className="mt-4">
-                <Link href="/policy">Read our Recommendations →</Link>
-              </Button>
+              {policyPublished ? (
+                <Button asChild variant="link" className="mt-4">
+                  <Link href="/policy">Read our Recommendations →</Link>
+                </Button>
+              ) : null}
             </div>
             <FocusConverge />
           </Container>

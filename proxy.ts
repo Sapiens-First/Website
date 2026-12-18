@@ -1,6 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { convexAuthNextjsProxy, privateResponse } from "@/lib/convex";
-import { atlasPublic, contentSecurityPolicy } from "@/lib/site";
+import {
+  atlasPublic,
+  campaignsPublic,
+  contentSecurityPolicy,
+} from "@/lib/site";
 
 export function isHiddenPath(pathname: string) {
   return pathname === "/learn" || pathname.startsWith("/learn/");
@@ -23,7 +27,17 @@ export async function proxy(request: NextRequest) {
     url.pathname = "/404";
     return NextResponse.rewrite(url);
   }
+  if (
+    !campaignsPublic &&
+    (pathname === "/campaigns" || pathname.startsWith("/campaigns/"))
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/404";
+    return NextResponse.rewrite(url);
+  }
   if (pathname === "/atlas") return NextResponse.next();
+  if (pathname === "/campaigns" || pathname.startsWith("/campaigns/"))
+    return NextResponse.next();
   const response = await refreshSession(request);
   response.headers.set("X-Frame-Options", "DENY");
   response.headers.set(
@@ -45,5 +59,7 @@ export const config = {
     "/dashboard/:path*",
     "/atlas",
     "/atlas/:path*",
+    "/campaigns",
+    "/campaigns/:path*",
   ],
 };

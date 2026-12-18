@@ -19,12 +19,12 @@ The site is a Next.js 16 App Router application in TypeScript, styled with Tailw
 | `supabase/migrations`       | SQL migrations for the database (see [database](database.md))                                      |
 | `campaigns/california-must-lead` | Convex functions for that campaign. Deploy with `npx convex deploy` from that folder; the Next.js build does not deploy them |
 | `scripts`                   | Vitest tests, one file per feature, and the shared mocks in `fakes.ts`                             |
-| `proxy.ts`                  | Request proxy (Next 16's middleware) that refreshes the Supabase session on account routes         |
+| `proxy.ts`                  | Request proxy (Next 16's middleware) that returns 404 for `/learn` and refreshes the Supabase session on account routes |
 | `instrumentation-client.ts` | Vercel BotID setup for pages whose forms post                                                      |
 
 ## Rendering
 
-Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]` is prerendered for each campaign in `lib/campaigns.ts`, and `/atlas` revalidates every 60 seconds. Account pages (`/join`, `/onboarding`, `/agreement`, `/dashboard`, `/atlas/me`) render per request. `/no-tech-kings` and everything under it redirect to `/action`. Keep a page static unless it reads cookies, headers or search params. Environment variables are read at build time, so changing one needs a redeploy.
+Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]` is prerendered for each campaign in `lib/campaigns.ts`, and `/atlas` revalidates every 60 seconds. Account pages (`/join`, `/onboarding`, `/agreement`, `/dashboard`, `/atlas/me`) render per request. `/no-tech-kings` and everything under it redirect to `/action`. `/learn` is not a page. `proxy.ts` returns 404 for it and for anything under it, and nothing in the menu, footer, or page copy links to it. Keep a page static unless it reads cookies, headers or search params. Environment variables are read at build time, so changing one needs a redeploy.
 
 ## Features
 
@@ -44,8 +44,9 @@ Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]`
 
 1. **Static pages** are served from Vercel's cache. Interactive parts hydrate as client components.
 2. **Forms** call a Server Action next to the route; see [backend](backend.md) for the pattern every action follows.
-3. **Account routes** pass through `proxy.ts`, which refreshes the Supabase session cookie and marks the response private. The page then verifies the user on the server with `getMembershipAccess()` and redirects to join, onboarding or the agreement if a step is missing.
-4. **Atlas** loads public rows through a 60-second cache. Holder names load per request for signed-in members (see [database](database.md)).
+3. **`/learn`** is stopped in `proxy.ts` with a 404, and the visitor sees the site's not-found page. The handbook is not linked from the public site.
+4. **Account routes** pass through `proxy.ts`, which refreshes the Supabase session cookie and marks the response private. The page then verifies the user on the server with `getMembershipAccess()` and redirects to join, onboarding or the agreement if a step is missing.
+5. **Atlas** loads public rows through a 60-second cache. Holder names load per request for signed-in members (see [database](database.md)).
 
 ## Environment variables
 

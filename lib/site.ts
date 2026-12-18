@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 export const site = {
   url: "https://sapiensfirst.org",
   themeColor: "#fffdf5",
-  docsUrl: "https://docs.sapiensfirst.org",
   donationUrl:
     "https://www.zeffy.com/en-US/donation-form/support-sapiens-first",
 } as const;
@@ -36,6 +35,14 @@ export function pageMetadata({
   };
 }
 
+export const actionCall = {
+  href: "/action",
+  label: "Take action",
+  prompt:
+    "Tell Becerra: call a special session and freeze frontier AI development.",
+  shortPrompt: "Tell Becerra: freeze frontier AI.",
+} as const;
+
 type NavLink = { label: string; href: string; external?: boolean };
 
 export const navGroups: readonly {
@@ -63,11 +70,6 @@ export const navGroups: readonly {
   {
     title: "Resources",
     links: [
-      {
-        label: "Learn ↗",
-        href: site.docsUrl,
-        external: true,
-      },
       { label: "Atlas", href: "/atlas" },
       { label: "Policy", href: "/policy" },
       { label: "Privacy", href: "/privacy" },

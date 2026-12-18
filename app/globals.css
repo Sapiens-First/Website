@@ -98,7 +98,7 @@
     @apply motion-safe:scroll-smooth;
   }
   [id] {
-    @apply scroll-mt-24 max-sm:scroll-mt-20;
+    @apply scroll-mt-34 max-sm:scroll-mt-30;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;

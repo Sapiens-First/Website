@@ -57,4 +57,4 @@ Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]`
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in. Server only, and the same client configured in Supabase Auth |
 | `DISCORD_*`                                | Linking member accounts to Discord                                           |
 
-Copy `.env.example` to `.env.local`. Without Supabase variables the site still builds and runs; Atlas and forms show that they are unavailable. No variable is exposed to the browser, so none uses the `NEXT_PUBLIC_` prefix.
+Copy `.env.example` to `.env.local`. Without Supabase variables the site still builds and runs, and forms show that they are unavailable. Atlas routes return the site 404 while `atlasPublic` is `false`, so they do not show an unavailable message. No variable is exposed to the browser, so none uses the `NEXT_PUBLIC_` prefix.

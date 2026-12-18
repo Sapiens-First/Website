@@ -1,7 +1,7 @@
 import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/site";
+import { campaignsPublic, pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { CircleHeroArt } from "@/components/pages/circle-hero-art";
 import { Container } from "@/components/shared/container";
@@ -267,8 +267,12 @@ export default function Page() {
               >
                 <p>
                   Yes. You can join a{" "}
-                  <Link href="/campaigns">priority campaign</Link> or propose a
-                  different campaign that falls within{" "}
+                  {campaignsPublic ? (
+                    <Link href="/campaigns">priority campaign</Link>
+                  ) : (
+                    "priority campaign"
+                  )}{" "}
+                  or propose a different campaign that falls within{" "}
                   <Link href="/about">Sapiens First’s focus areas</Link>. Bring
                   your idea to the Global team so you can explore how it fits
                   and what support would help.

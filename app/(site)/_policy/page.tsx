@@ -3,7 +3,7 @@ import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/site";
+import { campaignsPublic, pageMetadata } from "@/lib/site";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/shared/container";
 import { PolicyToc, PolicyAccordion } from "@/components/pages/toc";
@@ -211,11 +211,14 @@ export default function Page() {
                                     delivery and how it works alongside existing
                                     support.
                                   </Text>
-                                  <Button asChild variant="link">
-                                    <Link href="/campaigns/citizens-dividend">
-                                      Explore the Citizens’ Dividend campaign →
-                                    </Link>
-                                  </Button>
+                                  {campaignsPublic ? (
+                                    <Button asChild variant="link">
+                                      <Link href="/campaigns/citizens-dividend">
+                                        Explore the Citizens’ Dividend campaign
+                                        →
+                                      </Link>
+                                    </Button>
+                                  ) : null}
                                 </div>
                               )}
                             </AccordionContent>

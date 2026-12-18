@@ -11,6 +11,7 @@ const cardVariants = cva(
       tone: {
         default: "border-2 border-frame",
         subtle: "border border-border",
+        inverse: "border-2 border-frame bg-inverse text-inverse-foreground",
       },
     },
     defaultVariants: { size: "default", tone: "default" },

@@ -5,19 +5,18 @@ import { contentSecurityPolicy, site } from "./lib/site";
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
-    return [{ source: "/learn", destination: site.docsUrl, permanent: false }];
-  },
-  async rewrites() {
     return [
-      { source: "/action", destination: "/action/index.html" },
+      { source: "/learn", destination: site.docsUrl, permanent: false },
+      { source: "/action/index.html", destination: "/action", permanent: true },
       {
-        source: "/action/take-action",
-        destination: "/action/take-action.html",
+        source: "/action/:page(take-action|more-info|call-newsom).html",
+        destination: "/action/:page",
+        permanent: true,
       },
-      { source: "/action/more-info", destination: "/action/more-info.html" },
       {
-        source: "/action/call-newsom",
-        destination: "/action/call-newsom.html",
+        source: "/action/assets/img/og-image.png",
+        destination: "/assets/action/og-image.png",
+        permanent: true,
       },
     ];
   },

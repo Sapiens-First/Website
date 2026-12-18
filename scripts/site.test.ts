@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { contentSecurityPolicy, navGroups, pageMetadata } from "@/lib/site";
 
@@ -10,14 +11,12 @@ describe("contentSecurityPolicy", () => {
     expect(policy).toContain("default-src 'self'");
   });
 
-  it("lets the special session page reach Convex and its fonts", () => {
+  it("keeps connections, fonts and styles on our own origin", () => {
     const policy = contentSecurityPolicy("'self'");
-    expect(policy).toContain(
-      "connect-src 'self' https://deafening-lobster-487.convex.cloud wss://deafening-lobster-487.convex.cloud",
-    );
-    expect(policy).toContain("https://fonts.googleapis.com");
-    expect(policy).toContain("https://fonts.gstatic.com");
-    expect(policy).not.toContain("wary-curlew-825");
+    expect(policy).toContain("connect-src 'self';");
+    expect(policy).toContain("font-src 'self';");
+    expect(policy).not.toContain("convex");
+    expect(policy).not.toContain("fonts.googleapis.com");
   });
 
   it("allows only the embeds the site uses", () => {
@@ -43,6 +42,40 @@ describe("navGroups", () => {
     expect(hrefs.filter((href) => href === "/join")).toEqual(["/join"]);
     expect(hrefs).toContain("/action");
     expect(hrefs).not.toContain("/no-tech-kings/volunteer");
+  });
+});
+
+describe("action open graph image", () => {
+  it("names Becerra on the shared thumbnail", () => {
+    const svg = readFileSync("public/assets/action/og-image.svg", "utf8");
+    expect(svg).toContain("BECERRA: CALL A");
+    expect(svg).toContain("SPECIAL SESSION");
+    expect(svg).toContain('>ON <tspan fill="#f6b13a">AI SAFETY</tspan>');
+    expect(svg).toContain("Pass the bills and freeze frontier AI. Call today.");
+    expect(svg).not.toMatch(/newsom/i);
+    expect(svg).not.toContain("Governor's AI safety plan");
+    expect(svg).toContain('viewBox="0 0 1200 630"');
+  });
+
+  it("shares every action page with that thumbnail and a large card", async () => {
+    expect(
+      readFileSync("public/assets/action/og-image.png").length,
+    ).toBeGreaterThan(0);
+    const layout = await import("@/app/(site)/action/layout");
+    expect(layout.metadata.twitter).toEqual({ card: "summary_large_image" });
+    const pages = await Promise.all([
+      import("@/app/(site)/action/page"),
+      import("@/app/(site)/action/more-info/page"),
+      import("@/app/(site)/action/take-action/page"),
+      import("@/app/(site)/action/call-newsom/page"),
+    ]);
+    for (const { metadata } of pages) {
+      expect(JSON.stringify(metadata.title)).not.toMatch(/newsom/i);
+      const { title, description } = metadata.openGraph ?? {};
+      expect(JSON.stringify({ title, description })).not.toMatch(/newsom/i);
+      expect(metadata.description).not.toMatch(/newsom/i);
+      expect(metadata.openGraph?.images).toBe("/assets/action/og-image.png");
+    }
   });
 });
 

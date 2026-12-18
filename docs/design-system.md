@@ -72,7 +72,7 @@ Add the value to `@theme static`, add the No Tech Kings value if it differs, and
 
 ### Surfaces and actions (`components/ui`)
 
-- `Card`: any box inside a band. `size="sm"` for tighter padding, `tone="subtle"` for the light hairline used in Atlas, `asChild` to render as `article`, `li` and so on. Never use `Section` as a box.
+- `Card`: any box inside a band. `size="sm"` for tighter padding, `tone="subtle"` for the light hairline used in Atlas, `tone="inverse"` for a dark callout, `asChild` to render as `article`, `li` and so on. Never use `Section` as a box.
 - `Button`: `primary`, `secondary`, `outline`, `ghost`, `link`; sizes `sm`, default, `lg`, `icon`. Use `asChild` with `Link`. `buttonVariants` gives a button look to a non-button element.
 - `Badge`: `accent`, `yellow`, `purple`, `inverse`, `outline`; `size="lg"` for the large home section labels.
 - `ToggleGroup`: `variant="segment"` for view switches, `variant="chip"` for answer and filter chips.

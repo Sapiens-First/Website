@@ -13,11 +13,13 @@ export function pageMetadata({
   description,
   path,
   ogDescription = description,
+  image,
 }: {
   title: string | { absolute: string };
   description: string;
   path: string;
   ogDescription?: string;
+  image?: string;
 }): Metadata {
   return {
     title,
@@ -29,6 +31,7 @@ export function pageMetadata({
       description: ogDescription,
       url: path,
       type: "website",
+      ...(image ? { images: image } : {}),
     },
   };
 }
@@ -96,26 +99,15 @@ export const publicCalendar = {
   subscriptionUrl: `webcal://calendar.google.com/calendar/ical/${encodedId}/public/basic.ics`,
 } as const;
 
-const actionConvexUrl = "https://deafening-lobster-487.convex.cloud";
-const actionConvexDevUrl = "https://wary-curlew-825.convex.cloud";
-
-function actionConnectSrc() {
-  const urls = [actionConvexUrl];
-  if (process.env.NODE_ENV === "development") urls.push(actionConvexDevUrl);
-  return urls
-    .flatMap((url) => [url, url.replace("https://", "wss://")])
-    .join(" ");
-}
-
 export function contentSecurityPolicy(frameAncestors: "'self'" | "'none'") {
   const dev = process.env.NODE_ENV === "development";
   return [
     "default-src 'self'",
     `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
-    "font-src 'self' https://fonts.gstatic.com",
-    `connect-src 'self' ${actionConnectSrc()}`,
+    "font-src 'self'",
+    "connect-src 'self'",
     "frame-src https://calendar.google.com https://padlet.com https://docs.google.com",
     `form-action 'self' https://accounts.google.com https://discord.com ${process.env.SUPABASE_URL ?? ""}`.trim(),
     "base-uri 'self'",

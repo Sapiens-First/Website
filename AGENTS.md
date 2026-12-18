@@ -1,6 +1,6 @@
 # Agent instructions for Sapiens First
 
-This is the public website of Sapiens First: a Next.js 16 App Router site in TypeScript with Tailwind CSS v4, shadcn components and Supabase, deployed on Vercel. Contributions arrive as pull requests and are reviewed by the maintainers.
+This is the public website of Sapiens First: a Next.js 16 App Router site in TypeScript with Tailwind CSS v4, shadcn components and Convex, deployed on Vercel. Contributions arrive as pull requests and are reviewed by the maintainers.
 
 ## Commands
 
@@ -23,17 +23,17 @@ Before finishing, run `npm run format:check`, `npm run lint`, `npm test`, `npm r
 | ------------------------------------------------------------ | ---------------------------------------------- |
 | Folders, feature map, rendering, request flow, env vars      | [docs/architecture.md](docs/architecture.md)   |
 | UI, styling, tokens, components, accessibility               | [docs/design-system.md](docs/design-system.md) |
-| Server Actions, Supabase clients, auth, security, migrations | [docs/backend.md](docs/backend.md)             |
+| Convex functions, Server Actions, auth, security, schema     | [docs/backend.md](docs/backend.md)             |
 | Campaigns, copy, metadata, images                            | [docs/content.md](docs/content.md)             |
-| Atlas data and SQL edits                                     | [docs/database.md](docs/database.md)           |
+| Atlas data and edits                                         | [docs/database.md](docs/database.md)           |
 | Pull request process                                         | [CONTRIBUTING.md](CONTRIBUTING.md)             |
 
 ## Rules
 
 - **Design system only.** Use tokens and the components in `components/ui` and `components/shared`. No hex colors, arbitrary values or hand-rolled type sizes in pages. Extend a component variant instead of copying classes.
 - **Server first.** Server Components by default; `"use client"` only where state or browser APIs are needed.
-- **Public forms** validate input, call `passesBotCheck()`, and write through a Supabase database function. See [backend](docs/backend.md).
-- **Data:** Supabase is the source of all data, except `/action`, which stores sign-ups and call logs in Convex (`campaigns/california-must-lead`). A Supabase schema change ships as a migration in the same pull request. Never use the service client where the member's own session works.
+- **Public forms** validate input, call `passesBotCheck()`, and write through a Convex mutation that validates again. See [backend](docs/backend.md).
+- **Data:** Convex is the source of all data and of sign-in. Backend code lives in `convex/`; a schema change ships in `convex/schema.ts` in the same pull request. Functions that act for a member read them from the session, never from an argument. Before editing `convex/`, read `node_modules/convex/docs/` for the installed version.
 - **Secrets** never go in code, logs, URLs or tests.
 - **Keep it minimal.** Strict TypeScript with no `any`, no code comments, no tiny helper files, no new dependencies without a clear need. Kebab-case file names.
 - **Keep docs true.** If a change makes a guide wrong, update the guide in the same pull request.

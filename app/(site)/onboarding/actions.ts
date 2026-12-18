@@ -1,18 +1,19 @@
 "use server";
 
+import { fetchMutation } from "convex/nextjs";
 import { redirect } from "next/navigation";
-import { createAuthSupabaseClient } from "@/lib/supabase";
-import { isAuthOutage, memberReturnPath } from "@/lib/members/access";
+import { api } from "@/convex/_generated/api";
+import { signedIn } from "@/lib/convex";
+import { getPublicAccount, memberReturnPath } from "@/lib/members/access";
 import {
   hasAcceptedAgreement,
   isProfileComplete,
-  profileColumns,
   profileFields,
-  profileUpdate,
   validateProfile,
   type ProfileField,
   type ProfileFormState,
 } from "@/lib/members/profile";
+
 export async function saveProfile(
   _previous: ProfileFormState,
   formData: FormData,
@@ -25,33 +26,36 @@ export async function saveProfile(
     }),
   );
   const state = validateProfile(input);
-  const supabase = await createAuthSupabaseClient();
-  const { data: identity, error: authError } = await supabase.auth.getUser();
-  if (isAuthOutage(authError)) {
+  const { account, unavailable } = await getPublicAccount();
+  if (unavailable)
     return {
       ...state,
       message:
         "Sign-in is temporarily unavailable. Your details haven’t been saved. Please try again.",
     };
-  }
-  if (authError || !identity.user || identity.user.is_anonymous)
-    redirect(`/join?next=${encodeURIComponent(next)}`);
+  if (!account) redirect(`/join?next=${encodeURIComponent(next)}`);
   if (Object.keys(state.errors).length) return state;
-
-  const { data: saved, error } = await supabase
-    .from("profiles")
-    .update(profileUpdate(state.values))
-    .eq("id", identity.user.id)
-    .select(profileColumns)
-    .single();
-  if (error || !saved || !isProfileComplete(saved)) {
+  let saved;
+  try {
+    saved = await fetchMutation(
+      api.profiles.save,
+      { values: state.values },
+      await signedIn(),
+    );
+  } catch {
     return {
       ...state,
       message:
         "We couldn’t save your profile. Your details are still here; please try again.",
     };
   }
-  if (!hasAcceptedAgreement(saved))
+  if (!isProfileComplete(saved.profile))
+    return {
+      ...state,
+      message:
+        "We couldn’t save your profile. Your details are still here; please try again.",
+    };
+  if (!hasAcceptedAgreement(saved.profile))
     redirect(`/agreement?next=${encodeURIComponent(next)}`);
   redirect(next === "/dashboard" ? "/dashboard?updated=profile" : next);
 }

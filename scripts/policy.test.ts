@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join } from "node:path/posix";
 import { isValidElement, type ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import About from "@/app/(site)/about/page";

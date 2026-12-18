@@ -11,7 +11,6 @@ export default defineConfig([
     "build/**",
     ".claude/**",
     "next-env.d.ts",
-    "public/action/**",
-    "campaigns/**",
+    "convex/_generated/**",
   ]),
 ]);

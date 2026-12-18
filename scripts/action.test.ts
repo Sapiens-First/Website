@@ -1,5 +1,6 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { passesBotCheck } from "@/lib/supabase";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { convex } from "./fakes";
+import { passesBotCheck } from "@/lib/validation";
 import {
   buildSteps,
   callScripts,
@@ -17,33 +18,20 @@ import {
   signUp,
 } from "@/app/(site)/action/take-action/actions";
 
-vi.mock("@/lib/supabase", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/lib/supabase")>()),
+vi.mock("convex/nextjs", async () => (await import("./fakes")).convexNextjs);
+vi.mock("@/lib/validation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/validation")>()),
   passesBotCheck: vi.fn(async () => true),
 }));
 
-const fetchMock = vi.fn();
-
-function convexReplies(value: unknown) {
-  fetchMock.mockResolvedValue(
-    new Response(JSON.stringify({ status: "success", value })),
-  );
-}
-
-function sent() {
-  const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-  return { url, body: JSON.parse(String(init.body)) };
-}
+const sent = () => convex.calls.map(({ name, args }) => ({ name, args }));
 
 beforeEach(() => {
   vi.clearAllMocks();
   vi.spyOn(console, "error").mockImplementation(() => {});
-  vi.stubGlobal("fetch", fetchMock);
-  convexReplies({ ok: true });
-});
-
-afterEach(() => {
-  vi.unstubAllGlobals();
+  convex.reset();
+  convex.on("forms:addSignup", () => ({ ok: true }));
+  convex.on("forms:addCall", () => ({ ok: true }));
 });
 
 const person = {
@@ -157,35 +145,24 @@ describe("special session steps", () => {
 describe("special session sign-up", () => {
   it("records the sign-up with the districts worked out on the server", async () => {
     expect(await signUp(person)).toEqual({ ok: true });
-    const { url, body } = sent();
-    expect(url).toBe("https://wary-curlew-825.convex.cloud/api/mutation");
-    expect(body).toEqual({
-      path: "forms:addSignup",
-      format: "json",
-      args: {
-        first: "Ada",
-        last: "Lovelace",
-        email: "ada@example.org",
-        zip: "90001",
-        assembly: "57",
-        senate: "33",
-        otherDistricts: "AD 62; SD 28, 35",
-        page: "take-action#start",
-        website: "",
-        elapsed: 9000,
+    expect(convex.calls).toEqual([
+      {
+        name: "forms:addSignup",
+        token: undefined,
+        args: {
+          first: "Ada",
+          last: "Lovelace",
+          email: "ada@example.org",
+          zip: "90001",
+          assembly: "57",
+          senate: "33",
+          otherDistricts: "AD 62; SD 28, 35",
+          page: "take-action#start",
+          website: "",
+          elapsed: 9000,
+        },
       },
-    });
-  });
-
-  it("writes to the live deployment only in production", async () => {
-    vi.stubEnv("VERCEL_ENV", "production");
-    vi.resetModules();
-    const actions = await import("@/app/(site)/action/take-action/actions");
-    await actions.signUp(person);
-    expect(sent().url).toBe(
-      "https://deafening-lobster-487.convex.cloud/api/mutation",
-    );
-    vi.unstubAllEnvs();
+    ]);
   });
 
   it("checks every field before sending", async () => {
@@ -202,7 +179,7 @@ describe("special session sign-up", () => {
     expect(await signUp(null as unknown as typeof person)).toMatchObject({
       ok: false,
     });
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(convex.calls).toEqual([]);
   });
 
   it("quietly drops the honeypot and bots", async () => {
@@ -211,16 +188,21 @@ describe("special session sign-up", () => {
     });
     vi.mocked(passesBotCheck).mockResolvedValueOnce(false);
     expect(await signUp(person)).toMatchObject({ ok: false });
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(convex.calls).toEqual([]);
   });
 
   it("passes on Convex's readable error, or a general one", async () => {
-    convexReplies({ ok: false, error: "Please enter a valid email." });
+    convex.on("forms:addSignup", () => ({
+      ok: false,
+      error: "Please enter a valid email.",
+    }));
     expect(await signUp(person)).toEqual({
       ok: false,
       error: "Please enter a valid email.",
     });
-    fetchMock.mockRejectedValueOnce(new Error("offline"));
+    convex.on("forms:addSignup", () => {
+      throw new Error("offline");
+    });
     expect(await signUp(person)).toEqual({
       ok: false,
       error: "Something went wrong. Please try again.",
@@ -236,17 +218,18 @@ describe("special session call log", () => {
       district: 28,
       elapsed: 5000,
     });
-    expect(sent().body).toEqual({
-      path: "forms:addCall",
-      format: "json",
-      args: {
-        kind: "call",
-        office: "senate",
-        district: "28",
-        official: expect.any(String),
-        elapsed: 5000,
+    expect(sent()).toEqual([
+      {
+        name: "forms:addCall",
+        args: {
+          kind: "call",
+          office: "senate",
+          district: "28",
+          official: expect.any(String),
+          elapsed: 5000,
+        },
       },
-    });
+    ]);
   });
 
   it("logs leaders and the Becerra email", async () => {
@@ -262,9 +245,7 @@ describe("special session call log", () => {
       district: null,
       elapsed: 5000,
     });
-    const bodies = fetchMock.mock.calls.map(([, init]) =>
-      JSON.parse(String((init as RequestInit).body)),
-    );
+    const bodies = sent();
     expect(bodies[0].args).toMatchObject({
       office: "assembly",
       district: "29",
@@ -286,6 +267,6 @@ describe("special session call log", () => {
       district: null,
       elapsed: 1,
     });
-    expect(fetchMock).not.toHaveBeenCalled();
+    expect(convex.calls).toEqual([]);
   });
 });

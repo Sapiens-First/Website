@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { FinishSignIn } from "@/components/members/finish-sign-in";
 import { Button } from "@/components/ui/button";
+import { ConvexAuthNextjsServerProvider } from "@/lib/convex";
 import { OnboardingView } from "@/components/members/profile-form";
 import { requireAccountProfile, memberReturnPath } from "@/lib/members/access";
 import {
@@ -18,10 +20,23 @@ export const metadata: Metadata = {
 export default async function OnboardingPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{
+    next?: string;
+    convexAuthCode?: string;
+    convexAuthError?: string;
+  }>;
 }) {
-  const next = memberReturnPath((await searchParams).next);
-  const { user, profile } = await requireAccountProfile(next);
+  const params = await searchParams;
+  const next = memberReturnPath(params.next);
+  if (params.convexAuthError)
+    redirect(`/join?error=callback&next=${encodeURIComponent(next)}`);
+  if (params.convexAuthCode)
+    return (
+      <ConvexAuthNextjsServerProvider>
+        <FinishSignIn />
+      </ConvexAuthNextjsServerProvider>
+    );
+  const { profile, suggestedName } = await requireAccountProfile(next);
   if (isProfileComplete(profile))
     redirect(
       hasAcceptedAgreement(profile)
@@ -32,10 +47,7 @@ export default async function OnboardingPage({
   return (
     <OnboardingView
       next={next}
-      initialValues={initialProfileValues(
-        profile,
-        user.user_metadata?.full_name ?? user.user_metadata?.name,
-      )}
+      initialValues={initialProfileValues(profile, suggestedName)}
       countries={countries}
       signOut={
         <form action="/auth/signout" method="post">

@@ -31,7 +31,8 @@ export const revalidate = 60;
 
 export default async function Page() {
   if (!atlasPublic) notFound();
-  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_PUBLISHABLE_KEY) {
+  const rows = await loadPublicAtlas().catch(() => null);
+  if (!rows) {
     return (
       <Container as="main" width="narrow" className="pt-20 pb-16">
         <Badge tone="inverse" className="mb-4">
@@ -40,13 +41,10 @@ export default async function Page() {
         <Heading as="h1" size="lg" className="mb-3.5 max-w-xl normal-case">
           How the movement works.
         </Heading>
-        <Text className="max-w-xl">
-          Atlas is not available in this environment.
-        </Text>
+        <Text className="max-w-xl">Atlas is not available right now.</Text>
       </Container>
     );
   }
-  const rows = await loadPublicAtlas();
   return (
     <Container
       as="main"

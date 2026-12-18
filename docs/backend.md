@@ -1,60 +1,79 @@
 # Backend
 
-All server code runs inside Next.js: Server Components read data, Server Actions write it, and a few route handlers in `app/auth` finish sign-in flows. Supabase holds the data and enforces access with row-level security.
+The backend is Convex. The database, its schema, every read and write, Google sign-in and the Discord integration live in `convex/`. Next.js renders pages and runs Server Actions, which call Convex functions with `fetchQuery`, `fetchMutation` and `fetchAction` from `convex/nextjs`. The website holds no database credentials and no third-party secrets.
+
+## Convex functions (`convex/`)
+
+| File            | What it does                                                                                              |
+| --------------- | --------------------------------------------------------------------------------------------------------- |
+| `schema.ts`     | Every table, field and index                                                                              |
+| `auth.ts`       | Convex Auth with Google: sign-in, session refresh and sign-out                                            |
+| `users.ts`      | Creates the member's user and empty profile on first sign-in, and links an existing member by Google account or verified email |
+| `profiles.ts`   | The signed-in member's profile (`current`, `save`, `acceptAgreement`) and the header badge               |
+| `discord.ts`    | Discord status, linking and unlinking (actions that call the Discord API with the bot token)              |
+| `atlas.ts`      | Public Atlas rows, the member's own roles and role holder names                                           |
+| `intake.ts`     | Public writes: campaign signatures and interest sign-ups                                                  |
+| `forms.ts`      | Public writes for the `/action` special session: sign-ups and call logs                                   |
+| `admin.ts`      | Internal tools for the `/action` data, run from the CLI or dashboard                                      |
+| `clock.ts`, `crons.ts` | An hourly job that records today's date and keeps each assignment's `open` flag current          |
+| `importRecords.ts` | Internal upsert used to import the records from the previous database                                  |
+| `model.ts`      | Shared helpers: `currentMember`, `requireMember` and Atlas lookups                                        |
+
+Every public function declares `args` and `returns` validators. Functions that act for a member find them with `currentMember(ctx)` from the session; they never take a user ID from the caller. Anything only other functions call is `internal`.
+
+Run `npx convex dev` while working on `convex/`: it pushes to your development deployment and regenerates `convex/_generated`. The Vercel build does not deploy Convex. A maintainer deploys to production with `npx convex deploy` after merge, before or together with the website change that needs it.
 
 ## Server Actions
 
 Each action lives in an `actions.ts` file next to the route that uses it and starts with `"use server"`. Every public action follows the same order:
 
 1. **Validate.** Read each field with `readEmail` and `readText` from `lib/validation.ts` (they reject arrays, objects, hidden characters and over-long values). Return a friendly message on the first problem.
-2. **Check for bots.** Call `passesBotCheck()` from `lib/supabase.ts`. It runs Vercel BotID in production and allows everything elsewhere. Add the page path to `instrumentation-client.ts` so the browser attaches the BotID token.
-3. **Write through a database function.** Call a Supabase RPC (`sign_campaign`, `register_interest`) rather than inserting into a table. The function owns the insert and the table stays closed to the public.
-4. **Log and answer.** Log failures with `logDatabaseError` (code and message only, never user data) and return a generic retry message.
+2. **Check for bots.** Call `passesBotCheck()` from `lib/validation.ts`. It runs Vercel BotID in production and allows everything elsewhere. Add the page path to `instrumentation-client.ts` so the browser attaches the BotID token.
+3. **Write through a Convex mutation.** Call it with `anonymous` from `lib/convex.ts` for public forms, or `await signedIn()` to act as the member. The mutation validates again, because anyone can call a public Convex function directly.
+4. **Log and answer.** Log failures without user data and return a generic retry message.
 
 Actions return a plain state object (`{ message, saved }` or similar) for `useActionState`. They never throw for expected errors.
 
-## Supabase clients (`lib/supabase.ts`)
-
-| Client                          | Key                          | Use                                                               |
-| ------------------------------- | ---------------------------- | ----------------------------------------------------------------- |
-| `createPublicSupabaseClient()`  | Publishable                  | Public reads (Atlas) and public RPCs (signatures, interest)       |
-| `createAuthSupabaseClient()`    | Publishable + session cookie | Anything done as the signed-in member; row-level security applies |
-| `createServiceSupabaseClient()` | Secret                       | Only where a member cannot act alone: Discord links               |
-
-The module imports `server-only`, so it can never reach the browser. Use the least powerful client that works. Never pass a service client into code that handles user-chosen IDs.
-
 ## Auth and membership
 
-Sign-in is Google OAuth. Google returns to this site, and Supabase Auth opens the member session from Google's ID token. The Google client is the same one configured in Supabase, so an existing member stays the same account.
+Sign-in is Google OAuth through Convex Auth. Google returns to the Convex deployment at `https://<deployment>.convex.site/oauth/google/callback`, which must be listed in the Google client's authorized redirect URIs.
 
-1. `/join` posts to `signInWithGoogle` (`app/auth/actions.ts`), which stores the return path and a one-time state, then redirects to Google with this site's `/auth/callback` as the return address.
-2. `/auth/callback` checks the state, exchanges Google's code for an ID token, opens the Supabase session with `signInWithIdToken`, makes sure a `profiles` row exists and sends the member to onboarding.
-3. `getMembershipAccess()` (`lib/members/access.ts`) guards member pages: signed in → profile complete → current agreement accepted. It redirects to the missing step.
-4. Return paths go through `memberReturnPath`, which only allows a fixed list, so redirects cannot leave the site. `/atlas/me` is on that list only while `atlasPublic` is `true`.
+1. `/join` renders `GoogleSignIn`, which starts sign-in from the browser and asks to come back to `/onboarding`. Convex only returns to the origin in its `SITE_URL` variable.
+2. `/onboarding` finishes sign-in: `FinishSignIn` exchanges the one-time code and the session lands in httpOnly cookies through `/auth/signin`. On first sign-in `users.ts` creates the user and an empty profile, or links an existing member by Google account, then by verified email.
+3. `proxy.ts` refreshes the session on account routes through `/auth/refresh`. Server code reads the member's token with `signedIn()`.
+4. `getMembershipAccess()` (`lib/members/access.ts`) guards member pages: signed in → profile complete → current agreement accepted. It redirects to the missing step. If Convex cannot be reached it reports an outage instead of signing the member out.
+5. Return paths go through `memberReturnPath`, which only allows a fixed list, so redirects cannot leave the site. `/atlas/me` is on that list only while `atlasPublic` is `true`.
 
-Always verify the user on the server with `getUser()`; never trust a client-side flag. Sign-out is a `POST` that checks the request origin.
+`profiles.save` and `profiles.acceptAgreement` repeat the form's checks on the server with `validateProfile` from `lib/members/profile.ts`. Sign-out is a `POST` to `/auth/signout` that checks the request origin, ends the Convex session and clears both cookies.
 
 ### Discord
 
-Members link Discord from the dashboard. `connectDiscord` stores a random state and PKCE verifier in a cookie scoped to `/auth/discord`; the callback checks both, saves the link with the service client, adds the member to the server with their profile name as nickname and grants the member role. The profile name is intentionally the Discord nickname.
+Members link Discord from the dashboard. `connectDiscord` stores a random state and PKCE verifier in a cookie scoped to `/auth/discord`. The callback checks both and calls `discord.finishLink`, which exchanges the code, refuses an account already linked to someone else, saves the link, adds the member to the server with their profile name as nickname and grants the member role. The profile name is intentionally the Discord nickname. The callback URL, `APP_URL` + `/auth/discord/callback`, must be a redirect in the Discord application.
 
 ## Security
 
 - **Headers** (`next.config.ts`, `proxy.ts`): `nosniff`, referrer policy, permissions policy and a Content-Security-Policy built by `contentSecurityPolicy()` in `lib/site.ts`. Account routes add `frame-ancestors 'none'`, `X-Frame-Options: DENY` and `Cache-Control: private, no-store`.
-- **Content-Security-Policy:** scripts, styles, fonts and connections are same-origin. `/action` reaches Convex from its Server Actions, not the browser, so Convex is not in the policy. Frames are limited to Google Calendar and Google Forms. Forms may only post to the site, Google, Discord and Supabase. Adding a new embed or third-party script means updating that function.
+- **Content-Security-Policy:** scripts, styles and fonts are same-origin. Connections are limited to the site and the Convex deployment. Frames are limited to Google Calendar and Google Forms. Forms may only post to the site, Google and Discord. Adding a new embed or third-party script means updating that function.
 - **Bot protection:** every public form action calls `passesBotCheck()`. `next.config.ts` must stay wrapped in `withBotId`.
-- **Database:** every table has row-level security. Public writes go through `security definer` functions with an empty `search_path`, and private helpers live in non-public schemas.
-- **Secrets:** only in Vercel and `.env.local`, never in code, logs or URLs.
+- **Access:** tables are never exposed directly. Each public function checks its arguments and the caller, and returns only the fields the page needs. Public Atlas rows never include who holds a role.
+- **Secrets:** Google and Discord secrets live on the Convex deployment (`npx convex env set`), never in code, logs, URLs or the website's environment.
 
 ## Data access patterns
 
 - Public Atlas data is cached with `unstable_cache` for 60 seconds (`lib/atlas/data.ts`). Per-person data (holder names, my roles) is never cached.
 - Slow third-party calls (Discord) sit behind `Suspense` so the rest of the page streams first.
 
-## Migrations
+## Schema changes
 
-Schema changes are SQL files in `supabase/migrations`, named `YYYYMMDDHHMMSS_description.sql`. A change that adds a campaign, a table or a function needs a migration in the same pull request. Maintainers apply migrations to the live project; contributors never need database credentials. Editing Atlas rows is covered in the [database guide](database.md).
+Change `convex/schema.ts` in the same pull request as the code that needs it. A new field on a table that already has rows starts as `v.optional(...)`; `npx convex dev` and `npx convex deploy` refuse a schema that existing documents do not match. Editing Atlas records is covered in the [database guide](database.md).
+
+### `/action` data
+
+Sign-ups and call logs for the special session are in the `signups` and `calls` tables. From a terminal (add `--prod` for the live data):
+
+- `npx convex run admin:pendingReports` lists reports waiting for review, and `npx convex run admin:setApproved '{"id":"<id>"}'` publishes one.
+- `npx convex run admin:csv '{"table":"signups","cursor":null}'` returns a page of CSV lines; or export a table from the Convex dashboard.
 
 ## Tests
 
-Tests for actions and route handlers mock `next/headers`, `next/navigation` and `@/lib/supabase` with the fakes in `scripts/fakes.ts`, then assert on redirects, cookies and database calls. Follow `scripts/membership.test.ts` for the pattern.
+Tests mock `next/headers`, `next/navigation`, `convex/nextjs` and `@/lib/convex` with the fakes in `scripts/fakes.ts`. Convex functions run in memory with `convex-test`: `backend()` gives a fresh database and `auth.userId` sets the signed-in member. Route a call through to it with `convex.on("module:function", ...)` to test a page and its backend together. Follow `scripts/discord.test.ts` for the pattern.

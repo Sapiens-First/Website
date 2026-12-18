@@ -1,20 +1,13 @@
 import "server-only";
 
 import { cache } from "react";
-import {
-  isAuthSessionMissingError,
-  type AuthError,
-  type SupabaseClient,
-} from "@supabase/supabase-js";
+import { fetchQuery } from "convex/nextjs";
 import { redirect } from "next/navigation";
+import { api } from "@/convex/_generated/api";
+import { signedIn } from "@/lib/convex";
 import { atlasPublic } from "@/lib/site";
-import { createAuthSupabaseClient } from "@/lib/supabase";
-import {
-  isProfileComplete,
-  profileColumns,
-  type ProfileField,
-  hasAcceptedAgreement,
-} from "@/lib/members/profile";
+import { isProfileComplete, hasAcceptedAgreement } from "@/lib/members/profile";
+
 export function memberReturnPath(value: unknown) {
   return value === "/dashboard/profile" ||
     (atlasPublic && value === "/atlas/me")
@@ -22,76 +15,49 @@ export function memberReturnPath(value: unknown) {
     : "/dashboard";
 }
 
-export function isAuthOutage(error: AuthError | null) {
-  return (
-    !!error &&
-    !isAuthSessionMissingError(error) &&
-    error.status !== 401 &&
-    error.status !== 403
-  );
-}
+class AccountUnavailable extends Error {}
 
-class AccountAuthenticationError extends Error {}
-
-const getCurrentAccount = cache(async () => {
-  const supabase = await createAuthSupabaseClient(true);
-  const { data, error } = await supabase.auth.getUser();
-  if (isAuthOutage(error)) {
-    throw new AccountAuthenticationError(
+const getCurrentMember = cache(async () => {
+  try {
+    return await fetchQuery(api.profiles.current, {}, await signedIn());
+  } catch (error) {
+    throw new AccountUnavailable(
       "Account authentication is temporarily unavailable.",
       { cause: error },
     );
   }
-  if (error) return null;
-  return data.user && !data.user.is_anonymous
-    ? { user: data.user, supabase }
-    : null;
 });
+
+export type MemberAccount = NonNullable<
+  Awaited<ReturnType<typeof getCurrentMember>>
+>;
 
 export async function getPublicAccount() {
   try {
-    return { account: await getCurrentAccount(), unavailable: false };
+    return { account: await getCurrentMember(), unavailable: false };
   } catch (error) {
-    if (!(error instanceof AccountAuthenticationError)) throw error;
+    if (!(error instanceof AccountUnavailable)) throw error;
     return { account: null, unavailable: true };
   }
 }
 
-export async function ensureProfile(supabase: SupabaseClient, userId: string) {
-  const { error } = await supabase
-    .from("profiles")
-    .upsert({ id: userId }, { onConflict: "id", ignoreDuplicates: true });
-  if (error) throw new Error("Your account profile could not be prepared.");
-}
-
-export async function requireAccountProfile(returnTo: string = "/dashboard") {
+export async function requireAccountProfile(
+  returnTo: string = "/dashboard",
+): Promise<MemberAccount> {
   const next = memberReturnPath(returnTo);
-  const account = await getCurrentAccount();
+  const account = await getCurrentMember();
   if (!account) redirect(`/join?next=${encodeURIComponent(next)}`);
-  const { data: profile, error } = await account.supabase
-    .from("profiles")
-    .select(`id,${profileColumns}` as const)
-    .eq("id", account.user.id)
-    .maybeSingle();
-  if (error) throw new Error("Your account profile could not be loaded.");
-  if (!profile)
-    redirect(`/join?error=profile&next=${encodeURIComponent(next)}`);
-  return {
-    ...account,
-    profile: profile as {
-      id: string;
-      agreement_version: string | null;
-    } & Record<ProfileField, string | null>,
-  };
+  return account;
 }
 
-export const getMembershipAccess = cache(async (returnTo = "/dashboard") => {
-  const next = memberReturnPath(returnTo);
-  const account = await requireAccountProfile(next);
-  const { profile } = account;
-  if (!isProfileComplete(profile))
-    redirect(`/onboarding?next=${encodeURIComponent(next)}`);
-  if (!hasAcceptedAgreement(profile))
-    redirect(`/agreement?next=${encodeURIComponent(next)}`);
-  return account;
-});
+export const getMembershipAccess = cache(
+  async (returnTo = "/dashboard"): Promise<MemberAccount> => {
+    const next = memberReturnPath(returnTo);
+    const account = await requireAccountProfile(next);
+    if (!isProfileComplete(account.profile))
+      redirect(`/onboarding?next=${encodeURIComponent(next)}`);
+    if (!hasAcceptedAgreement(account.profile))
+      redirect(`/agreement?next=${encodeURIComponent(next)}`);
+    return account;
+  },
+);

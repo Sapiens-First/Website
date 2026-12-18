@@ -1,6 +1,5 @@
-import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { getAuthConfig, privateResponse } from "@/lib/supabase";
+import { convexAuthNextjsProxy, privateResponse } from "@/lib/convex";
 import {
   atlasPublic,
   campaignsPublic,
@@ -10,6 +9,8 @@ import {
 export function isHiddenPath(pathname: string) {
   return pathname === "/learn" || pathname.startsWith("/learn/");
 }
+
+const refreshSession = convexAuthNextjsProxy();
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -37,34 +38,7 @@ export async function proxy(request: NextRequest) {
   if (pathname === "/atlas") return NextResponse.next();
   if (pathname === "/campaigns" || pathname.startsWith("/campaigns/"))
     return NextResponse.next();
-  const { url, key, secure } = getAuthConfig();
-  let response = NextResponse.next({ request });
-  const supabase = createServerClient(url, key, {
-    cookieOptions: { secure, sameSite: "lax", path: "/" },
-    cookies: {
-      getAll: () => request.cookies.getAll(),
-      setAll(cookiesToSet, headers) {
-        cookiesToSet.forEach(({ name, value }) =>
-          request.cookies.set(name, value),
-        );
-        const previousCookies = response.cookies.getAll();
-        const previousHeaders = response.headers;
-        response = NextResponse.next({ request });
-        previousCookies.forEach((cookie) => response.cookies.set(cookie));
-        cookiesToSet.forEach(({ name, value, options }) =>
-          response.cookies.set(name, value, options),
-        );
-        for (const name of ["cache-control", "expires", "pragma"]) {
-          const value = previousHeaders.get(name);
-          if (value) response.headers.set(name, value);
-        }
-        Object.entries(headers).forEach(([name, value]) =>
-          response.headers.set(name, value),
-        );
-      },
-    },
-  });
-  await supabase.auth.getClaims();
+  const response = await refreshSession(request);
   response.headers.set("X-Frame-Options", "DENY");
   response.headers.set(
     "Content-Security-Policy",
@@ -78,7 +52,8 @@ export const config = {
     "/learn",
     "/learn/:path*",
     "/join",
-    "/auth/:path*",
+    "/auth/header",
+    "/auth/discord/:path*",
     "/onboarding/:path*",
     "/agreement/:path*",
     "/dashboard/:path*",

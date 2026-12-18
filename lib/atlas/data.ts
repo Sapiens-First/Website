@@ -1,21 +1,14 @@
 import "server-only";
 
+import { fetchQuery } from "convex/nextjs";
 import { unstable_cache } from "next/cache";
-import { createPublicSupabaseClient } from "@/lib/supabase";
+import { api } from "@/convex/_generated/api";
+import { anonymous } from "@/lib/convex";
 import type { AtlasRow } from "@/lib/atlas/model";
 
 export const loadPublicAtlas = unstable_cache(
-  async (): Promise<AtlasRow[]> => {
-    const { data, error } = await createPublicSupabaseClient()
-      .from("atlas_governance")
-      .select(
-        "id,name,type,parent_circle_id,purpose,accountabilities,privileges,definition_note",
-      )
-      .eq("status", "Active")
-      .order("id");
-    if (error) throw new Error(`Atlas: ${error.message}`);
-    return data;
-  },
+  async (): Promise<AtlasRow[]> =>
+    fetchQuery(api.atlas.publicAtlas, {}, anonymous),
   ["atlas-governance"],
   { revalidate: 60 },
 );

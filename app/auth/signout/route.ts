@@ -1,20 +1,29 @@
 import { NextResponse, type NextRequest } from "next/server";
-import {
-  createAuthSupabaseClient,
-  getAppUrl,
-  privateResponse,
-} from "@/lib/supabase";
+import { fetchMutation } from "convex/nextjs";
+import { AUTH_JWT_COOKIE, AUTH_REFRESH_COOKIE } from "@convex-dev/auth/ssr";
+import { api } from "@/convex/_generated/api";
+import { anonymous, getAppUrl, privateResponse } from "@/lib/convex";
 
 export async function POST(request: NextRequest) {
   const origin = getAppUrl();
   if (request.headers.get("origin") !== origin)
     return new Response(null, { status: 403 });
-  const supabase = await createAuthSupabaseClient();
-  const { error } = await supabase.auth.signOut({ scope: "local" });
-  return privateResponse(
+  const refreshToken = request.cookies.get(AUTH_REFRESH_COOKIE)?.value;
+  let failed = false;
+  if (refreshToken) {
+    try {
+      await fetchMutation(api.auth.signOut, { refreshToken }, anonymous);
+    } catch {
+      failed = true;
+    }
+  }
+  const response = privateResponse(
     NextResponse.redirect(
-      new URL(error ? "/dashboard?error=signout" : "/join", origin),
+      new URL(failed ? "/dashboard?error=signout" : "/join", origin),
       303,
     ),
   );
+  response.cookies.delete(AUTH_JWT_COOKIE);
+  response.cookies.delete(AUTH_REFRESH_COOKIE);
+  return response;
 }

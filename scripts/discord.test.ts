@@ -1,27 +1,21 @@
 import { createHash } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
+import { api } from "@/convex/_generated/api";
+import type { Id } from "@/convex/_generated/dataModel";
 import {
-  asClient,
-  fakeSupabase,
+  auth,
+  backend,
+  convex,
   jar,
-  chains,
-  methods,
+  memberToken,
   Redirect,
-  type FakeSupabase,
+  seedMember,
 } from "./fakes";
-import {
-  createAuthSupabaseClient,
-  createServiceSupabaseClient,
-} from "@/lib/supabase";
 import {
   discordAuthorizeUrl,
   discordConfig,
   discordCookie,
-  discordUser,
-  grantMemberRole,
-  removeDiscordLink,
-  saveDiscordLink,
 } from "@/lib/members/discord";
 import { AGREEMENT_VERSION } from "@/lib/members/profile";
 import { GET as discordCallback } from "@/app/auth/discord/callback/route";
@@ -39,71 +33,76 @@ vi.mock(
   "next/navigation",
   async () => (await import("./fakes")).nextNavigation,
 );
-vi.mock("@/lib/supabase", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/lib/supabase")>()),
-  createAuthSupabaseClient: vi.fn(),
-  createServiceSupabaseClient: vi.fn(),
-}));
+vi.mock("convex/nextjs", async () => (await import("./fakes")).convexNextjs);
+vi.mock("@/lib/convex", async (importOriginal) =>
+  (await import("./fakes")).convexLib(importOriginal),
+);
+vi.mock("@convex-dev/auth/server", async (importOriginal) =>
+  (await import("./fakes")).convexAuthServer(importOriginal),
+);
 
 const origin = "https://sapiensfirst.org";
-const env = {
+const callbackUrl = `${origin}/auth/discord/callback`;
+const site = {
   APP_URL: origin,
-  SUPABASE_SECRET_KEY: "service",
   DISCORD_CLIENT_ID: "client",
-  DISCORD_CLIENT_SECRET: "client-secret",
-  DISCORD_BOT_TOKEN: "bot-token",
   DISCORD_GUILD_ID: "guild",
-  DISCORD_MEMBER_ROLE_ID: "member-role",
   DISCORD_WELCOME_CHANNEL_ID: "welcome",
 };
-const member = {
-  id: "user-1",
-  full_name: "Ada Augusta King, Countess of Lovelace, Mathematician",
-  country_code: "GB",
-  postal_code: "N1 9GU",
-  phone: "+44 20 7946 0000",
-  agreement_version: AGREEMENT_VERSION,
+const deployment = {
+  DISCORD_CLIENT_SECRET: "client-secret",
+  DISCORD_BOT_TOKEN: "bot-token",
+  DISCORD_MEMBER_ROLE_ID: "member-role",
 };
+const fullName = "Ada Augusta King, Countess of Lovelace, Mathematician";
+const discordId = "1001";
+const join = `PUT /guilds/guild/members/${discordId}`;
+const lookup = `GET /guilds/guild/members/${discordId}`;
+const grant = `PUT /guilds/guild/members/${discordId}/roles/member-role`;
+const revoke = `DELETE /guilds/guild/members/${discordId}/roles/member-role`;
 
 type Reply = { status?: number; body?: unknown };
 let replies: Record<string, Reply>;
 let requests: { key: string; init: RequestInit }[];
-let account: FakeSupabase;
-let service: FakeSupabase;
+let t: ReturnType<typeof backend>;
+let ada: Id<"users">;
 
-function setup({
-  link = null as { discord_user_id: string } | null,
-  saveError = null as unknown,
-} = {}) {
-  account = fakeSupabase({
-    user: { id: member.id },
-    tables: { profiles: { data: member }, discord: { data: link } },
-  });
-  service = fakeSupabase({ tables: { discord: { error: saveError } } });
-  vi.mocked(createAuthSupabaseClient).mockResolvedValue(asClient(account));
-  vi.mocked(createServiceSupabaseClient).mockReturnValue(asClient(service));
+const keys = () => requests.map((request) => request.key);
+
+async function linkOf(legacyId: string) {
+  return t.run((ctx) =>
+    ctx.db
+      .query("discordLinks")
+      .withIndex("by_profile", (q) => q.eq("profileLegacyId", legacyId))
+      .unique(),
+  );
 }
 
-const config = () => {
-  const value = discordConfig();
-  if (!value) throw new Error("Discord config missing");
-  return value;
-};
+async function link(legacyId: string, id: string) {
+  await t.run((ctx) =>
+    ctx.db.insert("discordLinks", {
+      profileLegacyId: legacyId,
+      discordUserId: id,
+      discordUsername: "linked",
+      linkedAt: 0,
+    }),
+  );
+}
 
-beforeEach(() => {
+beforeEach(async () => {
   vi.clearAllMocks();
   jar.reset();
-  for (const [name, value] of Object.entries(env)) vi.stubEnv(name, value);
+  convex.reset();
+  for (const [name, value] of Object.entries({ ...site, ...deployment }))
+    vi.stubEnv(name, value);
   vi.spyOn(console, "error").mockImplementation(() => {});
   replies = {
     "POST /oauth2/token": { body: { access_token: "user-token" } },
-    "GET /users/@me": { body: { id: "discord-1", username: "ada" } },
-    "PUT /guilds/guild/members/discord-1": { status: 201, body: {} },
-    "GET /guilds/guild/members/discord-1": { body: { roles: [] } },
-    "PUT /guilds/guild/members/discord-1/roles/member-role": { status: 204 },
-    "DELETE /guilds/guild/members/discord-1/roles/member-role": {
-      status: 204,
-    },
+    "GET /users/@me": { body: { id: discordId, username: "ada" } },
+    [join]: { status: 201, body: {} },
+    [lookup]: { body: { roles: [] } },
+    [grant]: { status: 204 },
+    [revoke]: { status: 204 },
   };
   requests = [];
   vi.stubGlobal(
@@ -118,22 +117,45 @@ beforeEach(() => {
       );
     }),
   );
-  setup();
+  t = backend();
+  ada = await seedMember(t, "user-1", {
+    fullName,
+    countryCode: "GB",
+    postalCode: "N1 9GU",
+    phone: "+44 20 7946 0000",
+    agreementVersion: AGREEMENT_VERSION,
+  });
+  auth.userId = ada;
+  convex.on("profiles:current", () => t.query(api.profiles.current, {}));
+  convex.on("discord:finishLink", (args) =>
+    t.action(
+      api.discord.finishLink,
+      args as { code: string; verifier: string; redirectUri: string },
+    ),
+  );
+  convex.on("discord:disconnect", () => t.action(api.discord.disconnect, {}));
 });
 
-const keys = () => requests.map((request) => request.key);
+const config = () => {
+  const value = discordConfig();
+  if (!value) throw new Error("Discord config missing");
+  return value;
+};
 
 describe("discordConfig", () => {
-  it("needs every Discord setting and the service key", () => {
-    expect(config()).toMatchObject({
+  it("needs the public Discord settings and no secrets", () => {
+    expect(config()).toEqual({
+      clientId: "client",
       community: "https://discord.com/channels/guild/welcome",
-      callback: `${origin}/auth/discord/callback`,
+      callback: callbackUrl,
     });
-    for (const name of Object.keys(env).filter((name) => name !== "APP_URL")) {
+    for (const name of Object.keys(site).filter((name) => name !== "APP_URL")) {
       vi.stubEnv(name, "");
       expect(discordConfig()).toBeNull();
-      vi.stubEnv(name, env[name as keyof typeof env]);
+      vi.stubEnv(name, site[name as keyof typeof site]);
     }
+    for (const name of Object.keys(deployment)) vi.stubEnv(name, "");
+    expect(discordConfig()).not.toBeNull();
   });
 });
 
@@ -145,7 +167,7 @@ describe("discordAuthorizeUrl", () => {
     );
     expect(Object.fromEntries(url.searchParams)).toEqual({
       client_id: "client",
-      redirect_uri: `${origin}/auth/discord/callback`,
+      redirect_uri: callbackUrl,
       response_type: "code",
       scope: "identify guilds.join",
       state: "state-1",
@@ -154,108 +176,6 @@ describe("discordAuthorizeUrl", () => {
         .digest("base64url"),
       code_challenge_method: "S256",
     });
-  });
-});
-
-describe("discordUser", () => {
-  it("exchanges the code with the verifier and reads the user", async () => {
-    expect(await discordUser(config(), "code-1", "verifier")).toEqual({
-      id: "discord-1",
-      username: "ada",
-      accessToken: "user-token",
-    });
-    const token = requests[0].init.body as URLSearchParams;
-    expect(token.get("code")).toBe("code-1");
-    expect(token.get("code_verifier")).toBe("verifier");
-    expect(new Headers(requests[1].init.headers).get("authorization")).toBe(
-      "Bearer user-token",
-    );
-  });
-
-  it("throws when Discord rejects the code", async () => {
-    replies["POST /oauth2/token"] = { status: 400 };
-    await expect(discordUser(config(), "bad", "verifier")).rejects.toThrow(
-      "400",
-    );
-  });
-});
-
-describe("saveDiscordLink", () => {
-  it("links the profile to the Discord account", async () => {
-    expect(
-      await saveDiscordLink(member.id, { id: "discord-1", username: "ada" }),
-    ).toBe(true);
-    expect(methods(service.queries.discord)[0]).toEqual({
-      method: "upsert",
-      args: [
-        {
-          profile_id: member.id,
-          discord_user_id: "discord-1",
-          discord_username: "ada",
-        },
-        { onConflict: "profile_id" },
-      ],
-    });
-  });
-
-  it("refuses a Discord account linked to another member", async () => {
-    setup({ saveError: { code: "23505" } });
-    expect(
-      await saveDiscordLink(member.id, { id: "discord-1", username: "ada" }),
-    ).toBe(false);
-  });
-
-  it("throws on other database errors", async () => {
-    setup({ saveError: { code: "500" } });
-    await expect(
-      saveDiscordLink(member.id, { id: "discord-1", username: "ada" }),
-    ).rejects.toThrow("save failed");
-  });
-});
-
-describe("grantMemberRole", () => {
-  const roleKey = "PUT /guilds/guild/members/discord-1/roles/member-role";
-
-  it("grants the role to a member who lacks it", async () => {
-    await grantMemberRole(config(), "discord-1");
-    expect(keys()).toContain(roleKey);
-  });
-
-  it.each([
-    ["has not finished onboarding", { body: { roles: [], pending: true } }],
-    ["already has the role", { body: { roles: ["member-role"] } }],
-    ["is not in the server", { status: 404 }],
-  ])("skips a member who %s", async (_, reply) => {
-    replies["GET /guilds/guild/members/discord-1"] = reply;
-    await grantMemberRole(config(), "discord-1");
-    expect(keys()).not.toContain(roleKey);
-  });
-});
-
-describe("removeDiscordLink", () => {
-  const roleKey = "DELETE /guilds/guild/members/discord-1/roles/member-role";
-
-  it("removes the role and the link", async () => {
-    await removeDiscordLink(config(), member.id, "discord-1");
-    expect(keys()).toEqual([roleKey]);
-    expect(methods(service.queries.discord)).toEqual([
-      { method: "delete", args: [] },
-      { method: "eq", args: ["profile_id", member.id] },
-    ]);
-  });
-
-  it("still unlinks a member who already left the server", async () => {
-    replies[roleKey] = { status: 404 };
-    await removeDiscordLink(config(), member.id, "discord-1");
-    expect(service.from).toHaveBeenCalledWith("discord");
-  });
-
-  it("keeps the link when Discord fails", async () => {
-    replies[roleKey] = { status: 500 };
-    await expect(
-      removeDiscordLink(config(), member.id, "discord-1"),
-    ).rejects.toThrow("500");
-    expect(service.from).not.toHaveBeenCalled();
   });
 });
 
@@ -277,10 +197,7 @@ describe("connectDiscord", () => {
   });
 
   it("requires a signed-in member", async () => {
-    account.auth.getUser.mockResolvedValueOnce({
-      data: { user: null },
-      error: null,
-    });
+    auth.userId = null;
     await expect(connectDiscord()).rejects.toEqual(
       new Redirect("/join?next=%2Fdashboard"),
     );
@@ -288,28 +205,8 @@ describe("connectDiscord", () => {
   });
 
   it("reports when Discord is not configured", async () => {
-    vi.stubEnv("DISCORD_BOT_TOKEN", "");
+    vi.stubEnv("DISCORD_CLIENT_ID", "");
     await expect(connectDiscord()).rejects.toEqual(
-      new Redirect("/dashboard?discord=unavailable"),
-    );
-  });
-});
-
-describe("disconnectDiscord", () => {
-  it("removes an existing link", async () => {
-    setup({ link: { discord_user_id: "discord-1" } });
-    await expect(disconnectDiscord()).rejects.toEqual(
-      new Redirect("/dashboard?discord=disconnected"),
-    );
-    expect(service.from).toHaveBeenCalledWith("discord");
-  });
-
-  it("reports a failure", async () => {
-    setup({ link: { discord_user_id: "discord-1" } });
-    replies["DELETE /guilds/guild/members/discord-1/roles/member-role"] = {
-      status: 500,
-    };
-    await expect(disconnectDiscord()).rejects.toEqual(
       new Redirect("/dashboard?discord=unavailable"),
     );
   });
@@ -317,7 +214,7 @@ describe("disconnectDiscord", () => {
 
 describe("Discord callback", () => {
   const callback = (query: string) =>
-    discordCallback(new NextRequest(`${origin}/auth/discord/callback${query}`));
+    discordCallback(new NextRequest(`${callbackUrl}${query}`));
   const status = async (query: string) =>
     new URL(
       (await callback(query)).headers.get("location") ?? "",
@@ -333,23 +230,52 @@ describe("Discord callback", () => {
     );
     expect(response.headers.get("cache-control")).toBe("private, no-store");
     expect(jar.values.has(discordCookie)).toBe(false);
-    expect(
-      (requests[0].init.body as URLSearchParams).get("code_verifier"),
-    ).toBe("verifier-1");
-    const join = requests.find(
-      (request) => request.key === "PUT /guilds/guild/members/discord-1",
-    );
-    expect(JSON.parse(String(join?.init.body))).toEqual({
-      access_token: "user-token",
-      nick: member.full_name.slice(0, 32),
-    });
-    expect(keys()).toContain(
-      "PUT /guilds/guild/members/discord-1/roles/member-role",
-    );
-    expect(chains(account.queries.discord)).toEqual([
-      ["select", "eq", "maybeSingle"],
+    expect(convex.called("discord:finishLink")).toEqual([
+      {
+        name: "discord:finishLink",
+        args: {
+          code: "code-1",
+          verifier: "verifier-1",
+          redirectUri: callbackUrl,
+        },
+        token: memberToken,
+      },
     ]);
-    expect(chains(service.queries.discord)).toEqual([["upsert"]]);
+    const token = requests[0].init.body as URLSearchParams;
+    expect(Object.fromEntries(token)).toEqual({
+      client_id: "client",
+      client_secret: "client-secret",
+      grant_type: "authorization_code",
+      code: "code-1",
+      redirect_uri: callbackUrl,
+      code_verifier: "verifier-1",
+    });
+    expect(new Headers(requests[1].init.headers).get("authorization")).toBe(
+      "Bearer user-token",
+    );
+    const joined = requests.find((request) => request.key === join);
+    expect(JSON.parse(String(joined?.init.body))).toEqual({
+      access_token: "user-token",
+      nick: fullName.slice(0, 32),
+    });
+    expect(new Headers(joined?.init.headers).get("authorization")).toBe(
+      "Bot bot-token",
+    );
+    expect(keys()).toContain(grant);
+    expect(await linkOf("user-1")).toMatchObject({
+      discordUserId: discordId,
+      discordUsername: "ada",
+    });
+  });
+
+  it.each([
+    ["has not finished onboarding", { body: { roles: [], pending: true } }],
+    ["already has the role", { body: { roles: ["member-role"] } }],
+    ["is not in the server", { status: 404 }],
+  ])("skips the role for a member who %s", async (_, reply) => {
+    replies[lookup] = reply;
+    expect(await status("?state=state-1&code=code-1")).toBe("linked");
+    expect(keys()).not.toContain(grant);
   });
 
   it.each([
@@ -369,27 +295,130 @@ describe("Discord callback", () => {
     expect(await status("?state=state-1&error=access_denied")).toBe(
       "cancelled",
     );
+    expect(requests).toEqual([]);
+  });
+
+  it("requires a signed-in member", async () => {
+    auth.userId = null;
+    await expect(callback("?state=state-1&code=code-1")).rejects.toEqual(
+      new Redirect("/join?next=%2Fdashboard"),
+    );
+    expect(requests).toEqual([]);
   });
 
   it("refuses to replace a link to another Discord account", async () => {
-    setup({ link: { discord_user_id: "discord-2" } });
+    await link("user-1", "2002");
     expect(await status("?state=state-1&code=code-1")).toBe("other");
-    expect(service.from).not.toHaveBeenCalled();
+    expect((await linkOf("user-1"))?.discordUserId).toBe("2002");
+    expect(keys()).not.toContain(join);
   });
 
   it("refuses a Discord account linked to another member", async () => {
-    setup({ saveError: { code: "23505" } });
+    await seedMember(t, "user-2");
+    await link("user-2", discordId);
     expect(await status("?state=state-1&code=code-1")).toBe("duplicate");
-    expect(keys()).not.toContain("PUT /guilds/guild/members/discord-1");
+    expect(await linkOf("user-1")).toBeNull();
+    expect(keys()).not.toContain(join);
   });
 
   it("reports Discord failures", async () => {
     replies["POST /oauth2/token"] = { status: 500 };
     expect(await status("?state=state-1&code=code-1")).toBe("unavailable");
+    expect(await linkOf("user-1")).toBeNull();
   });
 
-  it("reports when Discord is not configured", async () => {
+  it("reports when the backend is unreachable", async () => {
+    convex.on("discord:finishLink", () => {
+      throw new Error("down");
+    });
+    expect(await status("?state=state-1&code=code-1")).toBe("unavailable");
+  });
+
+  it("reports when the deployment has no Discord secrets", async () => {
     vi.stubEnv("DISCORD_CLIENT_SECRET", "");
     expect(await status("?state=state-1&code=code-1")).toBe("unavailable");
+    expect(requests).toEqual([]);
+  });
+
+  it("reports when the site has no Discord settings", async () => {
+    vi.stubEnv("DISCORD_GUILD_ID", "");
+    expect(await status("?state=state-1&code=code-1")).toBe("unavailable");
+  });
+});
+
+describe("disconnectDiscord", () => {
+  beforeEach(() => link("user-1", discordId));
+
+  it("removes the role and the link", async () => {
+    await expect(disconnectDiscord()).rejects.toEqual(
+      new Redirect("/dashboard?discord=disconnected"),
+    );
+    expect(keys()).toEqual([revoke]);
+    expect(await linkOf("user-1")).toBeNull();
+  });
+
+  it("still unlinks a member who already left the server", async () => {
+    replies[revoke] = { status: 404 };
+    await expect(disconnectDiscord()).rejects.toEqual(
+      new Redirect("/dashboard?discord=disconnected"),
+    );
+    expect(await linkOf("user-1")).toBeNull();
+  });
+
+  it("keeps the link when Discord fails", async () => {
+    replies[revoke] = { status: 500 };
+    await expect(disconnectDiscord()).rejects.toEqual(
+      new Redirect("/dashboard?discord=unavailable"),
+    );
+    expect(await linkOf("user-1")).not.toBeNull();
+  });
+
+  it("reports when the backend is unreachable", async () => {
+    convex.on("discord:disconnect", () => {
+      throw new Error("down");
+    });
+    await expect(disconnectDiscord()).rejects.toEqual(
+      new Redirect("/dashboard?discord=unavailable"),
+    );
+  });
+});
+
+describe("discord.status", () => {
+  it("reports an unlinked member", async () => {
+    expect(await t.action(api.discord.status, {})).toEqual({
+      state: "unlinked",
+    });
+  });
+
+  it("reports a linked member and whether they are in the server", async () => {
+    await link("user-1", discordId);
+    expect(await t.action(api.discord.status, {})).toEqual({
+      state: "linked",
+      username: "linked",
+      inServer: true,
+    });
+    replies[lookup] = { status: 404 };
+    expect(await t.action(api.discord.status, {})).toEqual({
+      state: "linked",
+      username: "linked",
+      inServer: false,
+    });
+  });
+
+  it("is unavailable when signed out, unconfigured or failing", async () => {
+    await link("user-1", discordId);
+    replies[lookup] = { status: 500 };
+    expect(await t.action(api.discord.status, {})).toEqual({
+      state: "unavailable",
+    });
+    vi.stubEnv("DISCORD_BOT_TOKEN", "");
+    expect(await t.action(api.discord.status, {})).toEqual({
+      state: "unavailable",
+    });
+    vi.stubEnv("DISCORD_BOT_TOKEN", "bot-token");
+    auth.userId = null;
+    expect(await t.action(api.discord.status, {})).toEqual({
+      state: "unavailable",
+    });
   });
 });

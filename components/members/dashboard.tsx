@@ -3,18 +3,15 @@ import { Heading } from "@/components/shared/heading";
 import type { ReactNode } from "react";
 import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
+import { fetchAction } from "convex/nextjs";
 import {
   connectDiscord,
   disconnectDiscord,
 } from "@/app/(site)/dashboard/discord-actions";
+import { api } from "@/convex/_generated/api";
+import { signedIn } from "@/lib/convex";
 import { getMembershipAccess } from "@/lib/members/access";
-import {
-  discordConfig,
-  discordMember,
-  readDiscordLink,
-  type DiscordLink,
-  type DiscordMember,
-} from "@/lib/members/discord";
+import { discordConfig } from "@/lib/members/discord";
 
 export function MemberWelcome({
   name,
@@ -68,27 +65,28 @@ function DiscordLogo() {
 
 export async function DiscordCard({ notice }: { notice?: string }) {
   const config = discordConfig();
-  const { profile, supabase } = await getMembershipAccess();
-  let link: DiscordLink | null = null;
-  let member: DiscordMember | null = null;
-  let failed = !config;
+  await getMembershipAccess();
+  let discord: { state: string; username?: string; inServer?: boolean } = {
+    state: "unavailable",
+  };
   if (config) {
     try {
-      link = await readDiscordLink(supabase, profile.id);
-      if (link) member = await discordMember(config, link.discord_user_id);
+      discord = await fetchAction(api.discord.status, {}, await signedIn());
     } catch (error) {
       console.error("Discord access check failed", error);
-      failed = true;
     }
   }
+  const failed = discord.state === "unavailable";
+  const linked = discord.state === "linked";
+  const member = linked && discord.inServer;
 
   const status = failed
     ? "We couldn’t check Discord right now. Refresh to try again."
-    : !link
+    : !linked
       ? "Connect your Discord account to join the Sapiens First server."
       : member
-        ? `Linked as @${link.discord_username}.`
-        : `Linked as @${link.discord_username}, but you’re not in the server yet.`;
+        ? `Linked as @${discord.username}.`
+        : `Linked as @${discord.username}, but you’re not in the server yet.`;
 
   return (
     <Card
@@ -103,7 +101,7 @@ export async function DiscordCard({ notice }: { notice?: string }) {
           <div role="status" className="mt-2">
             {(notice && Object.hasOwn(notices, notice) && notices[notice]) ||
               status}
-            {link && !failed && (
+            {linked && (
               <form action={disconnectDiscord} className="ml-2 inline">
                 <Button type="submit" variant="link" className="normal-case">
                   Disconnect
@@ -132,7 +130,7 @@ export async function DiscordCard({ notice }: { notice?: string }) {
                 className="bg-discord text-white"
               >
                 <DiscordLogo />
-                {link ? "Join server" : "Connect Discord"}
+                {linked ? "Join server" : "Connect Discord"}
               </Button>
             </form>
           ))}

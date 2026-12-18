@@ -1,34 +1,12 @@
 import "server-only";
 
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { fetchQuery } from "convex/nextjs";
+import type { FunctionReturnType } from "convex/server";
+import { api } from "@/convex/_generated/api";
+import { signedIn } from "@/lib/convex";
 
-export type MyRole = {
-  governanceId: string;
-  name: string;
-  purpose: string;
-  accountabilities: string;
-  circleId: string;
-  circleName: string;
-};
+export type MyRole = FunctionReturnType<typeof api.atlas.myRoles>[number];
 
-type MyRoleRow = {
-  governance_id: string;
-  name: string;
-  parent_circle_id: string | null;
-  parent_circle_name: string | null;
-  purpose: string | null;
-  accountabilities: string | null;
-};
-
-export async function loadMyRoles(supabase: SupabaseClient): Promise<MyRole[]> {
-  const { data, error } = await supabase.rpc("my_roles");
-  if (error) throw new Error("We couldn't load your roles.");
-  return ((data ?? []) as MyRoleRow[]).map((row) => ({
-    governanceId: row.governance_id,
-    name: row.name.trim(),
-    purpose: row.purpose ?? "",
-    accountabilities: row.accountabilities ?? "",
-    circleId: row.parent_circle_id ?? "",
-    circleName: row.parent_circle_name ?? "",
-  }));
+export async function loadMyRoles(): Promise<MyRole[]> {
+  return fetchQuery(api.atlas.myRoles, {}, await signedIn());
 }

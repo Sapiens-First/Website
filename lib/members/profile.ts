@@ -22,9 +22,6 @@ export const profileFields = {
 
 export type ProfileField = keyof typeof profileFields;
 
-export const profileColumns =
-  "full_name,country_code,postal_code,phone,city,region,address,agreement_version";
-
 export type ProfileValues = Record<ProfileField, string>;
 
 type ProfileInput = Partial<Record<ProfileField, unknown>>;
@@ -106,15 +103,6 @@ export function initialProfileValues(
     values.full_name = suggestedName.trim();
   }
   return values;
-}
-
-export function profileUpdate(values: ProfileValues) {
-  return Object.fromEntries(
-    (Object.keys(profileFields) as ProfileField[]).map((field) => [
-      field,
-      values[field] || null,
-    ]),
-  ) as Record<ProfileField, string | null>;
 }
 
 export type Interest = "start-a-circle" | "fellowship" | "membership";

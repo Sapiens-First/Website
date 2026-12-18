@@ -24,11 +24,13 @@ describe("contentSecurityPolicy", () => {
     expect(policy).toContain("default-src 'self'");
   });
 
-  it("keeps connections, fonts and styles on our own origin", () => {
+  it("keeps connections to our origin and Convex, and fonts on our origin", () => {
     const policy = contentSecurityPolicy("'self'");
-    expect(policy).toContain("connect-src 'self';");
+    expect(policy).toContain(
+      "connect-src 'self' https://test.convex.cloud wss://test.convex.cloud;",
+    );
     expect(policy).toContain("font-src 'self';");
-    expect(policy).not.toContain("convex");
+    expect(policy).not.toContain("supabase");
     expect(policy).not.toContain("fonts.googleapis.com");
   });
 
@@ -161,7 +163,7 @@ describe("learn and the handbook", () => {
     files.push("next.config.ts", "CODE_OF_CONDUCT.md");
     const handbook = /docs\.sapiensfirst\.org|["'`]\/learn["'`]/;
     const hits = files.filter((file) => {
-      if (file === "scripts/site.test.ts") return false;
+      if (file.replaceAll("\\", "/") === "scripts/site.test.ts") return false;
       return handbook.test(readFileSync(file, "utf8"));
     });
     expect(hits).toEqual([]);

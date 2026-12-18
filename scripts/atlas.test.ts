@@ -1,10 +1,7 @@
-import { describe, expect, it, vi } from "vitest";
-import { AuthRetryableFetchError } from "@supabase/supabase-js";
-import { asClient, fakeSupabase, methods } from "./fakes";
-import {
-  createAuthSupabaseClient,
-  createPublicSupabaseClient,
-} from "@/lib/supabase";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { api } from "@/convex/_generated/api";
+import type { Doc } from "@/convex/_generated/dataModel";
+import { auth, backend, convex, seedMember } from "./fakes";
 import { loadHolderNames } from "@/app/(site)/atlas/actions";
 import {
   ancestors,
@@ -23,11 +20,13 @@ vi.mock("react", async (importOriginal) => ({
 }));
 vi.mock("next/cache", () => ({ unstable_cache: <T>(fn: T) => fn }));
 vi.mock("next/headers", async () => (await import("./fakes")).nextHeaders);
-vi.mock("@/lib/supabase", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/lib/supabase")>()),
-  createAuthSupabaseClient: vi.fn(),
-  createPublicSupabaseClient: vi.fn(),
-}));
+vi.mock("convex/nextjs", async () => (await import("./fakes")).convexNextjs);
+vi.mock("@/lib/convex", async (importOriginal) =>
+  (await import("./fakes")).convexLib(importOriginal),
+);
+vi.mock("@convex-dev/auth/server", async (importOriginal) =>
+  (await import("./fakes")).convexAuthServer(importOriginal),
+);
 
 const row = (
   id: string,
@@ -45,27 +44,82 @@ const row = (
   definition_note: null,
 });
 
-describe("loadPublicAtlas", () => {
-  function as(result: { data?: unknown; error?: unknown }) {
-    const supabase = fakeSupabase({ tables: { atlas_governance: result } });
-    vi.mocked(createPublicSupabaseClient).mockReturnValue(asClient(supabase));
-    return supabase;
-  }
+let t: ReturnType<typeof backend>;
 
-  it("reads only active rows and no person columns", async () => {
-    const rows = [row("G-1", "Circle")];
-    const supabase = as({ data: rows });
-    expect(await loadPublicAtlas()).toEqual(rows);
-    const calls = methods(supabase.queries.atlas_governance);
-    expect(calls).toContainEqual({ method: "eq", args: ["status", "Active"] });
-    const select = calls.find((call) => call.method === "select");
-    expect(select?.args[0]).not.toMatch(
-      /\*|profile_id|display_initials|engagement_level|assignment_basis/,
-    );
+type Governance = Omit<Doc<"governance">, "_id" | "_creationTime">;
+type Assignment = Omit<Doc<"assignments">, "_id" | "_creationTime">;
+
+const governance = (
+  publicId: string,
+  changes: Partial<Governance> = {},
+): Governance => ({
+  publicId,
+  name: publicId,
+  type: "Role",
+  status: "Active",
+  hasTarget: false,
+  ...changes,
+});
+
+const assignment = (
+  legacyId: string,
+  governanceId: string,
+  profileLegacyId: string,
+  changes: Partial<Assignment> = {},
+): Assignment => ({
+  legacyId,
+  governanceId,
+  profileLegacyId,
+  assignmentType: "Energizer",
+  startedAt: "2026-01-01",
+  createdAt: 0,
+  open: true,
+  ...changes,
+});
+
+async function seed(rows: Governance[] = [], assignments: Assignment[] = []) {
+  await t.run(async (ctx) => {
+    await ctx.db.insert("clock", { key: "today", today: "2026-12-19" });
+    for (const item of rows) await ctx.db.insert("governance", item);
+    for (const item of assignments) await ctx.db.insert("assignments", item);
+  });
+}
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  convex.reset();
+  t = backend();
+  convex.on("atlas:publicAtlas", () => t.query(api.atlas.publicAtlas, {}));
+  convex.on("atlas:myRoles", () => t.query(api.atlas.myRoles, {}));
+  convex.on("atlas:roleHolders", () => t.query(api.atlas.roleHolders, {}));
+  convex.on("profiles:current", () => t.query(api.profiles.current, {}));
+});
+
+describe("loadPublicAtlas", () => {
+  it("returns active rows sorted by ID without person fields", async () => {
+    await seed([
+      governance("G-2", {
+        type: "Circle",
+        purpose: "Grow",
+        profileLegacyId: "user-1",
+        displayInitials: "AL",
+        engagementLevel: "Fellow",
+        assignmentBasis: "Elected",
+      }),
+      governance("G-1", { parentCircleId: "G-2" }),
+      governance("G-3", { status: "Retired" }),
+      governance("G-4", { status: "Planned" }),
+    ]);
+    expect(await loadPublicAtlas()).toEqual([
+      { ...row("G-1", "Role", "G-2") },
+      { ...row("G-2", "Circle"), purpose: "Grow" },
+    ]);
   });
 
   it("throws when the rows cannot be loaded", async () => {
-    as({ error: { message: "down" } });
+    convex.on("atlas:publicAtlas", () => {
+      throw new Error("down");
+    });
     await expect(loadPublicAtlas()).rejects.toThrow("down");
   });
 });
@@ -147,42 +201,64 @@ describe("text helpers", () => {
 });
 
 describe("loadHolderNames", () => {
-  function as(options: Parameters<typeof fakeSupabase>[0], rows?: unknown) {
-    const supabase = fakeSupabase(options);
-    supabase.rpc.mockResolvedValue({ data: rows ?? null, error: null });
-    vi.mocked(createAuthSupabaseClient).mockResolvedValue(asClient(supabase));
-    return supabase;
-  }
-
   it("shows no names to signed-out visitors", async () => {
-    const supabase = as({ user: null });
+    await seed();
     expect(await loadHolderNames()).toEqual({ signedIn: false, names: null });
-    expect(supabase.rpc).not.toHaveBeenCalled();
+    expect(convex.called("atlas:roleHolders")).toEqual([]);
   });
 
-  it("shows no names during an auth outage", async () => {
-    as({ userError: new AuthRetryableFetchError("down", 503) });
+  it("shows no names during an outage", async () => {
+    convex.on("profiles:current", () => {
+      throw new Error("down");
+    });
     expect(await loadHolderNames()).toEqual({ signedIn: false, names: null });
   });
 
-  it("groups names by role and drops blanks, emails and duplicates", async () => {
-    as({ user: { id: "user-1" } }, [
-      { governance_id: "G-1", holder_name: " Ada " },
-      { governance_id: "G-1", holder_name: "Ada" },
-      { governance_id: "G-1", holder_name: "ada@example.org" },
-      { governance_id: "G-2", holder_name: "" },
-      { governance_id: "G-3", holder_name: "Grace" },
-      null,
-    ]);
+  it("shows members every current holder, without blanks, emails or repeats", async () => {
+    auth.userId = await seedMember(t, "user-1", { fullName: " Ada " });
+    await seedMember(t, "user-2", { fullName: "ada@example.org" });
+    await seedMember(t, "user-3", { fullName: "" });
+    await seedMember(t, "user-4", { fullName: "Grace" });
+    await seedMember(t, "user-5", { fullName: "Edith" });
+    await seed(
+      [
+        governance("G-1"),
+        governance("G-2"),
+        governance("G-3"),
+        governance("G-4", { status: "Retired" }),
+      ],
+      [
+        assignment("A-1", "G-1", "user-1"),
+        assignment("A-2", "G-1", "user-1", { assignmentType: "Lead Link" }),
+        assignment("A-3", "G-1", "user-2"),
+        assignment("A-4", "G-2", "user-3"),
+        assignment("A-5", "G-3", "user-4"),
+        assignment("A-6", "G-3", "user-5", { endedAt: "2026-06-01" }),
+        assignment("A-7", "G-4", "user-5"),
+        assignment("A-8", "G-3", "user-5", { startedAt: "2027-01-01" }),
+      ],
+    );
     expect(await loadHolderNames()).toEqual({
       signedIn: true,
       names: { "G-1": ["Ada"], "G-3": ["Grace"] },
     });
   });
 
+  it("shows people without a current role only their own names", async () => {
+    auth.userId = await seedMember(t, "user-1", { fullName: "Ada" });
+    await seedMember(t, "user-2", { fullName: "Grace" });
+    await seed(
+      [governance("G-1"), governance("G-2", { status: "Completed" })],
+      [assignment("A-1", "G-1", "user-2"), assignment("A-2", "G-2", "user-1")],
+    );
+    expect(await loadHolderNames()).toEqual({ signedIn: true, names: null });
+  });
+
   it("returns no names when the lookup fails", async () => {
-    const supabase = as({ user: { id: "user-1" } });
-    supabase.rpc.mockResolvedValue({ data: null, error: { code: "500" } });
+    auth.userId = await seedMember(t, "user-1", { fullName: "Ada" });
+    convex.on("atlas:roleHolders", () => {
+      throw new Error("down");
+    });
     expect(await loadHolderNames()).toEqual({ signedIn: true, names: null });
   });
 });
@@ -210,36 +286,55 @@ describe("public routes", () => {
 });
 
 describe("loadMyRoles", () => {
-  it("maps the roles and fills missing text", async () => {
-    const supabase = fakeSupabase();
-    supabase.rpc.mockResolvedValue({
-      data: [
-        {
-          governance_id: "G-1",
+  it("returns no roles when signed out", async () => {
+    await seed();
+    expect(await loadMyRoles()).toEqual([]);
+  });
+
+  it("lists current roles with their circle and fills missing text", async () => {
+    auth.userId = await seedMember(t, "user-1");
+    await seed(
+      [
+        governance("G-1", { type: "Circle", name: "Chapter" }),
+        governance("G-2", {
           name: " Chapter Lead ",
-          parent_circle_id: null,
-          parent_circle_name: null,
+          parentCircleId: "G-1",
           purpose: "Grow the chapter",
-          accountabilities: null,
-        },
+        }),
+        governance("G-3", { name: "Alpha" }),
+        governance("G-4", { name: "Old", status: "Retired" }),
       ],
-      error: null,
-    });
-    expect(await loadMyRoles(asClient(supabase))).toEqual([
+      [
+        assignment("A-1", "G-2", "user-1"),
+        assignment("A-2", "G-3", "user-1"),
+        assignment("A-3", "G-4", "user-1"),
+        assignment("A-4", "G-3", "user-2"),
+      ],
+    );
+    expect(await loadMyRoles()).toEqual([
       {
-        governanceId: "G-1",
-        name: "Chapter Lead",
-        purpose: "Grow the chapter",
+        governanceId: "G-3",
+        name: "Alpha",
+        purpose: "",
         accountabilities: "",
         circleId: "",
         circleName: "",
+      },
+      {
+        governanceId: "G-2",
+        name: "Chapter Lead",
+        purpose: "Grow the chapter",
+        accountabilities: "",
+        circleId: "G-1",
+        circleName: "Chapter",
       },
     ]);
   });
 
   it("throws when the roles cannot be loaded", async () => {
-    const supabase = fakeSupabase();
-    supabase.rpc.mockResolvedValue({ data: null, error: { code: "500" } });
-    await expect(loadMyRoles(asClient(supabase))).rejects.toThrow("roles");
+    convex.on("atlas:myRoles", () => {
+      throw new Error("roles down");
+    });
+    await expect(loadMyRoles()).rejects.toThrow("roles");
   });
 });

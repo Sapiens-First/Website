@@ -8,7 +8,10 @@ Most copy lives in the page that shows it. Shared or structured content lives in
 | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Campaigns                                               | `lib/campaigns.ts`                                                                                                            |
 | Member agreement                                        | `lib/members/profile.ts` (`commitments`, `AGREEMENT_VERSION`)                                                                 |
-| Navigation, social links, calendar, current action call | `lib/site.ts` (`actionCall` links to `/action`)                                                                               |
+| Publication flags                                       | `lib/flags.ts`                                                                                                                |
+| Public and flagged routes                               | `lib/routes.ts`                                                                                                               |
+| Navigation and social links                             | `lib/navigation.ts`                                                                                                           |
+| Calendar, current action call, site metadata            | `lib/site.ts` (`actionCall` links to `/action`)                                                                               |
 | Local chapters                                          | `lib/site.ts` (`discordCommunity`, `localChapters`)                                                                           |
 | Page copy                                               | The page in `app/` or its component in `components/pages`                                                                     |
 | Images                                                  | `public/assets`                                                                                                               |
@@ -21,7 +24,7 @@ A campaign needs both code and a schema change, in the same pull request.
 1. Add an entry to `campaigns` in `lib/campaigns.ts`. The key is the URL slug (`/campaigns/your-slug`); fill every field the other campaigns have: title, objective, summary, metrics, headline, description, demand, intro, three points and the letter paragraphs.
 2. Add the slug to `campaignId` in `convex/schema.ts`. Without it, every signature for the new campaign fails. A maintainer deploys the schema with `npx convex deploy` before the page goes live.
 3. Run `npm test`. A test checks that the slugs in `lib/campaigns.ts` match the schema.
-4. Open a pull request with a screenshot of the new page. The campaign page and the campaigns list pick it up automatically. The sitemap includes it only while `campaignsPublic` in `lib/site.ts` is `true`.
+4. Open a pull request with a screenshot of the new page. The campaign page and the campaigns list pick it up automatically. The sitemap includes it only while `campaignsPublic` in `lib/flags.ts` is `true`.
 
 Campaign text is a public demand made in Sapiens First's name, so maintainers review wording as closely as code.
 
@@ -36,14 +39,15 @@ Campaign text is a public demand made in Sapiens First's name, so maintainers re
 
 - Every public page exports `metadata` built with `pageMetadata()` from `lib/site.ts` (title, description, canonical path, Open Graph).
 - Private pages set `robots: { index: false, follow: false }`.
-- A new public page is added to `app/sitemap.ts`, and to `navGroups` in `lib/site.ts` if it belongs in the menu.
-- Atlas stays out of the menu, footer, sitemap and robots allow rules while `atlasPublic` in `lib/site.ts` is `false`. `proxy.ts` rewrites its routes to the site 404. Set the flag to `true`, and set `dynamic` in `app/(site)/atlas/me/page.tsx` back to `"force-dynamic"`, to publish it.
-- Campaigns stay unpublished while `campaignsPublic` in `lib/site.ts` is `false`. `proxy.ts` rewrites `/campaigns` and everything under it to the site 404, the pages call `notFound()`, and the sitemap, robots file and Circle page omit them. The campaign pages stay in `app/(site)/campaigns`. Set `campaignsPublic` to `true` to publish them again, then update the tests that expect them to stay hidden.
-- Do not link to the handbook or add a public `/learn` page. That address stays unpublished and returns 404.
+- A new public page is added to `lib/routes.ts`. The sitemap reads that list. If the page belongs in the menu, give the route a `nav` entry; `navGroups` in `lib/navigation.ts` is built from the registry. A newly hidden path also needs a `matcher` entry in `proxy.ts`.
+- Put a feature's tests in `scripts/<feature>.test.ts`. Do not append them to `scripts/site.test.ts` or another shared test file. Assert only the items that feature owns, for example that a hidden menu link is absent, rather than the full Resources list.
+- Atlas stays out of the menu, footer, sitemap and robots allow rules while `atlasPublic` in `lib/flags.ts` is `false`. `proxy.ts` rewrites its routes to the site 404. Set the flag to `true`, and set `dynamic` in `app/(site)/atlas/me/page.tsx` back to `"force-dynamic"`, to publish it.
+- Campaigns stay unpublished while `campaignsPublic` in `lib/flags.ts` is `false`. `proxy.ts` rewrites `/campaigns` and everything under it to the site 404, the pages call `notFound()`, and the sitemap, robots file and Circle page omit them. The campaign pages stay in `app/(site)/campaigns`. Set `campaignsPublic` to `true` to publish them again, then update the tests that expect them to stay hidden.
+- Do not link to the handbook or add a public `/learn` page. That address stays unpublished while `learnPublic` in `lib/flags.ts` is `false` and returns 404.
 
 ## The Policy page
 
-The Policy page is kept in `app/(site)/_policy/page.tsx`. The leading underscore makes that folder private, so Next.js does not serve it and `/policy` shows the site 404. `policyPublished` in `lib/site.ts` is `false`, which leaves the page out of the menu, footer, sitemap, About page and Campaigns page.
+The Policy page is kept in `app/(site)/_policy/page.tsx`. The leading underscore makes that folder private, so Next.js does not serve it and `/policy` shows the site 404. `policyPublished` in `lib/flags.ts` is `false`, which leaves the page out of the menu, footer, sitemap, About page and Campaigns page.
 
 Edit the copy in `app/(site)/_policy/page.tsx`. To publish the page again, rename `app/(site)/_policy` to `app/(site)/policy`, set `policyPublished` to `true`, and update `scripts/policy.test.ts` so it expects the public page. That restores the route, the Policy item in the menu and footer, the sitemap entry, and the links on About and Campaigns.
 

@@ -262,7 +262,7 @@ export function SiteHeader() {
             </SheetContent>
           </Sheet>
         </div>
-        <ActionBanner />
+        {!isCurrent(path, "/action") && <ActionBanner />}
       </header>
     </>
   );

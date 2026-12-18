@@ -129,11 +129,6 @@ export function isInterest(value: unknown): value is Interest {
 
 export const AGREEMENT_VERSION = "2026-11-22";
 
-export const VALUES_URL = "https://docs.sapiensfirst.org/dna/culture";
-
-export const RED_LINES_URL =
-  "https://docs.sapiensfirst.org/appendices/reference/values-standards";
-
 export const REPORT_EMAIL = "ops@sapiensfirst.org";
 
 export const commitments = [

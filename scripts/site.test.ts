@@ -1,10 +1,14 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { NextRequest } from "next/server";
+import { config, isHiddenPath, proxy } from "../proxy";
 import {
   actionCall,
   contentSecurityPolicy,
   navGroups,
   pageMetadata,
+  site,
 } from "@/lib/site";
 
 describe("contentSecurityPolicy", () => {
@@ -47,6 +51,68 @@ describe("navGroups", () => {
     expect(hrefs.filter((href) => href === "/join")).toEqual(["/join"]);
     expect(hrefs).toContain("/action");
     expect(hrefs).not.toContain("/no-tech-kings");
+  });
+});
+
+function sourceFiles(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) return sourceFiles(path);
+    return /\.(ts|tsx)$/.test(entry.name) ? [path] : [];
+  });
+}
+
+describe("learn and the handbook", () => {
+  it("stays out of the menu and footer", () => {
+    const resources = navGroups.find((group) => group.title === "Resources");
+    expect(resources?.links.map((link) => link.label)).toEqual([
+      "Atlas",
+      "Policy",
+      "Privacy",
+    ]);
+    const hrefs = navGroups.flatMap((group) =>
+      group.links.map((link) => link.href),
+    );
+    expect(hrefs).not.toContain("/learn");
+    expect(hrefs.join("\n")).not.toContain("docs.sapiensfirst.org");
+  });
+
+  it("is not linked from pages or config", () => {
+    const files = ["app", "components", "lib", "scripts"].flatMap(sourceFiles);
+    files.push("next.config.ts", "CODE_OF_CONDUCT.md");
+    const handbook = /docs\.sapiensfirst\.org|["'`]\/learn["'`]/;
+    const hits = files.filter((file) => {
+      if (file === "scripts/site.test.ts") return false;
+      return handbook.test(readFileSync(file, "utf8"));
+    });
+    expect(hits).toEqual([]);
+  });
+
+  it("returns 404 for the learn path and ignores other paths", async () => {
+    expect(isHiddenPath("/learn")).toBe(true);
+    expect(isHiddenPath("/learn/")).toBe(true);
+    expect(isHiddenPath("/learn/guide")).toBe(true);
+    expect(isHiddenPath("/learning")).toBe(false);
+    expect(isHiddenPath("/about")).toBe(false);
+    expect(config.matcher).toEqual(
+      expect.arrayContaining(["/learn", "/learn/:path*"]),
+    );
+    for (const path of ["/learn", "/learn/", "/learn/guide"]) {
+      const response = await proxy(
+        new NextRequest(`https://sapiensfirst.org${path}`),
+      );
+      expect(response.status).toBe(404);
+      expect(response.headers.get("x-middleware-rewrite")).toMatch(
+        /\/__unpublished\/?$/,
+      );
+    }
+  });
+
+  it("leaves /learn out of the sitemap", async () => {
+    const { default: sitemap } = await import("@/app/sitemap");
+    const urls = sitemap().map((entry) => entry.url);
+    expect(urls).toContain(`${site.url}/about`);
+    expect(urls.some((url) => url.includes("/learn"))).toBe(false);
   });
 });
 

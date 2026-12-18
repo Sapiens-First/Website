@@ -242,9 +242,6 @@ export default function Page() {
               <CycleSpark />
               <CycleNodes />
             </div>
-            <Button asChild variant="link" className="mt-8 ml-auto block w-max">
-              <Link href="/learn">Read the Guide →</Link>
-            </Button>
           </Container>
         </Section>
         <Section id="founder">

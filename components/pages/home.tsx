@@ -1,13 +1,9 @@
-import { buttonVariants } from "@/components/ui/button";
 import { InView } from "@/components/shared/in-view";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { Heading } from "@/components/shared/heading";
-import Image from "next/image";
-import Link from "next/link";
-import crown from "@/public/assets/three-point-crown.svg";
 import styles from "./home.module.css";
-import { Eyebrow, Text } from "@/components/shared/text";
+import { Text } from "@/components/shared/text";
 
 export function CrisisSky() {
   return (
@@ -486,56 +482,5 @@ export function StatGrid() {
         </div>
       ))}
     </div>
-  );
-}
-
-export function NtkFeature({ className }: { className?: string }) {
-  return (
-    <Link
-      href="/no-tech-kings"
-      className={cn(
-        "group relative isolate flex flex-col items-center overflow-hidden border-2 border-border-strong px-6 pt-14 pb-16 text-center text-inverse-foreground max-sm:px-5 max-sm:pt-10 max-sm:pb-12",
-        className,
-      )}
-      style={{
-        background:
-          "linear-gradient(in oklch to bottom, var(--color-black) 0%, var(--color-navy) 34%, color-mix(in oklch, var(--color-purple) 38%, var(--color-navy)) 58%, color-mix(in oklch, var(--color-pink) 62%, var(--color-navy)) 80%, var(--color-coral) 100%)",
-      }}
-    >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 left-1/2 -z-1 size-96 -translate-x-1/2 rounded-full opacity-80 blur-2xl transition-transform duration-1000 ease-out group-hover:-translate-y-4"
-        style={{
-          background:
-            "radial-gradient(circle, var(--color-glow-soft) 0%, var(--color-glow) 30%, color-mix(in oklch, var(--color-coral) 50%, transparent) 55%, transparent 72%)",
-        }}
-      />
-      <Image
-        src={crown}
-        alt=""
-        className="h-auto w-24 drop-shadow-[0_4px_24px_color-mix(in_oklch,var(--color-yellow)_35%,transparent)] max-sm:w-20"
-      />
-      <Eyebrow tone="plain" className="mt-5 text-yellow">
-        Our campaign
-      </Eyebrow>
-      <Heading
-        as="h3"
-        size="display"
-        className="mt-3 text-yellow [text-shadow:0_2px_28px_color-mix(in_oklch,var(--color-black)_45%,transparent)]"
-      >
-        No Tech Kings.
-      </Heading>
-      <Text className="mt-5 max-w-lg text-balance">
-        We call on Gavin Newsom to stand up to Big Tech.
-      </Text>
-      <span
-        className={cn(
-          buttonVariants({ variant: "secondary" }),
-          "mt-8 group-hover:-translate-y-0.5",
-        )}
-      >
-        Learn more <span aria-hidden="true">→</span>
-      </span>
-    </Link>
   );
 }

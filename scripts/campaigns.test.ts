@@ -8,7 +8,6 @@ import {
 } from "./fakes";
 import { createPublicSupabaseClient, passesBotCheck } from "@/lib/supabase";
 import { campaigns } from "@/lib/campaigns";
-import { actCampaignId } from "@/lib/no-tech-kings/act";
 import { saveCampaignSignature } from "@/app/(site)/campaigns/actions";
 
 vi.mock("@/lib/supabase", async (importOriginal) => ({
@@ -51,7 +50,7 @@ function allowedCampaignIds() {
 describe("campaigns", () => {
   it("match the slugs the database accepts", () => {
     expect(allowedCampaignIds()).toEqual(
-      [...Object.keys(campaigns), actCampaignId].sort(),
+      [...Object.keys(campaigns), "email-newsom"].sort(),
     );
   });
 

@@ -7,9 +7,14 @@ import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MapPins } from "@/components/pages/map-pins";
-import { links } from "@/lib/no-tech-kings/config";
 import { pageMetadata } from "@/lib/site";
 import { Text } from "@/components/shared/text";
+
+const links = {
+  groupsMap:
+    "https://padlet.com/benaisafety/ai-safety-groups-s025maulwsvpdofp4are",
+  groupsMapEmbed: "https://padlet.com/embed/s025maulwsvpdofp4are",
+} as const;
 
 export const metadata: Metadata = pageMetadata({
   title: "Join a Local Group",

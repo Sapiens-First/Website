@@ -12,11 +12,12 @@
   <meta property="og:image" content="https://sapiensfirst.org/action/assets/img/og-image.png">
   <meta property="og:url" content="https://sapiensfirst.org/action">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#13213b">
-  <link rel="icon" href="/action/assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#fffdf5">
+  <link rel="icon" href="/favicons/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicons/favicon-32x32.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/action/assets/css/style.css">
 </head>
 <body>
@@ -24,23 +25,23 @@
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/action"><img src="/action/assets/img/star.svg" alt="" width="26" height="26"><span>AI <b>Special Session</b></span></a>
+    <a class="brand" href="/action"><img src="/favicons/android-chrome-192x192.png" alt="" width="36" height="36"><span class="brand-name">Sapiens First</span><span class="brand-tag">AI Special Session</span></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <a href="/action" aria-current="page">Home</a>
       <a href="/action/more-info">More Info</a>
       <a href="#join">Join</a>
-      <a class="btn btn-gold btn-sm" href="/action/take-action">Take Action</a>
+      <a class="btn btn-red btn-sm" href="/action/take-action">Take Action</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
   <section class="hero">
-    <img class="hero-art" src="/action/assets/img/hero-golden-gate.svg" alt="The Golden Gate Bridge at sunset, with fog rolling over the Marin Headlands" fetchpriority="high">
-    <div class="container hero-content">
+    <div class="container hero-layout">
+      <div>
       <p class="eyebrow"><span class="dot"></span>California must lead on AI safety</p>
-      <h1><span>Becerra: call a</span> <span>special session</span> <span>on <em>AI safety</em></span></h1>
+      <h1><span>Becerra: call a</span> <span>special session</span> <span>on <span class="ink-underline">AI safety</span></span></h1>
       <p class="lede">As soon as Governor-elect Xavier Becerra enters office, he should call a special session dedicated to AI safety. Lawmakers should pass AB&nbsp;1, SB&nbsp;27, SB&nbsp;11, and SB&nbsp;13, and <strong>freeze frontier AI development</strong>.</p>
       <div class="hero-actions">
         <a class="cta-xl" href="/action/take-action">
@@ -48,6 +49,8 @@
           <span class="cta-sub">1 email + 4 calls · about 10 minutes</span>
         </a>
       </div>
+      </div>
+      <figure class="art-frame"><img src="/action/assets/img/hero-golden-gate.svg" alt="The Golden Gate Bridge at sunset, with fog rolling over the Marin Headlands" fetchpriority="high"></figure>
     </div>
   </section>
 
@@ -103,29 +106,31 @@
 <a class="float-cta" href="/action/take-action">Take action <span aria-hidden="true">→</span></a>
 
 <footer class="site-footer">
-  <img class="footer-art" src="/action/assets/img/coast-palms.svg" alt="">
   <div class="container footer-inner">
     <div>
-      <a class="brand" href="/action"><img src="/action/assets/img/star.svg" alt="" width="26" height="26"><span>AI <b>Special Session</b></span></a>
+      <a class="brand" href="https://sapiensfirst.org/"><img src="/favicons/android-chrome-192x192.png" alt="" width="40" height="40"><span class="brand-name">Sapiens First</span></a>
       <p class="small" data-org></p>
       <p class="small">An independent grassroots campaign.</p>
     </div>
-    <div>
-      <h4>Act</h4>
-      <ul>
-        <li><a href="/action/take-action">Call your officials</a></li>
-        <li><a data-join-link href="https://sapiensfirst.org/join" target="_blank" rel="noopener">Join Sapiens First</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Sources</h4>
-      <ul>
-        <li><a href="/action/more-info">The bills and the report</a></li>
-        <li><a data-report-link href="#" target="_blank" rel="noopener">AI Safety in 2026 and Beyond (PDF)</a></li>
-        <li><a data-press-link href="#" target="_blank" rel="noopener">November 18 announcement</a></li>
-      </ul>
+    <div class="footer-cols">
+      <div>
+        <h2 class="eyebrow">Act</h2>
+        <ul>
+          <li><a href="/action/take-action">Call your officials</a></li>
+          <li><a data-join-link href="https://sapiensfirst.org/join" target="_blank" rel="noopener">Join Sapiens First</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="eyebrow">Sources</h2>
+        <ul>
+          <li><a href="/action/more-info">The bills and the report</a></li>
+          <li><a data-report-link href="#" target="_blank" rel="noopener">AI Safety in 2026 and Beyond (PDF)</a></li>
+          <li><a data-press-link href="#" target="_blank" rel="noopener">November 18 announcement</a></li>
+        </ul>
+      </div>
     </div>
   </div>
+  <div class="container"><p class="footer-base">© Sapiens First. All rights reserved.</p></div>
 </footer>
 
 <script src="/action/assets/js/config.js"></script>

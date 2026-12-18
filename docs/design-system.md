@@ -99,6 +99,10 @@ Add the value to `@theme static`, add the No Tech Kings value if it differs, and
 - Accessibility: every control has a label, focus stays visible (`:focus-visible` ring), color contrast meets WCAG AA, status changes use `role="status"` or `aria-live`, embedded iframes have a `title` and `loading="lazy"`.
 - Breakpoints: design mobile first; use `sm`, `md`, `lg`, `xl` and `max-*` variants rather than JavaScript width checks. Use `useWide` from `components/shared/in-view` only when behavior, not layout, must change.
 
+## The special session pages (`/action`)
+
+`public/action` is static HTML outside the Next.js build, so it cannot use these components. Its `assets/css/style.css` copies the Sapiens First tokens instead: the `--color-*` values at the top match `app/globals.css`, and its rules use only those variables (no hex or `rgb()`), the same fonts and the same square corners and hard shadows. To change a color, change it in `app/globals.css` and then in `style.css`; `scripts/action.test.ts` fails if they differ. Illustrations in `public/action/assets/img` keep their own colors.
+
 ## Brand assets
 
 The logo and icons are in `public/favicons`; the manifest and theme color match the paper canvas. Photography and skin tones keep their natural colors.

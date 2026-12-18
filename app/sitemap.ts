@@ -1,6 +1,11 @@
 import type { MetadataRoute } from "next";
 import { campaigns } from "@/lib/campaigns";
-import { atlasPublic, site } from "@/lib/site";
+import {
+  atlasPublic,
+  campaignsPublic,
+  policyPublished,
+  site,
+} from "@/lib/site";
 
 const routes = [
   "/",
@@ -10,8 +15,12 @@ const routes = [
   ...(atlasPublic ? ["/atlas"] : []),
   "/fellowship",
   "/circle",
-  "/campaigns",
-  ...Object.keys(campaigns).map((slug) => `/campaigns/${slug}`),
+  ...(campaignsPublic
+    ? [
+        "/campaigns",
+        ...Object.keys(campaigns).map((slug) => `/campaigns/${slug}`),
+      ]
+    : []),
   "/action",
   "/action/take-action",
   "/action/more-info",
@@ -19,7 +28,7 @@ const routes = [
   "/calendar",
   "/groups",
   "/donate",
-  "/policy",
+  ...(policyPublished ? ["/policy"] : []),
   "/privacy",
   "/careers",
 ];

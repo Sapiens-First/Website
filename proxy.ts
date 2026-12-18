@@ -1,7 +1,11 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getAuthConfig, privateResponse } from "@/lib/supabase";
-import { atlasPublic, contentSecurityPolicy } from "@/lib/site";
+import {
+  atlasPublic,
+  campaignsPublic,
+  contentSecurityPolicy,
+} from "@/lib/site";
 
 export function isHiddenPath(pathname: string) {
   return pathname === "/learn" || pathname.startsWith("/learn/");
@@ -22,7 +26,17 @@ export async function proxy(request: NextRequest) {
     url.pathname = "/404";
     return NextResponse.rewrite(url);
   }
+  if (
+    !campaignsPublic &&
+    (pathname === "/campaigns" || pathname.startsWith("/campaigns/"))
+  ) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/404";
+    return NextResponse.rewrite(url);
+  }
   if (pathname === "/atlas") return NextResponse.next();
+  if (pathname === "/campaigns" || pathname.startsWith("/campaigns/"))
+    return NextResponse.next();
   const { url, key, secure } = getAuthConfig();
   let response = NextResponse.next({ request });
   const supabase = createServerClient(url, key, {
@@ -70,5 +84,7 @@ export const config = {
     "/dashboard/:path*",
     "/atlas",
     "/atlas/:path*",
+    "/campaigns",
+    "/campaigns/:path*",
   ],
 };

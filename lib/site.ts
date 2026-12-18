@@ -94,6 +94,14 @@ export const socialLinks = [
   },
 ] as const;
 
+export const discordCommunity = { href: "/join" } as const;
+
+export const localChapters = [
+  { id: "sacramento", name: "Sacramento", x: 4.4, y: 39.7, side: "right" },
+  { id: "bay-area", name: "Bay Area", x: 2.5, y: 42, side: "left" },
+  { id: "los-angeles", name: "Los Angeles", x: 7.8, y: 59, side: "right" },
+] as const;
+
 const publicCalendarId =
   "c_3cc50f452eeb9cf82d14d82e42fbd37ce78dbc72decd68830daa41a3553647d0@group.calendar.google.com";
 
@@ -115,7 +123,7 @@ export function contentSecurityPolicy(frameAncestors: "'self'" | "'none'") {
     "img-src 'self' data: blob: https:",
     "font-src 'self'",
     "connect-src 'self'",
-    "frame-src https://calendar.google.com https://padlet.com https://docs.google.com",
+    "frame-src https://calendar.google.com https://docs.google.com",
     `form-action 'self' https://accounts.google.com https://discord.com ${process.env.SUPABASE_URL ?? ""}`.trim(),
     "base-uri 'self'",
     "object-src 'none'",

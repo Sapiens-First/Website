@@ -6,6 +6,7 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { proxy } from "@/proxy";
 import {
+  actionCall,
   contentSecurityPolicy,
   navGroups,
   pageMetadata,
@@ -127,6 +128,20 @@ describe("action open graph image", () => {
       expect(metadata.description).not.toMatch(/newsom/i);
       expect(metadata.openGraph?.images).toBe("/assets/action/og-image.png");
     }
+  });
+});
+
+describe("actionCall", () => {
+  it("sends the current campaign call to action to the special session", () => {
+    expect(actionCall.href).toBe("/action");
+    expect(actionCall.label).toBe("Take action");
+    expect(actionCall.prompt).toContain("Becerra");
+    expect(actionCall.prompt).toContain("special session");
+    expect(actionCall.prompt).toContain("freeze frontier AI");
+    expect(actionCall.shortPrompt).toContain("Becerra");
+    expect(actionCall.shortPrompt.length).toBeLessThan(
+      actionCall.prompt.length,
+    );
   });
 });
 

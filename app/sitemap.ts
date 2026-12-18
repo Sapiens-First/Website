@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { campaigns } from "@/lib/campaigns";
-import { site } from "@/lib/site";
+import { policyPublished, site } from "@/lib/site";
 
 const routes = [
   "/",
@@ -19,7 +19,7 @@ const routes = [
   "/calendar",
   "/groups",
   "/donate",
-  "/policy",
+  ...(policyPublished ? ["/policy"] : []),
   "/privacy",
   "/careers",
 ];

@@ -38,6 +38,8 @@ export function pageMetadata({
 
 type NavLink = { label: string; href: string; external?: boolean };
 
+export const policyPublished: boolean = false;
+
 export const navGroups: readonly {
   title: string;
   links: readonly NavLink[];
@@ -69,7 +71,7 @@ export const navGroups: readonly {
         external: true,
       },
       { label: "Atlas", href: "/atlas" },
-      { label: "Policy", href: "/policy" },
+      ...(policyPublished ? [{ label: "Policy", href: "/policy" }] : []),
       { label: "Privacy", href: "/privacy" },
     ],
   },

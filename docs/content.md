@@ -33,9 +33,15 @@ Campaign text is a public demand made in Sapiens First's name, so maintainers re
 
 ## Pages, metadata and SEO
 
-- Every page exports `metadata` built with `pageMetadata()` from `lib/site.ts` (title, description, canonical path, Open Graph).
+- Every public page exports `metadata` built with `pageMetadata()` from `lib/site.ts` (title, description, canonical path, Open Graph).
 - Private pages set `robots: { index: false, follow: false }`.
 - A new public page is added to `app/sitemap.ts`, and to `navGroups` in `lib/site.ts` if it belongs in the menu.
+
+## The Policy page
+
+The Policy page is kept in `app/(site)/_policy/page.tsx`. The leading underscore makes that folder private, so Next.js does not serve it and `/policy` shows the site 404. `policyPublished` in `lib/site.ts` is `false`, which leaves the page out of the menu, footer, sitemap, About page and Campaigns page.
+
+Edit the copy in `app/(site)/_policy/page.tsx`. To publish the page again, rename `app/(site)/_policy` to `app/(site)/policy`, set `policyPublished` to `true`, and update `scripts/policy.test.ts` so it expects the public page. That restores the route, the Policy item in the menu and footer, the sitemap entry, and the links on About and Campaigns.
 
 ## Images
 

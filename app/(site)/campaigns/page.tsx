@@ -3,7 +3,7 @@ import { Section } from "@/components/shared/section";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHero, PageTitle } from "@/components/shared/split-section";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, policyPublished } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/shared/container";
@@ -42,14 +42,18 @@ export default function Page() {
             </Text>
             <Text className="max-w-4xl">
               These campaigns are drawn from our{" "}
-              <Button
-                asChild
-                variant="link"
-                className="text-[length:inherit] tracking-normal normal-case"
-              >
-                <Link href="/policy">policies</Link>
-              </Button>
-              . They are intended to be achievable, so that we have momentum in
+              {policyPublished ? (
+                <Button
+                  asChild
+                  variant="link"
+                  className="text-[length:inherit] tracking-normal normal-case"
+                >
+                  <Link href="/policy">policies.</Link>
+                </Button>
+              ) : (
+                "policies."
+              )}{" "}
+              They are intended to be achievable, so that we have momentum in
               the movement. Therefore, they are chosen to be either incremental
               or symbolic.
             </Text>

@@ -50,7 +50,7 @@ export function AtlasExplorer({ rows }: { rows: AtlasRow[] }) {
     document.getElementById("record-title")?.focus({ preventScroll: true });
     if (selected?.row.type !== "Role") return;
     const bounds = target?.getBoundingClientRect();
-    if (bounds && (bounds.top < 150 || bounds.bottom > window.innerHeight - 16))
+    if (bounds && (bounds.top < 190 || bounds.bottom > window.innerHeight - 16))
       target?.scrollIntoView({ block: "center" });
   }, [id, open, selected]);
 
@@ -76,7 +76,7 @@ export function AtlasExplorer({ rows }: { rows: AtlasRow[] }) {
         if ((event.target as Element).closest("a")) setClosedId("");
       }}
     >
-      <div className="sticky top-16 z-20 -mx-4 mb-6 border-y border-border bg-background px-4 py-2 sm:top-18 sm:-mx-6 sm:px-6">
+      <div className="sticky top-26 z-20 -mx-4 mb-6 border-y border-border bg-background px-4 py-2 sm:top-28 sm:-mx-6 sm:px-6">
         <OptionSearch
           nodes={nodes}
           onSelect={(next) => {
@@ -90,7 +90,7 @@ export function AtlasExplorer({ rows }: { rows: AtlasRow[] }) {
         <Card
           asChild
           tone="subtle"
-          className="sticky top-39.5 hidden max-h-120 w-100 shrink-0 gap-0 overflow-auto p-0 lg:flex"
+          className="sticky top-49.5 hidden max-h-120 w-100 shrink-0 gap-0 overflow-auto p-0 lg:flex"
         >
           <aside aria-label="Details">
             {(wide && detail) || <OptionOverview root={root} />}

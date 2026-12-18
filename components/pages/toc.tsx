@@ -34,7 +34,7 @@ export function PolicyToc({ pillars }: { pillars: Pillar[] }) {
       ]),
     [groups],
   );
-  const activeId = useActiveSection(ids, 110) ?? ids[0];
+  const activeId = useActiveSection(ids, 150) ?? ids[0];
 
   const link = (id: string, title: string, className?: string) => (
     <a

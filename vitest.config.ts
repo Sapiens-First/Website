@@ -10,5 +10,9 @@ export default defineConfig({
       ),
     },
   },
-  test: { include: ["scripts/**/*.test.ts"], environment: "node" },
+  test: {
+    include: ["scripts/**/*.test.ts"],
+    environment: "node",
+    env: { NEXT_PUBLIC_CONVEX_URL: "https://test.convex.cloud" },
+  },
 });

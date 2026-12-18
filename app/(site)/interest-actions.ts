@@ -1,8 +1,10 @@
 "use server";
 
+import { fetchMutation } from "convex/nextjs";
+import { api } from "@/convex/_generated/api";
+import { anonymous } from "@/lib/convex";
 import { isInterest } from "@/lib/members/profile";
-import { createPublicSupabaseClient, passesBotCheck } from "@/lib/supabase";
-import { logDatabaseError, readEmail } from "@/lib/validation";
+import { passesBotCheck, readEmail } from "@/lib/validation";
 
 type InterestState = { message: string; saved?: boolean };
 
@@ -19,14 +21,14 @@ export async function saveInterest(
   if (!(await passesBotCheck())) return failed;
 
   try {
-    const { error } = await createPublicSupabaseClient().rpc(
-      "register_interest",
-      { topic: interest, contact_email: email },
+    await fetchMutation(
+      api.intake.registerInterest,
+      { topic: interest, email },
+      anonymous,
     );
-    logDatabaseError("register_interest", error);
-    return error ? failed : { message: "", saved: true };
+    return { message: "", saved: true };
   } catch (error) {
-    console.error("saveInterest: Supabase unavailable", error);
+    console.error("saveInterest failed", error);
     return failed;
   }
 }

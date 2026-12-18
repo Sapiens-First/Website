@@ -9,7 +9,17 @@
  */
 
 import type * as admin from "../admin.js";
+import type * as atlas from "../atlas.js";
+import type * as auth from "../auth.js";
+import type * as clock from "../clock.js";
+import type * as crons from "../crons.js";
+import type * as discord from "../discord.js";
 import type * as forms from "../forms.js";
+import type * as importRecords from "../importRecords.js";
+import type * as intake from "../intake.js";
+import type * as model from "../model.js";
+import type * as profiles from "../profiles.js";
+import type * as users from "../users.js";
 
 import type {
   ApiFromModules,
@@ -19,7 +29,17 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   admin: typeof admin;
+  atlas: typeof atlas;
+  auth: typeof auth;
+  clock: typeof clock;
+  crons: typeof crons;
+  discord: typeof discord;
   forms: typeof forms;
+  importRecords: typeof importRecords;
+  intake: typeof intake;
+  model: typeof model;
+  profiles: typeof profiles;
+  users: typeof users;
 }>;
 
 /**
@@ -48,4 +68,7 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  auth: import("@convex-dev/auth/_generated/component.js").ComponentApi<"auth">;
+  authGoogle: import("@convex-dev/auth/components/google/_generated/component.js").ComponentApi<"authGoogle">;
+};

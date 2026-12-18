@@ -102,6 +102,13 @@ export const publicCalendar = {
   subscriptionUrl: `webcal://calendar.google.com/calendar/ical/${encodedId}/public/basic.ics`,
 } as const;
 
+function connectSources() {
+  const url = process.env.NEXT_PUBLIC_CONVEX_URL;
+  if (!url) return "'self'";
+  const { host } = new URL(url);
+  return `'self' https://${host} wss://${host}`;
+}
+
 export function contentSecurityPolicy(frameAncestors: "'self'" | "'none'") {
   const dev = process.env.NODE_ENV === "development";
   return [
@@ -110,9 +117,9 @@ export function contentSecurityPolicy(frameAncestors: "'self'" | "'none'") {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self'",
-    "connect-src 'self'",
+    `connect-src ${connectSources()}`,
     "frame-src https://calendar.google.com https://padlet.com https://docs.google.com",
-    `form-action 'self' https://accounts.google.com https://discord.com ${process.env.SUPABASE_URL ?? ""}`.trim(),
+    "form-action 'self' https://accounts.google.com https://discord.com",
     "base-uri 'self'",
     "object-src 'none'",
     `frame-ancestors ${frameAncestors}`,

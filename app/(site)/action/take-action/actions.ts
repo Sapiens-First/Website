@@ -1,5 +1,8 @@
 "use server";
 
+import { fetchMutation } from "convex/nextjs";
+import { api } from "@/convex/_generated/api";
+import { anonymous } from "@/lib/convex";
 import legislatorData from "@/lib/action/legislators.json";
 import zipData from "@/lib/action/zip-districts.json";
 import {
@@ -12,8 +15,7 @@ import {
   type Member,
   type ZipLookup,
 } from "@/lib/action/campaign";
-import { passesBotCheck } from "@/lib/supabase";
-import { readEmail, readText } from "@/lib/validation";
+import { passesBotCheck, readEmail, readText } from "@/lib/validation";
 
 type ZipEntry = { a: number[][]; s: number[][] };
 type Result = { ok: true } | { ok: false; error: string };
@@ -24,28 +26,16 @@ const legislators: Record<
   Record<string, Member | undefined>
 > = legislatorData;
 
-const convexUrl =
-  process.env.VERCEL_ENV === "production"
-    ? "https://deafening-lobster-487.convex.cloud"
-    : "https://wary-curlew-825.convex.cloud";
-
 const failed = "Something went wrong. Please try again.";
 
-async function mutate(path: string, args: Record<string, unknown>) {
+async function record(
+  run: () => Promise<{ ok: true } | { ok: false; error: string }>,
+  path: string,
+): Promise<{ ok: boolean; error?: string }> {
   try {
-    const response = await fetch(`${convexUrl}/api/mutation`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ path, args, format: "json" }),
-      signal: AbortSignal.timeout(15000),
-    });
-    const body: {
-      status?: string;
-      value?: { ok?: boolean; error?: string };
-    } = await response.json();
-    if (body.status === "success" && body.value?.ok) return { ok: true };
-    console.error(`${path} failed`, { status: response.status });
-    return { ok: false, error: body.value?.error };
+    const result = await run();
+    if (!result.ok) console.error(`${path} failed`);
+    return result;
   } catch (error) {
     console.error(`${path} failed`, error);
     return { ok: false };
@@ -121,18 +111,26 @@ export async function signUp(input: {
           .join(", ")}`
       : "",
   ].filter(Boolean);
-  const result = await mutate("forms:addSignup", {
-    first,
-    last,
-    email,
-    zip,
-    assembly: assembly[0] ? String(assembly[0].district) : "",
-    senate: senate[0] ? String(senate[0].district) : "",
-    otherDistricts: others.join("; "),
-    page: "take-action#start",
-    website: "",
-    elapsed: elapsedFrom(input.elapsed),
-  });
+  const result = await record(
+    () =>
+      fetchMutation(
+        api.forms.addSignup,
+        {
+          first,
+          last,
+          email,
+          zip,
+          assembly: assembly[0] ? String(assembly[0].district) : "",
+          senate: senate[0] ? String(senate[0].district) : "",
+          otherDistricts: others.join("; "),
+          page: "take-action#start",
+          website: "",
+          elapsed: elapsedFrom(input.elapsed),
+        },
+        anonymous,
+      ),
+    "forms:addSignup",
+  );
   return result.ok
     ? { ok: true }
     : { ok: false, error: result.error ?? failed };
@@ -171,9 +169,13 @@ export async function logCall(input: {
       };
   }
   if (!call || !(await passesBotCheck())) return;
-  await mutate("forms:addCall", {
-    kind: input.kind,
-    ...call,
-    elapsed: elapsedFrom(input.elapsed),
-  });
+  await record(
+    () =>
+      fetchMutation(
+        api.forms.addCall,
+        { kind: input.kind, ...call, elapsed: elapsedFrom(input.elapsed) },
+        anonymous,
+      ),
+    "forms:addCall",
+  );
 }

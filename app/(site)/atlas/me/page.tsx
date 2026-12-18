@@ -51,10 +51,7 @@ export default async function Page() {
   }
   if (!account) redirect("/join?next=/atlas/me");
   const signedIn = await requireAccountProfile("/atlas/me");
-  const [roles, rows] = await Promise.all([
-    loadMyRoles(signedIn.supabase),
-    loadPublicAtlas(),
-  ]);
+  const [roles, rows] = await Promise.all([loadMyRoles(), loadPublicAtlas()]);
   const { nodes } = circleLayout(rows);
   const decorated = roles.map((role) => {
     const node = nodes.get(role.governanceId);
@@ -69,7 +66,7 @@ export default async function Page() {
   return (
     <MyRolesView
       name={signedIn.profile.full_name?.trim() || ""}
-      email={signedIn.user.email || ""}
+      email={signedIn.email || ""}
       roles={decorated}
     />
   );

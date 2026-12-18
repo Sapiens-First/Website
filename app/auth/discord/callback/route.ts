@@ -1,17 +1,14 @@
+import { fetchAction } from "convex/nextjs";
 import { cookies } from "next/headers";
 import { NextResponse, type NextRequest } from "next/server";
+import { api } from "@/convex/_generated/api";
+import { getAppUrl, privateResponse, signedIn } from "@/lib/convex";
 import { getMembershipAccess } from "@/lib/members/access";
 import {
   discordConfig,
   discordCookie,
   discordCookiePath,
-  discordUser,
-  grantMemberRole,
-  joinDiscordServer,
-  readDiscordLink,
-  saveDiscordLink,
 } from "@/lib/members/discord";
-import { getAppUrl, privateResponse } from "@/lib/supabase";
 
 export async function GET(request: NextRequest) {
   const respond = (status: string) =>
@@ -33,20 +30,15 @@ export async function GET(request: NextRequest) {
     return respond("expired");
   if (!code) return respond("cancelled");
 
-  const { profile, supabase } = await getMembershipAccess();
+  await getMembershipAccess();
   try {
-    const user = await discordUser(config, code, verifier);
-    const link = await readDiscordLink(supabase, profile.id);
-    if (link && link.discord_user_id !== user.id) return respond("other");
-    if (!(await saveDiscordLink(profile.id, user))) return respond("duplicate");
-    await joinDiscordServer(
-      config,
-      user.id,
-      user.accessToken,
-      profile.full_name?.trim().slice(0, 32) ?? "",
+    return respond(
+      await fetchAction(
+        api.discord.finishLink,
+        { code, verifier, redirectUri: config.callback },
+        await signedIn(),
+      ),
     );
-    await grantMemberRole(config, user.id);
-    return respond("linked");
   } catch (error) {
     console.error("Discord link failed", error);
     return respond("unavailable");

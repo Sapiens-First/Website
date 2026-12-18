@@ -1,8 +1,10 @@
 "use server";
 
-import { campaigns } from "@/lib/campaigns";
-import { createPublicSupabaseClient, passesBotCheck } from "@/lib/supabase";
-import { logDatabaseError, readEmail, readText } from "@/lib/validation";
+import { fetchMutation } from "convex/nextjs";
+import { api } from "@/convex/_generated/api";
+import { anonymous } from "@/lib/convex";
+import { campaigns, type CampaignId } from "@/lib/campaigns";
+import { passesBotCheck, readEmail, readText } from "@/lib/validation";
 
 const failed = {
   message: "We couldn’t record your support. Please try again.",
@@ -31,19 +33,22 @@ export async function saveCampaignSignature(
   if (!(await passesBotCheck())) return failed;
 
   try {
-    const { error } = await createPublicSupabaseClient().rpc("sign_campaign", {
-      campaign,
-      signer_email: email,
-      signer_name: name,
-      signer_zip: zip,
-      signer_phone: phone,
-      agreed: true,
-      updates: formData.get("updates") === "on",
-    });
-    logDatabaseError("sign_campaign", error);
-    return error ? failed : { message: "", signed: true };
+    await fetchMutation(
+      api.intake.signCampaign,
+      {
+        campaign: campaign as CampaignId,
+        email,
+        name,
+        zip,
+        phone,
+        agreed: true,
+        updates: formData.get("updates") === "on",
+      },
+      anonymous,
+    );
+    return { message: "", signed: true };
   } catch (error) {
-    console.error("saveCampaignSignature: Supabase unavailable", error);
+    console.error("saveCampaignSignature failed", error);
     return failed;
   }
 }

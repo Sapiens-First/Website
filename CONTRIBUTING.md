@@ -25,7 +25,7 @@ Keep pull requests small and focused on one thing.
 
 ### Add or edit a campaign
 
-Follow [Add a campaign](docs/content.md#add-a-campaign). A new campaign needs an entry in `lib/campaigns.ts` and a migration that allows its slug in the database, in the same pull request.
+Follow [Add a campaign](docs/content.md#add-a-campaign). A new campaign needs an entry in `lib/campaigns.ts` and its slug in `convex/schema.ts`, in the same pull request.
 
 ### Change a design
 
@@ -37,7 +37,7 @@ Edit the text where it lives (see [content](docs/content.md)).
 
 ### Backend or database changes
 
-Read [backend](docs/backend.md) first. Schema changes ship as a migration in `supabase/migrations`. You do not need database credentials; maintainers apply migrations after merge.
+Read [backend](docs/backend.md) first. Backend code and schema changes go in `convex/`; test them with `npx convex dev` on your own development deployment. You do not need production access; maintainers deploy Convex after merge.
 
 ## Standards
 

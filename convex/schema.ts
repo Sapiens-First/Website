@@ -1,0 +1,166 @@
+import { defineSchema, defineTable } from "convex/server";
+import { v } from "convex/values";
+
+export const governanceStatus = v.union(
+  v.literal("Planned"),
+  v.literal("Active"),
+  v.literal("Completed"),
+  v.literal("Retired"),
+  v.literal("Needs definition"),
+);
+
+export const governanceType = v.union(v.literal("Circle"), v.literal("Role"));
+
+export const assignmentType = v.union(
+  v.literal("Energizer"),
+  v.literal("Lead Link"),
+  v.literal("Rep Link"),
+  v.literal("Facilitator"),
+  v.literal("Secretary"),
+);
+
+export const engagementLevel = v.union(
+  v.literal("Fellow"),
+  v.literal("Steward"),
+  v.literal("Staff"),
+);
+
+export const interestTopic = v.union(
+  v.literal("start-a-circle"),
+  v.literal("fellowship"),
+  v.literal("membership"),
+);
+
+export const campaignId = v.union(
+  v.literal("freeze-ai"),
+  v.literal("stop-1984"),
+  v.literal("no-killer-robots"),
+  v.literal("citizens-dividend"),
+  v.literal("email-newsom"),
+);
+
+const district = v.union(v.number(), v.null());
+
+export default defineSchema({
+  users: defineTable({
+    legacyId: v.string(),
+    googleSubject: v.optional(v.string()),
+    email: v.optional(v.string()),
+    name: v.optional(v.string()),
+    image: v.optional(v.string()),
+  })
+    .index("by_legacyId", ["legacyId"])
+    .index("by_googleSubject", ["googleSubject"])
+    .index("by_email", ["email"]),
+  profiles: defineTable({
+    userId: v.id("users"),
+    legacyId: v.string(),
+    fullName: v.optional(v.string()),
+    countryCode: v.optional(v.string()),
+    city: v.optional(v.string()),
+    region: v.optional(v.string()),
+    postalCode: v.optional(v.string()),
+    phone: v.optional(v.string()),
+    address: v.optional(v.string()),
+    agreementVersion: v.optional(v.string()),
+    agreementAcceptedAt: v.optional(v.number()),
+    primaryEmail: v.optional(v.string()),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_userId", ["userId"])
+    .index("by_legacyId", ["legacyId"])
+    .index("by_email", ["primaryEmail"]),
+  governance: defineTable({
+    publicId: v.string(),
+    name: v.string(),
+    type: governanceType,
+    parentCircleId: v.optional(v.string()),
+    purpose: v.optional(v.string()),
+    accountabilities: v.optional(v.string()),
+    scope: v.optional(v.string()),
+    privileges: v.optional(v.string()),
+    status: governanceStatus,
+    definitionNote: v.optional(v.string()),
+    engagementLevel: v.optional(engagementLevel),
+    assignmentBasis: v.optional(v.string()),
+    profileLegacyId: v.optional(v.string()),
+    displayInitials: v.optional(v.string()),
+    targetBy: v.optional(v.string()),
+    opensAfterId: v.optional(v.string()),
+    hasTarget: v.boolean(),
+  })
+    .index("by_publicId", ["publicId"])
+    .index("by_status", ["status"]),
+  assignments: defineTable({
+    legacyId: v.string(),
+    governanceId: v.string(),
+    profileLegacyId: v.optional(v.string()),
+    assignmentType,
+    engagementLevel: v.optional(engagementLevel),
+    startedAt: v.string(),
+    endedAt: v.optional(v.string()),
+    createdAt: v.number(),
+    createdBy: v.optional(v.string()),
+    open: v.boolean(),
+  })
+    .index("by_legacyId", ["legacyId"])
+    .index("by_profile", ["profileLegacyId"])
+    .index("by_governance", ["governanceId"])
+    .index("by_open", ["open"]),
+  discordLinks: defineTable({
+    profileLegacyId: v.string(),
+    discordUserId: v.string(),
+    discordUsername: v.string(),
+    linkedAt: v.number(),
+  })
+    .index("by_profile", ["profileLegacyId"])
+    .index("by_discordUser", ["discordUserId"]),
+  interests: defineTable({
+    interest: interestTopic,
+    email: v.string(),
+    createdAt: v.number(),
+  }).index("by_interest_email", ["interest", "email"]),
+  signatures: defineTable({
+    legacyId: v.string(),
+    campaignId,
+    email: v.string(),
+    name: v.optional(v.string()),
+    zip: v.optional(v.string()),
+    phone: v.optional(v.string()),
+    emailUpdates: v.boolean(),
+    signedAt: v.number(),
+  }).index("by_campaign_email", ["campaignId", "email"]),
+  clock: defineTable({
+    key: v.literal("today"),
+    today: v.string(),
+  }).index("by_key", ["key"]),
+  signups: defineTable({
+    first: v.string(),
+    last: v.string(),
+    email: v.string(),
+    zip: v.string(),
+    assembly: district,
+    senate: district,
+    otherDistricts: v.string(),
+    page: v.string(),
+  }).index("by_email", ["email"]),
+  calls: defineTable({
+    kind: v.union(v.literal("call"), v.literal("click")),
+    office: v.union(
+      v.literal("Governor"),
+      v.literal("Assembly"),
+      v.literal("Senate"),
+    ),
+    district,
+    official: v.string(),
+  }).index("by_kind", ["kind"]),
+  reports: defineTable({
+    zip: v.string(),
+    assembly: district,
+    senate: district,
+    type: v.string(),
+    description: v.string(),
+    approved: v.boolean(),
+  }).index("by_approved", ["approved"]),
+});

@@ -1,130 +1,101 @@
-import { readdirSync, readFileSync } from "node:fs";
+/// <reference types="vite/client" />
 import { vi } from "vitest";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { convexTest } from "convex-test";
+import { getFunctionName, type FunctionReference } from "convex/server";
+import schema from "@/convex/schema";
+import type { Doc, Id } from "@/convex/_generated/dataModel";
 
-type Result = { data?: unknown; error?: unknown };
-type Call = { method: string; args: unknown[] };
-type Query = { calls: Call[] };
+type Reference = FunctionReference<"query" | "mutation" | "action">;
+type Handler = (args: Record<string, unknown>) => unknown;
+type Call = { name: string; args: Record<string, unknown>; token?: string };
 
-const migrations = new URL("../supabase/migrations/", import.meta.url);
+const handlers = new Map<string, Handler>();
 
-export function migrationSql() {
-  return readdirSync(migrations)
-    .filter((name) => name.endsWith(".sql"))
-    .sort()
-    .map((name) => readFileSync(new URL(name, migrations), "utf8"))
-    .join("\n");
+export const convex = {
+  calls: [] as Call[],
+  on(name: string, handler: Handler) {
+    handlers.set(name, handler);
+  },
+  called(name: string) {
+    return convex.calls.filter((call) => call.name === name);
+  },
+  reset() {
+    handlers.clear();
+    convex.calls = [];
+  },
+};
+
+async function run(
+  reference: Reference,
+  args: Record<string, unknown> = {},
+  options: { token?: string } = {},
+) {
+  const name = getFunctionName(reference);
+  convex.calls.push({ name, args, token: options.token });
+  const handler = handlers.get(name);
+  if (!handler) throw new Error(`Unplanned call to ${name}`);
+  return handler(args);
 }
 
-const knownTables = new Set(
-  [...migrationSql().matchAll(/create table public\.(\w+)/gi)].map(
-    (match) => match[1],
-  ),
-);
+export const convexNextjs = {
+  fetchQuery: vi.fn(run),
+  fetchMutation: vi.fn(run),
+  fetchAction: vi.fn(run),
+};
 
-const writes = ["insert", "upsert", "update", "delete"];
-const filters = ["eq", "neq", "in", "is", "order", "limit"];
+export const memberToken = "member-token";
 
-function query(table: string, result: Result): Query {
-  const calls: Call[] = [];
-  let stage: "start" | "filter" | "done" = "start";
-  let selected = false;
-  const fail = (method: string) => {
-    const chain = calls.map((call) => `.${call.method}()`).join("");
-    throw new Error(`Unexpected .${method}() after from("${table}")${chain}`);
+export async function convexLib(
+  importOriginal: () => Promise<typeof import("@/lib/convex")>,
+) {
+  return {
+    ...(await importOriginal()),
+    signedIn: vi.fn(async () => ({
+      url: "https://test.convex.cloud",
+      token: memberToken,
+    })),
   };
-  const step = (method: string) => {
-    if (stage === "start" && (method === "select" || writes.includes(method))) {
-      stage = "filter";
-      selected = method === "select";
-    } else if (stage === "filter" && filters.includes(method)) {
-    } else if (stage === "filter" && method === "select" && !selected) {
-      selected = true;
-    } else if (
-      stage === "filter" &&
-      selected &&
-      (method === "single" || method === "maybeSingle")
-    ) {
-      stage = "done";
-    } else fail(method);
+}
+
+const modules = import.meta.glob([
+  "../convex/**/*.{ts,js}",
+  "!../convex/**/*.d.ts",
+]);
+
+export const auth = { userId: null as Id<"users"> | null };
+
+export async function convexAuthServer(
+  importOriginal: () => Promise<typeof import("@convex-dev/auth/server")>,
+) {
+  return {
+    ...(await importOriginal()),
+    getAuthUserId: async () => auth.userId,
   };
-  const chain: Query = new Proxy(
-    { calls },
-    {
-      get(target, method) {
-        if (method === "calls") return target.calls;
-        if (method === "then") {
-          if (stage === "start") fail("then");
-          return (
-            resolve: (value: Result) => unknown,
-            reject: (error: unknown) => unknown,
-          ) =>
-            Promise.resolve({ data: null, error: null, ...result }).then(
-              resolve,
-              reject,
-            );
-        }
-        return (...args: unknown[]) => {
-          step(String(method));
-          calls.push({ method: String(method), args });
-          return chain;
-        };
-      },
-    },
-  );
-  return chain;
 }
 
-export function fakeSupabase({
-  user = null as { id: string; is_anonymous?: boolean } | null,
-  userError = null as unknown,
-  tables = {} as Record<string, Result | Result[]>,
-  rpcError = null as unknown,
-} = {}) {
-  for (const table of Object.keys(tables))
-    if (!knownTables.has(table))
-      throw new Error(`No migration creates table "${table}"`);
-  const queries: Record<string, Query[]> = {};
-  const client = {
-    auth: {
-      getUser: vi.fn(async () => ({ data: { user }, error: userError })),
-      signInWithIdToken: vi.fn(async () => ({
-        data: { user: null, session: null },
-        error: null as unknown,
-      })),
-      signOut: vi.fn(async () => ({ error: null as unknown })),
-    },
-    from: vi.fn((table: string) => {
-      const planned = tables[table];
-      if (!planned) throw new Error(`Unplanned query on table "${table}"`);
-      const result = Array.isArray(planned)
-        ? ((planned.length > 1 ? planned.shift() : planned[0]) ?? {})
-        : planned;
-      const built = query(table, result);
-      (queries[table] ??= []).push(built);
-      return built;
-    }),
-    rpc: vi.fn(async (name: string, args?: object) => {
-      void name;
-      void args;
-      return { data: null as unknown, error: rpcError };
-    }),
-    queries,
-  };
-  return client;
+export function backend() {
+  auth.userId = null;
+  return convexTest(schema, modules);
 }
 
-export type FakeSupabase = ReturnType<typeof fakeSupabase>;
+type Backend = ReturnType<typeof backend>;
 
-export const asClient = (client: FakeSupabase) =>
-  client as unknown as SupabaseClient;
-
-export function methods(table: Query[] | undefined) {
-  return (table ?? []).flatMap((built) => built.calls);
-}
-
-export function chains(table: Query[] | undefined) {
-  return (table ?? []).map((built) => built.calls.map((call) => call.method));
+export async function seedMember(
+  t: Backend,
+  legacyId: string,
+  profile: Partial<Doc<"profiles">> = {},
+) {
+  return t.run(async (ctx) => {
+    const userId = await ctx.db.insert("users", { legacyId });
+    await ctx.db.insert("profiles", {
+      userId,
+      legacyId,
+      createdAt: 0,
+      updatedAt: 0,
+      ...profile,
+    });
+    return userId;
+  });
 }
 
 const values = new Map<string, string>();

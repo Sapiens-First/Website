@@ -1,16 +1,17 @@
 "use server";
 
 import { randomBytes } from "node:crypto";
+import { fetchAction } from "convex/nextjs";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { api } from "@/convex/_generated/api";
+import { signedIn } from "@/lib/convex";
 import { getMembershipAccess } from "@/lib/members/access";
 import {
   discordAuthorizeUrl,
   discordConfig,
   discordCookie,
   discordCookiePath,
-  readDiscordLink,
-  removeDiscordLink,
 } from "@/lib/members/discord";
 
 export async function connectDiscord() {
@@ -30,16 +31,12 @@ export async function connectDiscord() {
 }
 
 export async function disconnectDiscord() {
-  const config = discordConfig();
-  if (!config) redirect("/dashboard?discord=unavailable");
-  const { profile, supabase } = await getMembershipAccess();
-  let status = "disconnected";
+  await getMembershipAccess();
+  let status = "unavailable";
   try {
-    const link = await readDiscordLink(supabase, profile.id);
-    if (link) await removeDiscordLink(config, profile.id, link.discord_user_id);
+    status = await fetchAction(api.discord.disconnect, {}, await signedIn());
   } catch (error) {
     console.error("Discord disconnect failed", error);
-    status = "unavailable";
   }
   redirect(`/dashboard?discord=${status}`);
 }

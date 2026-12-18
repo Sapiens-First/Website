@@ -20,13 +20,16 @@ export function readText(value: unknown, max: number): string | null {
   return text.length <= max ? text : null;
 }
 
-export function logDatabaseError(
-  context: string,
-  error: { code?: string; message?: string } | null,
-) {
-  if (error)
-    console.error(`${context} failed`, {
-      code: error.code,
-      message: error.message,
+export async function passesBotCheck() {
+  if (process.env.VERCEL_ENV !== "production") return true;
+  try {
+    const { checkBotId } = await import("botid/server");
+    const result = await checkBotId({
+      advancedOptions: { checkLevel: "basic" },
     });
+    return !result.isBot;
+  } catch {
+    console.error("Bot check failed");
+    return false;
+  }
 }

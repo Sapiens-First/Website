@@ -1,5 +1,8 @@
 "use server";
 
+import { fetchQuery } from "convex/nextjs";
+import { api } from "@/convex/_generated/api";
+import { signedIn } from "@/lib/convex";
 import { getPublicAccount } from "@/lib/members/access";
 
 export async function loadHolderNames(): Promise<{
@@ -8,25 +11,16 @@ export async function loadHolderNames(): Promise<{
 }> {
   const { account, unavailable } = await getPublicAccount();
   if (unavailable || !account) return { signedIn: false, names: null };
-  const { data, error } = await account.supabase.rpc("role_holders");
-  if (error || !Array.isArray(data) || data.length === 0)
+  try {
+    const rows = await fetchQuery(api.atlas.roleHolders, {}, await signedIn());
+    const names: Record<string, string[]> = {};
+    for (const { governanceId, holderName } of rows)
+      names[governanceId] = [...(names[governanceId] ?? []), holderName];
+    return {
+      signedIn: true,
+      names: Object.keys(names).length ? names : null,
+    };
+  } catch {
     return { signedIn: true, names: null };
-
-  const names: Record<string, string[]> = {};
-  for (const row of data) {
-    if (!row || typeof row !== "object") continue;
-    const record = row as Record<string, unknown>;
-    const id = record.governance_id;
-    const name = record.holder_name;
-    if (typeof id !== "string" || typeof name !== "string") continue;
-    const cleaned = name.trim();
-    if (!cleaned || cleaned.includes("@")) continue;
-    const list = names[id] ?? [];
-    if (!list.includes(cleaned)) list.push(cleaned);
-    names[id] = list;
   }
-  return {
-    signedIn: true,
-    names: Object.keys(names).length ? names : null,
-  };
 }

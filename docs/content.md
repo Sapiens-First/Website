@@ -15,11 +15,11 @@ Most copy lives in the page that shows it. Shared or structured content lives in
 
 ## Add a campaign
 
-A campaign needs both code and a database change, in the same pull request.
+A campaign needs both code and a schema change, in the same pull request.
 
 1. Add an entry to `campaigns` in `lib/campaigns.ts`. The key is the URL slug (`/campaigns/your-slug`); fill every field the other campaigns have: title, objective, summary, metrics, headline, description, demand, intro, three points and the letter paragraphs.
-2. Add a migration in `supabase/migrations` that allows the new slug in the `campaign_signatures.campaign_id` check constraint. Without it, every signature for the new campaign fails.
-3. Run `npm test`. A test checks that the slugs in `lib/campaigns.ts` match the database constraint.
+2. Add the slug to `campaignId` in `convex/schema.ts`. Without it, every signature for the new campaign fails. A maintainer deploys the schema with `npx convex deploy` before the page goes live.
+3. Run `npm test`. A test checks that the slugs in `lib/campaigns.ts` match the schema.
 4. Open a pull request with a screenshot of the new page. The campaign page, the campaigns list and the sitemap pick it up automatically.
 
 Campaign text is a public demand made in Sapiens First's name, so maintainers review wording as closely as code.

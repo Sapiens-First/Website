@@ -1,13 +1,13 @@
 # Architecture
 
-The site is a Next.js 16 App Router application in TypeScript, styled with Tailwind CSS v4 and deployed on Vercel. Supabase (Postgres and Auth) is the source of all data, except the California special-session pages at `/action`. Those pages are static files in `public/action`, and their sign-ups and call logs go to Convex. There is no separate API server for the rest of the site: pages read data on the server, and forms write through Server Actions.
+The site is a Next.js 16 App Router application in TypeScript, styled with Tailwind CSS v4 and deployed on Vercel. Convex is the backend for all data and for sign-in: the database, the functions that read and write it, Google sign-in through Convex Auth, and the Discord integration. There is no separate API server: pages read data on the server through Convex queries, and forms write through Server Actions that call Convex mutations.
 
 ## Folders
 
 | Path                        | What lives there                                                                                   |
 | --------------------------- | -------------------------------------------------------------------------------------------------- |
 | `app/(site)`                | Pages that share the Sapiens First header and footer (`layout.tsx`), plus their `actions.ts` files |
-| `app/auth`                  | Route handlers for Google and Discord sign-in callbacks, sign-out and the header account lookup    |
+| `app/auth`                  | Route handlers for the Convex Auth session (`signin`, `refresh`, `signout`), the Discord callback and the header account lookup |
 | `app/layout.tsx`            | Root HTML, fonts, analytics                                                                        |
 | `app/globals.css`           | Design tokens and base styles (see [design system](design-system.md))                              |
 | `components/ui`             | shadcn primitives                                                                                  |
@@ -15,11 +15,10 @@ The site is a Next.js 16 App Router application in TypeScript, styled with Tailw
 | `components/pages`          | Components used by a single page                                                                   |
 | `components/atlas`          | The Atlas circles view, its details panel and search                                               |
 | `components/members`        | Join, onboarding, agreement and dashboard                                                          |
-| `lib`                       | Server and shared logic: Supabase clients, validation, site config, campaign content, Atlas model  |
-| `supabase/migrations`       | SQL migrations for the database (see [database](database.md))                                      |
-| `campaigns/california-must-lead` | Convex functions for that campaign. Deploy with `npx convex deploy` from that folder; the Next.js build does not deploy them |
+| `lib`                       | Server and shared logic: the Convex connection (`lib/convex.ts`), validation, site config, campaign content, Atlas model |
+| `convex`                    | The Convex backend: schema, queries, mutations, actions, auth and crons (see [backend](backend.md)). `convex/_generated` is written by the Convex CLI |
 | `scripts`                   | Vitest tests, one file per feature, and the shared mocks in `fakes.ts`                             |
-| `proxy.ts`                  | Request proxy (Next 16's middleware) that returns 404 for `/learn` and unpublished Atlas routes, and refreshes the Supabase session on account routes |
+| `proxy.ts`                  | Request proxy (Next 16's middleware) that returns 404 for `/learn` and unpublished Atlas routes, and refreshes the Convex Auth session on account routes |
 | `instrumentation-client.ts` | Vercel BotID setup for pages whose forms post                                                      |
 
 ## Rendering
@@ -32,10 +31,10 @@ Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]`
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
 | Campaigns and signatures                   | `lib/campaigns.ts`, `app/(site)/campaigns`, `components/pages/campaign.tsx`                           |
 | Membership, Fellowship and Circle interest | `app/(site)/interest-actions.ts`, `components/members/interest-form.tsx`                              |
-| Sign-in, onboarding, agreement, dashboard  | `app/auth`, `app/(site)/{join,onboarding,agreement,dashboard}`, `lib/members`, `components/members`   |
-| Discord linking                            | `app/(site)/dashboard/discord-actions.ts`, `app/auth/discord`, `lib/members/discord.ts`               |
-| Atlas                                      | `app/(site)/atlas`, `components/atlas`, `lib/atlas`                                                   |
-| California special session                 | `app/(site)/action`, `lib/action`, `components/pages/action*.tsx`, `campaigns/california-must-lead`   |
+| Sign-in, onboarding, agreement, dashboard  | `app/auth`, `app/(site)/{join,onboarding,agreement,dashboard}`, `lib/members`, `components/members`, `convex/auth.ts`, `convex/users.ts`, `convex/profiles.ts` |
+| Discord linking                            | `app/(site)/dashboard/discord-actions.ts`, `app/auth/discord`, `lib/members/discord.ts`, `convex/discord.ts` |
+| Atlas                                      | `app/(site)/atlas`, `components/atlas`, `lib/atlas`, `convex/atlas.ts`                                |
+| California special session                 | `app/(site)/action`, `lib/action`, `components/pages/action*.tsx`, `convex/forms.ts`, `convex/admin.ts` |
 | Journey model                              | `app/(site)/journey`, `lib/journey-model.ts`, `components/pages/growth-journey.tsx`                   |
 | SEO and sharing                            | `pageMetadata()` in `lib/site.ts`, `app/sitemap.ts`, `app/robots.ts` |
 | Errors and loading                         | `error.tsx`, `loading.tsx` and `not-found.tsx` in `app`                                               |
@@ -45,17 +44,26 @@ Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]`
 1. **Static pages** are served from Vercel's cache. Interactive parts hydrate as client components.
 2. **Forms** call a Server Action next to the route; see [backend](backend.md) for the pattern every action follows.
 3. **`/learn`** is stopped in `proxy.ts` with a 404, and the visitor sees the site's not-found page. The handbook is not linked from the public site.
-4. **Account routes** pass through `proxy.ts`, which refreshes the Supabase session cookie and marks the response private. The page then verifies the user on the server with `getMembershipAccess()` and redirects to join, onboarding or the agreement if a step is missing.
+4. **Account routes** pass through `proxy.ts`, which refreshes the Convex Auth session cookies and marks the response private. The page then verifies the user on the server with `getMembershipAccess()` and redirects to join, onboarding or the agreement if a step is missing.
 5. **Atlas** is unpublished. `proxy.ts` rewrites `/atlas` and `/atlas/me` to the site 404. The circles, roles and holder-name code stay in `app/(site)/atlas`, `components/atlas` and `lib/atlas`. When `atlasPublic` is `true`, public rows load through a 60-second cache and holder names load per request for signed-in members (see [database](database.md)).
 
 ## Environment variables
 
-| Variable                                   | Needed for                                                                   |
-| ------------------------------------------ | ---------------------------------------------------------------------------- |
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | Atlas, forms, sign-in                                                        |
-| `SUPABASE_SECRET_KEY`                      | Discord links (server only)                                                  |
-| `APP_URL`                                  | Sign-in redirects; the site origin, such as `http://localhost:3000`          |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in. Server only, and the same client configured in Supabase Auth |
-| `DISCORD_*`                                | Linking member accounts to Discord                                           |
+The website reads these from Vercel or `.env.local`:
 
-Copy `.env.example` to `.env.local`. Without Supabase variables the site still builds and runs, and forms show that they are unavailable. Atlas routes return the site 404 while `atlasPublic` is `false`, so they do not show an unavailable message. No variable is exposed to the browser, so none uses the `NEXT_PUBLIC_` prefix.
+| Variable                                                    | Needed for                                                                                   |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_CONVEX_URL`                                    | The Convex deployment, such as `https://<name>.convex.cloud`. Required on every Vercel environment |
+| `CONVEX_DEPLOYMENT`                                         | Local only: the deployment `npx convex dev` pushes to. Written by the Convex CLI              |
+| `APP_URL`                                                   | Sign-in redirects; the site origin, such as `http://localhost:3000`                          |
+| `DISCORD_CLIENT_ID`, `DISCORD_GUILD_ID`, `DISCORD_WELCOME_CHANNEL_ID` | The Discord authorize link and the community link. None of them is secret           |
+
+Secrets live on the Convex deployment, never in the website. Set them with `npx convex env set` (add `--prod` for production):
+
+| Convex variable                                       | Needed for                                                                                |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `AUTH_GOOGLE_CLIENT_ID`, `AUTH_GOOGLE_CLIENT_SECRET`  | Google sign-in                                                                             |
+| `SITE_URL`                                            | The only origin sign-in may return to, such as `https://sapiensfirst.org`. Defaults to `http://localhost:3000` |
+| `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID`, `DISCORD_MEMBER_ROLE_ID` | Discord linking. Without all five, Discord shows as unavailable |
+
+Copy `.env.example` to `.env.local`. Without `NEXT_PUBLIC_CONVEX_URL` the site still builds and runs locally, and sign-in and forms show that they are unavailable; a Vercel build without it fails. Atlas routes return the site 404 while `atlasPublic` is `false`. `NEXT_PUBLIC_CONVEX_URL` is the only variable the browser sees: the join and onboarding pages connect to Convex to start and finish Google sign-in, so `contentSecurityPolicy()` allows that origin in `connect-src`.

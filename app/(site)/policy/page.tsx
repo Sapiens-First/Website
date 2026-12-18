@@ -127,7 +127,7 @@ export default function Page() {
         <Section>
           <Container>
             <div className="flex items-start gap-14 max-lg:flex-col max-lg:gap-8">
-              <aside className="sticky top-24 max-h-180 w-60 shrink-0 scrollbar-thin [scrollbar-color:var(--color-border)_transparent] overflow-y-auto max-lg:static max-lg:max-h-none max-lg:w-full max-lg:overflow-visible">
+              <aside className="sticky top-34 max-h-180 w-60 shrink-0 scrollbar-thin [scrollbar-color:var(--color-border)_transparent] overflow-y-auto max-lg:static max-lg:max-h-none max-lg:w-full max-lg:overflow-visible">
                 <PolicyToc pillars={pillars} />
               </aside>
               <div className="min-w-0 flex-1">

@@ -90,6 +90,7 @@ describe("actionCall", () => {
     expect(actionCall.label).toBe("Take action");
     expect(actionCall.prompt).toContain("Becerra");
     expect(actionCall.prompt).toContain("special session");
+    expect(actionCall.prompt).toContain("freeze frontier AI");
   });
 });
 

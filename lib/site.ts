@@ -39,7 +39,8 @@ export function pageMetadata({
 export const actionCall = {
   href: "/action",
   label: "Take action",
-  prompt: "Ask Governor-elect Becerra to call a special session on AI safety.",
+  prompt:
+    "Tell Becerra: call a special session and freeze frontier AI development.",
 } as const;
 
 type NavLink = { label: string; href: string; external?: boolean };

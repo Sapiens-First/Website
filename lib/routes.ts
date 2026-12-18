@@ -94,6 +94,8 @@ export const siteRoutes: readonly SiteRoute[] = [
   {
     path: "/learn",
     published: learnPublic,
+    sitemap: 18,
+    nav: { group: "Resources", label: "Learn", order: 0 },
     hide: { rewrite: "/__unpublished", status: 404 },
   },
   {

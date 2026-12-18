@@ -50,15 +50,7 @@ const progress = [
   {
     number: "8",
     border: "border-primary",
-    text: (
-      <>
-        Volunteer Fellows, with an{" "}
-        <Link className={copyLink} href="/learn">
-          organizer guide
-        </Link>{" "}
-        for new local group leaders.
-      </>
-    ),
+    text: "Volunteer Fellows, with an organizer guide for new local group leaders.",
   },
 ];
 

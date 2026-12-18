@@ -3,8 +3,17 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getAuthConfig, privateResponse } from "@/lib/supabase";
 import { atlasPublic, contentSecurityPolicy } from "@/lib/site";
 
+export function isHiddenPath(pathname: string) {
+  return pathname === "/learn" || pathname.startsWith("/learn/");
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (isHiddenPath(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/__unpublished";
+    return NextResponse.rewrite(url, { status: 404 });
+  }
   if (
     !atlasPublic &&
     (pathname === "/atlas" || pathname.startsWith("/atlas/"))
@@ -52,6 +61,8 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/learn",
+    "/learn/:path*",
     "/join",
     "/auth/:path*",
     "/onboarding/:path*",

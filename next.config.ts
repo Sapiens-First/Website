@@ -1,12 +1,11 @@
 import type { NextConfig } from "next";
 import { withBotId } from "botid/next/config";
-import { contentSecurityPolicy, site } from "./lib/site";
+import { contentSecurityPolicy } from "./lib/site";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
-      { source: "/learn", destination: site.docsUrl, permanent: false },
       { source: "/no-tech-kings", destination: "/action", permanent: false },
       {
         source: "/no-tech-kings/:path*",

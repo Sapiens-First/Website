@@ -13,9 +13,7 @@ import { FieldLabel } from "@/components/ui/field";
 import {
   AGREEMENT_VERSION,
   commitments,
-  RED_LINES_URL,
   REPORT_EMAIL,
-  VALUES_URL,
 } from "@/lib/members/profile";
 import { Text } from "@/components/shared/text";
 
@@ -82,27 +80,6 @@ function AgreementForm({ next }: { next: string }) {
         </a>
         .
       </aside>
-      <Text size="sm" className="mt-4">
-        Read more in our handbook:{" "}
-        <a
-          href={VALUES_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="underline underline-offset-4"
-        >
-          core values
-        </a>{" "}
-        and{" "}
-        <a
-          href={RED_LINES_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="underline underline-offset-4"
-        >
-          red lines
-        </a>
-        .
-      </Text>
       <FieldLabel className="mt-8 flex cursor-pointer items-start gap-4 border-2 border-border-strong bg-card p-4 text-base has-checked:bg-yellow sm:p-5">
         <Checkbox
           name="agree"

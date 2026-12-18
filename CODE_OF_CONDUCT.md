@@ -7,4 +7,4 @@ Sapiens First is a movement built on respect. Everyone who takes part in this re
 - Keep other people's personal information private.
 - Represent Sapiens First honestly.
 
-These follow our [values](https://docs.sapiensfirst.org/dna/culture). Maintainers may edit or remove contributions and block people who break them. Report problems to ops@sapiensfirst.org.
+These follow our values. Maintainers may edit or remove contributions and block people who break them. Report problems to ops@sapiensfirst.org.

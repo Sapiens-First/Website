@@ -503,7 +503,7 @@ export function ActionFeature({ className }: { className?: string }) {
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 left-1/2 -z-1 size-96 -translate-x-1/2 rounded-full opacity-80 blur-2xl transition-transform duration-1000 ease-out group-hover:-translate-y-4"
+        className="pointer-events-none absolute -bottom-40 left-1/2 -z-1 size-96 -translate-x-1/2 rounded-full opacity-80 blur-2xl transition-transform duration-1000 ease-out motion-safe:group-hover:-translate-y-4"
         style={{
           background:
             "radial-gradient(circle, var(--color-glow-soft) 0%, var(--color-glow) 30%, color-mix(in oklch, var(--color-coral) 50%, transparent) 55%, transparent 72%)",
@@ -527,7 +527,7 @@ export function ActionFeature({ className }: { className?: string }) {
       <span
         className={cn(
           buttonVariants({ variant: "secondary" }),
-          "mt-8 group-hover:-translate-y-0.5",
+          "mt-8 motion-safe:group-hover:-translate-y-0.5",
         )}
       >
         {actionCall.label} <span aria-hidden="true">→</span>

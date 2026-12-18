@@ -9,6 +9,8 @@ export const site = {
 
 export const atlasPublic: boolean = false;
 
+export const campaignsPublic: boolean = false;
+
 export function pageMetadata({
   title,
   description,

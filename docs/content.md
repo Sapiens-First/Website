@@ -37,6 +37,7 @@ Campaign text is a public demand made in Sapiens First's name, so maintainers re
 - Private pages set `robots: { index: false, follow: false }`.
 - A new public page is added to `app/sitemap.ts`, and to `navGroups` in `lib/site.ts` if it belongs in the menu.
 - Atlas stays out of the menu, footer, sitemap and robots allow rules while `atlasPublic` in `lib/site.ts` is `false`. `proxy.ts` rewrites its routes to the site 404. Set the flag to `true`, and set `dynamic` in `app/(site)/atlas/me/page.tsx` back to `"force-dynamic"`, to publish it.
+- Campaigns stay unpublished while `campaignsPublic` in `lib/site.ts` is `false`. `proxy.ts` rewrites `/campaigns` and everything under it to the site 404, the pages call `notFound()`, and the sitemap, robots file and Circle page omit them. The campaign pages stay in `app/(site)/campaigns`. Set `campaignsPublic` to `true` to publish them again, then update the tests that expect them to stay hidden.
 - Do not link to the handbook or add a public `/learn` page. That address stays unpublished and returns 404.
 
 ## The Policy page

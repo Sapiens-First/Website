@@ -2,8 +2,9 @@ import { Heading } from "@/components/shared/heading";
 import { Section } from "@/components/shared/section";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { PageHero, PageTitle } from "@/components/shared/split-section";
-import { pageMetadata, policyPublished } from "@/lib/site";
+import { campaignsPublic, pageMetadata, policyPublished } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/shared/container";
@@ -11,14 +12,17 @@ import { Text } from "@/components/shared/text";
 import { CampaignAccordion } from "@/components/pages/campaign";
 import { campaigns } from "@/lib/campaigns";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Campaigns for AI Accountability",
-  description:
-    "Explore Sapiens First’s campaigns for AI accountability, civil liberties and shared prosperity, including a Citizens’ Dividend.",
-  path: "/campaigns",
-});
+export const metadata: Metadata = campaignsPublic
+  ? pageMetadata({
+      title: "Campaigns for AI Accountability",
+      description:
+        "Explore Sapiens First’s campaigns for AI accountability, civil liberties and shared prosperity, including a Citizens’ Dividend.",
+      path: "/campaigns",
+    })
+  : { robots: { index: false, follow: false } };
 
 export default function Page() {
+  if (!campaignsPublic) notFound();
   return (
     <>
       <PageHero className="px-0 py-20 max-md:py-20 max-sm:pt-14 max-sm:pb-12">

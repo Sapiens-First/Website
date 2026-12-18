@@ -3,7 +3,6 @@ import { join } from "node:path";
 import { isValidElement, type ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import About from "@/app/(site)/about/page";
-import Campaigns from "@/app/(site)/campaigns/page";
 import Policy, { metadata as policyMetadata } from "@/app/(site)/_policy/page";
 import sitemap from "@/app/sitemap";
 import { SiteFooter } from "@/components/shared/site-footer";
@@ -75,11 +74,12 @@ describe("policy page", () => {
 
   it("does not link to Policy from other pages", () => {
     expect(hrefs(About())).not.toContain("/policy");
-    const campaign = Campaigns();
-    expect(hrefs(campaign)).not.toContain("/policy");
-    const campaignText = text(campaign).join("");
-    expect(campaignText).toContain("our policies. They");
-    expect(campaignText).not.toContain("policies .");
+    const campaignSource = readFileSync(
+      "app/(site)/campaigns/page.tsx",
+      "utf8",
+    );
+    expect(campaignSource).toContain("policies.");
+    expect(campaignSource).toContain("policyPublished");
     const mentions = ["app", "components", "lib", "proxy.ts", "next.config.ts"]
       .flatMap((path) =>
         statSync(path).isDirectory() ? sourceFiles(path) : [path],

@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { campaigns, type CampaignId } from "@/lib/campaigns";
-import { pageMetadata } from "@/lib/site";
+import { campaignsPublic, pageMetadata } from "@/lib/site";
 import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -25,6 +25,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  if (!campaignsPublic) return { robots: { index: false, follow: false } };
   const { slug } = await params;
   const campaign = getCampaign(slug);
   return pageMetadata({
@@ -38,6 +39,7 @@ export default async function Page({
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  if (!campaignsPublic) notFound();
   const { slug } = await params;
   const campaign = getCampaign(slug);
   return (

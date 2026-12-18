@@ -109,7 +109,11 @@ describe("unpublished atlas", () => {
     const paths = sitemap().map((entry) => new URL(entry.url).pathname);
     expect(paths.filter((path) => path.startsWith("/atlas"))).toEqual([]);
     expect(robots()).toEqual({
-      rules: { userAgent: "*", allow: "/", disallow: "/atlas" },
+      rules: {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/atlas", "/campaigns"],
+      },
       sitemap: `${site.url}/sitemap.xml`,
     });
     const hidden = await Promise.all(

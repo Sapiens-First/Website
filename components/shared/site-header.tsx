@@ -1,6 +1,6 @@
 "use client";
 
-import { Eyebrow } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -17,13 +17,38 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { navGroups } from "@/lib/site";
+import { actionCall, navGroups } from "@/lib/site";
 import { Container } from "@/components/shared/container";
 
 type HeaderAccount = { avatar: string | null; initial: string };
 
 const menuLink =
   "inline-block py-1 font-display text-2xl leading-tight font-extrabold uppercase underline decoration-transparent decoration-3 underline-offset-6 transition-colors hover:decoration-primary aria-[current=page]:decoration-primary sm:text-3xl";
+
+function ActionBanner() {
+  return (
+    <Link
+      href={actionCall.href}
+      className="sticky top-16 z-30 flex h-10 items-center justify-center gap-3 border-b-2 border-border-strong bg-primary px-4 text-primary-foreground focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-foreground sm:top-18"
+    >
+      <Text
+        as="span"
+        size="sm"
+        className="min-w-0 truncate font-bold text-primary-foreground"
+      >
+        <span className="md:hidden">{actionCall.shortPrompt}</span>
+        <span className="max-md:hidden">{actionCall.prompt}</span>
+      </Text>
+      <Text
+        as="span"
+        size="sm"
+        className="shrink-0 font-display font-extrabold tracking-wide whitespace-nowrap text-primary-foreground uppercase"
+      >
+        {actionCall.label} <span aria-hidden="true">→</span>
+      </Text>
+    </Link>
+  );
+}
 
 function isCurrent(path: string, href: string) {
   return path === href || path.startsWith(`${href}/`);
@@ -231,6 +256,7 @@ export function SiteHeader() {
           </SheetContent>
         </Sheet>
       </header>
+      {!isCurrent(path, "/action") && <ActionBanner />}
     </>
   );
 }

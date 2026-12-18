@@ -67,7 +67,6 @@ describe("learn and the handbook", () => {
     const resources = navGroups.find((group) => group.title === "Resources");
     expect(resources?.links.map((link) => link.label)).toEqual([
       "Atlas",
-      "Policy",
       "Privacy",
     ]);
     const hrefs = navGroups.flatMap((group) =>

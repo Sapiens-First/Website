@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
 import { campaigns } from "@/lib/campaigns";
-import { site } from "@/lib/site";
+import { atlasPublic, site } from "@/lib/site";
 
 const routes = [
   "/",
   "/about",
   "/human-charter",
   "/journey",
-  "/atlas",
+  ...(atlasPublic ? ["/atlas"] : []),
   "/fellowship",
   "/circle",
   "/campaigns",

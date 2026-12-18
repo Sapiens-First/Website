@@ -7,6 +7,7 @@ import {
   type SupabaseClient,
 } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
+import { atlasPublic } from "@/lib/site";
 import { createAuthSupabaseClient } from "@/lib/supabase";
 import {
   isProfileComplete,
@@ -15,7 +16,8 @@ import {
   hasAcceptedAgreement,
 } from "@/lib/members/profile";
 export function memberReturnPath(value: unknown) {
-  return value === "/dashboard/profile" || value === "/atlas/me"
+  return value === "/dashboard/profile" ||
+    (atlasPublic && value === "/atlas/me")
     ? value
     : "/dashboard";
 }

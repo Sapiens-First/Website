@@ -89,8 +89,7 @@ describe("policy page", () => {
       "app/(site)/_policy/page.tsx",
       "app/(site)/about/page.tsx",
       "app/(site)/campaigns/page.tsx",
-      "app/sitemap.ts",
-      "lib/site.ts",
+      "lib/routes.ts",
     ]);
     for (const file of mentions) {
       if (file === "app/(site)/_policy/page.tsx") continue;

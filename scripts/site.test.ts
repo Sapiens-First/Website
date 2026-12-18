@@ -11,14 +11,12 @@ describe("contentSecurityPolicy", () => {
     expect(policy).toContain("default-src 'self'");
   });
 
-  it("lets the special session page reach Convex and its fonts", () => {
+  it("keeps connections, fonts and styles on our own origin", () => {
     const policy = contentSecurityPolicy("'self'");
-    expect(policy).toContain(
-      "connect-src 'self' https://deafening-lobster-487.convex.cloud wss://deafening-lobster-487.convex.cloud",
-    );
-    expect(policy).toContain("https://fonts.googleapis.com");
-    expect(policy).toContain("https://fonts.gstatic.com");
-    expect(policy).not.toContain("wary-curlew-825");
+    expect(policy).toContain("connect-src 'self';");
+    expect(policy).toContain("font-src 'self';");
+    expect(policy).not.toContain("convex");
+    expect(policy).not.toContain("fonts.googleapis.com");
   });
 
   it("allows only the embeds the site uses", () => {
@@ -48,15 +46,8 @@ describe("navGroups", () => {
 });
 
 describe("action open graph image", () => {
-  const pages = [
-    "index.html",
-    "more-info.html",
-    "take-action.html",
-    "call-newsom.html",
-  ];
-
   it("names Becerra on the shared thumbnail", () => {
-    const svg = readFileSync("public/action/assets/img/og-image.svg", "utf8");
+    const svg = readFileSync("public/assets/action/og-image.svg", "utf8");
     expect(svg).toContain("BECERRA: CALL A");
     expect(svg).toContain("SPECIAL SESSION");
     expect(svg).toContain('>ON <tspan fill="#f6b13a">AI SAFETY</tspan>');
@@ -66,18 +57,24 @@ describe("action open graph image", () => {
     expect(svg).toContain('viewBox="0 0 1200 630"');
   });
 
-  it("points every action page at that thumbnail", () => {
-    for (const page of pages) {
-      const html = readFileSync(`public/action/${page}`, "utf8");
-      expect(html).toContain(
-        'property="og:image" content="https://sapiensfirst.org/action/assets/img/og-image.png"',
-      );
-      expect(html).toContain(
-        'name="twitter:card" content="summary_large_image"',
-      );
-      expect(html).not.toMatch(/<title>[^<]*newsom/i);
-      expect(html).not.toMatch(/og:title" content="[^"]*newsom/i);
-      expect(html).not.toMatch(/og:description" content="[^"]*newsom/i);
+  it("shares every action page with that thumbnail and a large card", async () => {
+    expect(
+      readFileSync("public/assets/action/og-image.png").length,
+    ).toBeGreaterThan(0);
+    const layout = await import("@/app/(site)/action/layout");
+    expect(layout.metadata.twitter).toEqual({ card: "summary_large_image" });
+    const pages = await Promise.all([
+      import("@/app/(site)/action/page"),
+      import("@/app/(site)/action/more-info/page"),
+      import("@/app/(site)/action/take-action/page"),
+      import("@/app/(site)/action/call-newsom/page"),
+    ]);
+    for (const { metadata } of pages) {
+      expect(JSON.stringify(metadata.title)).not.toMatch(/newsom/i);
+      const { title, description } = metadata.openGraph ?? {};
+      expect(JSON.stringify({ title, description })).not.toMatch(/newsom/i);
+      expect(metadata.description).not.toMatch(/newsom/i);
+      expect(metadata.openGraph?.images).toBe("/assets/action/og-image.png");
     }
   });
 });

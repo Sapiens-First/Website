@@ -1,0 +1,941 @@
+{
+  "asOf": "certified Statement of Vote, Nov 3, 2026 general election (certified Dec 11, 2026)",
+  "assembly": {
+    "1": {
+      "district": 1,
+      "phone": "(916) 319-2001",
+      "name": "Heather Hadwick",
+      "party": "R",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/1"
+    },
+    "2": {
+      "district": 2,
+      "phone": "(916) 319-2002",
+      "name": "Chris Rogers",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/2"
+    },
+    "3": {
+      "district": 3,
+      "phone": "(916) 319-2003",
+      "name": "Dom Belza",
+      "party": "R",
+      "new": true
+    },
+    "4": {
+      "district": 4,
+      "phone": "(916) 319-2004",
+      "name": "Cecilia Aguiar-Curry",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/4"
+    },
+    "5": {
+      "district": 5,
+      "phone": "(916) 319-2005",
+      "name": "Joe Patterson",
+      "party": "R",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/5"
+    },
+    "6": {
+      "district": 6,
+      "phone": "(916) 319-2006",
+      "name": "Maggy Krell",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/6"
+    },
+    "7": {
+      "district": 7,
+      "phone": "(916) 319-2007",
+      "name": "Amy Slavensky",
+      "party": "D",
+      "new": true
+    },
+    "8": {
+      "district": 8,
+      "phone": "(916) 319-2008",
+      "name": "David Tangipa",
+      "party": "R",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/8"
+    },
+    "9": {
+      "district": 9,
+      "phone": "(916) 319-2009",
+      "name": "Heath Flora",
+      "party": "R",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/9"
+    },
+    "10": {
+      "district": 10,
+      "phone": "(916) 319-2010",
+      "name": "Stephanie Nguyen",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/10"
+    },
+    "11": {
+      "district": 11,
+      "phone": "(916) 319-2011",
+      "name": "Lori Wilson",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/11"
+    },
+    "12": {
+      "district": 12,
+      "phone": "(916) 319-2012",
+      "name": "Jackie Elward",
+      "party": "D",
+      "new": true
+    },
+    "13": {
+      "district": 13,
+      "phone": "(916) 319-2013",
+      "name": "Rhodesia Ransom",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/13"
+    },
+    "14": {
+      "district": 14,
+      "phone": "(916) 319-2014",
+      "name": "Buffy Wicks",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/14"
+    },
+    "15": {
+      "district": 15,
+      "phone": "(916) 319-2015",
+      "name": "Anamarie Ávila Farías",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/15"
+    },
+    "16": {
+      "district": 16,
+      "phone": "(916) 319-2016",
+      "name": "Rebecca Bauer-Kahan",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/16"
+    },
+    "17": {
+      "district": 17,
+      "phone": "(916) 319-2017",
+      "name": "Matt Haney",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/17"
+    },
+    "18": {
+      "district": 18,
+      "phone": "(916) 319-2018",
+      "name": "Mia Bonta",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/18"
+    },
+    "19": {
+      "district": 19,
+      "phone": "(916) 319-2019",
+      "name": "Catherine Stefani",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/19"
+    },
+    "20": {
+      "district": 20,
+      "phone": "(916) 319-2020",
+      "name": "Liz Ortega",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/20"
+    },
+    "21": {
+      "district": 21,
+      "phone": "(916) 319-2021",
+      "name": "Diane Papan",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/21"
+    },
+    "22": {
+      "district": 22,
+      "phone": "(916) 319-2022",
+      "name": "Juan Alanis",
+      "party": "R",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/22"
+    },
+    "23": {
+      "district": 23,
+      "phone": "(916) 319-2023",
+      "name": "Marc Berman",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/23"
+    },
+    "24": {
+      "district": 24,
+      "phone": "(916) 319-2024",
+      "name": "Alex Lee",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/24"
+    },
+    "25": {
+      "district": 25,
+      "phone": "(916) 319-2025",
+      "name": "Ash Kalra",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/25"
+    },
+    "26": {
+      "district": 26,
+      "phone": "(916) 319-2026",
+      "name": "Patrick Ahrens",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/26"
+    },
+    "27": {
+      "district": 27,
+      "phone": "(916) 319-2027",
+      "name": "Brian Pacheco",
+      "party": "D",
+      "new": true
+    },
+    "28": {
+      "district": 28,
+      "phone": "(916) 319-2028",
+      "name": "Gail Pellerin",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/28"
+    },
+    "29": {
+      "district": 29,
+      "phone": "(916) 319-2029",
+      "name": "Robert Rivas",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/29"
+    },
+    "30": {
+      "district": 30,
+      "phone": "(916) 319-2030",
+      "name": "Dawn Addis",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/30"
+    },
+    "31": {
+      "district": 31,
+      "phone": "(916) 319-2031",
+      "name": "Annalisa Perea",
+      "party": "D",
+      "new": true
+    },
+    "32": {
+      "district": 32,
+      "phone": "(916) 319-2032",
+      "name": "David Couch",
+      "party": "R",
+      "new": true
+    },
+    "33": {
+      "district": 33,
+      "phone": "(916) 319-2033",
+      "name": "Hipolito Angel Cerros",
+      "party": "D",
+      "new": true
+    },
+    "34": {
+      "district": 34,
+      "phone": "(916) 319-2034",
+      "name": "Charles Frederick Hughes",
+      "party": "R",
+      "new": true
+    },
+    "35": {
+      "district": 35,
+      "phone": "(916) 319-2035",
+      "name": "Andrae Gonzales",
+      "party": "D",
+      "new": true
+    },
+    "36": {
+      "district": 36,
+      "phone": "(916) 319-2036",
+      "name": "Ida Obeso-Martinez",
+      "party": "D",
+      "new": true
+    },
+    "37": {
+      "district": 37,
+      "phone": "(916) 319-2037",
+      "name": "Gregg Hart",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/37"
+    },
+    "38": {
+      "district": 38,
+      "phone": "(916) 319-2038",
+      "name": "Steve Bennett",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/38"
+    },
+    "39": {
+      "district": 39,
+      "phone": "(916) 319-2039",
+      "name": "Juan Carrillo",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/39"
+    },
+    "40": {
+      "district": 40,
+      "phone": "(916) 319-2040",
+      "name": "Pilar Schiavo",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/40"
+    },
+    "41": {
+      "district": 41,
+      "phone": "(916) 319-2041",
+      "name": "John Harabedian",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/41"
+    },
+    "42": {
+      "district": 42,
+      "phone": "(916) 319-2042",
+      "name": "Deborah Klein Lopez",
+      "party": "D",
+      "new": true
+    },
+    "43": {
+      "district": 43,
+      "phone": "(916) 319-2043",
+      "name": "Celeste Rodriguez",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/43"
+    },
+    "44": {
+      "district": 44,
+      "phone": "(916) 319-2044",
+      "name": "Nick Schultz",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/44"
+    },
+    "45": {
+      "district": 45,
+      "phone": "(916) 319-2045",
+      "name": "James Ramos",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/45"
+    },
+    "46": {
+      "district": 46,
+      "phone": "(916) 319-2046",
+      "name": "Jesse Gabriel",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/46"
+    },
+    "47": {
+      "district": 47,
+      "phone": "(916) 319-2047",
+      "name": "Leila Namvar",
+      "party": "D",
+      "new": true
+    },
+    "48": {
+      "district": 48,
+      "phone": "(916) 319-2048",
+      "name": "Blanca Rubio",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/48"
+    },
+    "49": {
+      "district": 49,
+      "phone": "(916) 319-2049",
+      "name": "Mike Fong",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/49"
+    },
+    "50": {
+      "district": 50,
+      "phone": "(916) 319-2050",
+      "name": "Robert Garcia",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/50"
+    },
+    "51": {
+      "district": 51,
+      "phone": "(916) 319-2051",
+      "name": "Rick Chavez Zbur",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/51"
+    },
+    "52": {
+      "district": 52,
+      "phone": "(916) 319-2052",
+      "name": "Jessica Caloza",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/52"
+    },
+    "53": {
+      "district": 53,
+      "phone": "(916) 319-2053",
+      "name": "Michelle Rodriguez",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/53"
+    },
+    "54": {
+      "district": 54,
+      "phone": "(916) 319-2054",
+      "name": "Mark González",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/54"
+    },
+    "55": {
+      "district": 55,
+      "phone": "(916) 319-2055",
+      "name": "Isaac Bryan",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/55"
+    },
+    "56": {
+      "district": 56,
+      "phone": "(916) 319-2056",
+      "name": "Lisa Calderon",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/56"
+    },
+    "57": {
+      "district": 57,
+      "phone": "(916) 319-2057",
+      "name": "Sade Elhawary",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/57"
+    },
+    "58": {
+      "district": 58,
+      "phone": "(916) 319-2058",
+      "name": "Clarissa Cervantes",
+      "party": "D",
+      "new": true
+    },
+    "59": {
+      "district": 59,
+      "phone": "(916) 319-2059",
+      "name": "Phillip Chen",
+      "party": "R",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/59"
+    },
+    "60": {
+      "district": 60,
+      "phone": "(916) 319-2060",
+      "name": "Corey Jackson",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/60"
+    },
+    "61": {
+      "district": 61,
+      "phone": "(916) 319-2061",
+      "name": "Tina McKinnor",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/61"
+    },
+    "62": {
+      "district": 62,
+      "phone": "(916) 319-2062",
+      "name": "José Luis Solache",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/62"
+    },
+    "63": {
+      "district": 63,
+      "phone": "(916) 319-2063",
+      "name": "Natasha Johnson",
+      "party": "R",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/63"
+    },
+    "64": {
+      "district": 64,
+      "phone": "(916) 319-2064",
+      "name": "Blanca Pacheco",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/64"
+    },
+    "65": {
+      "district": 65,
+      "phone": "(916) 319-2065",
+      "name": "Ayanna Davis",
+      "party": "D",
+      "new": true
+    },
+    "66": {
+      "district": 66,
+      "phone": "(916) 319-2066",
+      "name": "Paul Seo",
+      "party": "D",
+      "new": true
+    },
+    "67": {
+      "district": 67,
+      "phone": "(916) 319-2067",
+      "name": "Mark Pulido",
+      "party": "D",
+      "new": true
+    },
+    "68": {
+      "district": 68,
+      "phone": "(916) 319-2068",
+      "name": "Jessie Lopez",
+      "party": "D",
+      "new": true
+    },
+    "69": {
+      "district": 69,
+      "phone": "(916) 319-2069",
+      "name": "Josh Lowenthal",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/69"
+    },
+    "70": {
+      "district": 70,
+      "phone": "(916) 319-2070",
+      "name": "Paula Swift",
+      "party": "D",
+      "new": true
+    },
+    "71": {
+      "district": 71,
+      "phone": "(916) 319-2071",
+      "name": "Kate Sanchez",
+      "party": "R",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/71"
+    },
+    "72": {
+      "district": 72,
+      "phone": "(916) 319-2072",
+      "name": "Chris Kluwe",
+      "party": "D",
+      "new": true
+    },
+    "73": {
+      "district": 73,
+      "phone": "(916) 319-2073",
+      "name": "Cottie Petrie-Norris",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/73"
+    },
+    "74": {
+      "district": 74,
+      "phone": "(916) 319-2074",
+      "name": "Sergio Farias",
+      "party": "D",
+      "new": true
+    },
+    "75": {
+      "district": 75,
+      "phone": "(916) 319-2075",
+      "name": "Carl DeMaio",
+      "party": "R",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/75"
+    },
+    "76": {
+      "district": 76,
+      "phone": "(916) 319-2076",
+      "name": "Darshana Patel",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/76"
+    },
+    "77": {
+      "district": 77,
+      "phone": "(916) 319-2077",
+      "name": "Tasha Boerner",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/77"
+    },
+    "78": {
+      "district": 78,
+      "phone": "(916) 319-2078",
+      "name": "Chris Ward",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/78"
+    },
+    "79": {
+      "district": 79,
+      "phone": "(916) 319-2079",
+      "name": "LaShae Sharp-Collins",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/79"
+    },
+    "80": {
+      "district": 80,
+      "phone": "(916) 319-2080",
+      "name": "David Alvarez",
+      "party": "D",
+      "new": false,
+      "url": "https://www.assembly.ca.gov/assemblymembers/80"
+    }
+  },
+  "senate": {
+    "1": {
+      "district": 1,
+      "phone": "(916) 651-4001",
+      "name": "Megan Dahle",
+      "party": "R",
+      "new": false,
+      "url": "https://sr01.senate.ca.gov/"
+    },
+    "2": {
+      "district": 2,
+      "phone": "(916) 651-4002",
+      "name": "Damon Connolly",
+      "party": "D",
+      "new": false,
+      "url": "https://sd02.senate.ca.gov/"
+    },
+    "3": {
+      "district": 3,
+      "phone": "(916) 651-4003",
+      "name": "Christopher Cabaldon",
+      "party": "D",
+      "new": false,
+      "url": "https://sd03.senate.ca.gov/"
+    },
+    "4": {
+      "district": 4,
+      "phone": "(916) 651-4004",
+      "name": "Alexandra Duarte",
+      "party": "R",
+      "new": true
+    },
+    "5": {
+      "district": 5,
+      "phone": "(916) 651-4005",
+      "name": "Jerry McNerney",
+      "party": "D",
+      "new": false,
+      "url": "https://sd05.senate.ca.gov/"
+    },
+    "6": {
+      "district": 6,
+      "phone": "(916) 651-4006",
+      "name": "Roger Niello",
+      "party": "R",
+      "new": false,
+      "url": "https://sr06.senate.ca.gov/"
+    },
+    "7": {
+      "district": 7,
+      "phone": "(916) 651-4007",
+      "name": "Jesse Arreguín",
+      "party": "D",
+      "new": false,
+      "url": "https://sd07.senate.ca.gov/"
+    },
+    "8": {
+      "district": 8,
+      "phone": "(916) 651-4008",
+      "name": "Angelique Ashby",
+      "party": "D",
+      "new": false,
+      "url": "https://sd08.senate.ca.gov/"
+    },
+    "9": {
+      "district": 9,
+      "phone": "(916) 651-4009",
+      "name": "Tim Grayson",
+      "party": "D",
+      "new": false,
+      "url": "https://sd09.senate.ca.gov/"
+    },
+    "10": {
+      "district": 10,
+      "phone": "(916) 651-4010",
+      "name": "Scott Sakakihara",
+      "party": "D",
+      "new": true
+    },
+    "11": {
+      "district": 11,
+      "phone": "(916) 651-4011",
+      "name": "Scott Wiener",
+      "party": "D",
+      "note": "Sen. Wiener, author of SB 1047 and SB 53, was elected to Congress and is expected to leave the state Senate before he is sworn in on Jan. 3. Until then he still represents you.",
+      "new": false,
+      "url": "https://sd11.senate.ca.gov/"
+    },
+    "12": {
+      "district": 12,
+      "phone": "(916) 651-4012",
+      "name": "Nathan Magsig",
+      "party": "R",
+      "new": true
+    },
+    "13": {
+      "district": 13,
+      "phone": "(916) 651-4013",
+      "name": "Josh Becker",
+      "party": "D",
+      "new": false,
+      "url": "https://sd13.senate.ca.gov/"
+    },
+    "14": {
+      "district": 14,
+      "phone": "(916) 651-4014",
+      "name": "Esmeralda Soria",
+      "party": "D",
+      "new": false,
+      "url": "https://sd14.senate.ca.gov/"
+    },
+    "15": {
+      "district": 15,
+      "phone": "(916) 651-4015",
+      "name": "Dave Cortese",
+      "party": "D",
+      "new": false,
+      "url": "https://sd15.senate.ca.gov/"
+    },
+    "16": {
+      "district": 16,
+      "phone": "(916) 651-4016",
+      "name": "Melissa Hurtado",
+      "party": "D",
+      "new": false,
+      "url": "https://sd16.senate.ca.gov/"
+    },
+    "17": {
+      "district": 17,
+      "phone": "(916) 651-4017",
+      "name": "John Laird",
+      "party": "D",
+      "new": false,
+      "url": "https://sd17.senate.ca.gov/"
+    },
+    "18": {
+      "district": 18,
+      "phone": "(916) 651-4018",
+      "name": "Steve Padilla",
+      "party": "D",
+      "new": false,
+      "url": "https://sd18.senate.ca.gov/"
+    },
+    "19": {
+      "district": 19,
+      "phone": "(916) 651-4019",
+      "name": "Rosilicie Ochoa Bogh",
+      "party": "R",
+      "new": false,
+      "url": "https://sr19.senate.ca.gov/"
+    },
+    "20": {
+      "district": 20,
+      "phone": "(916) 651-4020",
+      "name": "Caroline Menjivar",
+      "party": "D",
+      "new": false,
+      "url": "https://sd20.senate.ca.gov/"
+    },
+    "21": {
+      "district": 21,
+      "phone": "(916) 651-4021",
+      "name": "Monique Limón",
+      "party": "D",
+      "new": false,
+      "url": "https://sd21.senate.ca.gov/"
+    },
+    "22": {
+      "district": 22,
+      "phone": "(916) 651-4022",
+      "name": "Susan Rubio",
+      "party": "D",
+      "new": false,
+      "url": "https://sd22.senate.ca.gov/"
+    },
+    "23": {
+      "district": 23,
+      "phone": "(916) 651-4023",
+      "name": "Suzette Martinez Valladares",
+      "party": "R",
+      "new": false,
+      "url": "https://sr23.senate.ca.gov/"
+    },
+    "24": {
+      "district": 24,
+      "phone": "(916) 651-4024",
+      "name": "Brian Goldsmith",
+      "party": "D",
+      "new": true
+    },
+    "25": {
+      "district": 25,
+      "phone": "(916) 651-4025",
+      "name": "Sasha Renée Pérez",
+      "party": "D",
+      "new": false,
+      "url": "https://sd25.senate.ca.gov/"
+    },
+    "26": {
+      "district": 26,
+      "phone": "(916) 651-4026",
+      "name": "Sara Hernandez",
+      "party": "D",
+      "new": true
+    },
+    "27": {
+      "district": 27,
+      "phone": "(916) 651-4027",
+      "name": "Henry Stern",
+      "party": "D",
+      "new": false,
+      "url": "https://sd27.senate.ca.gov/"
+    },
+    "28": {
+      "district": 28,
+      "phone": "(916) 651-4028",
+      "name": "Lola Smallwood-Cuevas",
+      "party": "D",
+      "new": false,
+      "url": "https://sd28.senate.ca.gov/"
+    },
+    "29": {
+      "district": 29,
+      "phone": "(916) 651-4029",
+      "name": "Eloise Gómez Reyes",
+      "party": "D",
+      "new": false,
+      "url": "https://sd29.senate.ca.gov/"
+    },
+    "30": {
+      "district": 30,
+      "phone": "(916) 651-4030",
+      "name": "Bob Archuleta",
+      "party": "D",
+      "new": false,
+      "url": "https://sd30.senate.ca.gov/"
+    },
+    "31": {
+      "district": 31,
+      "phone": "(916) 651-4031",
+      "name": "Sabrina Cervantes",
+      "party": "D",
+      "new": false,
+      "url": "https://sd31.senate.ca.gov/"
+    },
+    "32": {
+      "district": 32,
+      "phone": "(916) 651-4032",
+      "name": "Kelly Seyarto",
+      "party": "R",
+      "new": false,
+      "url": "https://sr32.senate.ca.gov/"
+    },
+    "33": {
+      "district": 33,
+      "phone": "(916) 651-4033",
+      "name": "Lena Gonzalez",
+      "party": "D",
+      "new": false,
+      "url": "https://sd33.senate.ca.gov/"
+    },
+    "34": {
+      "district": 34,
+      "phone": "(916) 651-4034",
+      "name": "Avelino Valencia",
+      "party": "D",
+      "new": false,
+      "url": "https://sd34.senate.ca.gov/"
+    },
+    "35": {
+      "district": 35,
+      "phone": "(916) 651-4035",
+      "name": "Laura Richardson",
+      "party": "D",
+      "new": false,
+      "url": "https://sd35.senate.ca.gov/"
+    },
+    "36": {
+      "district": 36,
+      "phone": "(916) 651-4036",
+      "name": "Chris Duncan",
+      "party": "D",
+      "new": true
+    },
+    "37": {
+      "district": 37,
+      "phone": "(916) 651-4037",
+      "name": "Steven Choi",
+      "party": "R",
+      "new": false,
+      "url": "https://sr37.senate.ca.gov/"
+    },
+    "38": {
+      "district": 38,
+      "phone": "(916) 651-4038",
+      "name": "Catherine Blakespear",
+      "party": "D",
+      "new": false,
+      "url": "https://sd38.senate.ca.gov/"
+    },
+    "39": {
+      "district": 39,
+      "phone": "(916) 651-4039",
+      "name": "Akilah Weber Pierson",
+      "party": "D",
+      "new": false,
+      "url": "https://sd39.senate.ca.gov/"
+    },
+    "40": {
+      "district": 40,
+      "phone": "(916) 651-4040",
+      "name": "Mara Elliott",
+      "party": "D",
+      "new": true
+    }
+  }
+}

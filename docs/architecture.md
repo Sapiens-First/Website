@@ -18,7 +18,6 @@ The site is a Next.js 16 App Router application in TypeScript, styled with Tailw
 | `components/members`        | Join, onboarding, agreement and dashboard                                                          |
 | `lib`                       | Server and shared logic: Supabase clients, validation, site config, campaign content, Atlas model  |
 | `supabase/migrations`       | SQL migrations for the database (see [database](database.md))                                      |
-| `public/action`             | The California special-session campaign, served at `/action`                                        |
 | `campaigns/california-must-lead` | Convex functions for that campaign. Deploy with `npx convex deploy` from that folder; the Next.js build does not deploy them |
 | `scripts`                   | Vitest tests, one file per feature, and the shared mocks in `fakes.ts`                             |
 | `proxy.ts`                  | Request proxy (Next 16's middleware) that refreshes the Supabase session on account routes         |
@@ -37,7 +36,7 @@ Pages are prerendered at build unless they need the visitor. `/campaigns/[slug]`
 | Sign-in, onboarding, agreement, dashboard  | `app/auth`, `app/(site)/{join,onboarding,agreement,dashboard}`, `lib/members`, `components/members`   |
 | Discord linking                            | `app/(site)/dashboard/discord-actions.ts`, `app/auth/discord`, `lib/members/discord.ts`               |
 | Atlas                                      | `app/(site)/atlas`, `components/atlas`, `lib/atlas`                                                   |
-| California special session                 | `public/action`, `campaigns/california-must-lead`                                                     |
+| California special session                 | `app/(site)/action`, `lib/action`, `components/pages/action*.tsx`, `campaigns/california-must-lead`   |
 | No Tech Kings                              | `app/no-tech-kings`, `lib/no-tech-kings`, `components/pages/ntk*.tsx`                                 |
 | Email to the Governor                      | `app/no-tech-kings/act`, `lib/no-tech-kings/act.ts`, `components/pages/email-governor.tsx`            |
 | Journey model                              | `app/(site)/journey`, `lib/journey-model.ts`, `components/pages/growth-journey.tsx`                   |

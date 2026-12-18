@@ -6,6 +6,7 @@ initBotId({
   protect: [
     { path: "/no-tech-kings", method: "POST", ...basic },
     { path: "/no-tech-kings/act", method: "POST", ...basic },
+    { path: "/action/take-action", method: "POST", ...basic },
     { path: "/campaigns/*", method: "POST", ...basic },
     { path: "/", method: "POST", ...basic },
     { path: "/circle", method: "POST", ...basic },

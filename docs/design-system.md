@@ -72,7 +72,7 @@ Add the value to `@theme static`, add the No Tech Kings value if it differs, and
 
 ### Surfaces and actions (`components/ui`)
 
-- `Card`: any box inside a band. `size="sm"` for tighter padding, `tone="subtle"` for the light hairline used in Atlas, `asChild` to render as `article`, `li` and so on. Never use `Section` as a box.
+- `Card`: any box inside a band. `size="sm"` for tighter padding, `tone="subtle"` for the light hairline used in Atlas, `tone="inverse"` for a dark callout, `asChild` to render as `article`, `li` and so on. Never use `Section` as a box.
 - `Button`: `primary`, `secondary`, `outline`, `ghost`, `link`; sizes `sm`, default, `lg`, `icon`. Use `asChild` with `Link`. `buttonVariants` gives a button look to a non-button element.
 - `Badge`: `accent`, `yellow`, `purple`, `inverse`, `outline`; `size="lg"` for the large home section labels.
 - `ToggleGroup`: `variant="segment"` for view switches, `variant="chip"` for answer and filter chips.
@@ -98,10 +98,6 @@ Add the value to `@theme static`, add the No Tech Kings value if it differs, and
 - Respect reduced motion: animations use `motion-safe:` or a CSS module with a `prefers-reduced-motion` guard, and `scrollIntoView()` follows the global smooth-scroll setting.
 - Accessibility: every control has a label, focus stays visible (`:focus-visible` ring), color contrast meets WCAG AA, status changes use `role="status"` or `aria-live`, embedded iframes have a `title` and `loading="lazy"`.
 - Breakpoints: design mobile first; use `sm`, `md`, `lg`, `xl` and `max-*` variants rather than JavaScript width checks. Use `useWide` from `components/shared/in-view` only when behavior, not layout, must change.
-
-## The special session pages (`/action`)
-
-`public/action` is static HTML outside the Next.js build, so it cannot use these components. Its `assets/css/style.css` copies the Sapiens First tokens instead: the `--color-*` values at the top match `app/globals.css`, and its rules use only those variables (no hex or `rgb()`), the same fonts and the same square corners and hard shadows. To change a color, change it in `app/globals.css` and then in `style.css`; `scripts/action.test.ts` fails if they differ. Illustrations in `public/action/assets/img` keep their own colors.
 
 ## Brand assets
 

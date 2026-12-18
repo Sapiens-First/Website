@@ -13,15 +13,11 @@ describe("learn and the handbook", () => {
     const hrefs = navGroups.flatMap((group) =>
       group.links.map((link) => link.href),
     );
-    if (learnPublic) {
-      expect(hrefs).toContain("/learn");
-    } else {
-      expect(resources?.links).not.toContainEqual(
-        expect.objectContaining({ href: "/learn" }),
-      );
-      expect(hrefs).not.toContain("/learn");
-      expect(hrefs.join("\n")).not.toContain("docs.sapiensfirst.org");
-    }
+    expect(resources?.links).not.toContainEqual(
+      expect.objectContaining({ href: "/learn" }),
+    );
+    expect(hrefs).not.toContain("/learn");
+    expect(hrefs.join("\n")).not.toContain("docs.sapiensfirst.org");
   });
 
   it("is not linked from pages or config", () => {
@@ -64,6 +60,6 @@ describe("learn and the handbook", () => {
     const { default: sitemap } = await import("@/app/sitemap");
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toContain(`${site.url}/about`);
-    expect(urls.some((url) => url.includes("/learn"))).toBe(learnPublic);
+    expect(urls.some((url) => url.includes("/learn"))).toBe(false);
   });
 });

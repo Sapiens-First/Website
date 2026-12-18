@@ -1,4 +1,5 @@
 import { Badge } from "@/components/ui/badge";
+import { Text } from "@/components/shared/text";
 import { localChapters } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import styles from "./chapter-map.module.css";
@@ -26,7 +27,7 @@ export function ChapterMap({ className }: { className?: string }) {
           >
             <span
               className={cn(
-                "size-3.5 rounded-full border-2 border-border-strong",
+                "size-2.5 rounded-full border-2 border-border-strong sm:size-3.5",
                 chapterMarker[chapter.id],
               )}
             />
@@ -42,6 +43,24 @@ export function ChapterMap({ className }: { className?: string }) {
           </span>
         ))}
       </div>
+      <ul
+        aria-hidden="true"
+        className="mt-4 flex flex-wrap gap-x-5 gap-y-2 sm:hidden"
+      >
+        {localChapters.map((chapter) => (
+          <li key={chapter.id} className="flex items-center gap-2">
+            <span
+              className={cn(
+                "size-3 rounded-full border-2 border-border-strong",
+                chapterMarker[chapter.id],
+              )}
+            />
+            <Text as="span" size="sm">
+              {chapter.name}
+            </Text>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

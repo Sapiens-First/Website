@@ -1,9 +1,9 @@
 import { Heading } from "@/components/shared/heading";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getPublicAccount, requireAccountProfile } from "@/lib/members/access";
-import { pageMetadata } from "@/lib/site";
+import { atlasPublic, pageMetadata } from "@/lib/site";
 import { loadPublicAtlas } from "@/lib/atlas/data";
 import { loadMyRoles } from "@/lib/atlas/me";
 import { circleLayout } from "@/lib/atlas/circles";
@@ -12,18 +12,21 @@ import { Badge } from "@/components/ui/badge";
 import { Text } from "@/components/shared/text";
 import { Container } from "@/components/shared/container";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
-export const metadata: Metadata = {
-  ...pageMetadata({
-    title: "My roles",
-    description: "Roles linked to your Sapiens First account.",
-    path: "/atlas/me",
-  }),
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = atlasPublic
+  ? {
+      ...pageMetadata({
+        title: "My roles",
+        description: "Roles linked to your Sapiens First account.",
+        path: "/atlas/me",
+      }),
+      robots: { index: false, follow: false },
+    }
+  : { robots: { index: false, follow: false } };
 
 export default async function Page() {
+  if (!atlasPublic) notFound();
   const { account, unavailable } = await getPublicAccount();
   if (unavailable) {
     return (

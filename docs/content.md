@@ -36,6 +36,7 @@ Campaign text is a public demand made in Sapiens First's name, so maintainers re
 - Every public page exports `metadata` built with `pageMetadata()` from `lib/site.ts` (title, description, canonical path, Open Graph).
 - Private pages set `robots: { index: false, follow: false }`.
 - A new public page is added to `app/sitemap.ts`, and to `navGroups` in `lib/site.ts` if it belongs in the menu.
+- Atlas stays out of the menu, footer, sitemap and robots allow rules while `atlasPublic` in `lib/site.ts` is `false`. `proxy.ts` rewrites its routes to the site 404. Set the flag to `true`, and set `dynamic` in `app/(site)/atlas/me/page.tsx` back to `"force-dynamic"`, to publish it.
 - Do not link to the handbook or add a public `/learn` page. That address stays unpublished and returns 404.
 
 ## The Policy page

@@ -1,10 +1,13 @@
+import { notFound } from "next/navigation";
 import { Card } from "@/components/ui/card";
 import { Heading } from "@/components/shared/heading";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/shared/container";
 import { Skeleton } from "@/components/ui/skeleton";
+import { atlasPublic } from "@/lib/site";
 
 export default function Loading() {
+  if (!atlasPublic) notFound();
   return (
     <Container as="main" className="pt-10 pb-16" aria-busy="true">
       <Badge tone="inverse" className="mb-3">

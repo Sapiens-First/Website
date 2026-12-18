@@ -94,13 +94,14 @@ beforeEach(() => {
 describe("memberReturnPath", () => {
   it("allows the known member pages", () => {
     expect(memberReturnPath("/dashboard/profile")).toBe("/dashboard/profile");
-    expect(memberReturnPath("/atlas/me")).toBe("/atlas/me");
   });
 
   it.each([
     "https://evil.example",
     "//evil.example",
     "/admin",
+    "/atlas",
+    "/atlas/me",
     null,
     ["/atlas/me"],
   ])("falls back to the dashboard for %j", (value) =>
@@ -133,8 +134,8 @@ describe("getMembershipAccess", () => {
       new Redirect("/join?next=%2Fdashboard"),
     );
     signedIn({ user: { id: "anon", is_anonymous: true } });
-    await expect(getMembershipAccess("/atlas/me")).rejects.toEqual(
-      new Redirect("/join?next=%2Fatlas%2Fme"),
+    await expect(getMembershipAccess("/dashboard/profile")).rejects.toEqual(
+      new Redirect("/join?next=%2Fdashboard%2Fprofile"),
     );
   });
 
@@ -154,8 +155,8 @@ describe("getMembershipAccess", () => {
 
   it("asks for a complete profile before the agreement", async () => {
     signedIn({ tables: { profiles: { data: { ...member, phone: null } } } });
-    await expect(getMembershipAccess("/atlas/me")).rejects.toEqual(
-      new Redirect("/onboarding?next=%2Fatlas%2Fme"),
+    await expect(getMembershipAccess("/dashboard/profile")).rejects.toEqual(
+      new Redirect("/onboarding?next=%2Fdashboard%2Fprofile"),
     );
   });
 
@@ -202,9 +203,9 @@ describe("getMembershipAccess", () => {
 
 describe("signInWithGoogle", () => {
   it("remembers a safe return path and redirects to Google", async () => {
-    const error = await signInWithGoogle(form({ next: "/atlas/me" })).catch(
-      (caught: unknown) => caught,
-    );
+    const error = await signInWithGoogle(
+      form({ next: "/dashboard/profile" }),
+    ).catch((caught: unknown) => caught);
     expect(error).toBeInstanceOf(Redirect);
     const url = new URL((error as Redirect).url);
     expect(`${url.origin}${url.pathname}`).toBe(
@@ -216,7 +217,7 @@ describe("signInWithGoogle", () => {
     );
     expect(url.searchParams.get("response_type")).toBe("code");
     expect(url.searchParams.get("scope")).toBe("openid email profile");
-    expect(jar.values.get("member-return")).toBe("/atlas/me");
+    expect(jar.values.get("member-return")).toBe("/dashboard/profile");
     const [state, nonce] = jar.values.get(googleCookie)?.split(".") ?? [];
     expect(url.searchParams.get("state")).toBe(state);
     expect(url.searchParams.get("nonce")).toBe(
@@ -243,6 +244,10 @@ describe("signInWithGoogle", () => {
       signInWithGoogle(form({ next: "https://evil.example" })),
     ).rejects.toBeInstanceOf(Redirect);
     expect(jar.values.get("member-return")).toBe("/dashboard");
+    await expect(
+      signInWithGoogle(form({ next: "/atlas/me" })),
+    ).rejects.toBeInstanceOf(Redirect);
+    expect(jar.values.get("member-return")).toBe("/dashboard");
   });
 
   it("returns to join when Google sign-in cannot start", async () => {
@@ -258,7 +263,7 @@ describe("auth callback", () => {
     authCallback(new NextRequest(`${origin}/auth/callback${query}`));
 
   beforeEach(() => {
-    jar.set("member-return", "/atlas/me");
+    jar.set("member-return", "/dashboard/profile");
     jar.set(googleCookie, "state-value.nonce-value");
     vi.stubGlobal(
       "fetch",
@@ -270,7 +275,7 @@ describe("auth callback", () => {
     const response = await callback("?code=abc&state=state-value");
     expect(response.status).toBe(303);
     expect(response.headers.get("location")).toBe(
-      `${origin}/onboarding?next=%2Fatlas%2Fme`,
+      `${origin}/onboarding?next=%2Fdashboard%2Fprofile`,
     );
     expect(response.headers.get("cache-control")).toBe("private, no-store");
     expect(supabase.auth.signInWithIdToken).toHaveBeenCalledWith({
@@ -294,7 +299,7 @@ describe("auth callback", () => {
   ])("returns to join when Google sends %j", async (query) => {
     const response = await callback(query);
     expect(response.headers.get("location")).toBe(
-      `${origin}/join?error=callback&next=%2Fatlas%2Fme`,
+      `${origin}/join?error=callback&next=%2Fdashboard%2Fprofile`,
     );
     expect(supabase.auth.signInWithIdToken).not.toHaveBeenCalled();
   });
@@ -306,7 +311,7 @@ describe("auth callback", () => {
     );
     const response = await callback("?code=abc&state=state-value");
     expect(response.headers.get("location")).toBe(
-      `${origin}/join?error=callback&next=%2Fatlas%2Fme`,
+      `${origin}/join?error=callback&next=%2Fdashboard%2Fprofile`,
     );
     expect(supabase.auth.signInWithIdToken).not.toHaveBeenCalled();
   });
@@ -318,7 +323,7 @@ describe("auth callback", () => {
     });
     const response = await callback("?code=abc&state=state-value");
     expect(response.headers.get("location")).toBe(
-      `${origin}/join?error=callback&next=%2Fatlas%2Fme`,
+      `${origin}/join?error=callback&next=%2Fdashboard%2Fprofile`,
     );
   });
 
@@ -326,7 +331,7 @@ describe("auth callback", () => {
     signedIn({ tables: { profiles: { error: { code: "500" } } } });
     const response = await callback("?code=abc&state=state-value");
     expect(response.headers.get("location")).toBe(
-      `${origin}/join?error=profile&next=%2Fatlas%2Fme`,
+      `${origin}/join?error=profile&next=%2Fdashboard%2Fprofile`,
     );
   });
 });
@@ -374,9 +379,9 @@ describe("saveProfile", () => {
 
   it("sends a signed-out visitor to join", async () => {
     signedIn({ user: null });
-    await expect(save({ ...complete, next: "/atlas/me" })).rejects.toEqual(
-      new Redirect("/join?next=%2Fatlas%2Fme"),
-    );
+    await expect(
+      save({ ...complete, next: "/dashboard/profile" }),
+    ).rejects.toEqual(new Redirect("/join?next=%2Fdashboard%2Fprofile"));
   });
 
   it("returns field errors without saving", async () => {
@@ -430,8 +435,11 @@ describe("saveProfile", () => {
     await expect(save(complete)).rejects.toEqual(
       new Redirect("/dashboard?updated=profile"),
     );
+    await expect(
+      save({ ...complete, next: "/dashboard/profile" }),
+    ).rejects.toEqual(new Redirect("/dashboard/profile"));
     await expect(save({ ...complete, next: "/atlas/me" })).rejects.toEqual(
-      new Redirect("/atlas/me"),
+      new Redirect("/dashboard?updated=profile"),
     );
   });
 
@@ -470,9 +478,9 @@ describe("acceptAgreement", () => {
   });
 
   it("records the current version and continues", async () => {
-    await expect(accept({ ...agreed, next: "/atlas/me" })).rejects.toEqual(
-      new Redirect("/atlas/me"),
-    );
+    await expect(
+      accept({ ...agreed, next: "/dashboard/profile" }),
+    ).rejects.toEqual(new Redirect("/dashboard/profile"));
     expect(methods(supabase.queries.profiles)).toContainEqual({
       method: "update",
       args: [{ agreement_version: AGREEMENT_VERSION }],

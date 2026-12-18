@@ -65,16 +65,19 @@ export default function Page() {
             className="isolate before:pointer-events-none before:absolute before:top-[16%] before:right-[-20%] before:z-0 before:aspect-1000/589 before:w-[112%] before:-rotate-9 before:content-[''] before:[background:radial-gradient(circle,color-mix(in_srgb,var(--color-coral)_25%,transparent)_1px,transparent_1.3px)_0_0/5px_5px,color-mix(in_srgb,var(--color-coral)_5.5%,transparent)] before:[mask:url(/assets/us.svg)_center/contain_no-repeat] max-sm:before:top-[13%] max-sm:before:right-[-26%] max-sm:before:w-[120%]"
           >
             <HeroEmbers />
-            <Badge
+            <Button
               asChild
-              tone="outline"
-              className="relative z-2 mb-6 max-w-full whitespace-normal shadow-hard transition-transform hover:-translate-y-0.5 lg:mb-8"
+              variant="announcement"
+              size="sm"
+              className="relative z-2 mb-6 w-max max-w-full lg:mb-8"
             >
               <Link href="/action">
-                <span className="text-emphasis">New:</span> Tell Becerra to call
-                a special session on AI safety →
+                <span>
+                  <strong>New:</strong> Tell Becerra to call a special session
+                  on AI safety →
+                </span>
               </Link>
-            </Badge>
+            </Button>
             <Heading
               as="h1"
               size="display"

@@ -14,6 +14,8 @@ const buttonVariants = cva(
           "border-border-strong bg-secondary text-primary-foreground hover:bg-secondary/80 motion-safe:hover:-translate-y-0.5",
         outline:
           "border-border-strong bg-transparent text-foreground hover:bg-inverse hover:text-inverse-foreground motion-safe:hover:-translate-y-0.5 aria-pressed:bg-secondary aria-pressed:text-primary-foreground",
+        announcement:
+          "border-border-strong bg-card text-left tracking-wider text-foreground shadow-hard hover:bg-accent motion-safe:hover:-translate-y-0.5 [&_strong]:text-emphasis",
         ghost: "text-foreground hover:bg-accent hover:text-foreground",
         link: "border-0 text-link underline decoration-2 underline-offset-4 hover:text-link-hover",
       },

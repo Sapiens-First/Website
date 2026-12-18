@@ -7,7 +7,7 @@ import {
 } from "@/lib/site";
 
 describe("local chapters", () => {
-  it("lists Sacramento, the Bay Area, and Los Angeles from north to south", () => {
+  it("pins Sacramento, the Bay Area, and Los Angeles inside California on the US map", () => {
     expect(localChapters.map((chapter) => chapter.name)).toEqual([
       "Sacramento",
       "Bay Area",
@@ -17,24 +17,33 @@ describe("local chapters", () => {
     expect(sacramento.y).toBeLessThan(bayArea.y);
     expect(bayArea.y).toBeLessThan(losAngeles.y);
     expect(bayArea.x).toBeLessThan(sacramento.x);
-    expect(losAngeles.y).toBeGreaterThan(70);
+    for (const chapter of localChapters) {
+      expect(chapter.x).toBeLessThan(15);
+      expect(chapter.y).toBeGreaterThan(25);
+      expect(chapter.y).toBeLessThan(70);
+    }
   });
 
   it("sends join actions through the site’s Discord door", () => {
-    expect(discordCommunity).toEqual({
-      href: "/join",
-      label: "Join on Discord",
-    });
+    expect(discordCommunity).toEqual({ href: "/join" });
   });
 });
 
 describe("groups page", () => {
+  const page = readFileSync("app/(site)/groups/page.tsx", "utf8");
+  const map = readFileSync("components/pages/chapter-map.tsx", "utf8");
+  const css = readFileSync("components/pages/chapter-map.module.css", "utf8");
+
   it("drops the Padlet embed", () => {
-    const page = readFileSync("app/(site)/groups/page.tsx", "utf8");
-    const map = readFileSync("components/pages/chapter-map.tsx", "utf8");
     expect(`${page}\n${map}`).not.toMatch(/padlet|iframe/i);
-    expect(page).toContain("localChapters");
+    expect(map).toContain("localChapters");
     expect(page).toContain("discordCommunity");
     expect(contentSecurityPolicy("'self'")).not.toContain("padlet");
+  });
+
+  it("shows the whole country and invites people to make a chapter", () => {
+    expect(css).toContain("/assets/usa.svg");
+    expect(page).not.toContain("localChapters.map");
+    expect(page).toContain("Make a chapter");
   });
 });

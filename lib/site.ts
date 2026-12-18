@@ -90,36 +90,12 @@ export const socialLinks = [
   },
 ] as const;
 
-export const discordCommunity = {
-  href: "/join",
-  label: "Join on Discord",
-} as const;
+export const discordCommunity = { href: "/join" } as const;
 
 export const localChapters = [
-  {
-    id: "sacramento",
-    name: "Sacramento",
-    detail: "Organizing in the capital region.",
-    x: 29,
-    y: 37,
-    side: "right",
-  },
-  {
-    id: "bay-area",
-    name: "Bay Area",
-    detail: "Organizing across San Francisco, Oakland, and the Peninsula.",
-    x: 22,
-    y: 45,
-    side: "left",
-  },
-  {
-    id: "los-angeles",
-    name: "Los Angeles",
-    detail: "Organizing in Los Angeles.",
-    x: 59,
-    y: 83,
-    side: "left",
-  },
+  { id: "sacramento", name: "Sacramento", x: 4.4, y: 39.7, side: "right" },
+  { id: "bay-area", name: "Bay Area", x: 2.5, y: 42, side: "left" },
+  { id: "los-angeles", name: "Los Angeles", x: 7.8, y: 59, side: "right" },
 ] as const;
 
 const publicCalendarId =

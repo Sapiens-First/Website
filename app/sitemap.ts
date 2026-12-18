@@ -24,6 +24,7 @@ const routes = [
   "/policy",
   "/privacy",
   "/careers",
+  "/careers/digital-media-communications-manager",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

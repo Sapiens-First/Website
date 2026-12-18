@@ -12,7 +12,10 @@ export const chapterMarker = {
 export function ChapterMap({ className }: { className?: string }) {
   return (
     <div
-      className={cn("mx-auto w-60 sm:w-full sm:max-w-xl sm:px-28", className)}
+      className={cn(
+        "mx-auto w-full pl-8 sm:max-w-xl sm:px-16 lg:px-6",
+        className,
+      )}
     >
       <div
         className={cn(styles.map, "relative aspect-[85.42/143.5]")}
@@ -24,7 +27,7 @@ export function ChapterMap({ className }: { className?: string }) {
             key={chapter.id}
             href={`#${chapter.id}`}
             aria-label={chapter.name}
-            className="group absolute z-1 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+            className="group absolute z-1 flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center hover:z-2 focus-visible:z-2"
             style={{ left: `${chapter.x}%`, top: `${chapter.y}%` }}
           >
             <span
@@ -37,7 +40,7 @@ export function ChapterMap({ className }: { className?: string }) {
             <Badge
               tone="outline"
               className={cn(
-                "absolute top-1/2 hidden -translate-y-1/2 shadow-hard-sm sm:inline-block",
+                "absolute top-1/2 -translate-y-1/2 px-2 py-1 tracking-normal whitespace-nowrap shadow-hard-sm",
                 chapter.side === "left" ? "right-full mr-1" : "left-full ml-1",
               )}
             >

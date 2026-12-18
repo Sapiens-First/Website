@@ -39,7 +39,7 @@ describe("contentSecurityPolicy", () => {
       .split("; ")
       .find((part) => part.startsWith("frame-src"));
     expect(frames).toBe(
-      "frame-src https://calendar.google.com https://padlet.com https://docs.google.com",
+      "frame-src https://calendar.google.com https://docs.google.com",
     );
   });
 });

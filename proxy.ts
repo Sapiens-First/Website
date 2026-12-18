@@ -35,6 +35,8 @@ export async function proxy(request: NextRequest) {
     return NextResponse.rewrite(url);
   }
   if (pathname === "/atlas") return NextResponse.next();
+  if (pathname === "/campaigns" || pathname.startsWith("/campaigns/"))
+    return NextResponse.next();
   const { url, key, secure } = getAuthConfig();
   let response = NextResponse.next({ request });
   const supabase = createServerClient(url, key, {

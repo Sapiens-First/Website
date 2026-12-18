@@ -167,6 +167,9 @@ describe("unpublished campaigns", () => {
     expect(config.matcher).toEqual(
       expect.arrayContaining(["/campaigns", "/campaigns/:path*"]),
     );
+    expect(readFileSync("proxy.ts", "utf8")).toContain(
+      'if (pathname === "/campaigns" || pathname.startsWith("/campaigns/"))',
+    );
     const hidden = await Promise.all(
       [
         "/campaigns",

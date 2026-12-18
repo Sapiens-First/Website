@@ -19,7 +19,7 @@ The site is a Next.js 16 App Router application in TypeScript, styled with Tailw
 | `supabase/migrations`       | SQL migrations for the database (see [database](database.md))                                      |
 | `campaigns/california-must-lead` | Convex functions for that campaign. Deploy with `npx convex deploy` from that folder; the Next.js build does not deploy them |
 | `scripts`                   | Vitest tests, one file per feature, and the shared mocks in `fakes.ts`                             |
-| `proxy.ts`                  | Request proxy (Next 16's middleware) that returns 404 for `/learn` and unpublished Atlas routes, and refreshes the Supabase session on account routes |
+| `proxy.ts`                  | Request proxy (Next 16's middleware) that returns 404 for `/learn`, unpublished Atlas routes and unpublished campaign routes, and refreshes the Supabase session on account routes |
 | `instrumentation-client.ts` | Vercel BotID setup for pages whose forms post                                                      |
 
 ## Rendering
@@ -47,6 +47,7 @@ Pages are prerendered at build unless they need the visitor. Campaigns stay unpu
 3. **`/learn`** is stopped in `proxy.ts` with a 404, and the visitor sees the site's not-found page. The handbook is not linked from the public site.
 4. **Account routes** pass through `proxy.ts`, which refreshes the Supabase session cookie and marks the response private. The page then verifies the user on the server with `getMembershipAccess()` and redirects to join, onboarding or the agreement if a step is missing.
 5. **Atlas** is unpublished. `proxy.ts` rewrites `/atlas` and `/atlas/me` to the site 404. The circles, roles and holder-name code stay in `app/(site)/atlas`, `components/atlas` and `lib/atlas`. When `atlasPublic` is `true`, public rows load through a 60-second cache and holder names load per request for signed-in members (see [database](database.md)).
+6. **Campaigns** are unpublished. `proxy.ts` rewrites `/campaigns` and every campaign URL to the site 404. The campaign pages and signature action stay in `app/(site)/campaigns`. When `campaignsPublic` is `true`, those routes are served as normal public pages.
 
 ## Environment variables
 

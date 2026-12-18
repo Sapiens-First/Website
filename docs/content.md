@@ -20,7 +20,7 @@ A campaign needs both code and a database change, in the same pull request.
 1. Add an entry to `campaigns` in `lib/campaigns.ts`. The key is the URL slug (`/campaigns/your-slug`); fill every field the other campaigns have: title, objective, summary, metrics, headline, description, demand, intro, three points and the letter paragraphs.
 2. Add a migration in `supabase/migrations` that allows the new slug in the `campaign_signatures.campaign_id` check constraint. Without it, every signature for the new campaign fails.
 3. Run `npm test`. A test checks that the slugs in `lib/campaigns.ts` match the database constraint.
-4. Open a pull request with a screenshot of the new page. The campaign page, the campaigns list and the sitemap pick it up automatically.
+4. Open a pull request with a screenshot of the new page. The campaign page and the campaigns list pick it up automatically. The sitemap includes it only while `campaignsPublic` in `lib/site.ts` is `true`.
 
 Campaign text is a public demand made in Sapiens First's name, so maintainers review wording as closely as code.
 

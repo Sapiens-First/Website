@@ -1,12 +1,9 @@
-import { buttonVariants } from "@/components/ui/button";
 import { InView } from "@/components/shared/in-view";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { Heading } from "@/components/shared/heading";
-import Link from "next/link";
-import { actionCall } from "@/lib/site";
 import styles from "./home.module.css";
-import { Eyebrow, Text } from "@/components/shared/text";
+import { Text } from "@/components/shared/text";
 
 export function CrisisSky() {
   return (
@@ -485,53 +482,5 @@ export function StatGrid() {
         </div>
       ))}
     </div>
-  );
-}
-
-export function ActionFeature({ className }: { className?: string }) {
-  return (
-    <Link
-      href={actionCall.href}
-      className={cn(
-        "group relative isolate flex flex-col items-center overflow-hidden border-2 border-border-strong px-6 pt-14 pb-16 text-center text-inverse-foreground max-sm:px-5 max-sm:pt-10 max-sm:pb-12",
-        className,
-      )}
-      style={{
-        background:
-          "linear-gradient(in oklch to bottom, var(--color-black) 0%, var(--color-navy) 34%, color-mix(in oklch, var(--color-purple) 38%, var(--color-navy)) 58%, color-mix(in oklch, var(--color-pink) 62%, var(--color-navy)) 80%, var(--color-coral) 100%)",
-      }}
-    >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 left-1/2 -z-1 size-96 -translate-x-1/2 rounded-full opacity-80 blur-2xl transition-transform duration-1000 ease-out group-hover:-translate-y-4"
-        style={{
-          background:
-            "radial-gradient(circle, var(--color-glow-soft) 0%, var(--color-glow) 30%, color-mix(in oklch, var(--color-coral) 50%, transparent) 55%, transparent 72%)",
-        }}
-      />
-      <Eyebrow tone="plain" className="mt-5 text-yellow">
-        Current campaign
-      </Eyebrow>
-      <Heading
-        as="h3"
-        size="display"
-        className="mt-3 text-yellow [text-shadow:0_2px_28px_color-mix(in_oklch,var(--color-black)_45%,transparent)]"
-      >
-        Call a special session.
-      </Heading>
-      <Text className="mt-5 max-w-lg text-balance">
-        As soon as Governor-elect Becerra takes office, he should call a special
-        session on AI safety, pass AB 1, SB 27, SB 11, and SB 13, and freeze
-        frontier AI development.
-      </Text>
-      <span
-        className={cn(
-          buttonVariants({ variant: "secondary" }),
-          "mt-8 group-hover:-translate-y-0.5",
-        )}
-      >
-        {actionCall.label} <span aria-hidden="true">→</span>
-      </span>
-    </Link>
   );
 }

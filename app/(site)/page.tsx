@@ -2,7 +2,7 @@ import { Section } from "@/components/shared/section";
 import { Heading } from "@/components/shared/heading";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { actionCall, pageMetadata } from "@/lib/site";
+import { pageMetadata } from "@/lib/site";
 import {
   HeroArt,
   HeroCopy,
@@ -20,7 +20,6 @@ import {
   StepNetwork,
   InvolvedFire,
   StatGrid,
-  ActionFeature,
 } from "@/components/pages/home";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -51,7 +50,7 @@ const steps = [
 export const metadata: Metadata = pageMetadata({
   title: { absolute: "Sapiens First — Building the Pro-Human Movement" },
   description:
-    "Sapiens First is building the pro-human movement. Stand up to Big Tech, fight for democracy, and ask Governor-elect Becerra to call a special session on AI safety.",
+    "Sapiens First is building the pro-human movement. Stand up to Big Tech, fight for democracy, and push California to call a special session on AI safety.",
   path: "/",
 });
 
@@ -96,10 +95,10 @@ export default function Page() {
             </Text>
             <div className="relative z-2 flex flex-wrap gap-3 lg:gap-4">
               <Button asChild variant="primary" size="lg">
-                <Link href={actionCall.href}>{actionCall.label} →</Link>
+                <Link href="/join">Join as member →</Link>
               </Button>
               <Button asChild variant="secondary" size="lg">
-                <Link href="/join">Join as member →</Link>
+                <Link href="/donate">Donate →</Link>
               </Button>
             </div>
             <a
@@ -220,9 +219,6 @@ export default function Page() {
                 We imagine a world where technology serves the people, not just
                 a rich few.
               </Text>
-            </div>
-            <div className="mt-5 max-sm:mt-4">
-              <ActionFeature />
             </div>
           </Container>
         </Section>

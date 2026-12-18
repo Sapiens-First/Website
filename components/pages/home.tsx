@@ -493,7 +493,7 @@ export function ActionFeature({ className }: { className?: string }) {
     <Link
       href={actionCall.href}
       className={cn(
-        "group relative isolate flex flex-col items-center overflow-hidden border-2 border-border-strong px-6 pt-14 pb-16 text-center text-inverse-foreground max-sm:px-5 max-sm:pt-10 max-sm:pb-12",
+        "group relative isolate flex flex-col items-center overflow-hidden border-2 border-border-strong px-6 pt-14 pb-16 text-center text-inverse-foreground max-sm:px-5 max-sm:pt-10 max-sm:pb-24",
         className,
       )}
       style={{
@@ -503,7 +503,7 @@ export function ActionFeature({ className }: { className?: string }) {
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 left-1/2 -z-1 size-96 -translate-x-1/2 rounded-full opacity-80 blur-2xl transition-transform duration-1000 ease-out motion-safe:group-hover:-translate-y-4"
+        className="pointer-events-none absolute -bottom-64 left-1/2 -z-1 size-96 -translate-x-1/2 rounded-full opacity-80 blur-2xl transition-transform duration-1000 ease-out motion-safe:group-hover:-translate-y-4"
         style={{
           background:
             "radial-gradient(circle, var(--color-glow-soft) 0%, var(--color-glow) 30%, color-mix(in oklch, var(--color-coral) 50%, transparent) 55%, transparent 72%)",

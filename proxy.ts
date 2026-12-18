@@ -3,7 +3,16 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getAuthConfig, privateResponse } from "@/lib/supabase";
 import { contentSecurityPolicy } from "@/lib/site";
 
+export function isHiddenPath(pathname: string) {
+  return pathname === "/learn" || pathname.startsWith("/learn/");
+}
+
 export async function proxy(request: NextRequest) {
+  if (isHiddenPath(request.nextUrl.pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/__unpublished";
+    return NextResponse.rewrite(url, { status: 404 });
+  }
   const { url, key, secure } = getAuthConfig();
   let response = NextResponse.next({ request });
   const supabase = createServerClient(url, key, {
@@ -42,6 +51,8 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/learn",
+    "/learn/:path*",
     "/join",
     "/auth/:path*",
     "/onboarding/:path*",

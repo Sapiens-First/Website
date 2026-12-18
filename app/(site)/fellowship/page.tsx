@@ -192,7 +192,7 @@ export default function Page() {
               technology before the arrival of superintelligence.
             </Text>
             <Button asChild variant="link" className="mt-4">
-              <Link href="/learn">Learn more →</Link>
+              <Link href="/about">Learn more →</Link>
             </Button>
           </div>
           <div className="relative min-h-100 overflow-hidden border-2 border-border-strong bg-background max-lg:min-h-80">

@@ -84,48 +84,6 @@ export default function Page() {
               communication preferences.
             </p>
           </Text>
-          <Text as="div" className="flex flex-col gap-4">
-            <Heading size="md" id="sapiensos">
-              SapiensOS app
-            </Heading>
-            <p>SapiensOS is Sapiens First&apos;s learning app for Android.</p>
-            <p>
-              <strong>What stays on your device.</strong> The app saves your
-              lesson progress, points and streak in the app&apos;s storage on
-              your phone. We don&apos;t receive it and you don&apos;t need an
-              account. Uninstalling the app or clearing its storage deletes it.
-              If your phone backs up apps to your Google account, this progress
-              may be included in that backup.
-            </p>
-            <p>
-              <strong>What we collect.</strong> Nothing. The app has no sign-in,
-              ads, analytics or tracking, and it doesn&apos;t send your
-              information to Sapiens First or anyone else.
-            </p>
-            <p>
-              <strong>Links.</strong> Buttons that open our handbook, events
-              page or this policy open in your web browser, where those
-              sites&apos; policies apply.
-            </p>
-            <p>
-              <strong>Permissions.</strong> Internet access only, to open those
-              links.
-            </p>
-            <p>
-              <strong>Children.</strong> The app is meant for adults and
-              isn&apos;t directed at children under 13.
-            </p>
-            <p>
-              <strong>Changes and contact.</strong> If a future version collects
-              information, we&apos;ll update this section before it&apos;s
-              released. Questions:{" "}
-              <a className="text-emphasis" href="mailto:ops@sapiensfirst.org">
-                ops@sapiensfirst.org
-              </a>
-              .
-            </p>
-            <Text size="sm">Last updated: November 30, 2026</Text>
-          </Text>
           <Text>
             To opt out, change your preferences or request deletion, email{" "}
             <a className="text-emphasis" href="mailto:ops@sapiensfirst.org">

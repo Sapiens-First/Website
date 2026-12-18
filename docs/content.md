@@ -36,6 +36,7 @@ Campaign text is a public demand made in Sapiens First's name, so maintainers re
 - Every public page exports `metadata` built with `pageMetadata()` from `lib/site.ts` (title, description, canonical path, Open Graph).
 - Private pages set `robots: { index: false, follow: false }`.
 - A new public page is added to `app/sitemap.ts`, and to `navGroups` in `lib/site.ts` if it belongs in the menu.
+- Do not link to the handbook or add a public `/learn` page. That address stays unpublished and returns 404.
 
 ## The Policy page
 

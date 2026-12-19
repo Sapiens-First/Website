@@ -374,10 +374,7 @@ describe("unpublished atlas", () => {
       rules: {
         userAgent: "*",
         allow: "/",
-        disallow: [
-          ...(atlasPublic ? [] : ["/atlas"]),
-          "/campaigns",
-        ],
+        disallow: [...(atlasPublic ? [] : ["/atlas"]), "/campaigns"],
       },
       sitemap: `${site.url}/sitemap.xml`,
     });

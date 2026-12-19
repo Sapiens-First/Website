@@ -1,7 +1,10 @@
 import type { MetadataRoute } from "next";
-import { atlasPublic, campaignsPublic, site } from "@/lib/site";
+import { isPublished } from "@/lib/routes";
+import { site } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
+  const atlasPublic = isPublished("/atlas");
+  const campaignsPublic = isPublished("/campaigns");
   return {
     rules: {
       userAgent: "*",

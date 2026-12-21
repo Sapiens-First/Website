@@ -37,6 +37,7 @@ Keep feature work in the matching files. Put a feature's tests in `scripts/<feat
 | Discord linking                            | `app/(site)/dashboard/discord-actions.ts`, `app/auth/discord`, `lib/members/discord.ts`, `convex/discord.ts` |
 | Atlas                                      | `app/(site)/atlas`, `components/atlas`, `lib/atlas`, `convex/atlas.ts`                                |
 | California special session                 | `app/(site)/action`, `lib/action`, `components/pages/action*.tsx`, `convex/forms.ts`, `convex/admin.ts` |
+| Supporter list                                 | `convex/supporters.ts`, kept in sync from intake, sign-ups, imports, profiles and sign-in |
 | Journey model                              | `app/(site)/journey`, `lib/journey-model.ts`, `components/pages/growth-journey.tsx`                   |
 | SEO and sharing                            | `pageMetadata()` in `lib/site.ts`, `lib/routes.ts`, `app/sitemap.ts`, `app/robots.ts` |
 | Errors and loading                         | `error.tsx`, `loading.tsx` and `not-found.tsx` in `app`                                               |

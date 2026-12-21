@@ -15,6 +15,7 @@ import {
 } from "./schema";
 import type { Doc, Id, TableNames } from "./_generated/dataModel";
 import { isCurrent } from "./model";
+import { upsertSupporter } from "./supporters";
 
 const optionalText = v.optional(v.union(v.string(), v.null()));
 
@@ -168,6 +169,11 @@ export const load = internalMutation({
     signatures: counts,
   }),
   handler: async (ctx, args) => {
+    const touched = new Set<string>();
+    const remember = (value: string | null | undefined) => {
+      const email = value?.trim().toLowerCase();
+      if (email) touched.add(email);
+    };
     const today = new Date().toISOString().slice(0, 10);
     const clock = await ctx.db
       .query("clock")
@@ -183,6 +189,7 @@ export const load = internalMutation({
         .query("users")
         .withIndex("by_legacyId", (q) => q.eq("legacyId", account.id))
         .unique();
+      remember(existing?.email);
       const image = text(account.image);
       const userId = await upsert(
         ctx,
@@ -206,6 +213,7 @@ export const load = internalMutation({
         .query("profiles")
         .withIndex("by_legacyId", (q) => q.eq("legacyId", row.id))
         .unique();
+      remember(existing?.primaryEmail);
       const owner =
         userIds.get(row.id) ??
         (
@@ -366,6 +374,13 @@ export const load = internalMutation({
         signatures,
       );
     }
+
+    for (const account of args.accounts) remember(account.email);
+    for (const row of args.profiles) remember(row.primary_email);
+    for (const row of args.interests) remember(row.email);
+    for (const row of args.signatures) remember(row.email);
+    for (const email of touched)
+      await upsertSupporter(ctx, { email, live: false });
 
     return {
       users,

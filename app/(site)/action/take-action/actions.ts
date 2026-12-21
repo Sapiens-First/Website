@@ -36,9 +36,7 @@ async function record<T extends { ok: true } | { ok: false; error: string }>(
 ): Promise<T | { ok: false; error?: string }> {
   try {
     const member = await signedIn();
-    const result = member.token
-      ? await run(member).catch(() => run(anonymous))
-      : await run(anonymous);
+    const result = await run(member.token ? member : anonymous);
     if (!result.ok) console.error(`${path} failed`);
     return result;
   } catch (error) {

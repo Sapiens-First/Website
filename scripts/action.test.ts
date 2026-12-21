@@ -319,7 +319,7 @@ describe("linking calls to sign-ups and members", () => {
     expect(sent()[0].args).toMatchObject({ signup: "signup-1" });
   });
 
-  it("acts as the member when signed in, and falls back to a visitor", async () => {
+  it("acts as the member when signed in, and logs each call once", async () => {
     vi.mocked(signedIn).mockResolvedValue({
       url: "https://test.convex.cloud",
       token: memberToken,
@@ -328,15 +328,11 @@ describe("linking calls to sign-ups and members", () => {
     expect(convex.calls.map((call) => call.token)).toEqual([memberToken]);
 
     convex.reset();
-    convex.on("forms:addCall", (args) => {
-      if (convex.calls.length === 1) throw new Error("expired");
-      return { ok: true, args };
+    convex.on("forms:addCall", () => {
+      throw new Error("response lost");
     });
     await logCall(legislatorCall);
-    expect(convex.calls.map((call) => call.token)).toEqual([
-      memberToken,
-      undefined,
-    ]);
+    expect(convex.calls.map((call) => call.token)).toEqual([memberToken]);
   });
 });
 

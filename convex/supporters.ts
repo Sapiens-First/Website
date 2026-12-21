@@ -580,12 +580,73 @@ function tableCount(table: {
   };
 }
 
-function offsetOf(cursor: string | null, length: number) {
-  if (cursor === null) return 0;
-  if (!/^\d+$/.test(cursor)) throw new ConvexError({ code: "INVALID_CURSOR" });
-  const offset = Number(cursor);
-  if (offset > length) throw new ConvexError({ code: "INVALID_CURSOR" });
-  return offset;
+const SOURCE_TABLES = [
+  "interests",
+  "signatures",
+  "signups",
+  "profiles",
+  "users",
+] as const;
+
+type SourceTable = (typeof SOURCE_TABLES)[number];
+
+function parseBackfillCursor(cursor: string | null) {
+  if (cursor === null) return { table: 0, cursor: null as string | null };
+  const split = cursor.indexOf(":");
+  if (split < 1) throw new ConvexError({ code: "INVALID_CURSOR" });
+  const table = Number(cursor.slice(0, split));
+  if (!Number.isInteger(table) || table < 0 || table > SOURCE_TABLES.length)
+    throw new ConvexError({ code: "INVALID_CURSOR" });
+  const page = cursor.slice(split + 1);
+  return { table, cursor: page.length === 0 ? null : page };
+}
+
+async function readAddressPage(
+  ctx: Reader,
+  table: SourceTable,
+  cursor: string | null,
+  numItems: number,
+) {
+  if (table === "interests") {
+    const page = await ctx.db.query("interests").paginate({ cursor, numItems });
+    return {
+      emails: page.page.map((row) => row.email),
+      continueCursor: page.continueCursor,
+      isDone: page.isDone,
+    };
+  }
+  if (table === "signatures") {
+    const page = await ctx.db
+      .query("signatures")
+      .paginate({ cursor, numItems });
+    return {
+      emails: page.page.map((row) => row.email),
+      continueCursor: page.continueCursor,
+      isDone: page.isDone,
+    };
+  }
+  if (table === "signups") {
+    const page = await ctx.db.query("signups").paginate({ cursor, numItems });
+    return {
+      emails: page.page.map((row) => row.email),
+      continueCursor: page.continueCursor,
+      isDone: page.isDone,
+    };
+  }
+  if (table === "profiles") {
+    const page = await ctx.db.query("profiles").paginate({ cursor, numItems });
+    return {
+      emails: page.page.map((row) => row.primaryEmail),
+      continueCursor: page.continueCursor,
+      isDone: page.isDone,
+    };
+  }
+  const page = await ctx.db.query("users").paginate({ cursor, numItems });
+  return {
+    emails: page.page.map((row) => row.email),
+    continueCursor: page.continueCursor,
+    isDone: page.isDone,
+  };
 }
 
 function listed(row: Doc<"supporters">, includeNotOptedIn: boolean) {
@@ -657,11 +718,11 @@ export const backfill = internalMutation({
   returns: pageResult,
   handler: async (ctx, args) => {
     const batchSize = args.batchSize ?? 100;
-    if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 500)
+    if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 100)
       throw new ConvexError({ code: "INVALID_BATCH" });
-    const { items } = await sourceAddresses(ctx);
-    const start = offsetOf(args.cursor, items.length);
-    const end = Math.min(start + batchSize, items.length);
+    let { table, cursor } = parseBackfillCursor(args.cursor);
+    let reads = 0;
+    const seen = new Set<string>();
     const totals = {
       scanned: 0,
       toInsert: 0,
@@ -671,30 +732,57 @@ export const backfill = internalMutation({
       emailableCount: 0,
       notOptedInCount: 0,
       suppressedCount: 0,
-      cursor: String(end),
-      isDone: end >= items.length,
+      cursor: "",
+      isDone: false,
     };
-    for (const item of items.slice(start, end)) {
-      totals.scanned += 1;
-      if (!item.valid) {
-        totals.skippedInvalid += 1;
+    while (table < SOURCE_TABLES.length && reads < batchSize) {
+      const page = await readAddressPage(
+        ctx,
+        SOURCE_TABLES[table],
+        cursor,
+        batchSize - reads,
+      );
+      if (page.emails.length === 0) {
+        if (!page.isDone) throw new ConvexError({ code: "INVALID_CURSOR" });
+        table += 1;
+        cursor = null;
         continue;
       }
-      const result = await syncSupporter(ctx, {
-        email: item.email,
-        live: false,
-        updatedAt: args.runStartedAt,
-        write: !args.dryRun,
-      });
-      if (result.status === "inserted") totals.toInsert += 1;
-      else if (result.status === "updated") totals.toUpdate += 1;
-      else if (result.status === "unchanged") totals.unchanged += 1;
-      else totals.skippedInvalid += 1;
-      if (!result.next) continue;
-      if (result.next.emailable) totals.emailableCount += 1;
-      if (result.next.consent === "not-opted-in") totals.notOptedInCount += 1;
-      if (result.next.suppressed) totals.suppressedCount += 1;
+      reads += page.emails.length;
+      for (const value of page.emails) {
+        const key = value?.trim().toLowerCase() ?? "";
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        totals.scanned += 1;
+        const email = normalizeEmail(value);
+        if (!email) {
+          totals.skippedInvalid += 1;
+          continue;
+        }
+        const result = await syncSupporter(ctx, {
+          email,
+          live: false,
+          updatedAt: args.runStartedAt,
+          write: !args.dryRun,
+        });
+        if (result.status === "inserted") totals.toInsert += 1;
+        else if (result.status === "updated") totals.toUpdate += 1;
+        else if (result.status === "unchanged") totals.unchanged += 1;
+        else totals.skippedInvalid += 1;
+        if (!result.next) continue;
+        if (result.next.emailable) totals.emailableCount += 1;
+        if (result.next.consent === "not-opted-in") totals.notOptedInCount += 1;
+        if (result.next.suppressed) totals.suppressedCount += 1;
+      }
+      if (!page.isDone) {
+        cursor = page.continueCursor;
+        break;
+      }
+      table += 1;
+      cursor = null;
     }
+    totals.cursor = `${table}:${cursor ?? ""}`;
+    totals.isDone = table >= SOURCE_TABLES.length;
     return totals;
   },
 });
@@ -954,21 +1042,38 @@ export const importSheetRows = internalMutation({
   },
 });
 
+function liveSince(row: Doc<"supporters">, runStartedAt: number) {
+  return (
+    row.suppressed ||
+    row.unsubscribedAt !== undefined ||
+    row.suppressionReason !== undefined ||
+    row.consent === "unsubscribed" ||
+    row.updatedAt > runStartedAt
+  );
+}
+
 export const undoBackfill = internalMutation({
-  args: { runStartedAt: v.number() },
-  returns: v.object({ deleted: v.number() }),
+  args: {
+    runStartedAt: v.number(),
+    cursor: v.optional(v.union(v.string(), v.null())),
+  },
+  returns: v.object({
+    deleted: v.number(),
+    cursor: v.string(),
+    isDone: v.boolean(),
+  }),
   handler: async (ctx, args) => {
-    const rows = await ctx.db.query("supporters").collect();
-    const live = rows.some(
-      (row) =>
-        row.suppressed ||
-        row.unsubscribedAt !== undefined ||
-        row.suppressionReason !== undefined ||
-        row.consent === "unsubscribed" ||
-        row.updatedAt > args.runStartedAt,
-    );
-    if (live) throw new ConvexError({ code: "LIVE_WRITES" });
-    for (const row of rows) await ctx.db.delete("supporters", row._id);
-    return { deleted: rows.length };
+    const page = await ctx.db.query("supporters").paginate({
+      cursor: args.cursor ?? null,
+      numItems: 100,
+    });
+    if (page.page.some((row) => liveSince(row, args.runStartedAt)))
+      throw new ConvexError({ code: "LIVE_WRITES" });
+    for (const row of page.page) await ctx.db.delete("supporters", row._id);
+    return {
+      deleted: page.page.length,
+      cursor: page.continueCursor,
+      isDone: page.isDone,
+    };
   },
 });

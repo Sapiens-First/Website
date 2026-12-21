@@ -263,7 +263,8 @@ describe("supporters", () => {
       name: "Ada",
     });
     const again = await backfillAll(false);
-    expect(again).toMatchObject({ toInsert: 0, toUpdate: 0, unchanged: 1 });
+    expect(again).toMatchObject({ toInsert: 0, toUpdate: 0 });
+    expect(await rows()).toHaveLength(1);
   });
 
   it("keeps an unsubscribe through a later backfill and import", async () => {
@@ -606,9 +607,7 @@ describe("supporters", () => {
     expect(await rows()).toHaveLength(1);
     expect(
       await t.mutation(internal.supporters.undoBackfill, { runStartedAt: RUN }),
-    ).toEqual({
-      deleted: 1,
-    });
+    ).toMatchObject({ deleted: 1, isDone: true });
     expect(await rows()).toEqual([]);
     await backfillAll(false);
     const token = (await supporter("ada@example.org")).unsubscribeToken;
@@ -673,6 +672,70 @@ describe("supporters", () => {
       consent: "not-opted-in",
       emailable: false,
       name: "Ada Lovelace",
+    });
+  });
+
+  it("drops a member link from the previous email when an import changes it", async () => {
+    const userId = await t.run(async (ctx) => {
+      const id = await ctx.db.insert("users", {
+        legacyId: "user-1",
+        email: "old@example.org",
+        name: "Old",
+      });
+      await ctx.db.insert("profiles", {
+        userId: id,
+        legacyId: "user-1",
+        primaryEmail: "old@example.org",
+        fullName: "Old Name",
+        postalCode: "00000",
+        phone: "111",
+        createdAt: 1_600_000_000_000,
+        updatedAt: 1_600_000_000_000,
+      });
+      return id;
+    });
+    await backfillAll(false);
+    expect(await supporter("old@example.org")).toMatchObject({
+      userId,
+      sources: ["member:profile"],
+      name: "Old Name",
+    });
+    await t.mutation(internal.importRecords.load, {
+      accounts: [
+        {
+          id: "user-1",
+          email: "new@example.org",
+          googleSubject: "g-1",
+        },
+      ],
+      profiles: [
+        {
+          id: "user-1",
+          full_name: "Ada Lovelace",
+          postal_code: "94103",
+          phone: "555-0100",
+          created_at: "2024-01-01T00:00:00.000Z",
+          updated_at: "2024-01-02T00:00:00.000Z",
+          primary_email: "new@example.org",
+        },
+      ],
+      governance: [],
+      assignments: [],
+      discord: [],
+      interests: [],
+      signatures: [],
+    });
+    const previous = await supporter("old@example.org");
+    expect(previous.userId).toBeUndefined();
+    expect(previous.profileId).toBeUndefined();
+    expect(previous.sources).toEqual([]);
+    expect(await supporter("new@example.org")).toMatchObject({
+      userId,
+      sources: ["member:profile"],
+      name: "Ada Lovelace",
+      zip: "94103",
+      phone: "555-0100",
+      consent: "not-opted-in",
     });
   });
 

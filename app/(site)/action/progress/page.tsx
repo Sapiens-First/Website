@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { fetchQuery } from "convex/nextjs";
+import { fetchMutation, fetchQuery } from "convex/nextjs";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/shared/container";
 import { Heading } from "@/components/shared/heading";
@@ -41,6 +41,7 @@ export default async function Page() {
   let summary = emptySummary();
   let unavailable = false;
   try {
+    await fetchMutation(api.progress.prepare, {}, auth);
     summary = await fetchQuery(api.progress.summary, {}, auth);
   } catch {
     unavailable = true;

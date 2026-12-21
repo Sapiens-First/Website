@@ -249,13 +249,42 @@ describe("progress Convex access", () => {
         official: "Secret Name",
       }),
     );
-    expect((await t.query(api.progress.summary, {})).confirmedCalls).toBe(0);
-    await t.mutation(internal.progress.rebuildCounts, { cursor: null });
-    await t.finishInProgressScheduledFunctions();
+    await expect(t.query(api.progress.summary, {})).rejects.toThrow();
+    await t.mutation(api.forms.addCall, {
+      kind: "call",
+      office: "assembly",
+      district: "12",
+      official: "Secret Name",
+      elapsed: 5000,
+    });
+    await expect(t.query(api.progress.summary, {})).rejects.toThrow();
+    await t.mutation(internal.progress.rebuildCounts, {});
+    vi.useFakeTimers();
+    await t.finishAllScheduledFunctions(() => vi.runAllTimers());
+    vi.useRealTimers();
     const summary = await t.query(api.progress.summary, {});
-    expect(summary.confirmedCalls).toBe(1);
-    expect(summary.assembly.find((row) => row.district === 12)?.calls).toBe(1);
+    expect(summary.confirmedCalls).toBe(2);
+    expect(summary.assembly.find((row) => row.district === 12)?.calls).toBe(2);
     expect(JSON.stringify(summary)).not.toContain("Secret");
+  });
+
+  it("pages a rebuild and ignores an overlapping restart", async () => {
+    await seedAdmin();
+    await t.run(async (ctx) => {
+      for (let i = 0; i < 501; i += 1)
+        await ctx.db.insert("calls", {
+          kind: "call",
+          office: "Governor",
+          district: null,
+          official: "Xavier Becerra (email)",
+        });
+    });
+    await t.mutation(internal.progress.rebuildCounts, {});
+    await t.mutation(internal.progress.rebuildCounts, {});
+    vi.useFakeTimers();
+    await t.finishAllScheduledFunctions(() => vi.runAllTimers());
+    vi.useRealTimers();
+    expect((await t.query(api.progress.summary, {})).confirmedCalls).toBe(501);
   });
 
   it("adds an admin from the CLI helper", async () => {

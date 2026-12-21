@@ -11,6 +11,7 @@ const DEFAULT_START = 100;
 const DEFAULT_STEP = 100;
 const MAX_GOAL = 1_000_000;
 const REBUILD_PAGE = 500;
+const REBUILD_STALE_MS = 15 * 60 * 1000;
 
 const districtCount = v.object({
   district: v.number(),
@@ -101,30 +102,68 @@ async function countsRow(
     .unique();
 }
 
+function snapshot(row: Counts): Counts {
+  return {
+    confirmedCalls: row.confirmedCalls,
+    clicks: row.clicks,
+    governorCalls: row.governorCalls,
+    governorClicks: row.governorClicks,
+    assembly: row.assembly.map((item) => ({ ...item })),
+    senate: row.senate.map((item) => ({ ...item })),
+  };
+}
+
 async function writeCounts(
   ctx: MutationCtx,
   key: typeof COUNTS_KEY | typeof REBUILD_KEY,
   counts: Counts,
+  extra: {
+    ready: boolean;
+    rebuildId?: string;
+    rebuildStartedAt?: number;
+  },
 ) {
   const row = await countsRow(ctx, key);
-  if (row) await ctx.db.patch(row._id, counts);
-  else await ctx.db.insert("progressCounts", { key, ...counts });
+  const value = { ...counts, ...extra };
+  if (row) await ctx.db.patch(row._id, value);
+  else await ctx.db.insert("progressCounts", { key, ...value });
+}
+
+async function startRebuild(ctx: MutationCtx) {
+  const staging = await countsRow(ctx, REBUILD_KEY);
+  const active =
+    !!staging?.rebuildId &&
+    Date.now() - (staging.rebuildStartedAt ?? 0) < REBUILD_STALE_MS;
+  if (active) return staging.rebuildId;
+  const rebuildId = crypto.randomUUID();
+  await writeCounts(ctx, REBUILD_KEY, emptyCounts(), {
+    ready: false,
+    rebuildId,
+    rebuildStartedAt: Date.now(),
+  });
+  await ctx.scheduler.runAfter(0, internal.progress.rebuildCounts, {
+    cursor: null,
+    rebuildId,
+  });
+  return rebuildId;
 }
 
 export async function recordCall(ctx: MutationCtx, row: CallRow) {
   const existing = await countsRow(ctx, COUNTS_KEY);
-  const counts = existing
-    ? {
-        confirmedCalls: existing.confirmedCalls,
-        clicks: existing.clicks,
-        governorCalls: existing.governorCalls,
-        governorClicks: existing.governorClicks,
-        assembly: existing.assembly.map((item) => ({ ...item })),
-        senate: existing.senate.map((item) => ({ ...item })),
-      }
-    : emptyCounts();
-  applyCall(counts, row);
-  await writeCounts(ctx, COUNTS_KEY, counts);
+  if (existing?.ready) {
+    const counts = snapshot(existing);
+    applyCall(counts, row);
+    await writeCounts(ctx, COUNTS_KEY, counts, { ready: true });
+    return;
+  }
+  const sample = await ctx.db.query("calls").take(2);
+  if (sample.length <= 1) {
+    const counts = emptyCounts();
+    applyCall(counts, row);
+    await writeCounts(ctx, COUNTS_KEY, counts, { ready: true });
+    return;
+  }
+  await startRebuild(ctx);
 }
 
 function movingGoal(confirmed: number, startGoal: number, step: number) {
@@ -161,18 +200,10 @@ async function canRead(ctx: Reader) {
 
 async function tally(ctx: QueryCtx) {
   const row = await countsRow(ctx, COUNTS_KEY);
-  return presentCounts(
-    row
-      ? {
-          confirmedCalls: row.confirmedCalls,
-          clicks: row.clicks,
-          governorCalls: row.governorCalls,
-          governorClicks: row.governorClicks,
-          assembly: row.assembly,
-          senate: row.senate,
-        }
-      : emptyCounts(),
-  );
+  if (row?.ready) return presentCounts(snapshot(row));
+  const sample = await ctx.db.query("calls").take(1);
+  if (sample.length === 0) return presentCounts(emptyCounts());
+  throw new ConvexError({ code: "COUNTS_NOT_READY" });
 }
 
 export const access = query({
@@ -257,35 +288,61 @@ export const setPublic = mutation({
   },
 });
 
+export const prepare = mutation({
+  args: {},
+  returns: v.object({ ready: v.boolean() }),
+  handler: async (ctx) => {
+    if (!(await canRead(ctx))) throw new ConvexError({ code: "FORBIDDEN" });
+    const live = await countsRow(ctx, COUNTS_KEY);
+    if (live?.ready) return { ready: true };
+    const sample = await ctx.db.query("calls").take(1);
+    if (sample.length === 0) {
+      await writeCounts(ctx, COUNTS_KEY, emptyCounts(), { ready: true });
+      return { ready: true };
+    }
+    await startRebuild(ctx);
+    return { ready: false };
+  },
+});
+
 export const rebuildCounts = internalMutation({
-  args: { cursor: v.optional(v.union(v.string(), v.null())) },
-  returns: v.object({ ok: v.literal(true), isDone: v.boolean() }),
-  handler: async (ctx, { cursor }) => {
+  args: {
+    cursor: v.optional(v.union(v.string(), v.null())),
+    rebuildId: v.optional(v.string()),
+  },
+  returns: v.object({
+    ok: v.literal(true),
+    isDone: v.boolean(),
+    skipped: v.boolean(),
+  }),
+  handler: async (ctx, { cursor, rebuildId }) => {
     const nextCursor = cursor ?? null;
-    if (nextCursor === null) await writeCounts(ctx, REBUILD_KEY, emptyCounts());
+    if (nextCursor === null && !rebuildId) {
+      const started = await startRebuild(ctx);
+      return { ok: true as const, isDone: false, skipped: !started };
+    }
+    const staging = await countsRow(ctx, REBUILD_KEY);
+    if (!rebuildId || staging?.rebuildId !== rebuildId)
+      return { ok: true as const, isDone: true, skipped: true };
     const page = await ctx.db
       .query("calls")
       .paginate({ cursor: nextCursor, numItems: REBUILD_PAGE });
-    const staging = await countsRow(ctx, REBUILD_KEY);
-    const counts = staging
-      ? {
-          confirmedCalls: staging.confirmedCalls,
-          clicks: staging.clicks,
-          governorCalls: staging.governorCalls,
-          governorClicks: staging.governorClicks,
-          assembly: staging.assembly.map((item) => ({ ...item })),
-          senate: staging.senate.map((item) => ({ ...item })),
-        }
-      : emptyCounts();
+    const counts = snapshot(staging);
     for (const row of page.page) applyCall(counts, row);
-    await writeCounts(ctx, REBUILD_KEY, counts);
+    await writeCounts(ctx, REBUILD_KEY, counts, {
+      ready: false,
+      rebuildId,
+      rebuildStartedAt: staging.rebuildStartedAt,
+    });
     if (!page.isDone) {
       await ctx.scheduler.runAfter(0, internal.progress.rebuildCounts, {
         cursor: page.continueCursor,
+        rebuildId,
       });
-      return { ok: true as const, isDone: false };
+      return { ok: true as const, isDone: false, skipped: false };
     }
-    await writeCounts(ctx, COUNTS_KEY, counts);
-    return { ok: true as const, isDone: true };
+    await writeCounts(ctx, COUNTS_KEY, counts, { ready: true });
+    await writeCounts(ctx, REBUILD_KEY, counts, { ready: true });
+    return { ok: true as const, isDone: true, skipped: false };
   },
 });

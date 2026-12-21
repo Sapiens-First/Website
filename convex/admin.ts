@@ -65,9 +65,7 @@ export const setProgressPublic = internalMutation({
 export const rebuildProgressCounts = internalMutation({
   args: {},
   handler: async (ctx) => {
-    await ctx.scheduler.runAfter(0, internal.progress.rebuildCounts, {
-      cursor: null,
-    });
+    await ctx.scheduler.runAfter(0, internal.progress.rebuildCounts, {});
     return { ok: true };
   },
 });

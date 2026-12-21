@@ -53,7 +53,7 @@ Members link Discord from the dashboard. `connectDiscord` stores a random state 
 
 ## Security
 
-- **Headers** (`next.config.ts`, `proxy.ts`): `nosniff`, referrer policy, permissions policy and a Content-Security-Policy built by `contentSecurityPolicy()` in `lib/site.ts`. Account routes add `frame-ancestors 'none'`, `X-Frame-Options: DENY` and `Cache-Control: private, no-store`.
+- **Headers** (`next.config.ts`, `proxy.ts`): `nosniff`, referrer policy, permissions policy and a Content-Security-Policy built by `contentSecurityPolicy()` in `lib/csp.ts`. Account routes add `frame-ancestors 'none'`, `X-Frame-Options: DENY` and `Cache-Control: private, no-store`.
 - **Content-Security-Policy:** scripts, styles and fonts are same-origin. Connections are limited to the site and the Convex deployment. Frames are limited to Google Calendar and Google Forms. Forms may only post to the site, Google and Discord. Adding a new embed or third-party script means updating that function.
 - **Bot protection:** every public form action calls `passesBotCheck()`. `next.config.ts` must stay wrapped in `withBotId`.
 - **Access:** tables are never exposed directly. Each public function checks its arguments and the caller, and returns only the fields the page needs. Public Atlas rows never include who holds a role.

@@ -1,39 +1,23 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { contentSecurityPolicy } from "@/lib/csp";
 import { convexAuthNextjsProxy, privateResponse } from "@/lib/convex";
-import {
-  atlasPublic,
-  campaignsPublic,
-  contentSecurityPolicy,
-} from "@/lib/site";
+import { hiddenRoute } from "@/lib/routes";
 
 export function isHiddenPath(pathname: string) {
-  return pathname === "/learn" || pathname.startsWith("/learn/");
+  return hiddenRoute(pathname) !== undefined;
 }
 
 const refreshSession = convexAuthNextjsProxy();
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (isHiddenPath(pathname)) {
+  const hidden = hiddenRoute(pathname);
+  if (hidden) {
     const url = request.nextUrl.clone();
-    url.pathname = "/__unpublished";
-    return NextResponse.rewrite(url, { status: 404 });
-  }
-  if (
-    !atlasPublic &&
-    (pathname === "/atlas" || pathname.startsWith("/atlas/"))
-  ) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/404";
-    return NextResponse.rewrite(url);
-  }
-  if (
-    !campaignsPublic &&
-    (pathname === "/campaigns" || pathname.startsWith("/campaigns/"))
-  ) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/404";
-    return NextResponse.rewrite(url);
+    url.pathname = hidden.rewrite;
+    return hidden.status === undefined
+      ? NextResponse.rewrite(url)
+      : NextResponse.rewrite(url, { status: hidden.status });
   }
   if (pathname === "/atlas") return NextResponse.next();
   if (pathname === "/campaigns" || pathname.startsWith("/campaigns/"))

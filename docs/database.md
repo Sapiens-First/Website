@@ -1,6 +1,6 @@
 # Atlas editing guide
 
-Convex is the source for all data in Sapiens First. Atlas is not on the public website while `atlasPublic` in `lib/site.ts` is `false`. The notes below describe the page once it is published. That page shows circles and roles from the `governance` table. Those rows refresh from a shared cache about every 60 seconds. Who fills a role is loaded per request for signed-in members and is not part of that cache. Refresh the website to check a public edit.
+Convex is the source for all data in Sapiens First. Atlas is not on the public website while `atlasPublic` in `lib/flags.ts` is `false`. The notes below describe the page once it is published. That page shows circles and roles from the `governance` table. Those rows refresh from a shared cache about every 60 seconds. Who fills a role is loaded per request for signed-in members and is not part of that cache. Refresh the website to check a public edit.
 
 Edit records in the Convex dashboard (`npx convex dashboard`, then Data), on the production deployment for the live site. Field names are in `convex/schema.ts`.
 

@@ -301,6 +301,38 @@ describe("progress Convex access", () => {
     expect((await t.query(api.progress.summary, {})).confirmedCalls).toBe(502);
   });
 
+  it("keeps a call that arrives while a rebuild is still paging", async () => {
+    await seedAdmin();
+    await t.mutation(api.forms.addCall, {
+      kind: "call",
+      office: "governor",
+      district: "",
+      official: "Xavier Becerra (email)",
+      elapsed: 5000,
+    });
+    await t.run(async (ctx) => {
+      for (let i = 0; i < 500; i += 1)
+        await ctx.db.insert("calls", {
+          kind: "call",
+          office: "Governor",
+          district: null,
+          official: "Xavier Becerra (email)",
+        });
+    });
+    await t.mutation(internal.progress.rebuildCounts, {});
+    await t.mutation(api.forms.addCall, {
+      kind: "call",
+      office: "governor",
+      district: "",
+      official: "Xavier Becerra (email)",
+      elapsed: 5000,
+    });
+    vi.useFakeTimers();
+    await t.finishAllScheduledFunctions(() => vi.runAllTimers());
+    vi.useRealTimers();
+    expect((await t.query(api.progress.summary, {})).governorCalls).toBe(502);
+  });
+
   it("adds an admin from the CLI helper", async () => {
     await t.mutation(internal.admin.addAdmin, {
       email: "Admin@Example.org",
@@ -393,14 +425,30 @@ describe("admin-only progress route", () => {
     expect(page.dynamic).toBe("force-dynamic");
   });
 
-  it("shows unavailable when an admin access check fails", async () => {
+  it("answers a failed access check with not found while unpublished", async () => {
     convex.on("progress:access", () => {
+      throw new Error("offline");
+    });
+    const page = await import("@/app/(site)/action/progress/page");
+    await expect(page.default()).rejects.toMatchObject({
+      digest: "NEXT_HTTP_ERROR_FALLBACK;404",
+    });
+  });
+
+  it("shows unavailable when an admin's counts cannot be loaded", async () => {
+    convex.on("progress:access", () => ({
+      allowed: true,
+      admin: true,
+      public: false,
+    }));
+    convex.on("progress:prepare", () => {
       throw new Error("offline");
     });
     const page = await import("@/app/(site)/action/progress/page");
     const { renderToStaticMarkup } = await import("react-dom/server");
     const html = renderToStaticMarkup(await page.default());
     expect(html).toContain("Progress is not available right now");
+    expect(html).toContain("Admin only");
   });
 
   it("does not link to the progress page from public action copy", () => {

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -134,9 +135,9 @@ export function ProgressBoard({
               mark.
             </Text>
           </div>
-          <Text className="font-bold">
+          <Heading as="p" size="title">
             {summary.confirmedCalls} / {goal}
-          </Text>
+          </Heading>
         </div>
         <div
           className="h-4 border-2 border-border-strong bg-muted"
@@ -207,11 +208,11 @@ export function ProgressBoard({
         </div>
         {selectedRow ? (
           <Card size="sm" role="status">
-            <Text className="font-bold">
+            <Heading as="p" size="title">
               {selectedRow.chamber === "assembly" ? "Assembly" : "Senate"}{" "}
               District {selectedRow.district}: {selectedRow.name}
               {selectedRow.party ? ` (${selectedRow.party})` : ""}
-            </Text>
+            </Heading>
             <Text size="sm" tone="muted">
               {selectedRow.calls} confirmed call
               {selectedRow.calls === 1 ? "" : "s"}
@@ -270,14 +271,15 @@ export function ProgressBoard({
                 ] as const
               ).map(([key, label]) => (
                 <TableHead key={key}>
-                  <button
-                    type="button"
-                    className="font-extrabold uppercase"
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="px-0"
                     onClick={() => chooseSort(key)}
                   >
                     {label}
                     {sortKey === key ? (direction === "asc" ? " ↑" : " ↓") : ""}
-                  </button>
+                  </Button>
                 </TableHead>
               ))}
               <TableHead>Status</TableHead>
@@ -301,9 +303,9 @@ export function ProgressBoard({
                   )}
                 >
                   <TableCell>
-                    <button
-                      type="button"
-                      className="font-bold underline-offset-2 hover:underline"
+                    <Button
+                      variant="link"
+                      size="sm"
                       onClick={() =>
                         setSelected({
                           chamber: row.chamber,
@@ -312,7 +314,7 @@ export function ProgressBoard({
                       }
                     >
                       {row.chamber === "assembly" ? "AD" : "SD"} {row.district}
-                    </button>
+                    </Button>
                   </TableCell>
                   <TableCell>{row.name}</TableCell>
                   <TableCell>{row.party || "—"}</TableCell>

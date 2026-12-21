@@ -206,6 +206,7 @@ export default defineSchema({
     ready: v.boolean(),
     rebuildId: v.optional(v.string()),
     rebuildStartedAt: v.optional(v.number()),
+    rebuildAfter: v.optional(v.number()),
   }).index("by_key", ["key"]),
   reports: defineTable({
     zip: v.string(),

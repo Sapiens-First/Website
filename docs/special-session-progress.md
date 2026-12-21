@@ -23,13 +23,13 @@ Add an admin (add `--prod` for the live deployment):
 npx convex run admin:addAdmin '{"email":"organizer@example.org"}'
 ```
 
-The page and `progress.summary` both refuse anyone who is not an admin while the campaign is unpublished. `progress.summary` reads the denormalized `progressCounts` row and returns only per-district counts, totals and goal progress. It never loads the `calls` table, and it never returns `signupId`, `userId`, names, emails, ZIPs, or rows from `signups` or `reports`. `forms.addCall` updates those totals when a call is logged. If older calls exist and the totals are not ready, the page starts a rebuild and shows that progress is unavailable until that rebuild finishes, rather than publishing a partial count. After this change first ships, run `npx convex run admin:rebuildProgressCounts` so earlier calls are included. An hourly job rebuilds the same totals, and a second rebuild is skipped while one is already running.
+The page and `progress.summary` both refuse anyone who is not an admin while the campaign is unpublished. `progress.summary` reads the denormalized `progressCounts` row and returns only per-district counts, totals and goal progress. It never loads the `calls` table, and it never returns `signupId`, `userId`, names, emails, ZIPs, or rows from `signups` or `reports`. `forms.addCall` updates those totals when a call is logged. A call that arrives while a rebuild is running is added to the staging totals, and the scan skips calls created after the rebuild started, so the final publish does not drop it. If older calls exist and the totals are not ready, the page starts a rebuild and shows that progress is unavailable until that rebuild finishes, rather than publishing a partial count. After this change first ships, run `npx convex run admin:rebuildProgressCounts` so earlier calls are included. An hourly job rebuilds the same totals, and a second rebuild is skipped while one is already running.
 
 While `progressPublic` in `lib/flags.ts` is `false`, the `/action/progress` entry in `lib/routes.ts` stays unpublished:
 
 - The route stays out of the menu, footer, sitemap and robots allow rules.
 - `proxy.ts` refreshes the session on `/action/progress`.
-- Signed-out visitors are rewritten to the site 404. That response is marked `private, no-store`, because the same URL is the admin dashboard when a session cookie is present. Signed-in visitors who are not admins also get the site 404.
+- Signed-out visitors are rewritten to the site 404. That response is marked `private, no-store`, because the same URL is the admin dashboard when a session cookie is present. Signed-in visitors who are not admins also get the site 404. A failed access check does too: while the page is unpublished, only a confirmed admin sees it.
 - The page is `noindex`.
 
 ## Moving goal

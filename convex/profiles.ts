@@ -3,6 +3,7 @@ import type { WithoutSystemFields } from "convex/server";
 import { mutation, query } from "./_generated/server";
 import type { Doc } from "./_generated/dataModel";
 import { currentMember, requireMember } from "./model";
+import { upsertSupporter } from "./supporters";
 import {
   AGREEMENT_VERSION,
   isProfileComplete,
@@ -103,6 +104,8 @@ export const save = mutation({
     await ctx.db.replace(profile._id, next);
     const saved = await ctx.db.get(profile._id);
     if (!saved) throw new ConvexError({ code: "UNAUTHENTICATED" });
+    const email = saved.primaryEmail ?? user.email;
+    if (email) await upsertSupporter(ctx, { email, live: false });
     return present(user, saved);
   },
 });

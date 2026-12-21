@@ -37,7 +37,7 @@ Before finishing, run `npm run format:check`, `npm run lint`, `npm test`, `npm r
 - **Secrets** never go in code, logs, URLs or tests.
 - **Keep it minimal.** Strict TypeScript with no `any`, no code comments, no tiny helper files, no new dependencies without a clear need. Kebab-case file names.
 - **Keep docs true.** If a change makes a guide wrong, update the guide in the same pull request.
-- **Tests** live in `scripts/`, one `*.test.ts` file per feature, with shared mocks in `scripts/fakes.ts`. New logic, Server Actions and route handlers get tests in the same pull request.
+- **Tests** live in `scripts/`, one `*.test.ts` file per feature, with shared mocks in `scripts/fakes.ts` and repo-walking helpers in `scripts/test-utils.ts`. New logic, Server Actions and route handlers get tests in the same pull request. Do not append feature checks to `scripts/site.test.ts`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

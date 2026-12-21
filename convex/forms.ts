@@ -2,6 +2,7 @@ import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { currentMember } from "./model";
+import { upsertSupporter } from "./supporters";
 
 export const ACTION_TYPES = [
   "Lobby meeting",
@@ -84,6 +85,7 @@ export const addSignup = mutation({
     if (existing) {
       if (userId && !existing.userId)
         await ctx.db.patch(existing._id, { userId });
+      await upsertSupporter(ctx, { email, live: true });
       return { ok: true, signupId: existing._id };
     }
 
@@ -100,6 +102,7 @@ export const addSignup = mutation({
       page: clean(a.page, 60),
       ...(userId ? { userId } : {}),
     });
+    await upsertSupporter(ctx, { email, live: true });
     return { ok: true, signupId };
   },
 });

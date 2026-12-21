@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { FunctionArgs } from "convex/server";
 import { api } from "@/convex/_generated/api";
 import { campaignId } from "@/convex/schema";
+import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { config, proxy } from "../proxy";
 import { campaignsPublic } from "@/lib/site";
@@ -172,6 +173,10 @@ describe("unpublished campaigns", () => {
   it("is omitted from the sitemap and rewritten to the site 404", async () => {
     const paths = sitemap().map((entry) => new URL(entry.url).pathname);
     expect(paths.filter((path) => path.startsWith("/campaigns"))).toEqual([]);
+    const blocked = [robots().rules]
+      .flat()
+      .flatMap((rule) => rule.disallow ?? []);
+    expect(blocked).toContain("/campaigns");
     expect(config.matcher).toEqual(
       expect.arrayContaining(["/campaigns", "/campaigns/:path*"]),
     );

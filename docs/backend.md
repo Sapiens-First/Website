@@ -17,6 +17,7 @@ The backend is Convex. The database, its schema, every read and write, Google si
 | `admin.ts`      | Internal tools for the `/action` data, run from the CLI or dashboard                                      |
 | `clock.ts`, `crons.ts` | An hourly job that records today's date and keeps each assignment's `open` flag current          |
 | `importRecords.ts` | Internal upsert used to import the records from the previous database                                  |
+| `supporters.ts` | Derived supporter list for email blasts: backfill, consent and the public unsubscribe mutation. Other modules keep it in sync when they write an email |
 | `model.ts`      | Shared helpers: `currentMember`, `requireMember` and Atlas lookups                                        |
 
 Every public function declares `args` and `returns` validators. Functions that act for a member find them with `currentMember(ctx)` from the session; they never take a user ID from the caller. Anything only other functions call is `internal`.
@@ -52,7 +53,7 @@ Members link Discord from the dashboard. `connectDiscord` stores a random state 
 
 ## Security
 
-- **Headers** (`next.config.ts`, `proxy.ts`): `nosniff`, referrer policy, permissions policy and a Content-Security-Policy built by `contentSecurityPolicy()` in `lib/site.ts`. Account routes add `frame-ancestors 'none'`, `X-Frame-Options: DENY` and `Cache-Control: private, no-store`.
+- **Headers** (`next.config.ts`, `proxy.ts`): `nosniff`, referrer policy, permissions policy and a Content-Security-Policy built by `contentSecurityPolicy()` in `lib/csp.ts`. Account routes add `frame-ancestors 'none'`, `X-Frame-Options: DENY` and `Cache-Control: private, no-store`.
 - **Content-Security-Policy:** scripts, styles and fonts are same-origin. Connections are limited to the site and the Convex deployment. Frames are limited to Google Calendar and Google Forms. Forms may only post to the site, Google and Discord. Adding a new embed or third-party script means updating that function.
 - **Bot protection:** every public form action calls `passesBotCheck()`. `next.config.ts` must stay wrapped in `withBotId`.
 - **Access:** tables are never exposed directly. Each public function checks its arguments and the caller, and returns only the fields the page needs. Public Atlas rows never include who holds a role.

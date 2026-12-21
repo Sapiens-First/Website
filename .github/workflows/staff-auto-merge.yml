@@ -1,0 +1,80 @@
+name: Staff Auto-Merge
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+concurrency:
+  group: staff-auto-merge-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  auto-merge:
+    name: Auto-merge staff PR if CI passed
+    if: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify guards and squash-merge eligible staff PRs
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const STAFF = ['Sapiens-First-tech', 'tohab', 'emmaling27'];
+            const REQUIRED_CHECK = "Checks";
+            const SELF_CHECK = "Auto-merge staff PR if CI passed";
+            const HOLD_LABELS = ['do-not-merge', 'hold'];
+            const BAD = ['failure', 'timed_out', 'cancelled', 'action_required'];
+            const { owner, repo } = context.repo;
+            const run = context.payload.workflow_run;
+            const headSha = run.head_sha;
+            const fullName = `${owner}/${repo}`;
+
+            let numbers = (run.pull_requests || []).map(p => p.number);
+            if (numbers.length === 0) {
+              const open = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', base: 'main', per_page: 100 });
+              numbers = open.filter(p => p.head && p.head.sha === headSha).map(p => p.number);
+            }
+            if (numbers.length === 0) {
+              core.info(`No open PR found for head SHA ${headSha}; nothing to do.`);
+              return;
+            }
+
+            for (const pull_number of numbers) {
+              const skip = (why) => core.info(`PR #${pull_number}: skipped - ${why}`);
+              const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number });
+
+              if (pr.state !== 'open') { skip(`state is ${pr.state}`); continue; }
+              if (pr.draft !== false) { skip('PR is a draft'); continue; }
+              if (!pr.base || pr.base.ref !== 'main') { skip(`base is ${pr.base && pr.base.ref}, not main`); continue; }
+              if (!pr.head || !pr.head.repo || pr.head.repo.full_name !== fullName) { skip('head is from a fork or was deleted'); continue; }
+              const author = pr.user && pr.user.login;
+              if (!STAFF.includes(author)) { skip(`author ${author} is not in the staff allowlist`); continue; }
+              const holds = (pr.labels || []).map(l => String(l.name || '').toLowerCase()).filter(n => HOLD_LABELS.includes(n));
+              if (holds.length > 0) { skip(`hold label present (${holds.join(', ')})`); continue; }
+              if (pr.head.sha !== headSha) { skip(`head moved to ${pr.head.sha} after CI ran on ${headSha}`); continue; }
+
+              const runs = (await github.paginate(github.rest.checks.listForRef, { owner, repo, ref: pr.head.sha, per_page: 100 }))
+                .filter(c => c.name !== SELF_CHECK);
+              const required = runs.filter(c => c.name === REQUIRED_CHECK);
+              if (required.length === 0) { skip(`required check "${REQUIRED_CHECK}" not found on ${pr.head.sha}`); continue; }
+              if (!required.every(c => c.status === 'completed' && c.conclusion === 'success')) {
+                skip(`required check "${REQUIRED_CHECK}" is not completed+success`); continue;
+              }
+              const failed = runs.filter(c => BAD.includes(c.conclusion));
+              if (failed.length > 0) { skip(`other check(s) failed: ${failed.map(c => `${c.name}=${c.conclusion}`).join(', ')}`); continue; }
+              const pending = runs.filter(c => c.status !== 'completed');
+              if (pending.length > 0) { skip(`check(s) still running: ${pending.map(c => c.name).join(', ')}`); continue; }
+
+              try {
+                const res = await github.rest.pulls.merge({ owner, repo, pull_number, sha: pr.head.sha, merge_method: 'squash' });
+                core.info(`PR #${pull_number}: squash-merged by staff auto-merge (${res.data.sha}).`);
+              } catch (e) {
+                core.warning(`PR #${pull_number}: merge refused by GitHub (${e.status}): ${e.message}`);
+              }
+            }

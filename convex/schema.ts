@@ -39,6 +39,19 @@ export const campaignId = v.union(
   v.literal("email-newsom"),
 );
 
+export const emailConsent = v.union(
+  v.literal("opted-in"),
+  v.literal("not-opted-in"),
+  v.literal("unsubscribed"),
+);
+
+export const suppressionReason = v.union(
+  v.literal("unsubscribe"),
+  v.literal("bounce"),
+  v.literal("complaint"),
+  v.literal("manual"),
+);
+
 const district = v.union(v.number(), v.null());
 
 export default defineSchema({
@@ -144,6 +157,7 @@ export default defineSchema({
     senate: district,
     otherDistricts: v.string(),
     page: v.string(),
+    userId: v.optional(v.id("users")),
   }).index("by_email", ["email"]),
   calls: defineTable({
     kind: v.union(v.literal("call"), v.literal("click")),
@@ -154,6 +168,8 @@ export default defineSchema({
     ),
     district,
     official: v.string(),
+    signupId: v.optional(v.id("signups")),
+    userId: v.optional(v.id("users")),
   }).index("by_kind", ["kind"]),
   reports: defineTable({
     zip: v.string(),
@@ -163,4 +179,29 @@ export default defineSchema({
     description: v.string(),
     approved: v.boolean(),
   }).index("by_approved", ["approved"]),
+  supporters: defineTable({
+    email: v.string(),
+    sources: v.array(v.string()),
+    consent: emailConsent,
+    emailUpdates: v.boolean(),
+    optedInAt: v.optional(v.number()),
+    optedInVia: v.optional(v.string()),
+    unsubscribedAt: v.optional(v.number()),
+    suppressed: v.boolean(),
+    suppressionReason: v.optional(suppressionReason),
+    emailable: v.boolean(),
+    unsubscribeToken: v.string(),
+    name: v.optional(v.string()),
+    zip: v.optional(v.string()),
+    phone: v.optional(v.string()),
+    userId: v.optional(v.id("users")),
+    profileId: v.optional(v.id("profiles")),
+    firstSeenAt: v.number(),
+    lastSeenAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_email", ["email"])
+    .index("by_emailable", ["emailable"])
+    .index("by_unsubscribeToken", ["unsubscribeToken"])
+    .index("by_userId", ["userId"]),
 });

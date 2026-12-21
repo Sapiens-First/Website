@@ -37,8 +37,9 @@ const COLUMNS = {
     "senate",
     "otherDistricts",
     "page",
+    "userId",
   ],
-  calls: ["kind", "office", "district", "official"],
+  calls: ["kind", "office", "district", "official", "signupId", "userId"],
   reports: ["zip", "assembly", "senate", "type", "description", "approved"],
 } as const;
 

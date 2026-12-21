@@ -26,6 +26,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { InterestForm } from "@/components/members/interest-form";
 import { cn } from "@/lib/cn";
+import heroPhoto from "@/public/assets/homepage-hero-photo.jpg";
 
 const stars = [
   ["28%", "9%", "5.6px"],
@@ -99,11 +100,13 @@ export default function Page() {
           <HeroArt className="bg-primary after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(180deg,color-mix(in_oklch,var(--color-white)_18%,transparent),transparent_38%),linear-gradient(0deg,color-mix(in_srgb,var(--color-coral)_18%,transparent),transparent_48%)] after:mix-blend-screen after:content-[''] max-lg:min-h-130 max-sm:min-h-97.5 sm:max-md:min-h-115">
             <Image
               className="absolute inset-0 size-full object-cover object-[55%_68%] brightness-108 contrast-93 saturate-108 max-sm:object-[54%_72%]"
-              src="/assets/homepage-hero-photo.jpg"
+              src={heroPhoto}
               alt=""
               fill
-              sizes="(max-width: 900px) 100vw, 46vw"
+              sizes="(max-width: 639px) max(100vw, 586px), (max-width: 767px) max(100vw, 691px, 85vh), (max-width: 1023px) max(100vw, 781px, 85vh), 151vh"
+              placeholder="blur"
               preload
+              fetchPriority="high"
             />
           </HeroArt>
         </SplitHero>

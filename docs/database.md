@@ -1,6 +1,6 @@
 # Atlas editing guide
 
-Convex is the source for all data in Sapiens First. Atlas is not on the public website while `atlasPublic` in `lib/site.ts` is `false`. The notes below describe the page once it is published. That page shows circles and roles from the `governance` table. Those rows refresh from a shared cache about every 60 seconds. Who fills a role is loaded per request for signed-in members and is not part of that cache. Refresh the website to check a public edit.
+Convex is the source for all data in Sapiens First. Atlas is not on the public website while `atlasPublic` in `lib/flags.ts` is `false`. The notes below describe the page once it is published. That page shows circles and roles from the `governance` table. Those rows refresh from a shared cache about every 60 seconds. Who fills a role is loaded per request for signed-in members and is not part of that cache. Refresh the website to check a public edit.
 
 Edit records in the Convex dashboard (`npx convex dashboard`, then Data), on the production deployment for the live site. Field names are in `convex/schema.ts`.
 
@@ -14,6 +14,7 @@ Edit records in the Convex dashboard (`npx convex dashboard`, then Data), on the
 | `discordLinks`             | Each member's linked Discord account.                                                           |
 | `signatures`, `interests`  | Campaign signatures and interest in membership, Fellowship, or starting a Circle.               |
 | `signups`, `calls`, `reports` | The `/action` special session.                                                               |
+| `supporters`               | One row per email, gathered from interests, signatures, sign-ups, profiles and accounts. Holds consent and unsubscribe state for mailings. The backfill rebuilds it from those tables and keeps an unsubscribe. Only `supporters.unsubscribeByToken` is public, and it returns nothing. |
 | `clock`                    | Today's date, refreshed hourly. Atlas uses it to tell current assignments from past ones.       |
 
 Sign-in sessions are stored by Convex Auth in its own component tables. Do not edit them.

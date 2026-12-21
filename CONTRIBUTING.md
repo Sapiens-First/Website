@@ -37,7 +37,7 @@ Edit the text where it lives (see [content](docs/content.md)).
 
 ### Backend or database changes
 
-Read [backend](docs/backend.md) first. Backend code and schema changes go in `convex/`; test them with `npx convex dev` on your own development deployment. You do not need production access; maintainers deploy Convex after merge.
+Read [backend](docs/backend.md) first. Backend code and schema changes go in `convex/`; test them with `npx convex dev` on your own development deployment. You do not need production access; the production build deploys Convex when your change is merged.
 
 ## Standards
 

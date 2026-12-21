@@ -33,11 +33,11 @@ Before finishing, run `npm run format:check`, `npm run lint`, `npm test`, `npm r
 - **Design system only.** Use tokens and the components in `components/ui` and `components/shared`. No hex colors, arbitrary values or hand-rolled type sizes in pages. Extend a component variant instead of copying classes.
 - **Server first.** Server Components by default; `"use client"` only where state or browser APIs are needed.
 - **Public forms** validate input, call `passesBotCheck()`, and write through a Convex mutation that validates again. See [backend](docs/backend.md).
-- **Data:** Convex is the source of all data and of sign-in. Backend code lives in `convex/`; a schema change ships in `convex/schema.ts` in the same pull request. Functions that act for a member read them from the session, never from an argument. Before editing `convex/`, read `node_modules/convex/docs/` for the installed version.
+- **Data:** Convex is the source of all data and of sign-in. Backend code lives in `convex/`; a schema change ships in `convex/schema.ts` in the same pull request. Production pushes Convex before it publishes the site, so every Convex change must keep working for the site already live, and build-time code may not use functions the same pull request adds (see [backend](docs/backend.md)). Functions that act for a member read them from the session, never from an argument. Before editing `convex/`, read `node_modules/convex/docs/` for the installed version.
 - **Secrets** never go in code, logs, URLs or tests.
 - **Keep it minimal.** Strict TypeScript with no `any`, no code comments, no tiny helper files, no new dependencies without a clear need. Kebab-case file names.
 - **Keep docs true.** If a change makes a guide wrong, update the guide in the same pull request.
-- **Tests** live in `scripts/`, one `*.test.ts` file per feature, with shared mocks in `scripts/fakes.ts`. New logic, Server Actions and route handlers get tests in the same pull request.
+- **Tests** live in `scripts/`, one `*.test.ts` file per feature, with shared mocks in `scripts/fakes.ts` and repo-walking helpers in `scripts/test-utils.ts`. New logic, Server Actions and route handlers get tests in the same pull request. Do not append feature checks to `scripts/site.test.ts`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

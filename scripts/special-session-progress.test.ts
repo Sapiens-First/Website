@@ -285,6 +285,19 @@ describe("progress Convex access", () => {
     await t.finishAllScheduledFunctions(() => vi.runAllTimers());
     vi.useRealTimers();
     expect((await t.query(api.progress.summary, {})).confirmedCalls).toBe(501);
+    await t.run((ctx) =>
+      ctx.db.insert("calls", {
+        kind: "call",
+        office: "Governor",
+        district: null,
+        official: "Xavier Becerra (email)",
+      }),
+    );
+    await t.mutation(internal.progress.rebuildCounts, {});
+    vi.useFakeTimers();
+    await t.finishAllScheduledFunctions(() => vi.runAllTimers());
+    vi.useRealTimers();
+    expect((await t.query(api.progress.summary, {})).confirmedCalls).toBe(502);
   });
 
   it("adds an admin from the CLI helper", async () => {
@@ -371,6 +384,16 @@ describe("admin-only progress route", () => {
     });
     expect(page.metadata.robots).toEqual({ index: false, follow: false });
     expect(page.dynamic).toBe("force-dynamic");
+  });
+
+  it("shows unavailable when an admin access check fails", async () => {
+    convex.on("progress:access", () => {
+      throw new Error("offline");
+    });
+    const page = await import("@/app/(site)/action/progress/page");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const html = renderToStaticMarkup(await page.default());
+    expect(html).toContain("Progress is not available right now");
   });
 
   it("does not link to the progress page from public action copy", () => {

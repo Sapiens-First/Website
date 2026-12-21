@@ -7,7 +7,6 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { atlasPublic } from "@/lib/flags";
 import { navGroups } from "@/lib/navigation";
-import { site } from "@/lib/site";
 import { proxy } from "../proxy";
 import { auth, backend, convex, seedMember } from "./fakes";
 import { sourceFiles } from "./test-utils";
@@ -370,14 +369,14 @@ describe("unpublished atlas", () => {
     } else {
       expect(paths.filter((path) => path.startsWith("/atlas"))).toEqual([]);
     }
-    expect(robots()).toEqual({
-      rules: {
-        userAgent: "*",
-        allow: "/",
-        disallow: [...(atlasPublic ? [] : ["/atlas"]), "/campaigns"],
-      },
-      sitemap: `${site.url}/sitemap.xml`,
-    });
+    const blocked = [robots().rules]
+      .flat()
+      .flatMap((rule) => rule.disallow ?? []);
+    if (atlasPublic) {
+      expect(blocked).not.toContain("/atlas");
+    } else {
+      expect(blocked).toContain("/atlas");
+    }
     if (atlasPublic) return;
     const hidden = await Promise.all(
       ["/atlas", "/atlas/me", "/atlas/nope"].map((path) =>

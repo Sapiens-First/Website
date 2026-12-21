@@ -25,7 +25,7 @@ npx convex run admin:addAdmin '{"email":"organizer@example.org"}'
 
 The page and `progress.summary` both refuse anyone who is not an admin while the campaign is unpublished. `progress.summary` reads the denormalized `progressCounts` row and returns only per-district counts, totals and goal progress. It never loads the `calls` table, and it never returns `signupId`, `userId`, names, emails, ZIPs, or rows from `signups` or `reports`. `forms.addCall` updates those totals when a call is logged. If older calls exist and the totals are not ready, the page starts a rebuild and shows that progress is unavailable until that rebuild finishes, rather than publishing a partial count. After this change first ships, run `npx convex run admin:rebuildProgressCounts` so earlier calls are included. An hourly job rebuilds the same totals, and a second rebuild is skipped while one is already running.
 
-While `progressPublic` in `lib/site.ts` is `false`:
+While `progressPublic` in `lib/flags.ts` is `false`, the `/action/progress` entry in `lib/routes.ts` stays unpublished:
 
 - The route stays out of the menu, footer, sitemap and robots allow rules.
 - `proxy.ts` refreshes the session on `/action/progress`.
@@ -39,6 +39,6 @@ Admins can set the starting target and step size on the page. The values live in
 ## Publish later
 
 1. Allow public aggregate reads: on the admin page, choose **Allow public aggregates**, or run `npx convex run admin:setProgressPublic '{"public":true}'`.
-2. Set `progressPublic` to `true` in `lib/site.ts` and deploy.
+2. Set `progressPublic` to `true` in `lib/flags.ts` and deploy.
 
-That one site flag adds the page to the menu and sitemap, drops the robots disallow, and lets signed-out visitors open `/action/progress`. Keep the Convex flag in step so the aggregate query can be read without an admin session. Goal edits stay admin-only.
+That flag publishes the route in `lib/routes.ts`. The menu, sitemap and robots file follow the registry, and signed-out visitors can open `/action/progress`. Keep the Convex flag in step so the aggregate query can be read without an admin session. Goal edits stay admin-only.

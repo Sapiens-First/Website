@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { NextRequest } from "next/server";
+import { AUTH_JWT_COOKIE } from "@convex-dev/auth/ssr";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { api, internal } from "@/convex/_generated/api";
 import sitemap from "@/app/sitemap";
@@ -370,6 +371,12 @@ describe("admin-only progress route", () => {
       "https://sapiensfirst.org/404",
     );
     expect(hidden.headers.get("Cache-Control")).toBe("private, no-store");
+    const signedIn = await proxy(
+      new NextRequest(`https://sapiensfirst.org${progressPath}`, {
+        headers: { cookie: `${AUTH_JWT_COOKIE}=jwt` },
+      }),
+    );
+    expect(signedIn.headers.get("x-middleware-rewrite")).toBeNull();
   });
 
   it("answers visitors who are not admins with not found", async () => {

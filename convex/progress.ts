@@ -124,7 +124,12 @@ async function writeCounts(
   },
 ) {
   const row = await countsRow(ctx, key);
-  const value = { ...counts, ...extra };
+  const value = {
+    ...counts,
+    ready: extra.ready,
+    rebuildId: extra.rebuildId,
+    rebuildStartedAt: extra.rebuildStartedAt,
+  };
   if (row) await ctx.db.patch(row._id, value);
   else await ctx.db.insert("progressCounts", { key, ...value });
 }
@@ -133,6 +138,7 @@ async function startRebuild(ctx: MutationCtx) {
   const staging = await countsRow(ctx, REBUILD_KEY);
   const active =
     !!staging?.rebuildId &&
+    !staging.ready &&
     Date.now() - (staging.rebuildStartedAt ?? 0) < REBUILD_STALE_MS;
   if (active) return staging.rebuildId;
   const rebuildId = crypto.randomUUID();

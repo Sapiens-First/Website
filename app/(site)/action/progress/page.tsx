@@ -30,19 +30,23 @@ export default async function Page() {
   const auth = session.token ? session : anonymous;
   let access: { allowed: boolean; admin: boolean; public: boolean } | null =
     null;
+  let accessFailed = false;
   try {
     access = await fetchQuery(api.progress.access, {}, auth);
   } catch {
-    access = null;
+    accessFailed = true;
   }
-  if (!progressPublic && !access?.admin) notFound();
+  if (!progressPublic && accessFailed && !session.token) notFound();
+  if (!progressPublic && !accessFailed && !access?.admin) notFound();
   if (progressPublic && access && !access.allowed) notFound();
 
   let summary = emptySummary();
-  let unavailable = false;
+  let unavailable = accessFailed;
   try {
-    await fetchMutation(api.progress.prepare, {}, auth);
-    summary = await fetchQuery(api.progress.summary, {}, auth);
+    if (!accessFailed) {
+      await fetchMutation(api.progress.prepare, {}, auth);
+      summary = await fetchQuery(api.progress.summary, {}, auth);
+    }
   } catch {
     unavailable = true;
   }

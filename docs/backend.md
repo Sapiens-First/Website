@@ -1,6 +1,6 @@
 # Backend
 
-The backend is Convex. The database, its schema, every read and write, Google sign-in and the Discord integration live in `convex/`. Next.js renders pages and runs Server Actions, which call Convex functions with `fetchQuery`, `fetchMutation` and `fetchAction` from `convex/nextjs`. The website holds no database credentials and no third-party secrets.
+The backend is Convex. The database, its schema, every read and write, Google sign-in and the Discord integration live in `convex/`. Next.js renders pages and runs Server Actions, which call Convex functions with `fetchQuery`, `fetchMutation` and `fetchAction` from `convex/nextjs`. The running website holds no database credentials and no third-party secrets; the only Convex credential on Vercel is `CONVEX_DEPLOY_KEY`, which the production build uses to deploy and the site never reads.
 
 ## Convex functions (`convex/`)
 
@@ -21,7 +21,7 @@ The backend is Convex. The database, its schema, every read and write, Google si
 
 Every public function declares `args` and `returns` validators. Functions that act for a member find them with `currentMember(ctx)` from the session; they never take a user ID from the caller. Anything only other functions call is `internal`.
 
-Run `npx convex dev` while working on `convex/`: it pushes to your development deployment and regenerates `convex/_generated`. The Vercel build does not deploy Convex. A maintainer deploys to production with `npx convex deploy` after merge, before or together with the website change that needs it.
+Run `npx convex dev` while working on `convex/`: it pushes to your development deployment and regenerates `convex/_generated`. Production deploys Convex itself: `vercel.json` makes the Vercel production build run `npx convex deploy --cmd 'npm run build'`, as Convex recommends. The Convex CLI builds the site first, then pushes `convex/` (functions, indexes and schema) to the production deployment with the `CONVEX_DEPLOY_KEY` Vercel variable (Production only). Vercel publishes the new site only after both succeed, so Convex is always updated before the site. If the build or the push fails, nothing changes. If the push succeeds but Vercel's publish fails, production Convex is already new while the old site stays live. Two rules follow. The Next.js build still talks to the previous Convex functions, so nothing that runs at build time, such as a prerendered page, may call a function or field the same pull request adds. And every Convex change must be backwards compatible with the site already live, both for a failed publish and for the minute or so before Vercel promotes the new build: add arguments, fields and return fields as optional; keep a function, argument or field until a site that no longer uses it is live, and only then remove it in a later pull request; never change the type or meaning of one in place. Preview builds only run `npm run build`; they use whichever deployment their `NEXT_PUBLIC_CONVEX_URL` names, as it is.
 
 ## Server Actions
 
@@ -56,7 +56,7 @@ Members link Discord from the dashboard. `connectDiscord` stores a random state 
 - **Content-Security-Policy:** scripts, styles and fonts are same-origin. Connections are limited to the site and the Convex deployment. Frames are limited to Google Calendar and Google Forms. Forms may only post to the site, Google and Discord. Adding a new embed or third-party script means updating that function.
 - **Bot protection:** every public form action calls `passesBotCheck()`. `next.config.ts` must stay wrapped in `withBotId`.
 - **Access:** tables are never exposed directly. Each public function checks its arguments and the caller, and returns only the fields the page needs. Public Atlas rows never include who holds a role.
-- **Secrets:** Google and Discord secrets live on the Convex deployment (`npx convex env set`), never in code, logs, URLs or the website's environment.
+- **Secrets:** Google and Discord secrets live on the Convex deployment (`npx convex env set`), never in code, logs, URLs or the website's environment. The one exception on Vercel is `CONVEX_DEPLOY_KEY`, a build-time deploy credential set for Production only; the site does not read it at runtime.
 
 ## Data access patterns
 

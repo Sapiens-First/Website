@@ -19,7 +19,7 @@ Most copy lives in the page that shows it. Shared or structured content lives in
 A campaign needs both code and a schema change, in the same pull request.
 
 1. Add an entry to `campaigns` in `lib/campaigns.ts`. The key is the URL slug (`/campaigns/your-slug`); fill every field the other campaigns have: title, objective, summary, metrics, headline, description, demand, intro, three points and the letter paragraphs.
-2. Add the slug to `campaignId` in `convex/schema.ts`. Without it, every signature for the new campaign fails. A maintainer deploys the schema with `npx convex deploy` before the page goes live.
+2. Add the slug to `campaignId` in `convex/schema.ts`. Without it, every signature for the new campaign fails. The production build deploys the schema together with the page.
 3. Run `npm test`. A test checks that the slugs in `lib/campaigns.ts` match the schema.
 4. Open a pull request with a screenshot of the new page. The campaign page and the campaigns list pick it up automatically. The sitemap includes it only while `campaignsPublic` in `lib/site.ts` is `true`.
 

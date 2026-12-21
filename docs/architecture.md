@@ -56,10 +56,11 @@ The website reads these from Vercel or `.env.local`:
 | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_CONVEX_URL`                                    | The Convex deployment, such as `https://<name>.convex.cloud`. Required on every Vercel environment |
 | `CONVEX_DEPLOYMENT`                                         | Local only: the deployment `npx convex dev` pushes to. Written by the Convex CLI              |
+| `CONVEX_DEPLOY_KEY`                                         | Vercel Production only: the production deploy key the build uses to run `npx convex deploy` |
 | `APP_URL`                                                   | Sign-in redirects; the site origin, such as `http://localhost:3000`                          |
 | `DISCORD_CLIENT_ID`, `DISCORD_GUILD_ID`, `DISCORD_WELCOME_CHANNEL_ID` | The Discord authorize link and the community link. None of them is secret           |
 
-Secrets live on the Convex deployment, never in the website. Set them with `npx convex env set` (add `--prod` for production):
+Secrets live on the Convex deployment, never in the website. The one exception is `CONVEX_DEPLOY_KEY`, which only the Vercel production build uses, to deploy Convex. Set the Convex secrets with `npx convex env set` (add `--prod` for production):
 
 | Convex variable                                       | Needed for                                                                                |
 | ----------------------------------------------------- | ----------------------------------------------------------------------------------------- |

@@ -15,7 +15,8 @@ The backend is Convex. The database, its schema, every read and write, Google si
 | `intake.ts`     | Public writes: campaign signatures and interest sign-ups                                                  |
 | `forms.ts`      | Public writes for the `/action` special session: sign-ups and call logs                                   |
 | `admin.ts`      | Internal tools for the `/action` data, run from the CLI or dashboard                                      |
-| `clock.ts`, `crons.ts` | An hourly job that records today's date and keeps each assignment's `open` flag current          |
+| `progress.ts`   | Admin-only special session progress: aggregate call counts, moving goal, and publication of those aggregates |
+| `clock.ts`, `crons.ts` | Hourly jobs that record today's date, keep each assignment's `open` flag current, and rebuild special session progress counts |
 | `importRecords.ts` | Internal upsert used to import the records from the previous database                                  |
 | `model.ts`      | Shared helpers: `currentMember`, `requireMember` and Atlas lookups                                        |
 
@@ -75,6 +76,8 @@ From a terminal (add `--prod` for the live data):
 
 - `npx convex run admin:pendingReports` lists reports waiting for review, and `npx convex run admin:setApproved '{"id":"<id>"}'` publishes one.
 - `npx convex run admin:csv '{"table":"signups","cursor":null}'` returns a page of CSV lines; or export a table from the Convex dashboard.
+- `npx convex run admin:addAdmin '{"email":"organizer@example.org"}'` lets that signed-in member open `/action/progress`. See [progress](special-session-progress.md).
+- `npx convex run admin:rebuildProgressCounts` recounts existing call rows into the progress totals. An hourly job also rebuilds those totals.
 
 ## Tests
 

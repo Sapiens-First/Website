@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { api } from "@/convex/_generated/api";
+import { api, internal } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { auth, backend, convex, jar, memberToken, seedMember } from "./fakes";
 import { signedIn } from "@/lib/convex";
@@ -198,6 +198,21 @@ describe("special session sign-up", () => {
     expect(convex.calls).toEqual([]);
   });
 
+  it("sends no districts for a ZIP outside California, and a missing time as 0", async () => {
+    await signUp({
+      ...person,
+      zip: "10001",
+      elapsed: "soon" as unknown as number,
+    });
+    expect(sent()[0].args).toMatchObject({
+      zip: "10001",
+      assembly: "",
+      senate: "",
+      otherDistricts: "",
+      elapsed: 0,
+    });
+  });
+
   it("quietly drops the honeypot and bots", async () => {
     expect(await signUp({ ...person, website: "spam.example" })).toEqual({
       ok: true,
@@ -272,6 +287,11 @@ describe("special session call log", () => {
       district: "",
       official: "Xavier Becerra (email)",
     });
+  });
+
+  it("ignores input that is not an object", async () => {
+    await logCall(null as unknown as Parameters<typeof logCall>[0]);
+    expect(convex.calls).toEqual([]);
   });
 
   it("ignores unknown steps, districts and kinds", async () => {
@@ -428,5 +448,165 @@ describe("special session backend", () => {
     await t.mutation(api.forms.addCall, { ...call, signup: signupId });
     const rows = await t.run((ctx) => ctx.db.query("calls").collect());
     expect(rows.map((row) => row.signupId)).toEqual([undefined, undefined]);
+  });
+});
+
+describe("special session backend checks", () => {
+  const signup = {
+    first: "Ada",
+    last: "Lovelace",
+    email: "ada@example.org",
+    zip: "90001",
+    elapsed: 9000,
+  };
+  const call = {
+    kind: "call" as const,
+    office: "senate",
+    district: "28",
+    official: "Senator",
+    elapsed: 9000,
+  };
+  const rows = async (
+    t: ReturnType<typeof backend>,
+    table: "signups" | "calls",
+  ) => t.run((ctx) => ctx.db.query(table).collect());
+
+  it("drops the honeypot and anything sent too fast, without writing", async () => {
+    const t = backend();
+    expect(
+      await t.mutation(api.forms.addSignup, { ...signup, website: "x" }),
+    ).toEqual({ ok: true });
+    expect(
+      await t.mutation(api.forms.addSignup, { ...signup, elapsed: 1000 }),
+    ).toEqual({ ok: true });
+    expect(
+      await t.mutation(api.forms.addCall, { ...call, website: "x" }),
+    ).toEqual({ ok: true });
+    expect(
+      await t.mutation(api.forms.addCall, { ...call, elapsed: 1000 }),
+    ).toEqual({ ok: true });
+    expect(await rows(t, "signups")).toEqual([]);
+    expect(await rows(t, "calls")).toEqual([]);
+  });
+
+  it("checks a sign-up's name, email and ZIP again", async () => {
+    const t = backend();
+    for (const bad of [
+      { first: " " },
+      { last: "" },
+      { email: "ada@" },
+      { zip: "9000" },
+    ])
+      expect(
+        await t.mutation(api.forms.addSignup, { ...signup, ...bad }),
+      ).toMatchObject({ ok: false });
+    expect(await rows(t, "signups")).toEqual([]);
+  });
+
+  it("cleans what it stores", async () => {
+    const t = backend();
+    await t.mutation(api.forms.addSignup, {
+      email: " Ada@Example.ORG ",
+      name: "Ada  King Lovelace",
+      zip: "90001",
+      assembly: "81",
+      senate: "33",
+      otherDistricts: "AD 62; =cmd()",
+      page: "take-action#start",
+      elapsed: 9000,
+    });
+    expect(await rows(t, "signups")).toMatchObject([
+      {
+        first: "Ada",
+        last: "King Lovelace",
+        email: "ada@example.org",
+        assembly: null,
+        senate: 33,
+        otherDistricts: "",
+      },
+    ]);
+  });
+
+  it("accepts only real offices and districts for a call", async () => {
+    const t = backend();
+    expect(
+      await t.mutation(api.forms.addCall, { ...call, office: "mayor" }),
+    ).toEqual({ ok: false, error: "Unknown office." });
+    expect(
+      await t.mutation(api.forms.addCall, { ...call, district: "41" }),
+    ).toEqual({ ok: false, error: "Unknown district." });
+    expect(
+      await t.mutation(api.forms.addCall, {
+        ...call,
+        office: "assembly",
+        district: "81",
+      }),
+    ).toEqual({ ok: false, error: "Unknown district." });
+    expect(
+      await t.mutation(api.forms.addCall, {
+        ...call,
+        kind: "click",
+        office: "governor",
+        district: "12",
+        official: "x".repeat(200),
+      }),
+    ).toEqual({ ok: true });
+    expect(await rows(t, "calls")).toMatchObject([
+      {
+        kind: "click",
+        office: "Governor",
+        district: null,
+        official: "x".repeat(80),
+      },
+    ]);
+  });
+
+  it("exports a table as CSV, safe to open in a spreadsheet", async () => {
+    const t = backend();
+    await t.mutation(api.forms.addSignup, {
+      ...signup,
+      first: "=HYPERLINK(1)",
+      last: 'Lovelace, "Ada"',
+    });
+    await t.mutation(api.forms.addCall, call);
+    const signups = await t.query(internal.admin.csv, {
+      table: "signups",
+      cursor: null,
+    });
+    expect(signups.header).toBe(
+      "timestamp,first,last,email,zip,assembly,senate,otherDistricts,page,userId",
+    );
+    expect(signups.isDone).toBe(true);
+    expect(signups.lines).toHaveLength(1);
+    expect(signups.lines[0]).toMatch(
+      /^\S+Z,'=HYPERLINK\(1\),"Lovelace, ""Ada""",ada@example\.org,90001,,,,,$/,
+    );
+    const calls = await t.query(internal.admin.csv, {
+      table: "calls",
+      cursor: null,
+    });
+    expect(calls.header).toBe(
+      "timestamp,kind,office,district,official,signupId,userId",
+    );
+    expect(calls.lines[0]).toMatch(/,call,Senate,28,Senator,,$/);
+  });
+
+  it("lists reports waiting for review and approves one", async () => {
+    const t = backend();
+    const id = await t.run((ctx) =>
+      ctx.db.insert("reports", {
+        zip: "90001",
+        assembly: 57,
+        senate: 33,
+        type: "Other",
+        description: "Met the district office.",
+        approved: false,
+      }),
+    );
+    expect(await t.query(internal.admin.pendingReports, {})).toMatchObject([
+      { id, zip: "90001", type: "Other" },
+    ]);
+    await t.mutation(internal.admin.setApproved, { id });
+    expect(await t.query(internal.admin.pendingReports, {})).toEqual([]);
   });
 });

@@ -1,8 +1,9 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { fetchMutation } from "convex/nextjs";
 import { api } from "@/convex/_generated/api";
-import { anonymous } from "@/lib/convex";
+import { anonymous, signedIn } from "@/lib/convex";
 import legislatorData from "@/lib/action/legislators.json";
 import zipData from "@/lib/action/zip-districts.json";
 import {
@@ -27,13 +28,17 @@ const legislators: Record<
 > = legislatorData;
 
 const failed = "Something went wrong. Please try again.";
+const signupCookie = "cml-signup";
 
-async function record(
-  run: () => Promise<{ ok: true } | { ok: false; error: string }>,
+async function record<T extends { ok: true } | { ok: false; error: string }>(
+  run: (as: typeof anonymous) => Promise<T>,
   path: string,
-): Promise<{ ok: boolean; error?: string }> {
+): Promise<T | { ok: false; error?: string }> {
   try {
-    const result = await run();
+    const member = await signedIn();
+    const result = member.token
+      ? await run(member).catch(() => run(anonymous))
+      : await run(anonymous);
     if (!result.ok) console.error(`${path} failed`);
     return result;
   } catch (error) {
@@ -112,7 +117,7 @@ export async function signUp(input: {
       : "",
   ].filter(Boolean);
   const result = await record(
-    () =>
+    (as) =>
       fetchMutation(
         api.forms.addSignup,
         {
@@ -127,10 +132,18 @@ export async function signUp(input: {
           website: "",
           elapsed: elapsedFrom(input.elapsed),
         },
-        anonymous,
+        as,
       ),
     "forms:addSignup",
   );
+  if (result.ok && result.signupId)
+    (await cookies()).set(signupCookie, result.signupId, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/action",
+      maxAge: 60 * 60 * 24 * 180,
+    });
   return result.ok
     ? { ok: true }
     : { ok: false, error: result.error ?? failed };
@@ -169,12 +182,18 @@ export async function logCall(input: {
       };
   }
   if (!call || !(await passesBotCheck())) return;
+  const signup = (await cookies()).get(signupCookie)?.value;
   await record(
-    () =>
+    (as) =>
       fetchMutation(
         api.forms.addCall,
-        { kind: input.kind, ...call, elapsed: elapsedFrom(input.elapsed) },
-        anonymous,
+        {
+          kind: input.kind,
+          ...call,
+          ...(signup ? { signup } : {}),
+          elapsed: elapsedFrom(input.elapsed),
+        },
+        as,
       ),
     "forms:addCall",
   );

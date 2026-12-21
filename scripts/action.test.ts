@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { convex } from "./fakes";
+import { api } from "@/convex/_generated/api";
+import type { Id } from "@/convex/_generated/dataModel";
+import { auth, backend, convex, jar, memberToken, seedMember } from "./fakes";
+import { signedIn } from "@/lib/convex";
 import { passesBotCheck } from "@/lib/validation";
 import {
   buildSteps,
@@ -18,7 +21,14 @@ import {
   signUp,
 } from "@/app/(site)/action/take-action/actions";
 
+vi.mock("next/headers", async () => (await import("./fakes")).nextHeaders);
 vi.mock("convex/nextjs", async () => (await import("./fakes")).convexNextjs);
+vi.mock("@/lib/convex", async (importOriginal) =>
+  (await import("./fakes")).convexLib(importOriginal),
+);
+vi.mock("@convex-dev/auth/server", async (importOriginal) =>
+  (await import("./fakes")).convexAuthServer(importOriginal),
+);
 vi.mock("@/lib/validation", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/validation")>()),
   passesBotCheck: vi.fn(async () => true),
@@ -30,6 +40,11 @@ beforeEach(() => {
   vi.clearAllMocks();
   vi.spyOn(console, "error").mockImplementation(() => {});
   convex.reset();
+  jar.reset();
+  vi.mocked(signedIn).mockResolvedValue({
+    url: "https://test.convex.cloud",
+    token: undefined,
+  });
   convex.on("forms:addSignup", () => ({ ok: true }));
   convex.on("forms:addCall", () => ({ ok: true }));
 });
@@ -268,5 +283,128 @@ describe("special session call log", () => {
       elapsed: 1,
     });
     expect(convex.calls).toEqual([]);
+  });
+});
+
+describe("linking calls to sign-ups and members", () => {
+  const legislatorCall = {
+    kind: "call" as const,
+    step: "senate",
+    district: 28,
+    elapsed: 5000,
+  };
+
+  it("remembers the sign-up in an httpOnly cookie", async () => {
+    convex.on("forms:addSignup", () => ({ ok: true, signupId: "signup-1" }));
+    expect(await signUp(person)).toEqual({ ok: true });
+    expect(jar.get("cml-signup")?.value).toBe("signup-1");
+    expect(jar.options.get("cml-signup")).toMatchObject({
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/action",
+    });
+  });
+
+  it("sends the remembered sign-up with each call", async () => {
+    jar.set("cml-signup", "signup-1");
+    await logCall(legislatorCall);
+    expect(sent()[0].args).toMatchObject({ signup: "signup-1" });
+  });
+
+  it("acts as the member when signed in, and falls back to a visitor", async () => {
+    vi.mocked(signedIn).mockResolvedValue({
+      url: "https://test.convex.cloud",
+      token: memberToken,
+    });
+    await logCall(legislatorCall);
+    expect(convex.calls.map((call) => call.token)).toEqual([memberToken]);
+
+    convex.reset();
+    convex.on("forms:addCall", (args) => {
+      if (convex.calls.length === 1) throw new Error("expired");
+      return { ok: true, args };
+    });
+    await logCall(legislatorCall);
+    expect(convex.calls.map((call) => call.token)).toEqual([
+      memberToken,
+      undefined,
+    ]);
+  });
+});
+
+describe("special session backend", () => {
+  const signup = {
+    first: "Ada",
+    last: "Lovelace",
+    email: "ada@example.org",
+    zip: "90001",
+    elapsed: 9000,
+  };
+  const call = {
+    kind: "call" as const,
+    office: "senate",
+    district: "28",
+    official: "Senator",
+    elapsed: 9000,
+  };
+
+  it("answers a repeated email exactly like a new one", async () => {
+    const t = backend();
+    const first = await t.mutation(api.forms.addSignup, signup);
+    const again = await t.mutation(api.forms.addSignup, {
+      ...signup,
+      email: "ADA@example.org",
+    });
+    expect(first).toMatchObject({ ok: true });
+    expect(again).toEqual(first);
+  });
+
+  it("links a signed-in member's sign-up when the email is theirs", async () => {
+    const t = backend();
+    const { signupId } = (await t.mutation(api.forms.addSignup, signup)) as {
+      signupId: Id<"signups">;
+    };
+    const stranger = await seedMember(t, "stranger");
+    await t.run((ctx) =>
+      ctx.db.patch(stranger, { email: "someone@example.org" }),
+    );
+    auth.userId = stranger;
+    await t.mutation(api.forms.addSignup, signup);
+    expect((await t.run((ctx) => ctx.db.get(signupId)))?.userId).toBe(
+      undefined,
+    );
+    const ada = await seedMember(t, "ada");
+    await t.run((ctx) => ctx.db.patch(ada, { email: "ada@example.org" }));
+    auth.userId = ada;
+    await t.mutation(api.forms.addSignup, signup);
+    expect((await t.run((ctx) => ctx.db.get(signupId)))?.userId).toBe(ada);
+  });
+
+  it("records the sign-up and member behind a call", async () => {
+    const t = backend();
+    const { signupId } = (await t.mutation(api.forms.addSignup, signup)) as {
+      signupId: Id<"signups">;
+    };
+    const ada = await seedMember(t, "ada");
+    await t.mutation(api.forms.addCall, { ...call, signup: signupId });
+    auth.userId = ada;
+    await t.mutation(api.forms.addCall, call);
+    const rows = await t.run((ctx) => ctx.db.query("calls").collect());
+    expect(rows.map((row) => [row.signupId, row.userId])).toEqual([
+      [signupId, undefined],
+      [undefined, ada],
+    ]);
+  });
+
+  it("drops a sign-up that is not real", async () => {
+    const t = backend();
+    const { signupId } = (await t.mutation(api.forms.addSignup, signup)) as {
+      signupId: Id<"signups">;
+    };
+    await t.run((ctx) => ctx.db.delete(signupId));
+    await t.mutation(api.forms.addCall, { ...call, signup: "not-an-id" });
+    await t.mutation(api.forms.addCall, { ...call, signup: signupId });
+    const rows = await t.run((ctx) => ctx.db.query("calls").collect());
+    expect(rows.map((row) => row.signupId)).toEqual([undefined, undefined]);
   });
 });

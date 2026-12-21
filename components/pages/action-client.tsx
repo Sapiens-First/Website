@@ -91,6 +91,7 @@ type Pending = { key: StepKey; zip: string; at: number; back: boolean };
 type Fields = { first: string; last: string; email: string; zip: string };
 
 const pendingKey = "cml-pending-call";
+const zipKey = "cml-zip";
 
 function readCalled() {
   const called = new Set<string>();
@@ -229,9 +230,7 @@ export function TakeAction() {
     setPick(fresh);
     setStep(open < 0 ? next.length : open);
     if (pending && pending.zip !== result.zip) hidePending();
-    try {
-      window.history.replaceState(null, "", `?zip=${result.zip}#results`);
-    } catch {}
+    remember(zipKey, result.zip);
     focusResults();
   }
 
@@ -250,7 +249,10 @@ export function TakeAction() {
 
   useEffect(() => {
     loadedAt.current = Date.now();
-    const zip = new URLSearchParams(window.location.search).get("zip") ?? "";
+    let zip = "";
+    try {
+      zip = sessionStorage.getItem(zipKey) ?? "";
+    } catch {}
     if (!isZip(zip)) {
       remember(pendingKey, null);
       return;

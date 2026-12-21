@@ -102,7 +102,7 @@ export default function Page() {
               src="/assets/homepage-hero-photo.jpg"
               alt=""
               fill
-              sizes="(max-width: 900px) 100vw, 46vw"
+              sizes="(max-width: 639px) max(100vw, 586px), (max-width: 767px) max(100vw, 691px, 85vh), (max-width: 1023px) max(100vw, 781px, 85vh), 151vh"
               preload
             />
           </HeroArt>

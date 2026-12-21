@@ -1,7 +1,15 @@
+import { readFileSync } from "node:fs";
+import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "@/convex/_generated/api";
 import type { Doc } from "@/convex/_generated/dataModel";
+import robots from "@/app/robots";
+import sitemap from "@/app/sitemap";
+import { atlasPublic } from "@/lib/flags";
+import { navGroups } from "@/lib/navigation";
+import { proxy } from "../proxy";
 import { auth, backend, convex, seedMember } from "./fakes";
+import { sourceFiles } from "./test-utils";
 import { loadHolderNames } from "@/app/(site)/atlas/actions";
 import {
   ancestors,
@@ -336,5 +344,58 @@ describe("loadMyRoles", () => {
       throw new Error("roles down");
     });
     await expect(loadMyRoles()).rejects.toThrow("roles");
+  });
+});
+
+describe("unpublished atlas", () => {
+  it("is omitted from the menu while the flag is off", () => {
+    const hrefs = navGroups.flatMap((group) =>
+      group.links.map((link) => link.href),
+    );
+    if (atlasPublic) {
+      expect(hrefs).toContain("/atlas");
+    } else {
+      expect(hrefs.filter((href) => href.startsWith("/atlas"))).toEqual([]);
+      expect(
+        navGroups.find((group) => group.title === "Resources")?.links,
+      ).not.toContainEqual(expect.objectContaining({ href: "/atlas" }));
+    }
+  });
+
+  it("is omitted from search results and rewritten to the site 404", async () => {
+    const paths = sitemap().map((entry) => new URL(entry.url).pathname);
+    if (atlasPublic) {
+      expect(paths).toContain("/atlas");
+    } else {
+      expect(paths.filter((path) => path.startsWith("/atlas"))).toEqual([]);
+    }
+    const blocked = [robots().rules]
+      .flat()
+      .flatMap((rule) => rule.disallow ?? []);
+    if (atlasPublic) {
+      expect(blocked).not.toContain("/atlas");
+    } else {
+      expect(blocked).toContain("/atlas");
+    }
+    if (atlasPublic) return;
+    const hidden = await Promise.all(
+      ["/atlas", "/atlas/me", "/atlas/nope"].map((path) =>
+        proxy(new NextRequest(`https://sapiensfirst.org${path}`)),
+      ),
+    );
+    for (const response of hidden) {
+      expect(response.headers.get("x-middleware-rewrite")).toBe(
+        "https://sapiensfirst.org/404",
+      );
+    }
+  });
+
+  it("is not linked from public pages or shared chrome", () => {
+    if (atlasPublic) return;
+    const link = /href\s*[:=]\s*[{"'`]\/atlas/;
+    const linked = ["app", "components"]
+      .flatMap((dir) => sourceFiles(dir, ["atlas"]))
+      .filter((path) => link.test(readFileSync(path, "utf8")));
+    expect(linked).toEqual([]);
   });
 });

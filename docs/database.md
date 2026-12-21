@@ -14,6 +14,7 @@ Edit records in the Convex dashboard (`npx convex dashboard`, then Data), on the
 | `discordLinks`             | Each member's linked Discord account.                                                           |
 | `signatures`, `interests`  | Campaign signatures and interest in membership, Fellowship, or starting a Circle.               |
 | `signups`, `calls`, `reports` | The `/action` special session.                                                               |
+| `admins`, `progressSettings` | Who may open campaign progress, and the moving call goal. See [progress](special-session-progress.md). |
 | `clock`                    | Today's date, refreshed hourly. Atlas uses it to tell current assignments from past ones.       |
 
 Sign-in sessions are stored by Convex Auth in its own component tables. Do not edit them.

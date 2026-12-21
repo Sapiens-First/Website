@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { AUTH_JWT_COOKIE, AUTH_REFRESH_COOKIE } from "@convex-dev/auth/ssr";
 import { contentSecurityPolicy } from "@/lib/csp";
 import { convexAuthNextjsProxy, privateResponse } from "@/lib/convex";
 import { hiddenRoute } from "@/lib/routes";
@@ -9,15 +10,36 @@ export function isHiddenPath(pathname: string) {
 
 const refreshSession = convexAuthNextjsProxy();
 
+function rewriteHidden(
+  request: NextRequest,
+  rewrite: string,
+  status: number | undefined,
+) {
+  const url = request.nextUrl.clone();
+  url.pathname = rewrite;
+  return status === undefined
+    ? NextResponse.rewrite(url)
+    : NextResponse.rewrite(url, { status });
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const hidden = hiddenRoute(pathname);
-  if (hidden) {
-    const url = request.nextUrl.clone();
-    url.pathname = hidden.rewrite;
-    return hidden.status === undefined
-      ? NextResponse.rewrite(url)
-      : NextResponse.rewrite(url, { status: hidden.status });
+  if (hidden?.when === "signed-out") {
+    const signedOut =
+      !request.cookies.has(AUTH_JWT_COOKIE) &&
+      !request.cookies.has(AUTH_REFRESH_COOKIE);
+    if (signedOut) {
+      const response = rewriteHidden(request, hidden.rewrite, hidden.status);
+      response.headers.set("X-Frame-Options", "DENY");
+      response.headers.set(
+        "Content-Security-Policy",
+        contentSecurityPolicy("'none'"),
+      );
+      return privateResponse(response);
+    }
+  } else if (hidden) {
+    return rewriteHidden(request, hidden.rewrite, hidden.status);
   }
   if (pathname === "/atlas") return NextResponse.next();
   if (pathname === "/campaigns" || pathname.startsWith("/campaigns/"))
@@ -45,6 +67,7 @@ export const config = {
     "/atlas/:path*",
     "/campaigns",
     "/campaigns/:path*",
+    "/action/progress",
     {
       source: "/action/take-action",
       has: [{ type: "header", key: "next-action" }],

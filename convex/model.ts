@@ -79,3 +79,18 @@ export async function requireMember(ctx: Reader) {
   if (!member) throw new ConvexError({ code: "UNAUTHENTICATED" });
   return member;
 }
+
+export async function isAdmin(ctx: Reader) {
+  const member = await currentMember(ctx);
+  const email = member?.user.email?.trim().toLowerCase();
+  if (!email) return false;
+  const row = await ctx.db
+    .query("admins")
+    .withIndex("by_email", (q) => q.eq("email", email))
+    .unique();
+  return row !== null;
+}
+
+export async function requireAdmin(ctx: Reader) {
+  if (!(await isAdmin(ctx))) throw new ConvexError({ code: "FORBIDDEN" });
+}

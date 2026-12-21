@@ -27,6 +27,40 @@ export const setApproved = internalMutation({
   },
 });
 
+export const addAdmin = internalMutation({
+  args: { email: v.string() },
+  handler: async (ctx, { email }) => {
+    const value = email.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
+      throw new Error("Enter a valid email.");
+    const existing = await ctx.db
+      .query("admins")
+      .withIndex("by_email", (q) => q.eq("email", value))
+      .unique();
+    if (!existing) await ctx.db.insert("admins", { email: value });
+    return { ok: true };
+  },
+});
+
+export const setProgressPublic = internalMutation({
+  args: { public: v.boolean() },
+  handler: async (ctx, { public: next }) => {
+    const row = await ctx.db
+      .query("progressSettings")
+      .withIndex("by_key", (q) => q.eq("key", "special-session"))
+      .unique();
+    if (row) await ctx.db.patch(row._id, { public: next });
+    else
+      await ctx.db.insert("progressSettings", {
+        key: "special-session",
+        public: next,
+        startGoal: 100,
+        step: 100,
+      });
+    return { ok: true, public: next };
+  },
+});
+
 const COLUMNS = {
   signups: [
     "first",

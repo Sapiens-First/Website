@@ -158,6 +158,15 @@ export default defineSchema({
     signupId: v.optional(v.id("signups")),
     userId: v.optional(v.id("users")),
   }).index("by_kind", ["kind"]),
+  admins: defineTable({
+    email: v.string(),
+  }).index("by_email", ["email"]),
+  progressSettings: defineTable({
+    key: v.literal("special-session"),
+    public: v.boolean(),
+    startGoal: v.number(),
+    step: v.number(),
+  }).index("by_key", ["key"]),
   reports: defineTable({
     zip: v.string(),
     assembly: district,

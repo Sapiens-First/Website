@@ -16,6 +16,7 @@ Most copy lives in the page that shows it. Shared or structured content lives in
 | Page copy                                               | The page in `app/` or its component in `components/pages`                                                                     |
 | Images                                                  | `public/assets`                                                                                                               |
 | California special session                              | `app/(site)/action`; config, call scripts and links in `lib/action/campaign.ts`; legislators in `lib/action/legislators.json` |
+| Special session progress                                | `app/(site)/action/progress`; maps in `lib/action/district-maps.json`; see [progress](special-session-progress.md) |
 
 ## Add a campaign
 
@@ -44,6 +45,7 @@ Campaign text is a public demand made in Sapiens First's name, so maintainers re
 - Atlas stays out of the menu, footer, sitemap and robots allow rules while `atlasPublic` in `lib/flags.ts` is `false`. `proxy.ts` rewrites its routes to the site 404. Set the flag to `true`, and set `dynamic` in `app/(site)/atlas/me/page.tsx` back to `"force-dynamic"`, to publish it.
 - Campaigns stay unpublished while `campaignsPublic` in `lib/flags.ts` is `false`. `proxy.ts` rewrites `/campaigns` and everything under it to the site 404, the pages call `notFound()`, and the sitemap, robots file and Circle page omit them. The campaign pages stay in `app/(site)/campaigns`. Set `campaignsPublic` to `true` to publish them again, then update the tests that expect them to stay hidden.
 - Do not link to the handbook or add a public `/learn` page. That address stays unpublished while `learnPublic` in `lib/flags.ts` is `false` and returns 404. The registry holds menu and sitemap fields for `/learn`, and they stay unused while the flag is `false`.
+- Special session progress stays admin-only while `progressPublic` in `lib/flags.ts` is `false`. The route in `lib/routes.ts` stays out of the menu, sitemap and robots allow rules. See [progress](special-session-progress.md) to publish it.
 
 ## The Policy page
 

@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { api } from "@/convex/_generated/api";
 import { signedIn } from "@/lib/convex";
 import { progressPath } from "@/lib/action/progress";
+import { passesBotCheck } from "@/lib/validation";
 
 export type GoalState = { message: string; saved?: boolean };
 
@@ -24,6 +25,7 @@ export async function saveProgressGoal(
   const step = readGoal(formData.get("step"));
   if (startGoal === null || step === null)
     return { message: "Enter whole numbers of 1 or more." };
+  if (!(await passesBotCheck())) return { message: failed };
   try {
     await fetchMutation(
       api.progress.setGoal,
@@ -45,6 +47,7 @@ export async function saveProgressPublic(
   const value = formData.get("public");
   if (value !== "true" && value !== "false")
     return { message: "Choose whether the aggregates are public." };
+  if (!(await passesBotCheck())) return { message: failed };
   try {
     await fetchMutation(
       api.progress.setPublic,

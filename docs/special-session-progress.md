@@ -29,7 +29,7 @@ While `progressPublic` in `lib/site.ts` is `false`:
 
 - The route stays out of the menu, footer, sitemap and robots allow rules.
 - `proxy.ts` refreshes the session on `/action/progress`.
-- Signed-out visitors are rewritten to the site 404. Signed-in visitors who are not admins also get the site 404.
+- Signed-out visitors are rewritten to the site 404. That response is marked `private, no-store`, because the same URL is the admin dashboard when a session cookie is present. Signed-in visitors who are not admins also get the site 404.
 - The page is `noindex`.
 
 ## Moving goal

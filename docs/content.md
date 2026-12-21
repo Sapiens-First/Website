@@ -51,4 +51,5 @@ Edit the copy in `app/(site)/_policy/page.tsx`. To publish the page again, renam
 
 - Put files in `public/assets`, compressed (WebP or optimized JPEG; SVG for line art).
 - Show them with `next/image` and meaningful `alt` text, or `alt=""` when the image is decorative.
+- `next/image` serves AVIF when the browser supports it, with WebP as the fallback. Device sizes include 2560, 2880 and 3264 so large and Retina screens can pick a sharp candidate without jumping to 3840.
 - Only use photos you have the right to publish. Get consent from people who are recognizable.

@@ -4,6 +4,12 @@ import { contentSecurityPolicy } from "./lib/site";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [
+      640, 750, 828, 1080, 1200, 1920, 2048, 2560, 2880, 3264, 3840,
+    ],
+  },
   async redirects() {
     return [
       { source: "/no-tech-kings", destination: "/action", permanent: false },

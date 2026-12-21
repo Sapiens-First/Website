@@ -1,5 +1,7 @@
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
+import type { Id } from "./_generated/dataModel";
+import { currentMember } from "./model";
 
 export const ACTION_TYPES = [
   "Lobby meeting",
@@ -15,8 +17,11 @@ const OFFICES = {
 } as const;
 const TIME_ZONE = "America/Los_Angeles";
 
-type Result = { ok: true; duplicate?: boolean } | { ok: false; error: string };
+type Result = { ok: true } | { ok: false; error: string };
+type SignupResult =
+  { ok: true; signupId?: Id<"signups"> } | { ok: false; error: string };
 const text = v.optional(v.string());
+const failure = v.object({ ok: v.literal(false), error: v.string() });
 
 const botArgs = { website: text, elapsed: v.number() };
 function isBot(a: { website?: string; elapsed: number }) {
@@ -48,7 +53,11 @@ export const addSignup = mutation({
     page: text,
     ...botArgs,
   },
-  handler: async (ctx, a): Promise<Result> => {
+  returns: v.union(
+    v.object({ ok: v.literal(true), signupId: v.optional(v.id("signups")) }),
+    failure,
+  ),
+  handler: async (ctx, a): Promise<SignupResult> => {
     if (isBot(a)) return { ok: true };
     let first = clean(a.first, 60);
     let last = clean(a.last, 80);
@@ -66,15 +75,21 @@ export const addSignup = mutation({
     if (!/^\d{5}$/.test(zip))
       return { ok: false, error: "Please enter a 5-digit ZIP code." };
 
+    const member = await currentMember(ctx);
+    const userId = member?.user.email === email ? member.user._id : undefined;
     const existing = await ctx.db
       .query("signups")
       .withIndex("by_email", (q) => q.eq("email", email))
       .first();
-    if (existing) return { ok: true, duplicate: true };
+    if (existing) {
+      if (userId && !existing.userId)
+        await ctx.db.patch(existing._id, { userId });
+      return { ok: true, signupId: existing._id };
+    }
 
     let otherDistricts = clean(a.otherDistricts, 80);
     if (!/^[ADS0-9 ,;]*$/.test(otherDistricts)) otherDistricts = "";
-    await ctx.db.insert("signups", {
+    const signupId = await ctx.db.insert("signups", {
       first,
       last,
       email,
@@ -83,8 +98,9 @@ export const addSignup = mutation({
       senate: district(a.senate, 40),
       otherDistricts,
       page: clean(a.page, 60),
+      ...(userId ? { userId } : {}),
     });
-    return { ok: true };
+    return { ok: true, signupId };
   },
 });
 
@@ -94,8 +110,10 @@ export const addCall = mutation({
     office: v.string(),
     district: text,
     official: text,
+    signup: text,
     ...botArgs,
   },
+  returns: v.union(v.object({ ok: v.literal(true) }), failure),
   handler: async (ctx, a): Promise<Result> => {
     if (isBot(a)) return { ok: true };
     if (!Object.hasOwn(OFFICES, a.office))
@@ -106,11 +124,16 @@ export const addCall = mutation({
       d = district(a.district, a.office === "assembly" ? 80 : 40);
       if (d === null) return { ok: false, error: "Unknown district." };
     }
+    const signupId = a.signup ? ctx.db.normalizeId("signups", a.signup) : null;
+    const signup = signupId ? await ctx.db.get(signupId) : null;
+    const member = await currentMember(ctx);
     await ctx.db.insert("calls", {
       kind: a.kind,
       office,
       district: d,
       official: clean(a.official, 80),
+      ...(signup ? { signupId: signup._id } : {}),
+      ...(member ? { userId: member.user._id } : {}),
     });
     return { ok: true };
   },

@@ -91,6 +91,7 @@ type Pending = { key: StepKey; zip: string; at: number; back: boolean };
 type Fields = { first: string; last: string; email: string; zip: string };
 
 const pendingKey = "cml-pending-call";
+const zipKey = "cml-zip";
 
 function readCalled() {
   const called = new Set<string>();
@@ -146,6 +147,7 @@ export function TakeAction() {
   const [pending, setPending] = useState<Pending | null>(null);
   const loadedAt = useRef(0);
   const joined = useRef(false);
+  const signing = useRef<Promise<void>>(Promise.resolve());
   const offered = useRef(false);
   const resultsRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -229,9 +231,7 @@ export function TakeAction() {
     setPick(fresh);
     setStep(open < 0 ? next.length : open);
     if (pending && pending.zip !== result.zip) hidePending();
-    try {
-      window.history.replaceState(null, "", `?zip=${result.zip}#results`);
-    } catch {}
+    remember(zipKey, result.zip);
     focusResults();
   }
 
@@ -250,7 +250,10 @@ export function TakeAction() {
 
   useEffect(() => {
     loadedAt.current = Date.now();
-    const zip = new URLSearchParams(window.location.search).get("zip") ?? "";
+    let zip = "";
+    try {
+      zip = sessionStorage.getItem(zipKey) ?? "";
+    } catch {}
     if (!isZip(zip)) {
       remember(pendingKey, null);
       return;
@@ -290,7 +293,11 @@ export function TakeAction() {
       });
     show(result, `${f.first} ${f.last}`);
     if (joined.current || website) return;
-    void signUp({ ...f, website, elapsed: Date.now() - loadedAt.current })
+    signing.current = signUp({
+      ...f,
+      website,
+      elapsed: Date.now() - loadedAt.current,
+    })
       .then((res) => {
         if (res.ok) joined.current = true;
         setNotice(res.ok ? "You’re on the list. Thank you!" : res.error);
@@ -307,12 +314,13 @@ export function TakeAction() {
     } catch {}
     remember(logId, "1");
     if (kind === "call") setCalled((c) => new Set(c).add(logId));
-    void logCall({
+    const call = {
       kind,
       step: key,
       district: key === "assembly" || key === "senate" ? own(key) : null,
       elapsed: Date.now() - loadedAt.current,
-    }).catch(() => {});
+    };
+    void signing.current.then(() => logCall(call)).catch(() => {});
   }
 
   function hidePending() {

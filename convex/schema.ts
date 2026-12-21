@@ -144,6 +144,7 @@ export default defineSchema({
     senate: district,
     otherDistricts: v.string(),
     page: v.string(),
+    userId: v.optional(v.id("users")),
   }).index("by_email", ["email"]),
   calls: defineTable({
     kind: v.union(v.literal("call"), v.literal("click")),
@@ -154,6 +155,8 @@ export default defineSchema({
     ),
     district,
     official: v.string(),
+    signupId: v.optional(v.id("signups")),
+    userId: v.optional(v.id("users")),
   }).index("by_kind", ["kind"]),
   reports: defineTable({
     zip: v.string(),

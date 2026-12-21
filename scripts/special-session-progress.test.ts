@@ -333,6 +333,39 @@ describe("progress Convex access", () => {
     expect((await t.query(api.progress.summary, {})).governorCalls).toBe(502);
   });
 
+  it("does not count a rebuild page again when that page runs twice", async () => {
+    await seedAdmin();
+    await t.run(async (ctx) => {
+      for (let i = 0; i < 501; i += 1)
+        await ctx.db.insert("calls", {
+          kind: "call",
+          office: "Governor",
+          district: null,
+          official: "Xavier Becerra (email)",
+        });
+    });
+    await t.mutation(internal.progress.rebuildCounts, {});
+    const staging = await t.run((ctx) =>
+      ctx.db
+        .query("progressCounts")
+        .withIndex("by_key", (q) => q.eq("key", "special-session-rebuild"))
+        .unique(),
+    );
+    const rebuildId = staging?.rebuildId ?? "";
+    await t.mutation(internal.progress.rebuildCounts, {
+      cursor: null,
+      rebuildId,
+    });
+    await t.mutation(internal.progress.rebuildCounts, {
+      cursor: null,
+      rebuildId,
+    });
+    vi.useFakeTimers();
+    await t.finishAllScheduledFunctions(() => vi.runAllTimers());
+    vi.useRealTimers();
+    expect((await t.query(api.progress.summary, {})).confirmedCalls).toBe(501);
+  });
+
   it("adds an admin from the CLI helper", async () => {
     await t.mutation(internal.admin.addAdmin, {
       email: "Admin@Example.org",

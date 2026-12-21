@@ -194,6 +194,7 @@ export default defineSchema({
     rebuildId: v.optional(v.string()),
     rebuildStartedAt: v.optional(v.number()),
     rebuildAfter: v.optional(v.number()),
+    rebuildCursor: v.optional(v.union(v.string(), v.null())),
   }).index("by_key", ["key"]),
   reports: defineTable({
     zip: v.string(),

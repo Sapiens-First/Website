@@ -122,6 +122,7 @@ async function writeCounts(
     rebuildId?: string;
     rebuildStartedAt?: number;
     rebuildAfter?: number;
+    rebuildCursor?: string | null;
   },
 ) {
   const row = await countsRow(ctx, key);
@@ -131,9 +132,17 @@ async function writeCounts(
     rebuildId: extra.rebuildId,
     rebuildStartedAt: extra.rebuildStartedAt,
     rebuildAfter: extra.rebuildAfter,
+    rebuildCursor: extra.rebuildCursor,
   };
   if (row) await ctx.db.patch(row._id, value);
-  else await ctx.db.insert("progressCounts", { key, ...value });
+  else {
+    const { rebuildCursor, ...inserted } = value;
+    await ctx.db.insert("progressCounts", {
+      key,
+      ...inserted,
+      ...(rebuildCursor !== undefined ? { rebuildCursor } : {}),
+    });
+  }
 }
 
 function rebuildActive(
@@ -178,6 +187,7 @@ export async function recordCall(ctx: MutationCtx, row: CallRow) {
       rebuildId: staging.rebuildId,
       rebuildStartedAt: staging.rebuildStartedAt,
       rebuildAfter: staging.rebuildAfter,
+      rebuildCursor: staging.rebuildCursor,
     });
     return;
   }
@@ -354,8 +364,13 @@ export const rebuildCounts = internalMutation({
       return { ok: true as const, isDone: false, skipped: !started };
     }
     const staging = await countsRow(ctx, REBUILD_KEY);
-    if (!rebuildId || staging?.rebuildId !== rebuildId)
+    if (!rebuildId || !staging || staging.rebuildId !== rebuildId)
       return { ok: true as const, isDone: true, skipped: true };
+    if (
+      staging.rebuildCursor !== undefined &&
+      staging.rebuildCursor === nextCursor
+    )
+      return { ok: true as const, isDone: staging.ready, skipped: true };
     const page = await ctx.db
       .query("calls")
       .paginate({ cursor: nextCursor, numItems: REBUILD_PAGE });
@@ -370,6 +385,7 @@ export const rebuildCounts = internalMutation({
       rebuildId,
       rebuildStartedAt: staging.rebuildStartedAt,
       rebuildAfter: cutoff,
+      rebuildCursor: nextCursor,
     });
     if (!page.isDone) {
       await ctx.scheduler.runAfter(0, internal.progress.rebuildCounts, {

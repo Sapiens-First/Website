@@ -4,6 +4,7 @@ import { internalMutation } from "./_generated/server";
 import type { MutationCtx } from "./_generated/server";
 import type { Doc } from "./_generated/dataModel";
 import { blank, profileByUser } from "./model";
+import { upsertSupporter } from "./supporters";
 
 const method = v.object({
   name: v.literal("google"),
@@ -30,10 +31,13 @@ async function syncEmail(
   if (!email || user.email === email) return;
   const holders = await usersWithEmail(ctx, email);
   if (holders.some((holder) => holder._id !== user._id)) return;
+  const previous = user.email;
   await ctx.db.patch(user._id, { email });
   const member = await profileByUser(ctx, user._id);
   if (member && member.primaryEmail !== email)
     await ctx.db.patch(member._id, { primaryEmail: email });
+  await upsertSupporter(ctx, { email, live: false });
+  if (previous) await upsertSupporter(ctx, { email: previous, live: false });
 }
 
 export const createGoogleUser = internalMutation({
@@ -57,6 +61,9 @@ export const createGoogleUser = internalMutation({
         ...(image ? { image } : {}),
       });
       await syncEmail(ctx, existing, email);
+      const saved = await ctx.db.get(existing._id);
+      if (saved?.email)
+        await upsertSupporter(ctx, { email: saved.email, live: false });
       return existing._id;
     }
     const now = Date.now();
@@ -76,6 +83,8 @@ export const createGoogleUser = internalMutation({
       createdAt: now,
       updatedAt: now,
     });
+    if (freeEmail)
+      await upsertSupporter(ctx, { email: freeEmail, live: false });
     return userId;
   },
 });

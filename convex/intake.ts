@@ -1,6 +1,7 @@
 import { ConvexError, v } from "convex/values";
 import { mutation } from "./_generated/server";
 import { campaignId, interestTopic } from "./schema";
+import { upsertSupporter } from "./supporters";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -31,12 +32,16 @@ export const registerInterest = mutation({
         q.eq("interest", args.topic).eq("email", email),
       )
       .unique();
-    if (existing) return null;
+    if (existing) {
+      await upsertSupporter(ctx, { email, live: true });
+      return null;
+    }
     await ctx.db.insert("interests", {
       interest: args.topic,
       email,
       createdAt: Date.now(),
     });
+    await upsertSupporter(ctx, { email, live: true });
     return null;
   },
 });
@@ -67,7 +72,10 @@ export const signCampaign = mutation({
         q.eq("campaignId", args.campaign).eq("email", email),
       )
       .unique();
-    if (existing) return null;
+    if (existing) {
+      await upsertSupporter(ctx, { email, live: false });
+      return null;
+    }
     await ctx.db.insert("signatures", {
       legacyId: crypto.randomUUID(),
       campaignId: args.campaign,
@@ -78,6 +86,7 @@ export const signCampaign = mutation({
       emailUpdates: args.updates,
       signedAt: Date.now(),
     });
+    await upsertSupporter(ctx, { email, live: args.updates });
     return null;
   },
 });

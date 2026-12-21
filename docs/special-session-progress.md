@@ -1,0 +1,44 @@
+# Special session campaign progress
+
+`/action/progress` shows how confirmed special-session calls are landing across California. It is **admin-only by default**.
+
+## What the page shows
+
+- All 80 Assembly districts and 40 Senate districts, switchable or side by side.
+- Which districts have at least one confirmed call (`kind === "call"`), and how many calls each district has received.
+- Legislator name, party and district from `lib/action/legislators.json`.
+- Governor confirmed calls and button taps, kept apart from Assembly and Senate district counts.
+- Button taps (`kind === "click"`) as a secondary stat. They never count toward the call goal.
+- A moving goal: confirmed calls fill a bar toward the current target. When that target is reached, the next tier opens (`startGoal`, then steps of `step`). Defaults are 100 and 100 if no settings row exists.
+
+District outlines are bundled in `lib/action/district-maps.json`, simplified from the U.S. Census Bureau 2024 cartographic boundary files (1:500,000). Those files follow the 2021 Citizens Redistricting Commission maps. The page does not call a map API.
+
+## Admin access
+
+The site has no separate admin role on member profiles. Admins are rows in the Convex `admins` table, matched to the signed-in member’s verified Google email.
+
+Add an admin (add `--prod` for the live deployment):
+
+```bash
+npx convex run admin:addAdmin '{"email":"organizer@example.org"}'
+```
+
+The page and `progress.summary` both refuse anyone who is not an admin while the campaign is unpublished. `progress.summary` returns only per-district counts, totals and goal progress. It never returns `signupId`, `userId`, names, emails, ZIPs, or rows from `signups` or `reports`.
+
+While `progressPublic` in `lib/site.ts` is `false`:
+
+- The route stays out of the menu, footer, sitemap and robots allow rules.
+- `proxy.ts` refreshes the session on `/action/progress`.
+- Signed-out visitors are rewritten to the site 404. Signed-in visitors who are not admins also get the site 404.
+- The page is `noindex`.
+
+## Moving goal
+
+Admins can set the starting target and step size on the page. The values live in `progressSettings`. Confirmed calls are the only input to the moving goal.
+
+## Publish later
+
+1. Allow public aggregate reads: on the admin page, choose **Allow public aggregates**, or run `npx convex run admin:setProgressPublic '{"public":true}'`.
+2. Set `progressPublic` to `true` in `lib/site.ts` and deploy.
+
+That one site flag adds the page to the menu and sitemap, drops the robots disallow, and lets signed-out visitors open `/action/progress`. Keep the Convex flag in step so the aggregate query can be read without an admin session. Goal edits stay admin-only.

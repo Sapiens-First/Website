@@ -6,6 +6,7 @@ export {
   campaignsPublic,
   learnPublic,
   policyPublished,
+  progressPublic,
 } from "./flags";
 export { navGroups, socialLinks } from "./navigation";
 

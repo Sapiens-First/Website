@@ -19,6 +19,7 @@ import type * as importRecords from "../importRecords.js";
 import type * as intake from "../intake.js";
 import type * as model from "../model.js";
 import type * as profiles from "../profiles.js";
+import type * as progress from "../progress.js";
 import type * as supporters from "../supporters.js";
 import type * as users from "../users.js";
 
@@ -40,6 +41,7 @@ declare const fullApi: ApiFromModules<{
   intake: typeof intake;
   model: typeof model;
   profiles: typeof profiles;
+  progress: typeof progress;
   supporters: typeof supporters;
   users: typeof users;
 }>;

@@ -21,7 +21,7 @@ The backend is Convex. The database, its schema, every read and write, Google si
 
 Every public function declares `args` and `returns` validators. Functions that act for a member find them with `currentMember(ctx)` from the session; they never take a user ID from the caller. Anything only other functions call is `internal`.
 
-Run `npx convex dev` while working on `convex/`: it pushes to your development deployment and regenerates `convex/_generated`. The Vercel build does not deploy Convex. A maintainer deploys to production with `npx convex deploy` after merge, before or together with the website change that needs it.
+Run `npx convex dev` while working on `convex/`: it pushes to your development deployment and regenerates `convex/_generated`. Production deploys Convex itself: `vercel.json` makes the Vercel production build run `npx convex deploy --cmd 'npm run build'`, which pushes `convex/` to the production deployment with the `CONVEX_DEPLOY_KEY` Vercel variable (Production only) and then builds the site. If the Convex deploy fails, so does the build, and the live site stays as it was. Preview builds only run `npm run build`; they use whichever deployment their `NEXT_PUBLIC_CONVEX_URL` names, as it is.
 
 ## Server Actions
 

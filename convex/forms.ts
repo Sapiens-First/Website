@@ -21,6 +21,7 @@ type Result = { ok: true } | { ok: false; error: string };
 type SignupResult =
   { ok: true; signupId?: Id<"signups"> } | { ok: false; error: string };
 const text = v.optional(v.string());
+const failure = v.object({ ok: v.literal(false), error: v.string() });
 
 const botArgs = { website: text, elapsed: v.number() };
 function isBot(a: { website?: string; elapsed: number }) {
@@ -52,6 +53,10 @@ export const addSignup = mutation({
     page: text,
     ...botArgs,
   },
+  returns: v.union(
+    v.object({ ok: v.literal(true), signupId: v.optional(v.id("signups")) }),
+    failure,
+  ),
   handler: async (ctx, a): Promise<SignupResult> => {
     if (isBot(a)) return { ok: true };
     let first = clean(a.first, 60);
@@ -71,13 +76,13 @@ export const addSignup = mutation({
       return { ok: false, error: "Please enter a 5-digit ZIP code." };
 
     const member = await currentMember(ctx);
-    const userId = member?.user._id;
+    const userId = member?.user.email === email ? member.user._id : undefined;
     const existing = await ctx.db
       .query("signups")
       .withIndex("by_email", (q) => q.eq("email", email))
       .first();
     if (existing) {
-      if (userId && !existing.userId && member.user.email === email)
+      if (userId && !existing.userId)
         await ctx.db.patch(existing._id, { userId });
       return { ok: true, signupId: existing._id };
     }
@@ -108,6 +113,7 @@ export const addCall = mutation({
     signup: text,
     ...botArgs,
   },
+  returns: v.union(v.object({ ok: v.literal(true) }), failure),
   handler: async (ctx, a): Promise<Result> => {
     if (isBot(a)) return { ok: true };
     if (!Object.hasOwn(OFFICES, a.office))

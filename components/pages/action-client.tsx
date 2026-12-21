@@ -147,6 +147,7 @@ export function TakeAction() {
   const [pending, setPending] = useState<Pending | null>(null);
   const loadedAt = useRef(0);
   const joined = useRef(false);
+  const signing = useRef<Promise<void>>(Promise.resolve());
   const offered = useRef(false);
   const resultsRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -292,7 +293,11 @@ export function TakeAction() {
       });
     show(result, `${f.first} ${f.last}`);
     if (joined.current || website) return;
-    void signUp({ ...f, website, elapsed: Date.now() - loadedAt.current })
+    signing.current = signUp({
+      ...f,
+      website,
+      elapsed: Date.now() - loadedAt.current,
+    })
       .then((res) => {
         if (res.ok) joined.current = true;
         setNotice(res.ok ? "You’re on the list. Thank you!" : res.error);
@@ -309,12 +314,13 @@ export function TakeAction() {
     } catch {}
     remember(logId, "1");
     if (kind === "call") setCalled((c) => new Set(c).add(logId));
-    void logCall({
+    const call = {
       kind,
       step: key,
       district: key === "assembly" || key === "senate" ? own(key) : null,
       elapsed: Date.now() - loadedAt.current,
-    }).catch(() => {});
+    };
+    void signing.current.then(() => logCall(call)).catch(() => {});
   }
 
   function hidePending() {

@@ -61,5 +61,9 @@ export const config = {
     "/atlas/:path*",
     "/campaigns",
     "/campaigns/:path*",
+    {
+      source: "/action/take-action",
+      has: [{ type: "header", key: "next-action" }],
+    },
   ],
 };

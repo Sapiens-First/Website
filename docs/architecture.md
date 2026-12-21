@@ -18,7 +18,7 @@ The site is a Next.js 16 App Router application in TypeScript, styled with Tailw
 | `lib`                       | Server and shared logic: the Convex connection (`lib/convex.ts`), validation, site config, campaign content, Atlas model |
 | `convex`                    | The Convex backend: schema, queries, mutations, actions, auth and crons (see [backend](backend.md)). `convex/_generated` is written by the Convex CLI |
 | `scripts`                   | Vitest tests, one file per feature, and the shared mocks in `fakes.ts`                             |
-| `proxy.ts`                  | Request proxy (Next 16's middleware) that returns 404 for `/learn`, unpublished Atlas routes and unpublished campaign routes, and refreshes the Convex Auth session on account routes |
+| `proxy.ts`                  | Request proxy (Next 16's middleware) that returns 404 for `/learn`, unpublished Atlas routes and unpublished campaign routes, and refreshes the Convex Auth session on account routes and on the Server Actions of `/action/take-action` |
 | `instrumentation-client.ts` | Vercel BotID setup for pages whose forms post                                                      |
 
 ## Rendering

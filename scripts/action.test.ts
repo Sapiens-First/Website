@@ -3,6 +3,7 @@ import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { auth, backend, convex, jar, memberToken, seedMember } from "./fakes";
 import { signedIn } from "@/lib/convex";
+import { config } from "@/proxy";
 import { passesBotCheck } from "@/lib/validation";
 import {
   buildSteps,
@@ -305,6 +306,13 @@ describe("linking calls to sign-ups and members", () => {
     });
   });
 
+  it("refreshes the member's session for the page's Server Actions", () => {
+    expect(config.matcher).toContainEqual({
+      source: "/action/take-action",
+      has: [{ type: "header", key: "next-action" }],
+    });
+  });
+
   it("sends the remembered sign-up with each call", async () => {
     jar.set("cml-signup", "signup-1");
     await logCall(legislatorCall);
@@ -378,6 +386,24 @@ describe("special session backend", () => {
     auth.userId = ada;
     await t.mutation(api.forms.addSignup, signup);
     expect((await t.run((ctx) => ctx.db.get(signupId)))?.userId).toBe(ada);
+  });
+
+  it("links a new sign-up only to the member whose email it is", async () => {
+    const t = backend();
+    const ada = await seedMember(t, "ada");
+    await t.run((ctx) => ctx.db.patch(ada, { email: "ada@example.org" }));
+    auth.userId = ada;
+    const theirs = (await t.mutation(api.forms.addSignup, signup)) as {
+      signupId: Id<"signups">;
+    };
+    const other = (await t.mutation(api.forms.addSignup, {
+      ...signup,
+      email: "grace@example.org",
+    })) as { signupId: Id<"signups"> };
+    const owner = async (id: Id<"signups">) =>
+      (await t.run((ctx) => ctx.db.get(id)))?.userId;
+    expect(await owner(theirs.signupId)).toBe(ada);
+    expect(await owner(other.signupId)).toBe(undefined);
   });
 
   it("records the sign-up and member behind a call", async () => {

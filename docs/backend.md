@@ -40,7 +40,7 @@ Sign-in is Google OAuth through Convex Auth. Google returns to the Convex deploy
 
 1. `/join` renders `GoogleSignIn`, which starts sign-in from the browser and asks to come back to `/onboarding`. Convex only returns to the origin in its `SITE_URL` variable.
 2. `/onboarding` finishes sign-in: `FinishSignIn` exchanges the one-time code and the session lands in httpOnly cookies through `/auth/signin`. On first sign-in `users.ts` creates the user and an empty profile, or links an existing member by Google account, then by verified email.
-3. `proxy.ts` refreshes the session on account routes through `/auth/refresh`. Server code reads the member's token with `signedIn()`.
+3. `proxy.ts` refreshes the session on account routes through `/auth/refresh`, and on the Server Action requests of `/action/take-action`. Server code reads the member's token with `signedIn()`.
 4. `getMembershipAccess()` (`lib/members/access.ts`) guards member pages: signed in → profile complete → current agreement accepted. It redirects to the missing step. If Convex cannot be reached it reports an outage instead of signing the member out.
 5. Return paths go through `memberReturnPath`, which only allows a fixed list, so redirects cannot leave the site. `/atlas/me` is on that list only while `atlasPublic` is `true`.
 
@@ -69,7 +69,7 @@ Change `convex/schema.ts` in the same pull request as the code that needs it. A 
 
 ### `/action` data
 
-Sign-ups and call logs for the special session are in the `signups` and `calls` tables. A `click` row means the visitor tapped a call or email button; a `call` row means they confirmed it. Each sign-up gets one row per email, and `forms.addSignup` returns its ID. The `take-action` action keeps that ID in the httpOnly `cml-signup` cookie (path `/action`) and sends it with every call, so `calls.signupId` names who called. Both actions send the member's session when there is one (and retry as a visitor if it has expired), so a signed-in member's calls carry `userId`, and their sign-up does too when its email is their verified Google email. Calls logged before this change carry neither. The page keeps the visitor's ZIP in `sessionStorage`, not the URL, so a person who comes back from the phone app returns to their steps, while a shared link always starts at the form.
+Sign-ups and call logs for the special session are in the `signups` and `calls` tables. A `click` row means the visitor tapped a call or email button; a `call` row means they confirmed it. Each sign-up gets one row per email, and `forms.addSignup` returns its ID. The `take-action` action keeps that ID in the httpOnly `cml-signup` cookie (path `/action`) and sends it with every call, so `calls.signupId` names who called. Both actions send the member's session when there is one: `proxy.ts` also matches the page's Server Action requests (the `next-action` header), so the session is refreshed for them while the page itself stays static, and an action retries as a visitor if Convex still rejects the token, so a signed-in member's calls carry `userId`, and a sign-up, new or repeated, carries it only when its email is their verified Google email. The page waits for the sign-up to finish before logging calls, so the first call already has the cookie. Calls logged before this change carry neither. The page keeps the visitor's ZIP in `sessionStorage`, not the URL, so a person who comes back from the phone app returns to their steps, while a shared link always starts at the form.
 
 From a terminal (add `--prod` for the live data):
 

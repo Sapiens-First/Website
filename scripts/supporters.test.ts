@@ -74,6 +74,63 @@ async function supporter(email: string) {
   return row!;
 }
 
+async function snapshotAll() {
+  let cursor: string | null = null;
+  const totals = {
+    interests: { rows: 0, distinctEmails: 0, invalid: 0 },
+    signatures: { rows: 0, distinctEmails: 0, invalid: 0 },
+    signups: { rows: 0, distinctEmails: 0, invalid: 0 },
+    profiles: { rows: 0, distinctEmails: 0, invalid: 0 },
+    users: { rows: 0, distinctEmails: 0, invalid: 0 },
+    distinctEmails: 0,
+    invalid: 0,
+    supporters: { total: 0, emailable: 0, notOptedIn: 0, suppressed: 0 },
+    missingFromSupporters: 0,
+  };
+  for (let page = 0; page < 20; page += 1) {
+    const result: {
+      interests: { rows: number; distinctEmails: number; invalid: number };
+      signatures: { rows: number; distinctEmails: number; invalid: number };
+      signups: { rows: number; distinctEmails: number; invalid: number };
+      profiles: { rows: number; distinctEmails: number; invalid: number };
+      users: { rows: number; distinctEmails: number; invalid: number };
+      distinctEmails: number;
+      invalid: number;
+      supporters: {
+        total: number;
+        emailable: number;
+        notOptedIn: number;
+        suppressed: number;
+      };
+      missingFromSupporters: number;
+      cursor: string;
+      isDone: boolean;
+    } = await t.query(internal.supporters.snapshot, { cursor });
+    expect(JSON.stringify({ ...result, cursor: "" })).not.toContain("@");
+    for (const table of [
+      "interests",
+      "signatures",
+      "signups",
+      "profiles",
+      "users",
+    ] as const) {
+      totals[table].rows += result[table].rows;
+      totals[table].distinctEmails += result[table].distinctEmails;
+      totals[table].invalid += result[table].invalid;
+    }
+    totals.distinctEmails += result.distinctEmails;
+    totals.invalid += result.invalid;
+    totals.supporters.total += result.supporters.total;
+    totals.supporters.emailable += result.supporters.emailable;
+    totals.supporters.notOptedIn += result.supporters.notOptedIn;
+    totals.supporters.suppressed += result.supporters.suppressed;
+    totals.missingFromSupporters += result.missingFromSupporters;
+    if (result.isDone) return totals;
+    cursor = result.cursor;
+  }
+  throw new Error("snapshot did not finish");
+}
+
 async function ageUnsubscribe(email: string) {
   await t.run(async (ctx) => {
     const row = await ctx.db
@@ -465,7 +522,7 @@ describe("supporters", () => {
       presentButNotEmailable: 1,
     });
     expect(JSON.stringify(result)).not.toContain("@");
-    const picture = await t.query(internal.supporters.snapshot, {});
+    const picture = await snapshotAll();
     expect(picture.distinctEmails).toBe(2);
     expect(picture.missingFromSupporters).toBe(0);
     expect(picture.supporters).toEqual({
@@ -474,7 +531,6 @@ describe("supporters", () => {
       notOptedIn: 1,
       suppressed: 0,
     });
-    expect(JSON.stringify(picture)).not.toContain("@");
     const blast = await t.query(internal.supporters.emailableRecipients, {
       cursor: null,
     });
@@ -607,6 +663,13 @@ describe("supporters", () => {
     expect(await rows()).toHaveLength(1);
     expect(
       await t.mutation(internal.supporters.undoBackfill, { runStartedAt: RUN }),
+    ).toMatchObject({ deleted: 0, isDone: true });
+    expect(await rows()).toHaveLength(1);
+    expect(
+      await t.mutation(internal.supporters.undoBackfill, {
+        runStartedAt: RUN,
+        apply: true,
+      }),
     ).toMatchObject({ deleted: 1, isDone: true });
     expect(await rows()).toEqual([]);
     await backfillAll(false);
@@ -618,6 +681,28 @@ describe("supporters", () => {
     expect(await supporter("ada@example.org")).toMatchObject({
       suppressed: true,
     });
+  });
+
+  it("keeps a form-written supporter whose stamp predates the backfill", async () => {
+    await t.mutation(api.intake.registerInterest, {
+      topic: "membership",
+      email: "ada@example.org",
+    });
+    await t.run(async (ctx) => {
+      const row = (await ctx.db.query("supporters").collect())[0];
+      await ctx.db.patch(row._id, { updatedAt: 1_600_000_000_000 });
+    });
+    await backfillAll(false);
+    expect((await supporter("ada@example.org")).updatedAt).toBe(
+      1_600_000_000_000,
+    );
+    await expect(
+      t.mutation(internal.supporters.undoBackfill, {
+        runStartedAt: RUN,
+        apply: true,
+      }),
+    ).rejects.toThrow("LIVE_WRITES");
+    expect(await rows()).toHaveLength(1);
   });
 
   it("refreshes contact fields from a profile save and keeps an old address", async () => {

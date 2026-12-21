@@ -23,7 +23,7 @@ Add an admin (add `--prod` for the live deployment):
 npx convex run admin:addAdmin '{"email":"organizer@example.org"}'
 ```
 
-The page and `progress.summary` both refuse anyone who is not an admin while the campaign is unpublished. `progress.summary` returns only per-district counts, totals and goal progress. It never returns `signupId`, `userId`, names, emails, ZIPs, or rows from `signups` or `reports`.
+The page and `progress.summary` both refuse anyone who is not an admin while the campaign is unpublished. `progress.summary` reads the denormalized `progressCounts` row and returns only per-district counts, totals and goal progress. It never loads the `calls` table, and it never returns `signupId`, `userId`, names, emails, ZIPs, or rows from `signups` or `reports`. `forms.addCall` updates those totals when a call is logged. After this change first ships, run `npx convex run admin:rebuildProgressCounts` so earlier calls are included. An hourly job rebuilds the same totals.
 
 While `progressPublic` in `lib/site.ts` is `false`:
 

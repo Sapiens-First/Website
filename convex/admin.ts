@@ -1,5 +1,6 @@
 import { v } from "convex/values";
 import { internalMutation, internalQuery } from "./_generated/server";
+import { internal } from "./_generated/api";
 
 export const pendingReports = internalQuery({
   args: {},
@@ -58,6 +59,16 @@ export const setProgressPublic = internalMutation({
         step: 100,
       });
     return { ok: true, public: next };
+  },
+});
+
+export const rebuildProgressCounts = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    await ctx.scheduler.runAfter(0, internal.progress.rebuildCounts, {
+      cursor: null,
+    });
+    return { ok: true };
   },
 });
 

@@ -155,34 +155,36 @@ describe("progress Convex access", () => {
         page: "take-action",
       }),
     );
-    await t.run(async (ctx) => {
-      await ctx.db.insert("calls", {
-        kind: "call",
-        office: "Assembly",
-        district: 57,
-        official: "Secret Name",
-        signupId,
-        userId: auth.userId ?? undefined,
-      });
-      await ctx.db.insert("calls", {
-        kind: "click",
-        office: "Assembly",
-        district: 57,
-        official: "Secret Name",
-        signupId,
-      });
-      await ctx.db.insert("calls", {
-        kind: "call",
-        office: "Governor",
-        district: null,
-        official: "Xavier Becerra (email)",
-      });
-      await ctx.db.insert("calls", {
-        kind: "call",
-        office: "Senate",
-        district: 33,
-        official: "Secret Senator",
-      });
+    const log = {
+      official: "Secret Name",
+      signup: signupId,
+      elapsed: 5000,
+    };
+    await t.mutation(api.forms.addCall, {
+      ...log,
+      kind: "call",
+      office: "assembly",
+      district: "57",
+    });
+    await t.mutation(api.forms.addCall, {
+      ...log,
+      kind: "click",
+      office: "assembly",
+      district: "57",
+    });
+    await t.mutation(api.forms.addCall, {
+      kind: "call",
+      office: "governor",
+      district: "",
+      official: "Xavier Becerra (email)",
+      elapsed: 5000,
+    });
+    await t.mutation(api.forms.addCall, {
+      kind: "call",
+      office: "senate",
+      district: "33",
+      official: "Secret Senator",
+      elapsed: 5000,
     });
     const summary = await t.query(api.progress.summary, {});
     expect(summary.confirmedCalls).toBe(3);
@@ -210,14 +212,13 @@ describe("progress Convex access", () => {
     expect(
       await t.mutation(api.progress.setGoal, { startGoal: 40, step: 20 }),
     ).toEqual({ startGoal: 40, step: 20 });
-    await t.run((ctx) =>
-      ctx.db.insert("calls", {
-        kind: "call",
-        office: "Governor",
-        district: null,
-        official: "Xavier Becerra (email)",
-      }),
-    );
+    await t.mutation(api.forms.addCall, {
+      kind: "call",
+      office: "governor",
+      district: "",
+      official: "Xavier Becerra (email)",
+      elapsed: 5000,
+    });
     expect((await t.query(api.progress.summary, {})).goal).toEqual({
       startGoal: 40,
       step: 20,
@@ -236,6 +237,25 @@ describe("progress Convex access", () => {
     await expect(
       t.mutation(api.progress.setGoal, { startGoal: 10, step: 10 }),
     ).rejects.toThrow();
+  });
+
+  it("rebuilds aggregate counts from existing call rows", async () => {
+    await seedAdmin();
+    await t.run((ctx) =>
+      ctx.db.insert("calls", {
+        kind: "call",
+        office: "Assembly",
+        district: 12,
+        official: "Secret Name",
+      }),
+    );
+    expect((await t.query(api.progress.summary, {})).confirmedCalls).toBe(0);
+    await t.mutation(internal.progress.rebuildCounts, { cursor: null });
+    await t.finishInProgressScheduledFunctions();
+    const summary = await t.query(api.progress.summary, {});
+    expect(summary.confirmedCalls).toBe(1);
+    expect(summary.assembly.find((row) => row.district === 12)?.calls).toBe(1);
+    expect(JSON.stringify(summary)).not.toContain("Secret");
   });
 
   it("adds an admin from the CLI helper", async () => {

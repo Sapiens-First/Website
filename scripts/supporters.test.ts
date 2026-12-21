@@ -661,14 +661,26 @@ describe("supporters", () => {
     );
     await backfillAll(false);
     expect(await rows()).toHaveLength(1);
-    expect(
-      await t.mutation(internal.supporters.undoBackfill, { runStartedAt: RUN }),
-    ).toMatchObject({ deleted: 0, isDone: true });
+    await expect(
+      t.mutation(internal.supporters.undoBackfill, {
+        runStartedAt: RUN,
+        apply: true,
+      }),
+    ).rejects.toThrow("SCAN_REQUIRED");
     expect(await rows()).toHaveLength(1);
+    const scan = await t.mutation(internal.supporters.undoBackfill, {
+      runStartedAt: RUN,
+    });
+    expect(scan).toMatchObject({
+      deleted: 0,
+      isDone: true,
+      cursor: `sealed:${RUN}`,
+    });
     expect(
       await t.mutation(internal.supporters.undoBackfill, {
         runStartedAt: RUN,
         apply: true,
+        cursor: scan.cursor,
       }),
     ).toMatchObject({ deleted: 1, isDone: true });
     expect(await rows()).toEqual([]);
@@ -697,12 +709,32 @@ describe("supporters", () => {
       1_600_000_000_000,
     );
     await expect(
+      t.mutation(internal.supporters.undoBackfill, { runStartedAt: RUN }),
+    ).rejects.toThrow("LIVE_WRITES");
+    expect(await rows()).toHaveLength(1);
+  });
+
+  it("does not delete an earlier page when a later page has an unsubscribe", async () => {
+    await t.run(async (ctx) => {
+      for (let index = 0; index < 101; index += 1)
+        await ctx.db.insert("interests", {
+          interest: "membership",
+          email: `person${index}@example.org`,
+          createdAt: 1_600_000_000_000,
+        });
+    });
+    await backfillAll(false);
+    expect(await rows()).toHaveLength(101);
+    const token = (await supporter("person100@example.org")).unsubscribeToken;
+    await t.mutation(api.supporters.unsubscribeByToken, { token });
+    await expect(
       t.mutation(internal.supporters.undoBackfill, {
         runStartedAt: RUN,
         apply: true,
+        cursor: `sealed:${RUN}`,
       }),
     ).rejects.toThrow("LIVE_WRITES");
-    expect(await rows()).toHaveLength(1);
+    expect(await rows()).toHaveLength(101);
   });
 
   it("refreshes contact fields from a profile save and keeps an old address", async () => {
@@ -824,6 +856,42 @@ describe("supporters", () => {
     });
   });
 
+  it("refreshes a profile email that differed from the account email", async () => {
+    const userId = await t.run(async (ctx) => {
+      const id = await ctx.db.insert("users", {
+        legacyId: "user-9",
+        email: "account@example.org",
+        name: "Ada",
+      });
+      await ctx.db.insert("profiles", {
+        userId: id,
+        legacyId: "user-9",
+        primaryEmail: "profile@example.org",
+        fullName: "Ada Lovelace",
+        createdAt: 1_600_000_000_000,
+        updatedAt: 1_600_000_000_000,
+      });
+      return id;
+    });
+    await backfillAll(false);
+    await t.mutation(internal.users.onGoogleSignIn, {
+      ...google("g-9", "new@example.org"),
+      userId,
+    });
+    expect(await supporter("profile@example.org")).toMatchObject({
+      sources: [],
+    });
+    expect((await supporter("profile@example.org")).userId).toBeUndefined();
+    expect((await supporter("profile@example.org")).profileId).toBeUndefined();
+    expect((await supporter("account@example.org")).userId).toBeUndefined();
+    expect(await supporter("new@example.org")).toMatchObject({
+      userId,
+      sources: ["member:profile"],
+      name: "Ada Lovelace",
+      consent: "not-opted-in",
+    });
+  });
+
   it("opts a sign-up in and ignores a bot", async () => {
     await t.mutation(api.forms.addSignup, {
       first: "Ada",
@@ -838,6 +906,21 @@ describe("supporters", () => {
       emailable: true,
       name: "Ada Lovelace",
       zip: "94103",
+    });
+    const signupToken = (await supporter("ada@example.org")).unsubscribeToken;
+    await t.mutation(api.supporters.unsubscribeByToken, { token: signupToken });
+    await ageUnsubscribe("ada@example.org");
+    await t.mutation(api.forms.addSignup, {
+      first: "Ada",
+      last: "Lovelace",
+      email: "ada@example.org",
+      zip: "94103",
+      elapsed: 2000,
+    });
+    expect(await supporter("ada@example.org")).toMatchObject({
+      consent: "opted-in",
+      emailable: true,
+      suppressed: false,
     });
     await t.mutation(api.forms.addSignup, {
       first: "Bot",

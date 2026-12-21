@@ -32,12 +32,19 @@ async function syncEmail(
   const holders = await usersWithEmail(ctx, email);
   if (holders.some((holder) => holder._id !== user._id)) return;
   const previous = user.email;
-  await ctx.db.patch(user._id, { email });
   const member = await profileByUser(ctx, user._id);
-  if (member && member.primaryEmail !== email)
+  const previousPrimary = member?.primaryEmail;
+  await ctx.db.patch(user._id, { email });
+  if (member && previousPrimary !== email)
     await ctx.db.patch(member._id, { primaryEmail: email });
   await upsertSupporter(ctx, { email, live: false });
   if (previous) await upsertSupporter(ctx, { email: previous, live: false });
+  if (
+    previousPrimary &&
+    previousPrimary !== email &&
+    previousPrimary !== previous
+  )
+    await upsertSupporter(ctx, { email: previousPrimary, live: false });
 }
 
 export const createGoogleUser = internalMutation({

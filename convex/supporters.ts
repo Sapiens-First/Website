@@ -1137,23 +1137,37 @@ export const undoBackfill = internalMutation({
     isDone: v.boolean(),
   }),
   handler: async (ctx, args) => {
+    const seal = `sealed:${args.runStartedAt}`;
+    if (args.apply === true) {
+      if (args.cursor !== seal)
+        throw new ConvexError({ code: "SCAN_REQUIRED" });
+      let cursor: string | null = null;
+      const ids: Array<Id<"supporters">> = [];
+      for (let guard = 0; guard < 1000; guard += 1) {
+        const page = await ctx.db.query("supporters").paginate({
+          cursor,
+          numItems: 100,
+        });
+        if (page.page.some((row) => !ownedByRun(row, args.runStartedAt)))
+          throw new ConvexError({ code: "LIVE_WRITES" });
+        for (const row of page.page) ids.push(row._id);
+        if (!page.isDone) {
+          cursor = page.continueCursor;
+          continue;
+        }
+        for (const id of ids) await ctx.db.delete("supporters", id);
+        return { deleted: ids.length, cursor: seal, isDone: true };
+      }
+      throw new ConvexError({ code: "UNDO_TOO_LARGE" });
+    }
     const page = await ctx.db.query("supporters").paginate({
       cursor: args.cursor ?? null,
       numItems: 100,
     });
     if (page.page.some((row) => !ownedByRun(row, args.runStartedAt)))
       throw new ConvexError({ code: "LIVE_WRITES" });
-    if (args.apply !== true)
-      return {
-        deleted: 0,
-        cursor: page.continueCursor,
-        isDone: page.isDone,
-      };
-    for (const row of page.page) await ctx.db.delete("supporters", row._id);
-    return {
-      deleted: page.page.length,
-      cursor: page.continueCursor,
-      isDone: page.isDone,
-    };
+    if (!page.isDone)
+      return { deleted: 0, cursor: page.continueCursor, isDone: false };
+    return { deleted: 0, cursor: seal, isDone: true };
   },
 });

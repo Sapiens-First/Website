@@ -121,6 +121,7 @@ async function writeCounts(
     ready: boolean;
     rebuildId?: string;
     rebuildStartedAt?: number;
+    rebuildAfter?: number;
   },
 ) {
   const row = await countsRow(ctx, key);
@@ -129,23 +130,36 @@ async function writeCounts(
     ready: extra.ready,
     rebuildId: extra.rebuildId,
     rebuildStartedAt: extra.rebuildStartedAt,
+    rebuildAfter: extra.rebuildAfter,
   };
   if (row) await ctx.db.patch(row._id, value);
   else await ctx.db.insert("progressCounts", { key, ...value });
 }
 
-async function startRebuild(ctx: MutationCtx) {
-  const staging = await countsRow(ctx, REBUILD_KEY);
-  const active =
+function rebuildActive(
+  staging: {
+    ready: boolean;
+    rebuildId?: string;
+    rebuildStartedAt?: number;
+  } | null,
+) {
+  return (
     !!staging?.rebuildId &&
     !staging.ready &&
-    Date.now() - (staging.rebuildStartedAt ?? 0) < REBUILD_STALE_MS;
-  if (active) return staging.rebuildId;
+    Date.now() - (staging.rebuildStartedAt ?? 0) < REBUILD_STALE_MS
+  );
+}
+
+async function startRebuild(ctx: MutationCtx) {
+  const staging = await countsRow(ctx, REBUILD_KEY);
+  if (rebuildActive(staging)) return staging?.rebuildId;
+  const latest = await ctx.db.query("calls").order("desc").take(1);
   const rebuildId = crypto.randomUUID();
   await writeCounts(ctx, REBUILD_KEY, emptyCounts(), {
     ready: false,
     rebuildId,
     rebuildStartedAt: Date.now(),
+    rebuildAfter: latest[0]?._creationTime ?? Date.now(),
   });
   await ctx.scheduler.runAfter(0, internal.progress.rebuildCounts, {
     cursor: null,
@@ -155,6 +169,18 @@ async function startRebuild(ctx: MutationCtx) {
 }
 
 export async function recordCall(ctx: MutationCtx, row: CallRow) {
+  const staging = await countsRow(ctx, REBUILD_KEY);
+  if (staging && rebuildActive(staging)) {
+    const counts = snapshot(staging);
+    applyCall(counts, row);
+    await writeCounts(ctx, REBUILD_KEY, counts, {
+      ready: false,
+      rebuildId: staging.rebuildId,
+      rebuildStartedAt: staging.rebuildStartedAt,
+      rebuildAfter: staging.rebuildAfter,
+    });
+    return;
+  }
   const existing = await countsRow(ctx, COUNTS_KEY);
   if (existing?.ready) {
     const counts = snapshot(existing);
@@ -334,11 +360,16 @@ export const rebuildCounts = internalMutation({
       .query("calls")
       .paginate({ cursor: nextCursor, numItems: REBUILD_PAGE });
     const counts = snapshot(staging);
-    for (const row of page.page) applyCall(counts, row);
+    const cutoff = staging.rebuildAfter;
+    for (const row of page.page) {
+      if (cutoff !== undefined && row._creationTime > cutoff) continue;
+      applyCall(counts, row);
+    }
     await writeCounts(ctx, REBUILD_KEY, counts, {
       ready: false,
       rebuildId,
       rebuildStartedAt: staging.rebuildStartedAt,
+      rebuildAfter: cutoff,
     });
     if (!page.isDone) {
       await ctx.scheduler.runAfter(0, internal.progress.rebuildCounts, {

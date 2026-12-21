@@ -169,6 +169,7 @@ async function startRebuild(ctx: MutationCtx) {
     rebuildId,
     rebuildStartedAt: Date.now(),
     rebuildAfter: latest[0]?._creationTime ?? Date.now(),
+    rebuildCursor: null,
   });
   await ctx.scheduler.runAfter(0, internal.progress.rebuildCounts, {
     cursor: null,
@@ -366,10 +367,8 @@ export const rebuildCounts = internalMutation({
     const staging = await countsRow(ctx, REBUILD_KEY);
     if (!rebuildId || !staging || staging.rebuildId !== rebuildId)
       return { ok: true as const, isDone: true, skipped: true };
-    if (
-      staging.rebuildCursor !== undefined &&
-      staging.rebuildCursor === nextCursor
-    )
+    const expected = staging.rebuildCursor ?? null;
+    if (expected !== nextCursor)
       return { ok: true as const, isDone: staging.ready, skipped: true };
     const page = await ctx.db
       .query("calls")
@@ -380,14 +379,14 @@ export const rebuildCounts = internalMutation({
       if (cutoff !== undefined && row._creationTime > cutoff) continue;
       applyCall(counts, row);
     }
-    await writeCounts(ctx, REBUILD_KEY, counts, {
-      ready: false,
-      rebuildId,
-      rebuildStartedAt: staging.rebuildStartedAt,
-      rebuildAfter: cutoff,
-      rebuildCursor: nextCursor,
-    });
     if (!page.isDone) {
+      await writeCounts(ctx, REBUILD_KEY, counts, {
+        ready: false,
+        rebuildId,
+        rebuildStartedAt: staging.rebuildStartedAt,
+        rebuildAfter: cutoff,
+        rebuildCursor: page.continueCursor,
+      });
       await ctx.scheduler.runAfter(0, internal.progress.rebuildCounts, {
         cursor: page.continueCursor,
         rebuildId,

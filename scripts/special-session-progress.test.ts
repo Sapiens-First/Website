@@ -27,6 +27,7 @@ import {
   saveProgressGoal,
   saveProgressPublic,
 } from "@/app/(site)/action/progress/actions";
+import { passesBotCheck } from "@/lib/validation";
 
 vi.mock("react", async (importOriginal) => ({
   ...(await importOriginal<typeof import("react")>()),
@@ -41,6 +42,10 @@ vi.mock("@/lib/convex", async (importOriginal) =>
 vi.mock("@convex-dev/auth/server", async (importOriginal) =>
   (await import("./fakes")).convexAuthServer(importOriginal),
 );
+vi.mock("@/lib/validation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/validation")>()),
+  passesBotCheck: vi.fn(async () => true),
+}));
 
 let t: ReturnType<typeof backend>;
 
@@ -366,6 +371,58 @@ describe("progress Convex access", () => {
     expect((await t.query(api.progress.summary, {})).confirmedCalls).toBe(501);
   });
 
+  it("ignores an earlier rebuild page after the cursor has moved", async () => {
+    await seedAdmin();
+    await t.run(async (ctx) => {
+      for (let i = 0; i < 501; i += 1)
+        await ctx.db.insert("calls", {
+          kind: "call",
+          office: "Governor",
+          district: null,
+          official: "Xavier Becerra (email)",
+        });
+    });
+    await t.mutation(internal.progress.rebuildCounts, {});
+    const staging = await t.run((ctx) =>
+      ctx.db
+        .query("progressCounts")
+        .withIndex("by_key", (q) => q.eq("key", "special-session-rebuild"))
+        .unique(),
+    );
+    const rebuildId = staging?.rebuildId ?? "";
+    await t.mutation(internal.progress.rebuildCounts, {
+      cursor: null,
+      rebuildId,
+    });
+    const moved = await t.run((ctx) =>
+      ctx.db
+        .query("progressCounts")
+        .withIndex("by_key", (q) => q.eq("key", "special-session-rebuild"))
+        .unique(),
+    );
+    expect(moved?.rebuildCursor).toEqual(expect.any(String));
+    expect(
+      await t.mutation(internal.progress.rebuildCounts, {
+        cursor: null,
+        rebuildId,
+      }),
+    ).toMatchObject({ skipped: true, isDone: false });
+    await t.mutation(internal.progress.rebuildCounts, {
+      cursor: moved?.rebuildCursor,
+      rebuildId,
+    });
+    expect(
+      await t.mutation(internal.progress.rebuildCounts, {
+        cursor: null,
+        rebuildId,
+      }),
+    ).toMatchObject({ skipped: true });
+    vi.useFakeTimers();
+    await t.finishAllScheduledFunctions(() => vi.runAllTimers());
+    vi.useRealTimers();
+    expect((await t.query(api.progress.summary, {})).confirmedCalls).toBe(501);
+  });
+
   it("adds an admin from the CLI helper", async () => {
     await t.mutation(internal.admin.addAdmin, {
       email: "Admin@Example.org",
@@ -393,6 +450,25 @@ describe("admin progress actions", () => {
       startGoal: 80,
       step: 40,
     });
+  });
+
+  it("rejects bots before saving a goal or the public switch", async () => {
+    vi.mocked(passesBotCheck).mockResolvedValueOnce(false);
+    expect(
+      await saveProgressGoal(
+        { message: "" },
+        form({ startGoal: "80", step: "40" }),
+      ),
+    ).toEqual({ message: "Something went wrong. Please try again." });
+    vi.mocked(passesBotCheck).mockResolvedValueOnce(false);
+    expect(
+      await saveProgressPublic({ message: "" }, form({ public: "true" })),
+    ).toEqual({ message: "Something went wrong. Please try again." });
+    expect(convex.called("progress:setGoal")).toEqual([]);
+    expect(convex.called("progress:setPublic")).toEqual([]);
+    expect(readFileSync("instrumentation-client.ts", "utf8")).toContain(
+      '"/action/progress"',
+    );
   });
 
   it("rejects a bad goal and a failed public switch", async () => {

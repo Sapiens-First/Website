@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   Table,
@@ -14,7 +15,7 @@ import {
 } from "@/components/ui/table";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Heading } from "@/components/shared/heading";
-import { Text } from "@/components/shared/text";
+import { Eyebrow, Text } from "@/components/shared/text";
 import districtMaps from "@/lib/action/district-maps.json";
 import {
   callFill,
@@ -232,16 +233,15 @@ export function ProgressBoard({
           District breakdown
         </Heading>
         <div className="flex flex-col gap-3 md:flex-row md:items-end">
-          <label className="flex min-w-0 flex-1 flex-col gap-2">
-            <Text as="span" size="sm" className="font-bold">
-              Search districts
-            </Text>
+          <Field className="min-w-0 flex-1">
+            <FieldLabel htmlFor="district-search">Search districts</FieldLabel>
             <Input
+              id="district-search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="District, name, or party"
             />
-          </label>
+          </Field>
           <ToggleGroup
             type="single"
             variant="chip"
@@ -344,9 +344,7 @@ function Stat({
 }) {
   return (
     <Card size="sm">
-      <Text size="sm" tone="muted" className="font-bold uppercase">
-        {label}
-      </Text>
+      <Eyebrow tone="muted">{label}</Eyebrow>
       <Heading as="p" size="md">
         {value}
       </Heading>
@@ -388,7 +386,7 @@ function DistrictMap({
       </div>
       <svg
         viewBox={maps.viewBox}
-        role="img"
+        role="group"
         aria-label={`California ${title} districts colored by confirmed calls`}
         className="h-auto w-full border-2 border-border-strong bg-card"
       >
@@ -407,7 +405,7 @@ function DistrictMap({
               aria-label={`${title} District ${shape.district}, ${row?.name ?? "Unknown"}, ${calls} confirmed calls`}
               className={cn(
                 callFill(calls, max),
-                "cursor-pointer stroke-border-strong outline-none hover:stroke-2 focus-visible:stroke-2",
+                "cursor-pointer stroke-border-strong hover:stroke-2 focus-visible:stroke-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 isActive ? "stroke-2" : "stroke-1",
               )}
               onMouseEnter={() => setHover(shape.district)}

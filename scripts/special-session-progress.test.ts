@@ -307,6 +307,7 @@ describe("admin-only progress route", () => {
     expect(hidden.headers.get("x-middleware-rewrite")).toBe(
       "https://sapiensfirst.org/404",
     );
+    expect(hidden.headers.get("Cache-Control")).toBe("private, no-store");
   });
 
   it("answers visitors who are not admins with not found", async () => {

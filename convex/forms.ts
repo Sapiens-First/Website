@@ -2,6 +2,7 @@ import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { currentMember } from "./model";
+import { recordCall } from "./progress";
 
 export const ACTION_TYPES = [
   "Lobby meeting",
@@ -135,6 +136,7 @@ export const addCall = mutation({
       ...(signup ? { signupId: signup._id } : {}),
       ...(member ? { userId: member.user._id } : {}),
     });
+    await recordCall(ctx, { kind: a.kind, office, district: d });
     return { ok: true };
   },
 });

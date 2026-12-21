@@ -167,6 +167,30 @@ export default defineSchema({
     startGoal: v.number(),
     step: v.number(),
   }).index("by_key", ["key"]),
+  progressCounts: defineTable({
+    key: v.union(
+      v.literal("special-session"),
+      v.literal("special-session-rebuild"),
+    ),
+    confirmedCalls: v.number(),
+    clicks: v.number(),
+    governorCalls: v.number(),
+    governorClicks: v.number(),
+    assembly: v.array(
+      v.object({
+        district: v.number(),
+        calls: v.number(),
+        clicks: v.number(),
+      }),
+    ),
+    senate: v.array(
+      v.object({
+        district: v.number(),
+        calls: v.number(),
+        clicks: v.number(),
+      }),
+    ),
+  }).index("by_key", ["key"]),
   reports: defineTable({
     zip: v.string(),
     assembly: district,

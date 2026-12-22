@@ -44,7 +44,7 @@ Campaign text is a public demand made in Sapiens First's name, so maintainers re
 - Atlas stays out of the menu, footer, sitemap and robots allow rules while `atlasPublic` in `lib/flags.ts` is `false`. `proxy.ts` rewrites its routes to the site 404. Set the flag to `true`, and set `dynamic` in `app/(site)/atlas/me/page.tsx` back to `"force-dynamic"`, to publish it.
 - Campaigns stay unpublished while `campaignsPublic` in `lib/flags.ts` is `false`. `proxy.ts` rewrites `/campaigns` and everything under it to the site 404, the pages call `notFound()`, and the sitemap, robots file and Circle page omit them. The campaign pages stay in `app/(site)/campaigns`. Set `campaignsPublic` to `true` to publish them again, then update the tests that expect them to stay hidden.
 - Do not link to the handbook or add a public `/learn` page. That address stays unpublished while `learnPublic` in `lib/flags.ts` is `false` and returns 404. The registry holds menu and sitemap fields for `/learn`, and they stay unused while the flag is `false`.
-- `/brand` is an internal review of the voter-facing house style. It is registered in `lib/routes.ts` with no `nav` entry and no sitemap number, and the page sets `robots: { index: false, follow: false }`. Do not add it to the menu, footer or sitemap.
+- `/brand` is the internal house style, and `/brand/reference` holds retired colors, rule codes, and agent notes. Both are registered in `lib/routes.ts` with no `nav` entry and no sitemap number, and both pages set `robots: { index: false, follow: false }`. Do not add either to the menu, footer, or sitemap.
 
 ## The Policy page
 

@@ -110,6 +110,7 @@ export const siteRoutes: readonly SiteRoute[] = [
     sitemap: 17,
     nav: { group: "Resources", label: "Privacy", order: 3 },
   },
+  { path: "/brand", published: true },
 ];
 
 export function isPublished(path: string) {

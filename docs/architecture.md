@@ -40,6 +40,7 @@ Keep feature work in the matching files. Put a feature's tests in `scripts/<feat
 | Supporter list                                 | `convex/supporters.ts`, kept in sync from intake, sign-ups, imports, profiles and sign-in |
 | Journey model                              | `app/(site)/journey`, `lib/journey-model.ts`, `components/pages/growth-journey.tsx`                   |
 | SEO and sharing                            | `pageMetadata()` in `lib/site.ts`, `lib/routes.ts`, `app/sitemap.ts`, `app/robots.ts` |
+| Brand preview                              | `app/(site)/brand`, `components/pages/brand.tsx`. Internal review only: no menu, footer or sitemap entry, and the page sets `robots` noindex |
 | Errors and loading                         | `error.tsx`, `loading.tsx` and `not-found.tsx` in `app`                                               |
 
 ## Request flow

@@ -102,9 +102,14 @@ jobs:
           failed=0
           while IFS=$'\t' read -r pull_number head_sha merge_sha; do
             echo "PR #${pull_number}: comparing reviewed head ${head_sha} with squash merge ${merge_sha}"
-            if scripts/pr-merge-matches-review.sh "${REPO}" "${head_sha}" "${merge_sha}"; then
+            set +e
+            output="$(scripts/pr-merge-matches-review.sh "${REPO}" "${head_sha}" "${merge_sha}")"
+            rc=$?
+            set -e
+            printf '%s\n' "${output}"
+            if [[ "${rc}" -eq 0 ]]; then
               echo "PR #${pull_number}: merged diff matches the reviewed head."
-            else
+            elif [[ "${rc}" -eq 1 && "${output}" == DIFFERS* ]]; then
               echo "::error::PR #${pull_number}: squash-merged diff does not match reviewed head ${head_sha}."
               failed=1
               COMMENT_BODY="$(printf 'Staff auto-merge squash-merged this pull request, but the merged diff does not match the reviewed head `%s` (merge `%s`). See the Staff Auto-Merge workflow log for the differing lines.' "${head_sha}" "${merge_sha}")"
@@ -115,6 +120,9 @@ jobs:
                 "https://api.github.com/repos/${REPO}/issues/${pull_number}/comments" \
                 -d "$(COMMENT_BODY="${COMMENT_BODY}" python3 -c 'import json,os; print(json.dumps({"body": os.environ["COMMENT_BODY"]}))')" \
                 >/dev/null || echo "::warning::PR #${pull_number}: could not post the merged-diff warning comment."
+            else
+              echo "::error::PR #${pull_number}: merged-diff verification failed to run (exit ${rc}); diff not verified."
+              failed=1
             fi
           done < <(MERGED="${MERGED}" python3 -c 'import json,os
 for item in json.loads(os.environ["MERGED"]):

@@ -1,14 +1,4 @@
 #!/usr/bin/env bash
-# pr-merge-matches-review.sh <owner/repo> <reviewed_sha> <merge_sha_or_pr_number>
-#
-# Compare the reviewed head's diff against its merge base with main to the
-# diff the merge actually introduced (merge commit vs its first parent).
-# If the third argument is not on main (for example a rebased PR head),
-# compare that head against its merge base with main instead.
-# A pull request number is resolved to its merge commit when merged, else its head.
-#
-# Index lines and hunk offsets are ignored. Prints MATCH, or DIFFERS plus
-# the differing lines.
 set -euo pipefail
 
 if [[ $# -ne 3 ]]; then
@@ -27,12 +17,12 @@ if [[ -n "${GITHUB_TOKEN:-}" ]]; then
 fi
 
 gh_json() {
-  curl -sS -f "${AUTH_ARGS[@]}" -H "Accept: application/vnd.github+json" -H "$UA" "$1"
+  curl -sS -f "${AUTH_ARGS[@]}" -H "Accept: application/vnd.github+json" -H "$UA" "$1" || exit 2
 }
 
 gh_diff() {
   curl -sS -f "${AUTH_ARGS[@]}" -H "Accept: application/vnd.github.diff" -H "$UA" \
-    "${API}/compare/${1}...${2}"
+    "${API}/compare/${1}...${2}" || exit 2
 }
 
 normalize_diff() {
@@ -43,28 +33,28 @@ for line in sys.stdin:
         continue
     line = re.sub(r"^@@ -\d+(?:,\d+)? \+\d+(?:,\d+)? @@", "@@", line)
     sys.stdout.write(line)
-'
+' || exit 2
 }
 
 if [[ "$TARGET_ARG" =~ ^[0-9]+$ ]]; then
-  pr_json="$(gh_json "${API}/pulls/${TARGET_ARG}")"
-  TARGET="$(python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("merge_commit_sha") or d["head"]["sha"])' <<<"$pr_json")"
+  pr_json="$(gh_json "${API}/pulls/${TARGET_ARG}")" || exit 2
+  TARGET="$(python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("merge_commit_sha") or d["head"]["sha"])' <<<"$pr_json")" || exit 2
 else
   TARGET="$TARGET_ARG"
 fi
 
-reviewed_cmp="$(gh_json "${API}/compare/main...${REVIEWED}")"
-LEFT_BASE="$(python3 -c 'import json,sys; print(json.load(sys.stdin)["merge_base_commit"]["sha"])' <<<"$reviewed_cmp")"
+reviewed_cmp="$(gh_json "${API}/compare/main...${REVIEWED}")" || exit 2
+LEFT_BASE="$(python3 -c 'import json,sys; print(json.load(sys.stdin)["merge_base_commit"]["sha"])' <<<"$reviewed_cmp")" || exit 2
 
-target_commit="$(gh_json "${API}/commits/${TARGET}")"
-target_cmp="$(gh_json "${API}/compare/main...${TARGET}")"
-TARGET_FULL="$(python3 -c 'import json,sys; print(json.load(sys.stdin)["sha"])' <<<"$target_commit")"
-TARGET_PARENT="$(python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["parents"][0]["sha"] if d.get("parents") else "")' <<<"$target_commit")"
-TARGET_MERGE_BASE="$(python3 -c 'import json,sys; print(json.load(sys.stdin)["merge_base_commit"]["sha"])' <<<"$target_cmp")"
+target_commit="$(gh_json "${API}/commits/${TARGET}")" || exit 2
+target_cmp="$(gh_json "${API}/compare/main...${TARGET}")" || exit 2
+TARGET_FULL="$(python3 -c 'import json,sys; print(json.load(sys.stdin)["sha"])' <<<"$target_commit")" || exit 2
+TARGET_PARENT="$(python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["parents"][0]["sha"] if d.get("parents") else "")' <<<"$target_commit")" || exit 2
+TARGET_MERGE_BASE="$(python3 -c 'import json,sys; print(json.load(sys.stdin)["merge_base_commit"]["sha"])' <<<"$target_cmp")" || exit 2
 
 if [[ -z "$TARGET_PARENT" ]]; then
   echo "Could not read parents for ${TARGET}" >&2
-  exit 1
+  exit 2
 fi
 
 if [[ "$TARGET_MERGE_BASE" == "$TARGET_FULL" ]]; then
@@ -73,11 +63,11 @@ else
   RIGHT_BASE="$TARGET_MERGE_BASE"
 fi
 
-left_raw="$(gh_diff "$LEFT_BASE" "$REVIEWED")"
-right_raw="$(gh_diff "$RIGHT_BASE" "$TARGET")"
+left_raw="$(gh_diff "$LEFT_BASE" "$REVIEWED")" || exit 2
+right_raw="$(gh_diff "$RIGHT_BASE" "$TARGET")" || exit 2
 
-left_norm="$(printf '%s\n' "$left_raw" | normalize_diff)"
-right_norm="$(printf '%s\n' "$right_raw" | normalize_diff)"
+left_norm="$(printf '%s\n' "$left_raw" | normalize_diff)" || exit 2
+right_norm="$(printf '%s\n' "$right_raw" | normalize_diff)" || exit 2
 
 if [[ "$left_norm" == "$right_norm" ]]; then
   echo "MATCH"

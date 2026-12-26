@@ -21,7 +21,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+
       - name: Verify guards and squash-merge eligible staff PRs
+        id: merge
         uses: actions/github-script@v7
         with:
           script: |
@@ -34,6 +42,8 @@ jobs:
             const run = context.payload.workflow_run;
             const headSha = run.head_sha;
             const fullName = `${owner}/${repo}`;
+            const merged = [];
+            core.setOutput('merged', '[]');
 
             let numbers = (run.pull_requests || []).map(p => p.number);
             if (numbers.length === 0) {
@@ -74,7 +84,39 @@ jobs:
               try {
                 const res = await github.rest.pulls.merge({ owner, repo, pull_number, sha: pr.head.sha, merge_method: 'squash' });
                 core.info(`PR #${pull_number}: squash-merged by staff auto-merge (${res.data.sha}).`);
+                merged.push({ pull_number, head_sha: pr.head.sha, merge_sha: res.data.sha });
               } catch (e) {
                 core.warning(`PR #${pull_number}: merge refused by GitHub (${e.status}): ${e.message}`);
               }
             }
+            core.setOutput('merged', JSON.stringify(merged));
+
+      - name: Confirm squash-merge matches the reviewed head
+        if: ${{ steps.merge.outputs.merged != '' && steps.merge.outputs.merged != '[]' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MERGED: ${{ steps.merge.outputs.merged }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          failed=0
+          while IFS=$'\t' read -r pull_number head_sha merge_sha; do
+            echo "PR #${pull_number}: comparing reviewed head ${head_sha} with squash merge ${merge_sha}"
+            if scripts/pr-merge-matches-review.sh "${REPO}" "${head_sha}" "${merge_sha}"; then
+              echo "PR #${pull_number}: merged diff matches the reviewed head."
+            else
+              echo "::error::PR #${pull_number}: squash-merged diff does not match reviewed head ${head_sha}."
+              failed=1
+              COMMENT_BODY="$(printf 'Staff auto-merge squash-merged this pull request, but the merged diff does not match the reviewed head `%s` (merge `%s`). See the Staff Auto-Merge workflow log for the differing lines.' "${head_sha}" "${merge_sha}")"
+              curl -sS -f -X POST \
+                -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+                -H "Accept: application/vnd.github+json" \
+                -H "X-GitHub-Api-Version: 2022-11-28" \
+                "https://api.github.com/repos/${REPO}/issues/${pull_number}/comments" \
+                -d "$(COMMENT_BODY="${COMMENT_BODY}" python3 -c 'import json,os; print(json.dumps({"body": os.environ["COMMENT_BODY"]}))')" \
+                >/dev/null || echo "::warning::PR #${pull_number}: could not post the merged-diff warning comment."
+            fi
+          done < <(MERGED="${MERGED}" python3 -c 'import json,os
+for item in json.loads(os.environ["MERGED"]):
+    print("%s\t%s\t%s" % (item["pull_number"], item["head_sha"], item["merge_sha"]))')
+          exit "${failed}"

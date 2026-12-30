@@ -504,6 +504,114 @@ describe("progress Convex access", () => {
     });
   });
 
+  it("still treats a current holder as admin after 100 ended assignments", async () => {
+    const userId = await seedMember(t, "admin-1");
+    await t.run(async (ctx) => {
+      await ctx.db.insert("clock", { key: "today", today: "2026-12-19" });
+      await ctx.db.insert("governance", {
+        publicId: "G-900",
+        name: "Website administrator",
+        type: "Role",
+        status: "Active",
+        hasTarget: false,
+      });
+      for (let i = 0; i < 100; i += 1)
+        await ctx.db.insert("assignments", {
+          legacyId: `ended-${i}`,
+          governanceId: "G-900",
+          profileLegacyId: `former-${i}`,
+          assignmentType: "Energizer",
+          startedAt: "2026-01-01",
+          endedAt: "2026-06-01",
+          createdAt: 0,
+          open: false,
+        });
+      await ctx.db.insert("assignments", {
+        legacyId: "admin-assignment",
+        governanceId: "G-900",
+        profileLegacyId: "admin-1",
+        assignmentType: "Energizer",
+        startedAt: "2026-01-01",
+        createdAt: 0,
+        open: true,
+      });
+    });
+    auth.userId = userId;
+    expect(await t.query(api.progress.access, {})).toMatchObject({
+      admin: true,
+      allowed: true,
+    });
+    await t.mutation(internal.admin.setWebsiteAdministrator, {
+      userId,
+      grant: true,
+    });
+    const current = await t.run(async (ctx) =>
+      (
+        await ctx.db
+          .query("assignments")
+          .withIndex("by_profile", (q) => q.eq("profileLegacyId", "admin-1"))
+          .collect()
+      ).filter((row) => row.governanceId === "G-900" && !row.endedAt),
+    );
+    expect(current).toHaveLength(1);
+  });
+
+  it("sees a second current holder past 100 ended assignments", async () => {
+    const first = await seedMember(t, "admin-1");
+    const second = await seedMember(t, "admin-3");
+    await t.run(async (ctx) => {
+      await ctx.db.insert("clock", { key: "today", today: "2026-12-19" });
+      await ctx.db.insert("governance", {
+        publicId: "G-900",
+        name: "Website administrator",
+        type: "Role",
+        status: "Active",
+        hasTarget: false,
+      });
+      for (let i = 0; i < 100; i += 1)
+        await ctx.db.insert("assignments", {
+          legacyId: `ended-${i}`,
+          governanceId: "G-900",
+          profileLegacyId: `former-${i}`,
+          assignmentType: "Energizer",
+          startedAt: "2026-01-01",
+          endedAt: "2026-06-01",
+          createdAt: 0,
+          open: false,
+        });
+      await ctx.db.insert("assignments", {
+        legacyId: "admin-assignment",
+        governanceId: "G-900",
+        profileLegacyId: "admin-1",
+        assignmentType: "Energizer",
+        startedAt: "2026-01-01",
+        createdAt: 0,
+        open: true,
+      });
+      await ctx.db.insert("assignments", {
+        legacyId: "admin-3-assignment",
+        governanceId: "G-900",
+        profileLegacyId: "admin-3",
+        assignmentType: "Energizer",
+        startedAt: "2026-01-01",
+        createdAt: 0,
+        open: true,
+      });
+    });
+    await t.mutation(internal.admin.setWebsiteAdministrator, {
+      userId: first,
+      grant: false,
+    });
+    auth.userId = first;
+    expect(await t.query(api.progress.access, {})).toMatchObject({
+      admin: false,
+    });
+    auth.userId = second;
+    expect(await t.query(api.progress.access, {})).toMatchObject({
+      admin: true,
+    });
+  });
+
   it("grants the role from the CLI helper and refuses to remove the last admin", async () => {
     const userId = await seedMember(t, "admin-2");
     await t.run((ctx) =>

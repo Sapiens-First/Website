@@ -2,6 +2,8 @@ import { v } from "convex/values";
 import { internalMutation, internalQuery } from "./_generated/server";
 import { internal } from "./_generated/api";
 import {
+  assignmentsByGovernance,
+  assignmentsByProfile,
   governanceByPublicId,
   isCurrent,
   profileByUser,
@@ -64,15 +66,9 @@ export const setWebsiteAdministrator = internalMutation({
       role.status !== "Active"
     )
       throw new Error("G-900 is not the active website administrator role.");
-    const assignments = await ctx.db
-      .query("assignments")
-      .withIndex("by_governance", (q) =>
-        q.eq("governanceId", websiteAdministratorRoleId),
-      )
-      .take(100);
-    const current = assignments.filter((row) => isCurrent(row, day));
-    const mine = current.filter(
-      (row) => row.profileLegacyId === profile.legacyId,
+    const mine = (await assignmentsByProfile(ctx, profile.legacyId)).filter(
+      (row) =>
+        row.governanceId === websiteAdministratorRoleId && isCurrent(row, day),
     );
     if (grant) {
       if (mine.length === 0)
@@ -89,8 +85,10 @@ export const setWebsiteAdministrator = internalMutation({
     }
     if (mine.length === 0)
       throw new Error("That user does not currently hold the role.");
-    const others = current.filter(
-      (row) => row.profileLegacyId !== profile.legacyId,
+    const others = (
+      await assignmentsByGovernance(ctx, websiteAdministratorRoleId)
+    ).filter(
+      (row) => row.profileLegacyId !== profile.legacyId && isCurrent(row, day),
     );
     if (others.length === 0)
       throw new Error("The last website administrator cannot be removed.");

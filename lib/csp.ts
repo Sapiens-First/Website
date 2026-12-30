@@ -1,8 +1,9 @@
 function connectSources() {
   const url = process.env.NEXT_PUBLIC_CONVEX_URL;
   if (!url) return "'self'";
-  const { host } = new URL(url);
-  return `'self' https://${host} wss://${host}`;
+  const parsed = new URL(url);
+  const socket = parsed.protocol === "https:" ? "wss" : "ws";
+  return `'self' ${parsed.protocol}//${parsed.host} ${socket}://${parsed.host}`;
 }
 
 export function contentSecurityPolicy(frameAncestors: "'self'" | "'none'") {

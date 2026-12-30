@@ -145,6 +145,13 @@ describe("account linking", () => {
       internal.users.createGoogleUser,
       google("g-1"),
     );
+    const googleLegacyId = await t.run(async (ctx) => {
+      const profile = await ctx.db
+        .query("profiles")
+        .withIndex("by_userId", (q) => q.eq("userId", googleUser))
+        .unique();
+      return profile?.legacyId;
+    });
     const emailUser = await t.mutation(
       internal.users.createEmailPasswordUser,
       emailPassword,
@@ -175,19 +182,44 @@ describe("account linking", () => {
       userId: emailUser,
     });
     const users = await t.run((ctx) => ctx.db.query("users").collect());
+    const profiles = await t.run((ctx) => ctx.db.query("profiles").collect());
     const emails = users.map((user) => user.email).filter(Boolean);
+    const googleMember = users.find((user) => user._id === googleUser);
+    const emailMember = users.find((user) => user._id === emailUser);
+    const googleProfile = profiles.find(
+      (profile) => profile.userId === googleUser,
+    );
+    const emailProfile = profiles.find(
+      (profile) => profile.userId === emailUser,
+    );
     expect(emails).toEqual(["ada@example.org"]);
-    expect(users.find((user) => user._id === emailUser)).toMatchObject({
+    expect(emailMember).toMatchObject({
       email: "ada@example.org",
       googleSubject: "g-1",
     });
+    expect(emailProfile?.legacyId).toBe(googleLegacyId);
+    expect(emailMember?.legacyId).toBe(googleLegacyId);
+    expect(googleProfile?.legacyId).not.toBe(googleLegacyId);
+    expect(googleMember?.email).toBeUndefined();
+  });
+
+  it("links Google sign-in to a pending email sign-up with the same address", async () => {
+    const t = authBackend();
+    const emailUser = await t.mutation(
+      internal.users.createEmailPasswordUser,
+      emailPassword,
+    );
+    await t.run((ctx) => ctx.db.patch(emailUser, { email: "ada@example.org" }));
     expect(
-      users.find((user) => user._id === googleUser)?.email,
-    ).toBeUndefined();
+      await t.mutation(internal.users.createGoogleUser, google("g-pending")),
+    ).toBe(emailUser);
+    expect(await t.run((ctx) => ctx.db.query("users").collect())).toHaveLength(
+      1,
+    );
   });
 
   it("links a later Google sign-in to the email member with the same address", async () => {
-    const t = backend();
+    const t = authBackend();
     const emailUser = await t.mutation(
       internal.users.createEmailPasswordUser,
       emailPassword,

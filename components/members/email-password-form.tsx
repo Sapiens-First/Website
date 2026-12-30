@@ -28,8 +28,10 @@ function errorMessage(code: string) {
     INVALID_EMAIL: "Enter a valid email address.",
     EMAIL_TAKEN:
       "This email already has an account. Sign in, or use Forgot password.",
-    EMAIL_NOT_FOUND: "No account uses that email address.",
-    USER_NOT_FOUND: "No account uses that email address.",
+    EMAIL_NOT_FOUND:
+      "If this address uses Google, continue with Google. Otherwise check the address or confirm your email first.",
+    USER_NOT_FOUND:
+      "That email or password is not right. If you joined with Google, continue with Google.",
     INVALID_CREDENTIALS: "That email or password is not right.",
     PASSWORD_TOO_SHORT: `Use at least ${minPasswordLength} characters.`,
     PASSWORD_TOO_LONG: "That password is too long.",

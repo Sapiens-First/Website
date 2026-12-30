@@ -172,17 +172,26 @@ async function linkEmailAccount(
     });
   const otherProfile = await profileByUser(ctx, other._id);
   const userProfile = await profileByUser(ctx, user._id);
-  if (otherProfile && userProfile && !userProfile.fullName) {
+  if (otherProfile && userProfile) {
+    const retired = crypto.randomUUID();
+    await ctx.db.patch(other._id, { legacyId: retired });
+    await ctx.db.patch(otherProfile._id, { legacyId: retired });
+    await ctx.db.patch(user._id, { legacyId: other.legacyId });
     await ctx.db.patch(userProfile._id, {
-      fullName: otherProfile.fullName,
-      countryCode: otherProfile.countryCode,
-      city: otherProfile.city,
-      region: otherProfile.region,
-      postalCode: otherProfile.postalCode,
-      phone: otherProfile.phone,
-      address: otherProfile.address,
-      agreementVersion: otherProfile.agreementVersion,
-      agreementAcceptedAt: otherProfile.agreementAcceptedAt,
+      legacyId: otherProfile.legacyId,
+      ...(userProfile.fullName
+        ? {}
+        : {
+            fullName: otherProfile.fullName,
+            countryCode: otherProfile.countryCode,
+            city: otherProfile.city,
+            region: otherProfile.region,
+            postalCode: otherProfile.postalCode,
+            phone: otherProfile.phone,
+            address: otherProfile.address,
+            agreementVersion: otherProfile.agreementVersion,
+            agreementAcceptedAt: otherProfile.agreementAcceptedAt,
+          }),
       primaryEmail: email,
       updatedAt: Date.now(),
     });

@@ -134,7 +134,20 @@ export const signUpWithEmailPassword = mutation({
         success: false as const,
         userError: { error: "EMAIL_TAKEN" as const },
       };
-    return await ctx.runMutation(api.auth.beginEmailPasswordSignUp, args);
+    const result = await ctx.runMutation(
+      api.auth.beginEmailPasswordSignUp,
+      args,
+    );
+    if (result.success) {
+      const pending = (await ctx.db.query("users").collect()).filter(
+        (user) => !user.email && !user.googleSubject,
+      );
+      const created = pending.sort(
+        (left, right) => right._creationTime - left._creationTime,
+      )[0];
+      if (created) await ctx.db.patch(created._id, { email });
+    }
+    return result;
   },
 });
 

@@ -20,6 +20,18 @@ describe("contentSecurityPolicy", () => {
     expect(policy).not.toContain("fonts.googleapis.com");
   });
 
+  it("allows a local Convex deployment over HTTP and WS", () => {
+    const previous = process.env.NEXT_PUBLIC_CONVEX_URL;
+    process.env.NEXT_PUBLIC_CONVEX_URL = "http://127.0.0.1:3210";
+    try {
+      expect(contentSecurityPolicy("'self'")).toContain(
+        "connect-src 'self' http://127.0.0.1:3210 ws://127.0.0.1:3210;",
+      );
+    } finally {
+      process.env.NEXT_PUBLIC_CONVEX_URL = previous;
+    }
+  });
+
   it("allows only the embeds the site uses", () => {
     const frames = contentSecurityPolicy("'self'")
       .split("; ")

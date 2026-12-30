@@ -132,6 +132,8 @@ export function EmailPasswordForm({ next }: { next: string }) {
       }
       router.push(`/onboarding?next=${encodeURIComponent(next)}`);
       router.refresh();
+    } catch {
+      setError("Something went wrong. Please try again.");
     } finally {
       setPreparingSignIn(false);
     }

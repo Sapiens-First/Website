@@ -83,6 +83,23 @@ describe("email password flag", () => {
     );
     expect(source).not.toMatch(/export const begin/);
   });
+
+  it("shows a retry message when the sign-in ticket request throws", async () => {
+    const source = await import("node:fs/promises").then((fs) =>
+      fs.readFile(
+        new URL(
+          "../components/members/email-password-form.tsx",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    expect(source).toContain("await beginSignIn({ email: parsedEmail })");
+    expect(source).toContain("Something went wrong. Please try again.");
+    expect(source).toMatch(
+      /await beginSignIn\(\{ email: parsedEmail \}\)[\s\S]*catch \{[\s\S]*Something went wrong\. Please try again\./,
+    );
+  });
 });
 
 describe("email password mail", () => {

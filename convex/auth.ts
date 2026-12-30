@@ -3,6 +3,7 @@ import { setupGoogle } from "@convex-dev/auth/methods/google/server";
 import { createFunctionHandle } from "convex/server";
 import { ConvexError, Infer, v } from "convex/values";
 import { components, internal } from "./_generated/api";
+import { COMMON_PASSWORDS_BY_LENGTH } from "../node_modules/@convex-dev/auth/src/components/password/commonPasswords.generated";
 import { env, mutation, query, type MutationCtx } from "./_generated/server";
 
 const signUpUserError = v.union(
@@ -79,6 +80,11 @@ function passwordProblem(password: string) {
     return { error: "PASSWORD_TOO_LONG" as const, maximumLength: 100 };
   if (password !== password.trim())
     return { error: "PASSWORD_HAS_SURROUNDING_WHITESPACE" as const };
+  const normalized = password.normalize("NFC").toLowerCase();
+  if (
+    COMMON_PASSWORDS_BY_LENGTH[[...normalized].length]?.includes(normalized)
+  )
+    return { error: "PASSWORD_TOO_COMMON" as const };
   return null;
 }
 

@@ -51,6 +51,26 @@ describe("email password flag", () => {
     ).rejects.toThrow();
   });
 
+  it("returns PASSWORD_TOO_COMMON instead of failing the sign-up", async () => {
+    enableEmailAuth();
+    const t = authBackend().withRequestMetadata({
+      ip: "203.0.113.8",
+      userAgent: "vitest",
+    });
+    expect(
+      await t.mutation(api.auth.signUpWithEmailPassword, {
+        email: "ada@example.org",
+        password: "1234567890",
+      }),
+    ).toEqual({
+      success: false,
+      userError: { error: "PASSWORD_TOO_COMMON" },
+    });
+    expect(await t.run((ctx) => ctx.db.query("users").collect())).toHaveLength(
+      0,
+    );
+  });
+
   it("turns on when the Resend flag and secrets are set", async () => {
     enableEmailAuth();
     const t = authBackend();
@@ -214,6 +234,8 @@ describe("account linking", () => {
     expect(emailMember?.legacyId).toBe(googleLegacyId);
     expect(googleProfile?.legacyId).not.toBe(googleLegacyId);
     expect(googleMember?.email).toBeUndefined();
+    expect(googleProfile?.primaryEmail).toBeUndefined();
+    expect(emailProfile?.primaryEmail).toBe("ada@example.org");
     expect(
       await t.query(components.authGoogle.provider.getUserIdByAccount, {
         providerAccountId: "g-1",

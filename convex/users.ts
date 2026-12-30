@@ -195,7 +195,27 @@ async function linkEmailAccount(
       primaryEmail: email,
       updatedAt: Date.now(),
     });
+    await ctx.db.patch(otherProfile._id, {
+      primaryEmail: undefined,
+      fullName: undefined,
+      countryCode: undefined,
+      city: undefined,
+      region: undefined,
+      postalCode: undefined,
+      phone: undefined,
+      address: undefined,
+      agreementVersion: undefined,
+      agreementAcceptedAt: undefined,
+      updatedAt: Date.now(),
+    });
   }
+  const sessions = await ctx.runQuery(components.auth.public.listSessions, {
+    userId: other._id,
+  });
+  if (sessions.length > 0)
+    await ctx.runMutation(components.auth.public.revokeSessions, {
+      sessionIds: sessions.map((session) => session.sessionId),
+    });
   if (other.googleSubject) {
     await ctx.runMutation(components.authGoogle.provider.deleteUser, {
       userId: other._id,

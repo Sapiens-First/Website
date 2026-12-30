@@ -95,6 +95,7 @@ beforeEach(async () => {
   convex.reset();
   for (const [name, value] of Object.entries({ ...site, ...deployment }))
     vi.stubEnv(name, value);
+  vi.stubEnv("SITE_URL", origin);
   vi.spyOn(console, "error").mockImplementation(() => {});
   replies = {
     "POST /oauth2/token": { body: { access_token: "user-token" } },
@@ -324,6 +325,18 @@ describe("Discord callback", () => {
   it("reports Discord failures", async () => {
     replies["POST /oauth2/token"] = { status: 500 };
     expect(await status("?state=state-1&code=code-1")).toBe("unavailable");
+    expect(await linkOf("user-1")).toBeNull();
+  });
+
+  it("refuses a redirect URI that is not this site", async () => {
+    expect(
+      await t.action(api.discord.finishLink, {
+        code: "code-1",
+        verifier: "verifier-1",
+        redirectUri: "https://evil.example/auth/discord/callback",
+      }),
+    ).toBe("unavailable");
+    expect(requests).toEqual([]);
     expect(await linkOf("user-1")).toBeNull();
   });
 

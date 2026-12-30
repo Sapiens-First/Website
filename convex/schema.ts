@@ -208,10 +208,14 @@ export default defineSchema({
     token: v.string(),
     email: v.string(),
     expiresAt: v.number(),
-  }).index("by_token", ["token"]),
+  })
+    .index("by_token", ["token"])
+    .index("by_expiresAt", ["expiresAt"]),
   emailSignInLimits: defineTable({
     key: v.string(),
     count: v.number(),
     resetAt: v.number(),
-  }).index("by_key", ["key"]),
+  })
+    .index("by_key", ["key"])
+    .index("by_resetAt", ["resetAt"]),
 });

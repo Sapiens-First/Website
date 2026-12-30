@@ -15,7 +15,7 @@ function errorMessage(code: string) {
   if (code === "INVALID_CHALLENGE" || code === "INCORRECT_CODE")
     return "This confirmation link is invalid or has expired.";
   if (code === "EMAIL_TAKEN")
-    return "This email already has an account. Sign in instead.";
+    return "This email already has an account. Continue with Google.";
   return "We couldn’t confirm that email. Please try again.";
 }
 

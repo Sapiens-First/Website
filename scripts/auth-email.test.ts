@@ -185,79 +185,59 @@ describe("account linking", () => {
     );
   });
 
-  it("links a confirmed email account to the Google member with the same address", async () => {
-    const t = authBackend();
-    const googleUser = await t.mutation(
-      internal.users.createGoogleUser,
-      google("g-1"),
-    );
-    await t.mutation(
-      components.authGoogle.provider._internal_dangerous_createAccount,
-      { providerAccountId: "g-1", userId: googleUser },
-    );
-    const googleLegacyId = await t.run(async (ctx) => {
-      const profile = await ctx.db
-        .query("profiles")
-        .withIndex("by_userId", (q) => q.eq("userId", googleUser))
-        .unique();
-      return profile?.legacyId;
+  it("refuses confirmation when another member took the address first", async () => {
+    enableEmailAuth();
+    const root = authBackend();
+    const emailSender = await stubEmailSender(root);
+    const t = root.withRequestMetadata({
+      ip: "203.0.113.9",
+      userAgent: "vitest",
     });
     const emailUser = await t.mutation(
       internal.users.createEmailPasswordUser,
       emailPassword,
     );
-    await (
-      t as unknown as {
-        runInComponent: (
-          name: string,
-          handler: (ctx: {
-            db: {
-              insert: (
-                table: string,
-                value: Record<string, unknown>,
-              ) => Promise<unknown>;
-            };
-          }) => Promise<void>,
-        ) => Promise<void>;
-      }
-    ).runInComponent("authEmail", async (ctx) => {
-      await ctx.db.insert("verifiedEmails", {
+    const started = await t.mutation(
+      components.authEmail.challenge.signUp._internal_dangerous_start,
+      {
         email: "ada@example.org",
-        normalizedEmail: "ada@example.org",
         userId: emailUser,
-        isPrimary: true,
-      });
-    });
-    await t.mutation(internal.users.linkConfirmedEmailAccount, {
-      userId: emailUser,
-    });
-    const users = await t.run((ctx) => ctx.db.query("users").collect());
-    const profiles = await t.run((ctx) => ctx.db.query("profiles").collect());
-    const emails = users.map((user) => user.email).filter(Boolean);
-    const googleMember = users.find((user) => user._id === googleUser);
-    const emailMember = users.find((user) => user._id === emailUser);
-    const googleProfile = profiles.find(
-      (profile) => profile.userId === googleUser,
+        url: "http://localhost:3000/validate-email",
+        emailSender,
+      },
     );
-    const emailProfile = profiles.find(
-      (profile) => profile.userId === emailUser,
+    expect(started.success).toBe(true);
+    if (!started.success) return;
+    const googleUser = await t.mutation(
+      internal.users.createGoogleUser,
+      google("g-race"),
     );
-    expect(emails).toEqual(["ada@example.org"]);
-    expect(emailMember).toMatchObject({
-      email: "ada@example.org",
-      googleSubject: "g-1",
-    });
-    expect(emailProfile?.legacyId).toBe(googleLegacyId);
-    expect(emailMember?.legacyId).toBe(googleLegacyId);
-    expect(googleProfile?.legacyId).not.toBe(googleLegacyId);
-    expect(googleMember?.email).toBeUndefined();
-    expect(googleProfile?.primaryEmail).toBeUndefined();
-    expect(emailProfile?.primaryEmail).toBe("ada@example.org");
+    const googleBefore = await t.run((ctx) => ctx.db.get(googleUser));
+    const [message] = await sentEmails(root);
+    const link = message?.text
+      ?.split("\n")
+      .find((line) => line.startsWith("http"));
+    const code = link ? new URL(link).searchParams.get("code") : null;
+    expect(code).toBeTruthy();
     expect(
-      await t.query(components.authGoogle.provider.getUserIdByAccount, {
-        providerAccountId: "g-1",
+      await t.mutation(api.auth.completeSignUpWithEmailPassword, {
+        emailCode: code ?? "",
+        browserSecret: started.browserSecret,
       }),
-    ).toBe(emailUser);
+    ).toEqual({
+      status: "error",
+      userError: { error: "EMAIL_TAKEN" },
+    });
+    expect(await t.run((ctx) => ctx.db.get(googleUser))).toEqual(googleBefore);
+    expect(
+      (await t.run((ctx) => ctx.db.get(emailUser)))?.email,
+    ).toBeUndefined();
+    expect(await t.run((ctx) => ctx.db.query("users").collect())).toHaveLength(
+      2,
+    );
+    expect(
+      await t.query(components.auth.public.listSessions, { userId: emailUser }),
+    ).toEqual([]);
   });
 
   it("does not link Google sign-in to an unconfirmed email sign-up", async () => {
@@ -331,6 +311,58 @@ describe("account linking", () => {
       status: "error",
       userError: { error: "USER_NOT_FOUND" },
     });
+  });
+
+  it("rejects an oversized sign-in email before storing it", async () => {
+    enableEmailAuth();
+    const t = authBackend().withRequestMetadata({
+      ip: "203.0.113.25",
+      userAgent: "vitest",
+    });
+    expect(
+      await t.mutation(api.auth.prepareEmailPasswordSignIn, {
+        email: `${"a".repeat(250)}@example.org`,
+      }),
+    ).toEqual({
+      success: false,
+      userError: { error: "INVALID_EMAIL" },
+    });
+    expect(
+      await t.run((ctx) => ctx.db.query("emailSignInTickets").collect()),
+    ).toEqual([]);
+  });
+
+  it("deletes expired sign-in tickets and limits in a bounded batch", async () => {
+    enableEmailAuth();
+    const t = authBackend().withRequestMetadata({
+      ip: "203.0.113.26",
+      userAgent: "vitest",
+    });
+    await t.run(async (ctx) => {
+      await ctx.db.insert("emailSignInTickets", {
+        token: "expired-ticket",
+        email: "old@example.org",
+        expiresAt: Date.now() - 1,
+      });
+      await ctx.db.insert("emailSignInLimits", {
+        key: "ip:203.0.113.99",
+        count: 4,
+        resetAt: Date.now() - 1,
+      });
+    });
+    expect(
+      await t.mutation(api.auth.prepareEmailPasswordSignIn, {
+        email: "ada@example.org",
+      }),
+    ).toMatchObject({ success: true });
+    const tickets = await t.run((ctx) =>
+      ctx.db.query("emailSignInTickets").collect(),
+    );
+    const limits = await t.run((ctx) =>
+      ctx.db.query("emailSignInLimits").collect(),
+    );
+    expect(tickets.map((row) => row.token)).not.toContain("expired-ticket");
+    expect(limits.map((row) => row.key)).not.toContain("ip:203.0.113.99");
   });
 
   it("rate-limits visitor sign-in lookups by the caller address", async () => {

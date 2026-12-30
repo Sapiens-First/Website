@@ -229,6 +229,22 @@ export const signUpWithEmailPassword = mutation({
 const signInLookupLimit = 60;
 const signInLookupWindowMs = 60 * 60 * 1000;
 const signInTicketTtlMs = 5 * 60 * 1000;
+const maxEmailLength = 254;
+const expiredSignInBatch = 32;
+
+async function deleteExpiredSignInRows(ctx: MutationCtx) {
+  const now = Date.now();
+  const tickets = await ctx.db
+    .query("emailSignInTickets")
+    .withIndex("by_expiresAt", (q) => q.lt("expiresAt", now))
+    .take(expiredSignInBatch);
+  for (const ticket of tickets) await ctx.db.delete(ticket._id);
+  const limits = await ctx.db
+    .query("emailSignInLimits")
+    .withIndex("by_resetAt", (q) => q.lt("resetAt", now))
+    .take(expiredSignInBatch);
+  for (const limit of limits) await ctx.db.delete(limit._id);
+}
 
 async function takeSignInLookup(
   ctx: MutationCtx,
@@ -266,14 +282,24 @@ export const prepareEmailPasswordSignIn = mutation({
     v.object({ success: v.literal(true), ticket: v.string() }),
     v.object({
       success: v.literal(false),
-      userError: v.object({
-        error: v.literal("RATE_LIMITED"),
-        retryAfterMs: v.number(),
-      }),
+      userError: v.union(
+        v.object({ error: v.literal("INVALID_EMAIL") }),
+        v.object({
+          error: v.literal("RATE_LIMITED"),
+          retryAfterMs: v.number(),
+        }),
+      ),
     }),
   ),
   handler: async (ctx, args) => {
     requireEmailPassword();
+    await deleteExpiredSignInRows(ctx);
+    const email = args.email.trim().toLowerCase();
+    if (args.email.length > maxEmailLength || email.length > maxEmailLength)
+      return {
+        success: false as const,
+        userError: { error: "INVALID_EMAIL" as const },
+      };
     const { ip } = await ctx.meta.getRequestMetadata();
     if (ip === null)
       return {
@@ -292,7 +318,7 @@ export const prepareEmailPasswordSignIn = mutation({
     const ticket = crypto.randomUUID();
     await ctx.db.insert("emailSignInTickets", {
       token: ticket,
-      email: args.email.trim().toLowerCase(),
+      email,
       expiresAt: Date.now() + signInTicketTtlMs,
     });
     return { success: true as const, ticket };
@@ -388,10 +414,18 @@ export const completeSignUpWithEmailPassword = mutation({
     );
     if (!complete.success)
       return { status: "error" as const, userError: complete.userError };
+    const email = complete.email.trim().toLowerCase();
+    const userId = ctx.db.normalizeId("users", complete.userId);
+    const holders = await ctx.db
+      .query("users")
+      .withIndex("by_email", (q) => q.eq("email", email))
+      .take(2);
+    if (userId === null || holders.some((holder) => holder._id !== userId))
+      return {
+        status: "error" as const,
+        userError: { error: "EMAIL_TAKEN" as const },
+      };
     const tokens = await completeSignIn(ctx, complete.userId, "authEmail");
-    await ctx.runMutation(internal.users.linkConfirmedEmailAccount, {
-      userId: complete.userId,
-    });
     return { status: "complete" as const, tokens };
   },
 });

@@ -180,7 +180,7 @@ async function startRebuild(ctx: MutationCtx) {
 
 export async function recordCall(ctx: MutationCtx, row: CallRow) {
   const staging = await countsRow(ctx, REBUILD_KEY);
-  if (staging && rebuildActive(staging)) {
+  if (staging?.rebuildId && !staging.ready) {
     const counts = snapshot(staging);
     applyCall(counts, row);
     await writeCounts(ctx, REBUILD_KEY, counts, {

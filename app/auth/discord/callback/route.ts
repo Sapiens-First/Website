@@ -39,8 +39,8 @@ export async function GET(request: NextRequest) {
         await signedIn(),
       ),
     );
-  } catch (error) {
-    console.error("Discord link failed", error);
+  } catch {
+    console.error("Discord link failed");
     return respond("unavailable");
   }
 }

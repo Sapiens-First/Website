@@ -16,7 +16,7 @@ export default function ErrorPage({
   retry: () => void;
 }) {
   useEffect(() => {
-    console.error(error);
+    console.error(error.digest ?? "render failed");
   }, [error]);
 
   return (

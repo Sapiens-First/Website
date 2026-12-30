@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { readEmail, readText } from "@/lib/validation";
+import {
+  passwordHint,
+  readEmail,
+  readPassword,
+  readText,
+} from "@/lib/validation";
 
 describe("readEmail", () => {
   it("accepts and trims a valid address", () => {
@@ -36,5 +41,23 @@ describe("readText", () => {
     expect(readText("abcdef", 5)).toBeNull();
     expect(readText(42, 5)).toBeNull();
     expect(readText(["a"], 5)).toBeNull();
+  });
+});
+
+describe("readPassword", () => {
+  it("accepts a password of at least 10 characters", () => {
+    expect(readPassword("abcdefghij")).toBe("abcdefghij");
+    expect(readPassword("😀😀😀😀😀😀😀😀😀")).toBeNull();
+  });
+
+  it.each(["short", "  padded1", "padded1  ", "", null, 12])(
+    "rejects %j",
+    (value) => expect(readPassword(value)).toBeNull(),
+  );
+
+  it("hints at length and variety", () => {
+    expect(passwordHint("short")).toContain("10");
+    expect(passwordHint("abcdefghij")).toContain("stronger");
+    expect(passwordHint("Abcdefghij1")).toContain("long enough");
   });
 });

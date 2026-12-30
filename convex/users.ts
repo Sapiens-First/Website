@@ -3,12 +3,18 @@ import { vGoogleProfile } from "@convex-dev/auth/methods/google/server";
 import { internalMutation } from "./_generated/server";
 import type { MutationCtx } from "./_generated/server";
 import type { Doc } from "./_generated/dataModel";
+import { components } from "./_generated/api";
 import { blank, profileByUser } from "./model";
 import { upsertSupporter } from "./supporters";
 
 const method = v.object({
   name: v.literal("google"),
   profile: vGoogleProfile,
+});
+
+const emailPasswordMethod = v.object({
+  name: v.literal("emailPassword"),
+  profile: v.object({}),
 });
 
 function emailOf(profile: { email?: string; emailVerified: boolean }) {
@@ -105,6 +111,42 @@ export const onGoogleSignIn = internalMutation({
     if (!user.googleSubject)
       await ctx.db.patch(user._id, { googleSubject: args.method.profile.id });
     await syncEmail(ctx, user, emailOf(args.method.profile));
+    return null;
+  },
+});
+
+async function createMember(ctx: MutationCtx) {
+  const now = Date.now();
+  const legacyId = crypto.randomUUID();
+  const userId = await ctx.db.insert("users", { legacyId });
+  await ctx.db.insert("profiles", {
+    userId,
+    legacyId,
+    createdAt: now,
+    updatedAt: now,
+  });
+  return userId;
+}
+
+export const createEmailPasswordUser = internalMutation({
+  args: { method: emailPasswordMethod },
+  returns: v.id("users"),
+  handler: async (ctx) => {
+    return await createMember(ctx);
+  },
+});
+
+export const onEmailPasswordSignIn = internalMutation({
+  args: { method: emailPasswordMethod, userId: v.id("users") },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    const user = await ctx.db.get(args.userId);
+    if (!user) throw new ConvexError({ code: "UNAUTHENTICATED" });
+    const email = await ctx.runQuery(
+      components.authEmail.verifiedEmails.getPrimaryEmail,
+      { userId: args.userId },
+    );
+    await syncEmail(ctx, user, email?.trim().toLowerCase());
     return null;
   },
 });

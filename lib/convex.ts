@@ -28,7 +28,12 @@ export const authHandlers = setupConvexAuthServer({
   convexUrl,
   refreshSession: api.auth.refreshSession,
   signOut: api.auth.signOut,
-  signIn: [api.auth.completeSignInWithGoogle],
+  signIn: [
+    api.auth.completeSignInWithGoogle,
+    api.auth.signInWithEmailPassword,
+    api.auth.completeSignUpWithEmailPassword,
+    api.auth.completePasswordRecovery,
+  ],
   cookieOptions: { secure: process.env.NODE_ENV === "production" },
 });
 

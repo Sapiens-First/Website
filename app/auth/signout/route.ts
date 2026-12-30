@@ -6,7 +6,11 @@ import { anonymous, getAppUrl, privateResponse } from "@/lib/convex";
 
 export async function POST(request: NextRequest) {
   const origin = getAppUrl();
-  if (request.headers.get("origin") !== origin)
+  const requestOrigin = request.headers.get("origin");
+  const sameOriginBrowser =
+    (requestOrigin === null || requestOrigin === "null") &&
+    request.headers.get("sec-fetch-site") === "same-origin";
+  if (requestOrigin !== origin && !sameOriginBrowser)
     return new Response(null, { status: 403 });
   const refreshToken = request.cookies.get(AUTH_REFRESH_COOKIE)?.value;
   let failed = false;

@@ -7,6 +7,9 @@ import {
   memberReturnPath,
 } from "@/lib/members/access";
 import { redirect } from "next/navigation";
+import { fetchQuery } from "convex/nextjs";
+import { api } from "@/convex/_generated/api";
+import { anonymous } from "@/lib/convex";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
@@ -40,5 +43,12 @@ export default async function Page({
     await getMembershipAccess(next);
     redirect(next);
   }
-  return <JoinView next={next} message={message} />;
+  const emailPassword = await fetchQuery(
+    api.auth.emailPasswordEnabled,
+    {},
+    anonymous,
+  ).catch(() => false);
+  return (
+    <JoinView next={next} message={message} emailPassword={emailPassword} />
+  );
 }

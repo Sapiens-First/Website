@@ -167,13 +167,18 @@ describe("getMembershipAccess", () => {
 });
 
 describe("sign out", () => {
-  const post = (from: string, refresh = "refresh-token") =>
+  const post = (
+    from: string,
+    refresh = "refresh-token",
+    extra: Record<string, string> = {},
+  ) =>
     signOut(
       new NextRequest(`${origin}/auth/signout`, {
         method: "POST",
         headers: {
           origin: from,
           cookie: `${AUTH_JWT_COOKIE}=jwt; ${AUTH_REFRESH_COOKIE}=${refresh}`,
+          ...extra,
         },
       }),
     );
@@ -182,7 +187,26 @@ describe("sign out", () => {
 
   it("refuses requests from other sites", async () => {
     expect((await post("https://evil.example")).status).toBe(403);
+    expect(
+      (
+        await post("null", "refresh-token", {
+          "sec-fetch-site": "cross-site",
+        })
+      ).status,
+    ).toBe(403);
+    expect((await post("null")).status).toBe(403);
     expect(convex.called("auth:signOut")).toEqual([]);
+  });
+
+  it("accepts a same-origin sign-out whose Origin is null", async () => {
+    const response = await post("null", "refresh-token", {
+      "sec-fetch-site": "same-origin",
+    });
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe(`${origin}/join`);
+    expect(convex.called("auth:signOut")[0].args).toEqual({
+      refreshToken: "refresh-token",
+    });
   });
 
   it("ends the session, clears both cookies and returns to join", async () => {

@@ -30,6 +30,8 @@ import type { DataModel } from "./dataModel.js";
 type Env = {
   readonly CONVEX_CLOUD_URL: string;
   readonly CONVEX_SITE_URL: string;
+  readonly AUTH_EMAIL_FROM: string | undefined;
+  readonly AUTH_EMAIL_SENDER: string | undefined;
   readonly AUTH_GOOGLE_CLIENT_ID: string;
   readonly AUTH_GOOGLE_CLIENT_SECRET: string;
   readonly DISCORD_BOT_TOKEN: string | undefined;
@@ -37,6 +39,7 @@ type Env = {
   readonly DISCORD_CLIENT_SECRET: string | undefined;
   readonly DISCORD_GUILD_ID: string | undefined;
   readonly DISCORD_MEMBER_ROLE_ID: string | undefined;
+  readonly RESEND_API_KEY: string | undefined;
   readonly SITE_URL: string | undefined;
 };
 

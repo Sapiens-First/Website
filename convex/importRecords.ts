@@ -294,6 +294,12 @@ export const load = internalMutation({
       const holder = profileLegacyId
         ? await profileByLegacy(ctx, profileLegacyId)
         : null;
+      const sameHolder = existing?.profileLegacyId === profileLegacyId;
+      const userId = holder
+        ? holder.userId
+        : sameHolder
+          ? existing?.userId
+          : undefined;
       await upsert(
         ctx,
         "assignments",
@@ -302,11 +308,12 @@ export const load = internalMutation({
           legacyId: row.id,
           governanceId: row.governance_id,
           profileLegacyId,
-          ...(holder
-            ? { userId: holder.userId }
-            : existing?.userId
-              ? { userId: existing.userId }
-              : {}),
+          ...(userId ? { userId } : {}),
+          ...(sameHolder &&
+          existing?.userIdBackfilled &&
+          userId === existing.userId
+            ? { userIdBackfilled: true }
+            : {}),
           assignmentType: row.assignment_type,
           engagementLevel: row.engagement_level ?? undefined,
           startedAt: row.started_at,

@@ -140,6 +140,91 @@ describe("assignment user id backfill", () => {
     ).toBe(userId);
   });
 
+  it("keeps the backfill marker across a re-import of the same holder", async () => {
+    await seedMember(t, "holder-1");
+    await t.run((ctx) =>
+      ctx.db.insert("assignments", {
+        legacyId: "A-5",
+        governanceId: "G-1",
+        profileLegacyId: "holder-1",
+        assignmentType: "Energizer",
+        startedAt: "2026-01-01",
+        createdAt: 0,
+        open: true,
+      }),
+    );
+    await t.mutation(internal.assignmentUsers.backfill, {
+      dryRun: false,
+      cursor: null,
+    });
+    await t.mutation(internal.importRecords.load, {
+      accounts: [],
+      profiles: [],
+      governance: [],
+      assignments: [
+        {
+          id: "A-5",
+          governance_id: "G-1",
+          profile_id: "holder-1",
+          assignment_type: "Energizer",
+          started_at: "2026-02-01",
+          created_at: "2026-01-01T00:00:00.000Z",
+        },
+      ],
+      discord: [],
+      interests: [],
+      signatures: [],
+    });
+    expect(
+      (await t.run((ctx) => ctx.db.query("assignments").unique()))
+        ?.userIdBackfilled,
+    ).toBe(true);
+    await t.mutation(internal.assignmentUsers.undoBackfill, {
+      dryRun: false,
+      cursor: null,
+    });
+    expect(
+      (await t.run((ctx) => ctx.db.query("assignments").unique()))?.userId,
+    ).toBeUndefined();
+  });
+
+  it("drops the stored user id when the imported holder changes and is missing", async () => {
+    const userId = await seedMember(t, "holder-1");
+    await t.run((ctx) =>
+      ctx.db.insert("assignments", {
+        legacyId: "A-6",
+        governanceId: "G-1",
+        profileLegacyId: "holder-1",
+        userId,
+        assignmentType: "Energizer",
+        startedAt: "2026-01-01",
+        createdAt: 0,
+        open: true,
+      }),
+    );
+    await t.mutation(internal.importRecords.load, {
+      accounts: [],
+      profiles: [],
+      governance: [],
+      assignments: [
+        {
+          id: "A-6",
+          governance_id: "G-1",
+          profile_id: "holder-2",
+          assignment_type: "Energizer",
+          started_at: "2026-01-01",
+          created_at: "2026-01-01T00:00:00.000Z",
+        },
+      ],
+      discord: [],
+      interests: [],
+      signatures: [],
+    });
+    const row = await t.run((ctx) => ctx.db.query("assignments").unique());
+    expect(row?.profileLegacyId).toBe("holder-2");
+    expect(row?.userId).toBeUndefined();
+  });
+
   it("does not undo a user id written by the administrator grant", async () => {
     const userId = await seedMember(t, "admin-2");
     await t.run((ctx) =>

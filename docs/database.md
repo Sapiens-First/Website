@@ -9,7 +9,7 @@ Edit records in the Convex dashboard (`npx convex dashboard`, then Data), on the
 | Table                      | What it holds                                                                                   |
 | -------------------------- | ----------------------------------------------------------------------------------------------- |
 | `governance`               | Circles, roles and their responsibilities. `publicId` is the Atlas ID; `parentCircleId` points to a circle's `publicId`. |
-| `assignments`              | Who holds each circle or role, with start and end dates. `profileLegacyId` is the holder's profile `legacyId`. |
+| `assignments`              | Who holds each circle or role, with start and end dates. `profileLegacyId` is the holder's profile `legacyId`. `userId` is optional until every row is backfilled; readers still use `profileLegacyId`. |
 | `users` and `profiles`     | The member's account and profile. `profiles.legacyId` is the member's stable ID.                |
 | `discordLinks`             | Each member's linked Discord account.                                                           |
 | `signatures`, `interests`  | Campaign signatures and interest in membership, Fellowship, or starting a Circle.               |

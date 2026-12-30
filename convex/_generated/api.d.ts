@@ -9,6 +9,7 @@
  */
 
 import type * as admin from "../admin.js";
+import type * as assignmentUsers from "../assignmentUsers.js";
 import type * as atlas from "../atlas.js";
 import type * as auth from "../auth.js";
 import type * as clock from "../clock.js";
@@ -30,6 +31,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   admin: typeof admin;
+  assignmentUsers: typeof assignmentUsers;
   atlas: typeof atlas;
   auth: typeof auth;
   clock: typeof clock;

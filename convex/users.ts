@@ -196,6 +196,15 @@ async function linkEmailAccount(
       updatedAt: Date.now(),
     });
   }
+  if (other.googleSubject) {
+    await ctx.runMutation(components.authGoogle.provider.deleteUser, {
+      userId: other._id,
+    });
+    await ctx.runMutation(
+      components.authGoogle.provider._internal_dangerous_createAccount,
+      { providerAccountId: other.googleSubject, userId: user._id },
+    );
+  }
   await ctx.db.patch(other._id, {
     email: undefined,
     googleSubject: undefined,

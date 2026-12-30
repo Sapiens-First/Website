@@ -165,11 +165,13 @@ export const signUpWithEmailPassword = mutation({
   handler: async (ctx, args): Promise<Infer<typeof signUpResult>> => {
     requireEmailPassword();
     const email = args.email.trim().toLowerCase();
-    const holders = await ctx.db
-      .query("users")
-      .withIndex("by_email", (q) => q.eq("email", email))
-      .take(1);
-    if (holders.length > 0)
+    const lookup = await ctx.runMutation(
+      components.authEmail.verifiedEmails.lookupEmail,
+      { email },
+    );
+    if (!lookup.success && lookup.userError.error === "RATE_LIMITED")
+      return { success: false, userError: lookup.userError };
+    if (lookup.success)
       return {
         success: false as const,
         userError: { error: "EMAIL_TAKEN" as const },
@@ -179,6 +181,15 @@ export const signUpWithEmailPassword = mutation({
       { email },
     );
     if (emailError !== null) return { success: false, userError: emailError };
+    const holders = await ctx.db
+      .query("users")
+      .withIndex("by_email", (q) => q.eq("email", email))
+      .take(1);
+    if (holders.length > 0)
+      return {
+        success: false as const,
+        userError: { error: "EMAIL_TAKEN" as const },
+      };
     const passwordError = passwordProblem(args.password);
     if (passwordError !== null)
       return { success: false, userError: passwordError };
@@ -206,8 +217,6 @@ export const signUpWithEmailPassword = mutation({
         "Unexpected error when starting the email validation: " +
           start.userError.error,
       );
-    const created = ctx.db.normalizeId("users", userId);
-    if (created) await ctx.db.patch(created, { email });
     return { success: true, browserSecret: start.browserSecret };
   },
 });

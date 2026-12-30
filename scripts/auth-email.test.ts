@@ -10,6 +10,7 @@ import {
 } from "@convex-dev/auth/components/email/test";
 import { components } from "@/convex/_generated/api";
 import { registerPassword } from "@convex-dev/auth/components/password/test";
+import { registerGoogleOauth } from "@convex-dev/auth/components/google/test";
 
 function enableEmailAuth() {
   vi.stubEnv("AUTH_EMAIL_SENDER", "resend");
@@ -23,6 +24,7 @@ function authBackend() {
   registerAuth(t);
   registerEmail(t);
   registerPassword(t);
+  registerGoogleOauth(t);
   registerResendStub(t);
   return t;
 }
@@ -152,6 +154,10 @@ describe("account linking", () => {
       internal.users.createGoogleUser,
       google("g-1"),
     );
+    await t.mutation(
+      components.authGoogle.provider._internal_dangerous_createAccount,
+      { providerAccountId: "g-1", userId: googleUser },
+    );
     const googleLegacyId = await t.run(async (ctx) => {
       const profile = await ctx.db
         .query("profiles")
@@ -208,21 +214,30 @@ describe("account linking", () => {
     expect(emailMember?.legacyId).toBe(googleLegacyId);
     expect(googleProfile?.legacyId).not.toBe(googleLegacyId);
     expect(googleMember?.email).toBeUndefined();
+    expect(
+      await t.query(components.authGoogle.provider.getUserIdByAccount, {
+        providerAccountId: "g-1",
+      }),
+    ).toBe(emailUser);
   });
 
-  it("links Google sign-in to a pending email sign-up with the same address", async () => {
+  it("does not link Google sign-in to an unconfirmed email sign-up", async () => {
     const t = authBackend();
     const emailUser = await t.mutation(
       internal.users.createEmailPasswordUser,
       emailPassword,
     );
-    await t.run((ctx) => ctx.db.patch(emailUser, { email: "ada@example.org" }));
-    expect(
-      await t.mutation(internal.users.createGoogleUser, google("g-pending")),
-    ).toBe(emailUser);
-    expect(await t.run((ctx) => ctx.db.query("users").collect())).toHaveLength(
-      1,
+    const googleUser = await t.mutation(
+      internal.users.createGoogleUser,
+      google("g-pending"),
     );
+    expect(googleUser).not.toBe(emailUser);
+    expect(await t.run((ctx) => ctx.db.query("users").collect())).toHaveLength(
+      2,
+    );
+    expect(
+      (await t.run((ctx) => ctx.db.get(emailUser)))?.email,
+    ).toBeUndefined();
   });
 
   it("links a later Google sign-in to the email member with the same address", async () => {

@@ -76,11 +76,15 @@ export const setWebsiteAdministrator = internalMutation({
           legacyId: crypto.randomUUID(),
           governanceId: websiteAdministratorRoleId,
           profileLegacyId: profile.legacyId,
+          userId,
           assignmentType: "Energizer",
           startedAt: day,
           createdAt: Date.now(),
           open: true,
         });
+      else
+        for (const row of mine)
+          if (row.userId !== userId) await ctx.db.patch(row._id, { userId });
       return { ok: true as const, grant };
     }
     if (mine.length === 0)

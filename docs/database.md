@@ -27,7 +27,7 @@ The public Atlas page reads only rows whose `status` is `Active`, and returns no
 ## Editing rules
 
 - **Keep IDs stable.** New IDs use `G-` or `D-` followed by digits, and links such as `/atlas#G-052` depend on them. Names must be nonblank. Use the exact types and statuses in the schema. A `parentCircleId` must point to a record of type `Circle`, and parent chains cannot loop.
-- **Assign a person.** Have them sign in and save their profile. Find their `legacyId` in `profiles`, then add an `assignments` row with that `profileLegacyId`, the `governanceId` of the circle or role, a `startedAt` date (`YYYY-MM-DD`), a unique `legacyId`, `createdAt` and `open: true`. When they step down, set `endedAt` instead of deleting the row. The hourly job corrects `open` from the dates.
+- **Assign a person.** Have them sign in and save their profile. Find their `legacyId` and `userId` in `profiles`, then add an `assignments` row with that `profileLegacyId` and `userId`, the `governanceId` of the circle or role, a `startedAt` date (`YYYY-MM-DD`), a unique `legacyId`, `createdAt` and `open: true`. When they step down, set `endedAt` instead of deleting the row. The hourly job corrects `open` from the dates. Existing rows without `userId` are filled by `assignmentUsers:backfill`; `assignmentUsers:reconcile` reports how many rows still lack a matching `userId`, and `assignmentUsers:undoBackfill` clears a `userId` that matches the profile.
 - **Hide a record.** Set its `status` to `Planned` or `Retired`. Circles and roles inside a hidden circle move to the top level, so hide those too.
 
 ## Workflow

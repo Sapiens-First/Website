@@ -47,6 +47,79 @@ describe("assignment user id backfill", () => {
     expect(after?.profileLegacyId).toBe("holder-1");
   });
 
+  it("records the user id when the administrator role is granted", async () => {
+    const userId = await seedMember(t, "admin-2");
+    await t.run((ctx) =>
+      ctx.db.insert("clock", { key: "today", today: "2026-12-19" }),
+    );
+    await t.mutation(internal.admin.setWebsiteAdministrator, {
+      userId,
+      grant: true,
+    });
+    const row = await t.run((ctx) =>
+      ctx.db
+        .query("assignments")
+        .withIndex("by_userId", (q) => q.eq("userId", userId))
+        .unique(),
+    );
+    expect(row).toMatchObject({
+      governanceId: "G-900",
+      profileLegacyId: "admin-2",
+      userId,
+    });
+  });
+
+  it("reconciles the backfill and undoes only matching user ids", async () => {
+    const userId = await seedMember(t, "holder-1");
+    await t.run((ctx) =>
+      ctx.db.insert("assignments", {
+        legacyId: "A-3",
+        governanceId: "G-1",
+        profileLegacyId: "holder-1",
+        assignmentType: "Energizer",
+        startedAt: "2026-01-01",
+        createdAt: 0,
+        open: true,
+      }),
+    );
+    expect(await t.query(internal.assignmentUsers.reconcile, {})).toEqual({
+      total: 1,
+      present: 0,
+      missing: 1,
+    });
+    await t.mutation(internal.assignmentUsers.backfill, {
+      dryRun: false,
+      cursor: null,
+    });
+    expect(await t.query(internal.assignmentUsers.reconcile, {})).toEqual({
+      total: 1,
+      present: 1,
+      missing: 0,
+    });
+    expect(
+      await t.mutation(internal.assignmentUsers.undoBackfill, {
+        dryRun: true,
+        cursor: null,
+      }),
+    ).toMatchObject({ updated: 1, unchanged: 0 });
+    expect(
+      (await t.run((ctx) => ctx.db.query("assignments").unique()))?.userId,
+    ).toBe(userId);
+    await t.mutation(internal.assignmentUsers.undoBackfill, {
+      dryRun: false,
+      cursor: null,
+    });
+    expect(
+      (await t.run((ctx) => ctx.db.query("assignments").unique()))?.userId,
+    ).toBeUndefined();
+    expect(
+      await t.mutation(internal.assignmentUsers.undoBackfill, {
+        dryRun: false,
+        cursor: null,
+      }),
+    ).toMatchObject({ updated: 0, unchanged: 1 });
+  });
+
   it("skips an assignment whose profile is missing", async () => {
     await t.run((ctx) =>
       ctx.db.insert("assignments", {

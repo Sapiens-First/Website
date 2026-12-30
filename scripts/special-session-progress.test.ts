@@ -504,6 +504,27 @@ describe("progress Convex access", () => {
     });
   });
 
+  it("still treats a current holder as admin after 101 other assignments", async () => {
+    const userId = await seedAdmin();
+    await t.run(async (ctx) => {
+      for (let i = 0; i < 101; i += 1)
+        await ctx.db.insert("assignments", {
+          legacyId: `other-${i}`,
+          governanceId: "G-901",
+          profileLegacyId: "admin-1",
+          assignmentType: "Energizer",
+          startedAt: "2026-01-01",
+          createdAt: 0,
+          open: true,
+        });
+    });
+    auth.userId = userId;
+    expect(await t.query(api.progress.access, {})).toMatchObject({
+      admin: true,
+      allowed: true,
+    });
+  });
+
   it("still treats a current holder as admin after 100 ended assignments", async () => {
     const userId = await seedMember(t, "admin-1");
     await t.run(async (ctx) => {

@@ -3,7 +3,7 @@ import { internalMutation, internalQuery } from "./_generated/server";
 import { internal } from "./_generated/api";
 import {
   assignmentsByGovernance,
-  assignmentsByProfile,
+  assignmentsByProfileGovernance,
   governanceByPublicId,
   isCurrent,
   profileByUser,
@@ -66,10 +66,13 @@ export const setWebsiteAdministrator = internalMutation({
       role.status !== "Active"
     )
       throw new Error("G-900 is not the active website administrator role.");
-    const mine = (await assignmentsByProfile(ctx, profile.legacyId)).filter(
-      (row) =>
-        row.governanceId === websiteAdministratorRoleId && isCurrent(row, day),
-    );
+    const mine = (
+      await assignmentsByProfileGovernance(
+        ctx,
+        profile.legacyId,
+        websiteAdministratorRoleId,
+      )
+    ).filter((row) => isCurrent(row, day));
     if (grant) {
       if (mine.length === 0)
         await ctx.db.insert("assignments", {

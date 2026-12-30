@@ -119,6 +119,7 @@ export default defineSchema({
   })
     .index("by_legacyId", ["legacyId"])
     .index("by_profile", ["profileLegacyId"])
+    .index("by_profile_governance", ["profileLegacyId", "governanceId"])
     .index("by_governance", ["governanceId"])
     .index("by_open", ["open"]),
   discordLinks: defineTable({

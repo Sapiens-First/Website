@@ -57,7 +57,7 @@ If a Google member and an email account share a verified email, they resolve to 
 4. `getMembershipAccess()` (`lib/members/access.ts`) guards member pages: signed in → profile complete → current agreement accepted. It redirects to the missing step. If Convex cannot be reached it reports an outage instead of signing the member out.
 5. Return paths go through `memberReturnPath`, which only allows a fixed list, so redirects cannot leave the site. `/atlas/me` is on that list only while `atlasPublic` is `true`.
 
-`profiles.save` and `profiles.acceptAgreement` repeat the form's checks on the server with `validateProfile` from `lib/members/profile.ts`. Sign-out is a `POST` to `/auth/signout` that checks the request origin, ends the Convex session and clears both cookies.
+`profiles.save` and `profiles.acceptAgreement` repeat the form's checks on the server with `validateProfile` from `lib/members/profile.ts`. Sign-out is a `POST` to `/auth/signout` that checks the request origin, ends the Convex session and clears both cookies. Account pages send `Referrer-Policy: no-referrer`, so the browser posts `Origin: null`; that request is accepted only when `Sec-Fetch-Site` is `same-origin`.
 
 ### Discord
 

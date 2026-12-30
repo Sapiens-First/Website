@@ -35,9 +35,9 @@ export function ResetPasswordForm({
   const confirmId = useId();
   const state = useCompletePasswordRecovery(api.auth, { emailCode });
   const storedNext =
-    typeof sessionStorage === "undefined"
+    typeof localStorage === "undefined"
       ? null
-      : sessionStorage.getItem("sf-join-next");
+      : localStorage.getItem("sf-join-next");
   const destination = next === "/dashboard" ? (storedNext ?? next) : next;
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");

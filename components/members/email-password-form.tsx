@@ -72,7 +72,7 @@ export function EmailPasswordForm({ next }: { next: string }) {
       setError("Enter a valid email address.");
       return;
     }
-    sessionStorage.setItem("sf-join-next", next);
+    localStorage.setItem("sf-join-next", next);
     if (mode === "forgot") {
       const result = await startPasswordRecovery({ email: parsedEmail });
       if (!result.success) {

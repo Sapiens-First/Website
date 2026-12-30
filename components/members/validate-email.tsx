@@ -29,9 +29,9 @@ export function ValidateEmail({
   const router = useRouter();
   const state = useCompleteSignUpWithEmailPassword(api.auth, { emailCode });
   const storedNext =
-    typeof sessionStorage === "undefined"
+    typeof localStorage === "undefined"
       ? null
-      : sessionStorage.getItem("sf-join-next");
+      : localStorage.getItem("sf-join-next");
   const destination = next === "/dashboard" ? (storedNext ?? next) : next;
 
   useEffect(() => {

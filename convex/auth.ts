@@ -1,9 +1,9 @@
 import { setupConvexAuth } from "@convex-dev/auth/server";
 import { setupGoogle } from "@convex-dev/auth/methods/google/server";
-import { setupEmailPassword } from "@convex-dev/auth/methods/email-password/server";
+import { createFunctionHandle } from "convex/server";
 import { ConvexError, Infer, v } from "convex/values";
-import { api, components, internal } from "./_generated/api";
-import { env, mutation, query } from "./_generated/server";
+import { components, internal } from "./_generated/api";
+import { env, mutation, query, type MutationCtx } from "./_generated/server";
 
 const signUpUserError = v.union(
   v.object({ error: v.literal("INVALID_EMAIL") }),
@@ -38,6 +38,8 @@ const signInComplete = v.object({
 });
 
 const SITE_URL = env.SITE_URL ?? "http://localhost:3000";
+const recoveryPurpose = "convexAuth/emailPassword/recovery";
+const recoveryTtlMs = 10 * 60 * 1000;
 
 const core = setupConvexAuth({
   component: components.auth,
@@ -70,43 +72,81 @@ function requireEmailPassword() {
     throw new ConvexError({ code: "EMAIL_PASSWORD_UNAVAILABLE" });
 }
 
+function passwordProblem(password: string) {
+  if (password.length < 10)
+    return { error: "PASSWORD_TOO_SHORT" as const, minimumLength: 10 };
+  if (password.length > 100)
+    return { error: "PASSWORD_TOO_LONG" as const, maximumLength: 100 };
+  if (password !== password.trim())
+    return { error: "PASSWORD_HAS_SURROUNDING_WHITESPACE" as const };
+  return null;
+}
+
+async function emailSenderConfig() {
+  return {
+    kind: "resend" as const,
+    sendEmailHandle: await createFunctionHandle(
+      components.resend.lib.sendEmail,
+    ),
+    from: env.AUTH_EMAIL_FROM as string,
+    apiKey: env.RESEND_API_KEY as string,
+    initialBackoffMs: 30 * 1000,
+    retryAttempts: 5,
+  };
+}
+
 export const emailPasswordEnabled = query({
   args: {},
   returns: v.boolean(),
   handler: async () => emailPasswordReady(),
 });
 
-const emailPassword = setupEmailPassword(core, {
-  component: components.authEmail,
-  passwordComponent: components.authPassword,
-  emailSender: {
-    kind: "resend",
-    sendEmail: components.resend.lib.sendEmail,
-    apiKey: emailPasswordReady()
-      ? (env.RESEND_API_KEY as string)
-      : "re_disabled",
-    from: emailPasswordReady()
-      ? (env.AUTH_EMAIL_FROM as string)
-      : "Sapiens First <no-reply@sapiensfirst.org>",
-  },
-  urls: {
-    signUp: `${SITE_URL}/validate-email`,
-    changeEmail: `${SITE_URL}/dashboard/profile`,
-    recovery: `${SITE_URL}/reset-password`,
-  },
-}).attachUserCallbacks({
-  createUser: internal.users.createEmailPasswordUser,
-  onSignIn: internal.users.onEmailPasswordSignIn,
-});
+const ttl = {
+  accessTokenTtlSeconds: 60 * 15,
+  sessionMaxLifetimeSeconds: 60 * 60 * 24 * 30,
+  refreshInactivityTimeoutSeconds: 60 * 60 * 24 * 30,
+};
 
-export const beginEmailPasswordSignUp = emailPassword.signUpWithEmailPassword;
-export const beginEmailPasswordSignIn = emailPassword.signInWithEmailPassword;
-export const beginCompleteEmailPasswordSignUp =
-  emailPassword.completeSignUpWithEmailPassword;
-export const beginPasswordRecovery = emailPassword.startPasswordRecovery;
-export const beginCompletePasswordRecovery =
-  emailPassword.completePasswordRecovery;
-export const checkPasswordRecovery = emailPassword.checkPasswordRecovery;
+async function signUpWithoutSession(ctx: MutationCtx) {
+  return await ctx.runMutation(
+    components.auth.public._internal_dangerous_signUpWithoutSession,
+    {
+      claims: { method: "emailPassword", profile: {} },
+      createUserHandle: await createFunctionHandle(
+        internal.users.createEmailPasswordUser,
+      ),
+    },
+  );
+}
+
+async function completeSignIn(
+  ctx: MutationCtx,
+  userId: string,
+  componentPath: "authEmail" | "authPassword",
+): Promise<Infer<typeof signInComplete>["tokens"]> {
+  return await ctx.runMutation(
+    components.auth.public._internal_dangerous_signIn,
+    {
+      claims: { method: "emailPassword", profile: {} },
+      componentPath,
+      userId,
+      onSignInHandle: await createFunctionHandle(
+        internal.users.onEmailPasswordSignIn,
+      ),
+      ...ttl,
+    },
+  );
+}
+
+async function revokeAllSessions(ctx: MutationCtx, userId: string) {
+  const sessions = await ctx.runQuery(components.auth.public.listSessions, {
+    userId,
+  });
+  if (sessions.length === 0) return;
+  await ctx.runMutation(components.auth.public.revokeSessions, {
+    sessionIds: sessions.map((session) => session.sessionId),
+  });
+}
 
 const signUpResult = v.union(
   v.object({
@@ -134,20 +174,41 @@ export const signUpWithEmailPassword = mutation({
         success: false as const,
         userError: { error: "EMAIL_TAKEN" as const },
       };
-    const result = await ctx.runMutation(
-      api.auth.beginEmailPasswordSignUp,
-      args,
+    const emailError = await ctx.runMutation(
+      components.authEmail.challenge.signUp.check,
+      { email },
     );
-    if (result.success) {
-      const pending = (await ctx.db.query("users").collect()).filter(
-        (user) => !user.email && !user.googleSubject,
+    if (emailError !== null) return { success: false, userError: emailError };
+    const passwordError = passwordProblem(args.password);
+    if (passwordError !== null)
+      return { success: false, userError: passwordError };
+    const { userId } = await signUpWithoutSession(ctx);
+    const setResult = await ctx.runMutation(
+      components.authPassword.public._internal_dangerous_setPassword,
+      { userId, password: args.password, minimumLength: 10 },
+    );
+    if (!setResult.success)
+      throw new Error(
+        "Unexpected error when setting the password: " +
+          setResult.userError.error,
       );
-      const created = pending.sort(
-        (left, right) => right._creationTime - left._creationTime,
-      )[0];
-      if (created) await ctx.db.patch(created._id, { email });
-    }
-    return result;
+    const start = await ctx.runMutation(
+      components.authEmail.challenge.signUp._internal_dangerous_start,
+      {
+        email,
+        userId,
+        url: `${SITE_URL}/validate-email`,
+        emailSender: await emailSenderConfig(),
+      },
+    );
+    if (!start.success)
+      throw new Error(
+        "Unexpected error when starting the email validation: " +
+          start.userError.error,
+      );
+    const created = ctx.db.normalizeId("users", userId);
+    if (created) await ctx.db.patch(created, { email });
+    return { success: true, browserSecret: start.browserSecret };
   },
 });
 
@@ -176,24 +237,28 @@ export const signInWithEmailPassword = mutation({
       ),
     }),
   ),
-  handler: async (
-    ctx,
-    args,
-  ): Promise<
-    | Infer<typeof signInComplete>
-    | {
-        status: "error";
-        userError:
-          | { error: "PASSWORD_TOO_SHORT"; minimumLength: number }
-          | { error: "PASSWORD_TOO_LONG"; maximumLength: number }
-          | { error: "PASSWORD_HAS_SURROUNDING_WHITESPACE" }
-          | { error: "INVALID_CREDENTIALS" }
-          | { error: "RATE_LIMITED"; retryAfterMs: number }
-          | { error: "USER_NOT_FOUND" };
-      }
-  > => {
+  handler: async (ctx, args) => {
     requireEmailPassword();
-    return await ctx.runMutation(api.auth.beginEmailPasswordSignIn, args);
+    const lookup = await ctx.runMutation(
+      components.authEmail.verifiedEmails.lookupEmail,
+      { email: args.email },
+    );
+    if (!lookup.success) {
+      if (lookup.userError.error === "RATE_LIMITED")
+        return { status: "error" as const, userError: lookup.userError };
+      return {
+        status: "error" as const,
+        userError: { error: "USER_NOT_FOUND" as const },
+      };
+    }
+    const verifyResult = await ctx.runMutation(
+      components.authPassword.public.verifyPassword,
+      { userId: lookup.userId, password: args.password },
+    );
+    if (!verifyResult.success)
+      return { status: "error" as const, userError: verifyResult.userError };
+    const tokens = await completeSignIn(ctx, lookup.userId, "authPassword");
+    return { status: "complete" as const, tokens };
   },
 });
 
@@ -206,29 +271,19 @@ export const completeSignUpWithEmailPassword = mutation({
       userError: completeUserError,
     }),
   ),
-  handler: async (
-    ctx,
-    args,
-  ): Promise<
-    | Infer<typeof signInComplete>
-    | {
-        status: "error";
-        userError:
-          | { error: "INVALID_CHALLENGE" }
-          | { error: "INCORRECT_CODE" }
-          | { error: "EMAIL_TAKEN" };
-      }
-  > => {
+  handler: async (ctx, args) => {
     requireEmailPassword();
-    const result = await ctx.runMutation(
-      api.auth.beginCompleteEmailPasswordSignUp,
-      args,
+    const complete = await ctx.runMutation(
+      components.authEmail.challenge.signUp.complete,
+      { emailCode: args.emailCode, browserSecret: args.browserSecret },
     );
-    if (result.status === "complete")
-      await ctx.runMutation(internal.users.linkConfirmedEmailAccount, {
-        userId: result.tokens.userId,
-      });
-    return result;
+    if (!complete.success)
+      return { status: "error" as const, userError: complete.userError };
+    const tokens = await completeSignIn(ctx, complete.userId, "authEmail");
+    await ctx.runMutation(internal.users.linkConfirmedEmailAccount, {
+      userId: complete.userId,
+    });
+    return { status: "complete" as const, tokens };
   },
 });
 
@@ -252,21 +307,75 @@ export const startPasswordRecovery = mutation({
       ),
     }),
   ),
-  handler: async (
-    ctx,
-    args,
-  ): Promise<
-    | { success: true; browserSecret: string; sentTo: string }
-    | {
-        success: false;
-        userError:
-          | { error: "INVALID_EMAIL" }
-          | { error: "RATE_LIMITED"; retryAfterMs: number }
-          | { error: "EMAIL_NOT_FOUND" };
-      }
-  > => {
+  handler: async (ctx, args) => {
     requireEmailPassword();
-    return await ctx.runMutation(api.auth.beginPasswordRecovery, args);
+    const lookup = await ctx.runMutation(
+      components.authEmail.verifiedEmails.lookupEmail,
+      { email: args.email },
+    );
+    if (!lookup.success)
+      return { success: false as const, userError: lookup.userError };
+    const start = await ctx.runMutation(
+      components.authEmail.challenge.custom.start,
+      {
+        email: lookup.storedEmail,
+        purpose: recoveryPurpose,
+        expectedUserId: null,
+        url: `${SITE_URL}/reset-password`,
+        emailSender: await emailSenderConfig(),
+        ttlMs: recoveryTtlMs,
+        subject: "Reset your password",
+        intro: "Open this link to reset your password:",
+      },
+    );
+    if (!start.success)
+      return { success: false as const, userError: start.userError };
+    return {
+      success: true as const,
+      browserSecret: start.browserSecret,
+      sentTo: lookup.storedEmail,
+    };
+  },
+});
+
+export const checkPasswordRecovery = query({
+  args: { emailCode: v.string(), browserSecret: v.string() },
+  returns: v.union(
+    v.object({ success: v.literal(true) }),
+    v.object({
+      success: v.literal(false),
+      userError: v.union(
+        v.object({ error: v.literal("INVALID_CHALLENGE") }),
+        v.object({ error: v.literal("INCORRECT_CODE") }),
+      ),
+    }),
+  ),
+  handler: async (ctx, args) => {
+    if (!emailPasswordReady())
+      return {
+        success: false as const,
+        userError: { error: "INVALID_CHALLENGE" as const },
+      };
+    const peek = await ctx.runQuery(
+      components.authEmail.challenge.custom.peek,
+      {
+        emailCode: args.emailCode,
+        browserSecret: args.browserSecret,
+        purpose: recoveryPurpose,
+        currentUserId: null,
+      },
+    );
+    if (!peek.success) {
+      if (peek.userError.error === "WRONG_USER")
+        throw new Error("Unexpected WRONG_USER in a recovery");
+      return { success: false as const, userError: peek.userError };
+    }
+    if (peek.emailOwnerId === null || peek.emailOwnerId === undefined)
+      return {
+        success: false as const,
+        userError: { error: "INVALID_CHALLENGE" as const },
+      };
+    return { success: true as const };
   },
 });
 
@@ -296,23 +405,58 @@ export const completePasswordRecovery = mutation({
       ),
     }),
   ),
-  handler: async (
-    ctx,
-    args,
-  ): Promise<
-    | Infer<typeof signInComplete>
-    | {
-        status: "error";
-        userError:
-          | { error: "INVALID_CHALLENGE" }
-          | { error: "INCORRECT_CODE" }
-          | { error: "PASSWORD_TOO_SHORT"; minimumLength: number }
-          | { error: "PASSWORD_TOO_LONG"; maximumLength: number }
-          | { error: "PASSWORD_HAS_SURROUNDING_WHITESPACE" }
-          | { error: "PASSWORD_TOO_COMMON" };
-      }
-  > => {
+  handler: async (ctx, args) => {
     requireEmailPassword();
-    return await ctx.runMutation(api.auth.beginCompletePasswordRecovery, args);
+    const passwordError = passwordProblem(args.newPassword);
+    if (passwordError !== null)
+      return { status: "error" as const, userError: passwordError };
+    const complete = await ctx.runMutation(
+      components.authEmail.challenge.custom.complete,
+      {
+        emailCode: args.emailCode,
+        browserSecret: args.browserSecret,
+        purpose: recoveryPurpose,
+        currentUserId: null,
+      },
+    );
+    if (!complete.success) {
+      if (complete.userError.error === "WRONG_USER")
+        throw new Error("Unexpected WRONG_USER in a recovery");
+      return { status: "error" as const, userError: complete.userError };
+    }
+    const userId = complete.emailOwnerId;
+    if (userId === null)
+      return {
+        status: "error" as const,
+        userError: { error: "INVALID_CHALLENGE" as const },
+      };
+    const setResult = await ctx.runMutation(
+      components.authPassword.public._internal_dangerous_setPassword,
+      { userId, password: args.newPassword, minimumLength: 10 },
+    );
+    if (!setResult.success)
+      return { status: "error" as const, userError: setResult.userError };
+    await revokeAllSessions(ctx, userId);
+    const tokens = await completeSignIn(ctx, userId, "authEmail");
+    const to =
+      (await ctx.runQuery(components.authEmail.verifiedEmails.getPrimaryEmail, {
+        userId,
+      })) ?? complete.email;
+    await ctx.runMutation(components.resend.lib.sendEmail, {
+      options: {
+        apiKey: env.RESEND_API_KEY as string,
+        initialBackoffMs: 30 * 1000,
+        retryAttempts: 5,
+        testMode: false,
+      },
+      from: env.AUTH_EMAIL_FROM as string,
+      to: [to],
+      subject: "Your password was changed",
+      text:
+        "The password of your account was changed.\n\n" +
+        "If you did this, you can ignore this email. If you did not do " +
+        "this, change your password immediately or contact support.",
+    });
+    return { status: "complete" as const, tokens };
   },
 });

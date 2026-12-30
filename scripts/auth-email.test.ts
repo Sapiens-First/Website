@@ -54,6 +54,13 @@ describe("email password flag", () => {
     const t = authBackend();
     expect(await t.query(api.auth.emailPasswordEnabled, {})).toBe(true);
   });
+
+  it("does not export the unguarded email-password mutations", async () => {
+    const source = await import("node:fs/promises").then((fs) =>
+      fs.readFile(new URL("../convex/auth.ts", import.meta.url), "utf8"),
+    );
+    expect(source).not.toMatch(/export const begin/);
+  });
 });
 
 describe("email password mail", () => {

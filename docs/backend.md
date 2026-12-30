@@ -49,7 +49,7 @@ Turn email sending on by setting these on the Convex deployment (`npx convex env
 
 Until all three are set, `/join` shows only Google. Google sign-in does not depend on Resend. The `sapiensfirst.org` domain must be verified in Resend before `AUTH_EMAIL_FROM` can use it.
 
-If a Google member and an email account share a verified email, they resolve to the same `users` row: Google sign-in looks up `googleSubject`, then a unique verified email; email sign-up refuses an address already stored on a member; after email confirmation, `users.email` is filled from the verified address so a later Google sign-in can link.
+If a Google member and an email account share a verified email, they resolve to the same membership: email sign-up refuses an address already stored on a member; Google sign-in looks up `googleSubject`, then a unique verified email; after email confirmation, if another member already holds that address, the confirmed account takes that member's Google subject and the other row loses the shared email.
 
 1. `/join` renders `GoogleSignIn`, which starts sign-in from the browser and asks to come back to `/onboarding`. Convex only returns to the origin in its `SITE_URL` variable. When email password is enabled, the same page also offers email sign-in, sign-up, and forgot password.
 2. `/onboarding` finishes Google sign-in: `FinishSignIn` exchanges the one-time code and the session lands in httpOnly cookies through `/auth/signin`. Email confirmation lands on `/validate-email` and password reset on `/reset-password`. On first sign-in `users.ts` creates the user and an empty profile, or links an existing member by Google account, then by verified email.

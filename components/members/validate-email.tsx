@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useCompleteSignUpWithEmailPassword } from "@convex-dev/auth/methods/email-password/react";
 import { api } from "@/convex/_generated/api";
+import { Heading } from "@/components/shared/heading";
 import { Text } from "@/components/shared/text";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -38,12 +39,18 @@ export function ValidateEmail({
   if (state.status === "loading" || state.status === "complete")
     return (
       <main className="px-4 py-16">
-        <Text>Confirming your email.</Text>
+        <Heading as="h1" size="sm">
+          Confirm your email
+        </Heading>
+        <Text className="mt-4">Confirming your email.</Text>
       </main>
     );
 
   return (
     <main className="mx-auto max-w-lg space-y-4 px-4 py-16">
+      <Heading as="h1" size="sm">
+        Confirm your email
+      </Heading>
       <Text>{errorMessage(state.userError.error)}</Text>
       <Button asChild variant="outline">
         <Link href={`/join?next=${encodeURIComponent(next)}`}>

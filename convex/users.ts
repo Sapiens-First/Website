@@ -146,7 +146,66 @@ export const onEmailPasswordSignIn = internalMutation({
       components.authEmail.verifiedEmails.getPrimaryEmail,
       { userId: args.userId },
     );
-    await syncEmail(ctx, user, email?.trim().toLowerCase());
+    const normalized = email?.trim().toLowerCase();
+    if (normalized) await linkEmailAccount(ctx, user, normalized);
+    else await syncEmail(ctx, user, normalized);
+    return null;
+  },
+});
+
+async function linkEmailAccount(
+  ctx: MutationCtx,
+  user: Doc<"users">,
+  email: string,
+) {
+  const holders = await usersWithEmail(ctx, email);
+  const other = holders.find((holder) => holder._id !== user._id);
+  if (!other) {
+    await syncEmail(ctx, user, email);
+    return;
+  }
+  if (other.googleSubject && !user.googleSubject)
+    await ctx.db.patch(user._id, {
+      googleSubject: other.googleSubject,
+      ...(other.name && !user.name ? { name: other.name } : {}),
+      ...(other.image && !user.image ? { image: other.image } : {}),
+    });
+  const otherProfile = await profileByUser(ctx, other._id);
+  const userProfile = await profileByUser(ctx, user._id);
+  if (otherProfile && userProfile && !userProfile.fullName) {
+    await ctx.db.patch(userProfile._id, {
+      fullName: otherProfile.fullName,
+      countryCode: otherProfile.countryCode,
+      city: otherProfile.city,
+      region: otherProfile.region,
+      postalCode: otherProfile.postalCode,
+      phone: otherProfile.phone,
+      address: otherProfile.address,
+      agreementVersion: otherProfile.agreementVersion,
+      agreementAcceptedAt: otherProfile.agreementAcceptedAt,
+      primaryEmail: email,
+      updatedAt: Date.now(),
+    });
+  }
+  await ctx.db.patch(other._id, {
+    email: undefined,
+    googleSubject: undefined,
+  });
+  await syncEmail(ctx, (await ctx.db.get(user._id)) ?? user, email);
+}
+
+export const linkConfirmedEmailAccount = internalMutation({
+  args: { userId: v.string() },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    const userId = ctx.db.normalizeId("users", args.userId);
+    const user = userId ? await ctx.db.get(userId) : null;
+    if (!user) throw new ConvexError({ code: "UNAUTHENTICATED" });
+    const email = await ctx.runQuery(
+      components.authEmail.verifiedEmails.getPrimaryEmail,
+      { userId: args.userId },
+    );
+    if (email) await linkEmailAccount(ctx, user, email.trim().toLowerCase());
     return null;
   },
 });

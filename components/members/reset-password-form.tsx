@@ -9,6 +9,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
+import { Heading } from "@/components/shared/heading";
 import { Text } from "@/components/shared/text";
 import {
   minPasswordLength,
@@ -47,20 +48,29 @@ export function ResetPasswordForm({
   if (state.status === "loading")
     return (
       <main className="px-4 py-16">
-        <Text>Checking the reset link.</Text>
+        <Heading as="h1" size="sm">
+          Reset your password
+        </Heading>
+        <Text className="mt-4">Checking the reset link.</Text>
       </main>
     );
 
   if (state.status === "complete")
     return (
       <main className="px-4 py-16">
-        <Text>Password updated. Signing you in.</Text>
+        <Heading as="h1" size="sm">
+          Reset your password
+        </Heading>
+        <Text className="mt-4">Password updated. Signing you in.</Text>
       </main>
     );
 
   if (state.status === "error")
     return (
       <main className="mx-auto max-w-lg space-y-4 px-4 py-16">
+        <Heading as="h1" size="sm">
+          Reset your password
+        </Heading>
         <Text>{linkError(state.userError.error)}</Text>
         <Button asChild variant="outline">
           <Link href={`/join?next=${encodeURIComponent(next)}`}>
@@ -72,6 +82,9 @@ export function ResetPasswordForm({
 
   return (
     <main className="mx-auto max-w-lg space-y-4 px-4 py-16">
+      <Heading as="h1" size="sm">
+        Reset your password
+      </Heading>
       <Text>Choose a new password for your account.</Text>
       <form
         className="space-y-4"

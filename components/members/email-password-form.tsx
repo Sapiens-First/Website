@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { useConvex } from "convex/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -46,7 +45,6 @@ function errorMessage(code: string) {
 }
 
 export function EmailPasswordForm({ next }: { next: string }) {
-  const convex = useConvex();
   const router = useRouter();
   const emailId = useId();
   const passwordId = useId();
@@ -91,12 +89,6 @@ export function EmailPasswordForm({ next }: { next: string }) {
       }
       if (password !== confirm) {
         setError("The passwords do not match.");
-        return;
-      }
-      if (
-        await convex.query(api.auth.memberEmailTaken, { email: parsedEmail })
-      ) {
-        setError(errorMessage("EMAIL_TAKEN"));
         return;
       }
       const result = await signUp({

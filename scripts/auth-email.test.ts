@@ -41,7 +41,12 @@ describe("email password flag", () => {
   it("stays off until Resend is fully configured", async () => {
     const t = authBackend();
     expect(await t.query(api.auth.emailPasswordEnabled, {})).toBe(false);
-    expect(await t.query(api.auth.emailPasswordEnabled, {})).toBe(false);
+    await expect(
+      t.mutation(api.auth.signUpWithEmailPassword, {
+        email: "ada@example.org",
+        password: "CorrectHorse1",
+      }),
+    ).rejects.toThrow();
   });
 
   it("turns on when the Resend flag and secrets are set", async () => {
@@ -56,7 +61,12 @@ describe("email password mail", () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     const t = authBackend();
-    expect(await t.query(api.auth.emailPasswordEnabled, {})).toBe(false);
+    await expect(
+      t.mutation(api.auth.signUpWithEmailPassword, {
+        email: "ada@example.org",
+        password: "CorrectHorse1",
+      }),
+    ).rejects.toThrow();
     expect(fetchMock).not.toHaveBeenCalled();
     expect(await sentEmails(t)).toEqual([]);
   });
@@ -110,14 +120,70 @@ describe("account linking", () => {
 
   it("refuses email sign-up when a member already has that address", async () => {
     enableEmailAuth();
-    const t = authBackend();
+    const t = authBackend().withRequestMetadata({
+      ip: "203.0.113.7",
+      userAgent: "vitest",
+    });
     await t.mutation(internal.users.createGoogleUser, google("g-1"));
     expect(
-      await t.query(api.auth.memberEmailTaken, { email: "Ada@Example.org" }),
-    ).toBe(true);
+      await t.mutation(api.auth.signUpWithEmailPassword, {
+        email: "Ada@Example.org",
+        password: "CorrectHorse1",
+      }),
+    ).toEqual({
+      success: false,
+      userError: { error: "EMAIL_TAKEN" },
+    });
     expect(await t.run((ctx) => ctx.db.query("users").collect())).toHaveLength(
       1,
     );
+  });
+
+  it("links a confirmed email account to the Google member with the same address", async () => {
+    const t = authBackend();
+    const googleUser = await t.mutation(
+      internal.users.createGoogleUser,
+      google("g-1"),
+    );
+    const emailUser = await t.mutation(
+      internal.users.createEmailPasswordUser,
+      emailPassword,
+    );
+    await (
+      t as unknown as {
+        runInComponent: (
+          name: string,
+          handler: (ctx: {
+            db: {
+              insert: (
+                table: string,
+                value: Record<string, unknown>,
+              ) => Promise<unknown>;
+            };
+          }) => Promise<void>,
+        ) => Promise<void>;
+      }
+    ).runInComponent("authEmail", async (ctx) => {
+      await ctx.db.insert("verifiedEmails", {
+        email: "ada@example.org",
+        normalizedEmail: "ada@example.org",
+        userId: emailUser,
+        isPrimary: true,
+      });
+    });
+    await t.mutation(internal.users.linkConfirmedEmailAccount, {
+      userId: emailUser,
+    });
+    const users = await t.run((ctx) => ctx.db.query("users").collect());
+    const emails = users.map((user) => user.email).filter(Boolean);
+    expect(emails).toEqual(["ada@example.org"]);
+    expect(users.find((user) => user._id === emailUser)).toMatchObject({
+      email: "ada@example.org",
+      googleSubject: "g-1",
+    });
+    expect(
+      users.find((user) => user._id === googleUser)?.email,
+    ).toBeUndefined();
   });
 
   it("links a later Google sign-in to the email member with the same address", async () => {

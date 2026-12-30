@@ -52,8 +52,23 @@ let t: ReturnType<typeof backend>;
 async function seedAdmin() {
   const userId = await seedMember(t, "admin-1");
   await t.run(async (ctx) => {
-    await ctx.db.patch(userId, { email: "admin@example.org" });
-    await ctx.db.insert("admins", { email: "admin@example.org" });
+    await ctx.db.insert("clock", { key: "today", today: "2026-12-19" });
+    await ctx.db.insert("governance", {
+      publicId: "G-900",
+      name: "Website administrator",
+      type: "Role",
+      status: "Active",
+      hasTarget: false,
+    });
+    await ctx.db.insert("assignments", {
+      legacyId: "admin-assignment",
+      governanceId: "G-900",
+      profileLegacyId: "admin-1",
+      assignmentType: "Energizer",
+      startedAt: "2026-01-01",
+      createdAt: 0,
+      open: true,
+    });
   });
   auth.userId = userId;
   return userId;
@@ -423,16 +438,94 @@ describe("progress Convex access", () => {
     expect((await t.query(api.progress.summary, {})).confirmedCalls).toBe(501);
   });
 
-  it("adds an admin from the CLI helper", async () => {
-    await t.mutation(internal.admin.addAdmin, {
-      email: "Admin@Example.org",
+  it("treats a current website administrator assignment as admin", async () => {
+    await seedAdmin();
+    expect(await t.query(api.progress.access, {})).toMatchObject({
+      admin: true,
+      allowed: true,
     });
+  });
+
+  it("does not treat an ended or future assignment as admin", async () => {
+    const userId = await seedAdmin();
+    await t.run(async (ctx) => {
+      const row = await ctx.db
+        .query("assignments")
+        .withIndex("by_governance", (q) => q.eq("governanceId", "G-900"))
+        .unique();
+      if (row) await ctx.db.patch(row._id, { endedAt: "2026-12-19" });
+    });
+    expect(await t.query(api.progress.access, {})).toMatchObject({
+      admin: false,
+    });
+    await t.run(async (ctx) => {
+      const row = await ctx.db
+        .query("assignments")
+        .withIndex("by_governance", (q) => q.eq("governanceId", "G-900"))
+        .unique();
+      if (row)
+        await ctx.db.patch(row._id, {
+          startedAt: "2026-12-20",
+          endedAt: undefined,
+        });
+    });
+    auth.userId = userId;
+    expect(await t.query(api.progress.access, {})).toMatchObject({
+      admin: false,
+    });
+  });
+
+  it("does not treat another role or the Staff label as admin", async () => {
+    const userId = await seedMember(t, "member-1");
+    await t.run(async (ctx) => {
+      await ctx.db.insert("clock", { key: "today", today: "2026-12-19" });
+      await ctx.db.insert("governance", {
+        publicId: "G-901",
+        name: "Organizer",
+        type: "Role",
+        status: "Active",
+        hasTarget: false,
+      });
+      await ctx.db.insert("assignments", {
+        legacyId: "other-role",
+        governanceId: "G-901",
+        profileLegacyId: "member-1",
+        assignmentType: "Energizer",
+        engagementLevel: "Staff",
+        startedAt: "2026-01-01",
+        createdAt: 0,
+        open: true,
+      });
+    });
+    auth.userId = userId;
+    expect(await t.query(api.progress.access, {})).toMatchObject({
+      admin: false,
+      allowed: false,
+    });
+  });
+
+  it("grants the role from the CLI helper and refuses to remove the last admin", async () => {
     const userId = await seedMember(t, "admin-2");
-    await t.run((ctx) => ctx.db.patch(userId, { email: "admin@example.org" }));
+    await t.run((ctx) =>
+      ctx.db.insert("clock", { key: "today", today: "2026-12-19" }),
+    );
+    await t.mutation(internal.admin.setWebsiteAdministrator, {
+      userId,
+      grant: true,
+    });
     auth.userId = userId;
     expect(await t.query(api.progress.access, {})).toMatchObject({
       admin: true,
       allowed: true,
+    });
+    await expect(
+      t.mutation(internal.admin.setWebsiteAdministrator, {
+        userId,
+        grant: false,
+      }),
+    ).rejects.toThrow();
+    expect(await t.query(api.progress.access, {})).toMatchObject({
+      admin: true,
     });
   });
 });

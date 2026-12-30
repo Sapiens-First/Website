@@ -15,13 +15,15 @@ District outlines are bundled in `lib/action/district-maps.json`, simplified fro
 
 ## Admin access
 
-The site has no separate admin role on member profiles. Admins are rows in the Convex `admins` table, matched to the signed-in member’s verified Google email.
+Admin access comes from one Atlas role, `Website administrator` (`G-900`). The signed-in user’s profile is matched to a current assignment on that role. Current means the start date has arrived and the end date has not, using the `clock` day rather than the `open` flag. No other role, the `Staff` label, or an email grants admin.
 
-Add an admin (add `--prod` for the live deployment):
+Create the role if needed and grant it (add `--prod` for the live deployment). Look up the `users` id in the Convex dashboard first:
 
 ```bash
-npx convex run admin:addAdmin '{"email":"organizer@example.org"}'
+npx convex run admin:setWebsiteAdministrator '{"userId":"<users id>","grant":true}'
 ```
+
+Pass `"grant":false` to end that assignment. The mutation refuses to remove the last current holder.
 
 The page and `progress.summary` both refuse anyone who is not an admin while the campaign is unpublished. `progress.summary` reads the denormalized `progressCounts` row and returns only per-district counts, totals and goal progress. It never loads the `calls` table, and it never returns `signupId`, `userId`, names, emails, ZIPs, or rows from `signups` or `reports`. `forms.addCall` updates those totals when a call is logged. A call that arrives while a rebuild is running is added to the staging totals, and the scan skips calls created after the rebuild started, so the final publish does not drop it. The staging row stores the cursor the rebuild still expects. A repeat of that page, or of any earlier page, does not add calls or schedule another page. If older calls exist and the totals are not ready, the page starts a rebuild and shows that progress is unavailable until that rebuild finishes, rather than publishing a partial count. After this change first ships, run `npx convex run admin:rebuildProgressCounts` so earlier calls are included. An hourly job rebuilds the same totals, and a second rebuild is skipped while one is already running.
 

@@ -80,15 +80,29 @@ export async function requireMember(ctx: Reader) {
   return member;
 }
 
+export const websiteAdministratorRoleId = "G-900";
+
 export async function isAdmin(ctx: Reader) {
   const member = await currentMember(ctx);
-  const email = member?.user.email?.trim().toLowerCase();
-  if (!email) return false;
-  const row = await ctx.db
-    .query("admins")
-    .withIndex("by_email", (q) => q.eq("email", email))
+  if (!member) return false;
+  const role = await governanceByPublicId(ctx, websiteAdministratorRoleId);
+  if (!role || role.type !== "Role" || role.status !== "Active") return false;
+  const clock = await ctx.db
+    .query("clock")
+    .withIndex("by_key", (q) => q.eq("key", "today"))
     .unique();
-  return row !== null;
+  if (!clock) return false;
+  const assignments = await ctx.db
+    .query("assignments")
+    .withIndex("by_governance", (q) =>
+      q.eq("governanceId", websiteAdministratorRoleId),
+    )
+    .take(100);
+  return assignments.some(
+    (assignment) =>
+      assignment.profileLegacyId === member.profile.legacyId &&
+      isCurrent(assignment, clock.today),
+  );
 }
 
 export async function requireAdmin(ctx: Reader) {

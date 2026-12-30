@@ -15,14 +15,14 @@ Edit records in the Convex dashboard (`npx convex dashboard`, then Data), on the
 | `signatures`, `interests`  | Campaign signatures and interest in membership, Fellowship, or starting a Circle.               |
 | `signups`, `calls`, `reports` | The `/action` special session.                                                               |
 | `supporters`               | One row per email, gathered from interests, signatures, sign-ups, profiles and accounts. Holds consent and unsubscribe state for mailings. The backfill rebuilds it from those tables and keeps an unsubscribe. Only `supporters.unsubscribeByToken` is public, and it returns nothing. |
-| `admins`, `progressSettings`, `progressCounts` | Who may open campaign progress, the moving call goal, and the denormalized call totals. See [progress](special-session-progress.md). |
+| `progressSettings`, `progressCounts` | The moving call goal and the denormalized call totals. See [progress](special-session-progress.md). |
 | `clock`                    | Today's date, refreshed hourly. Atlas uses it to tell current assignments from past ones.       |
 
 Sign-in sessions are stored by Convex Auth in its own component tables. Do not edit them.
 
 Membership is currently free. Dashboard access requires a verified sign-in, a complete profile and acceptance of the current member agreement.
 
-The public Atlas page reads only rows whose `status` is `Active`, and returns no person fields (`profileLegacyId`, `displayInitials`, `engagementLevel`, `assignmentBasis`). Signed-out visitors see Redacted in place of a person. Full holder names come from `atlas.roleHolders`, only for a signed-in member, and are not part of the shared Atlas cache. A member who holds a current role sees every holder; anyone else sees only themselves. Keep personal contact details, private notes, and secrets out of Atlas. Atlas roles and the `Staff` engagement label describe contributions and grant no access.
+The public Atlas page reads only rows whose `status` is `Active`, and returns no person fields (`profileLegacyId`, `displayInitials`, `engagementLevel`, `assignmentBasis`). Signed-out visitors see Redacted in place of a person. Full holder names come from `atlas.roleHolders`, only for a signed-in member, and are not part of the shared Atlas cache. A member who holds a current role sees every holder; anyone else sees only themselves. Keep personal contact details, private notes, and secrets out of Atlas. Atlas roles and the `Staff` engagement label describe contributions. The one exception is the Active `Website administrator` role (`G-900`): a current assignment to that role, judged by the start and end dates, lets that signed-in user open campaign progress. No other role, circle, or engagement label grants access.
 
 ## Editing rules
 

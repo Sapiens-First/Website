@@ -77,7 +77,7 @@ From a terminal (add `--prod` for the live data):
 
 - `npx convex run admin:pendingReports` lists reports waiting for review, and `npx convex run admin:setApproved '{"id":"<id>"}'` publishes one.
 - `npx convex run admin:csv '{"table":"signups","cursor":null}'` returns a page of CSV lines; or export a table from the Convex dashboard.
-- `npx convex run admin:addAdmin '{"email":"organizer@example.org"}'` lets that signed-in member open `/action/progress`. See [progress](special-session-progress.md).
+- `npx convex run admin:setWebsiteAdministrator '{"userId":"<users id>","grant":true}'` gives that user the website administrator role, which opens `/action/progress`. See [progress](special-session-progress.md).
 - `npx convex run admin:rebuildProgressCounts` recounts existing call rows into the progress totals. An hourly job also rebuilds those totals.
 
 ## Tests

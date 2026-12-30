@@ -81,9 +81,7 @@ function passwordProblem(password: string) {
   if (password !== password.trim())
     return { error: "PASSWORD_HAS_SURROUNDING_WHITESPACE" as const };
   const normalized = password.normalize("NFC").toLowerCase();
-  if (
-    COMMON_PASSWORDS_BY_LENGTH[[...normalized].length]?.includes(normalized)
-  )
+  if (COMMON_PASSWORDS_BY_LENGTH[[...normalized].length]?.includes(normalized))
     return { error: "PASSWORD_TOO_COMMON" as const };
   return null;
 }

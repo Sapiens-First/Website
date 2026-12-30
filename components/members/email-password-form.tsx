@@ -27,7 +27,7 @@ function errorMessage(code: string) {
   const messages: Record<string, string> = {
     INVALID_EMAIL: "Enter a valid email address.",
     EMAIL_TAKEN:
-      "This email already has an account. Sign in, or use Forgot password.",
+      "This email already has an account. Sign in, or continue with Google.",
     EMAIL_NOT_FOUND:
       "If this address uses Google, continue with Google. Otherwise check the address or confirm your email first.",
     USER_NOT_FOUND:

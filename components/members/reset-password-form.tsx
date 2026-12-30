@@ -112,7 +112,12 @@ export function ResetPasswordForm({
                 setError(
                   result.userError.error === "PASSWORD_TOO_COMMON"
                     ? "Choose a less common password."
-                    : passwordHint(password),
+                    : result.userError.error === "PASSWORD_TOO_SHORT" ||
+                        result.userError.error === "PASSWORD_TOO_LONG" ||
+                        result.userError.error ===
+                          "PASSWORD_HAS_SURROUNDING_WHITESPACE"
+                      ? passwordHint(password)
+                      : "Something went wrong. Please try again.",
                 );
             });
         }}

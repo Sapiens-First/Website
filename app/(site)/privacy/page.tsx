@@ -34,9 +34,9 @@ export default function Page() {
           <Text as="div" className="flex flex-col gap-4">
             <Heading size="md">Member accounts</Heading>
             <p>
-              You sign in with Google, which shares your name and email with us.
-              Signing in doesn&apos;t sign you up for marketing emails or make
-              your details public.
+              You sign in with Google, which shares your name and email with us,
+              or with an email address and password. Signing in doesn&apos;t
+              sign you up for marketing emails or make your details public.
             </p>
             <p>
               Your profile requires your name, country, postal code and phone

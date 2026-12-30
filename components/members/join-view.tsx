@@ -2,6 +2,7 @@ import { Heading } from "@/components/shared/heading";
 import Image from "next/image";
 import Link from "next/link";
 import { GoogleSignIn } from "@/components/members/google-sign-in";
+import { EmailPasswordForm } from "@/components/members/email-password-form";
 import { Badge } from "@/components/ui/badge";
 import { Text } from "@/components/shared/text";
 import { ConvexAuthNextjsServerProvider } from "@/lib/convex";
@@ -15,9 +16,11 @@ const reasons = [
 export function JoinView({
   next,
   message,
+  emailPassword,
 }: {
   next: string;
   message: string | null;
+  emailPassword: boolean;
 }) {
   return (
     <main
@@ -57,6 +60,14 @@ export function JoinView({
         <div className="mt-8 max-w-lg space-y-5" id="signup">
           <ConvexAuthNextjsServerProvider>
             <GoogleSignIn next={next} />
+            {emailPassword && (
+              <>
+                <Text size="sm" tone="muted" className="text-center">
+                  or use email
+                </Text>
+                <EmailPasswordForm next={next} />
+              </>
+            )}
           </ConvexAuthNextjsServerProvider>
         </div>
         {message && (

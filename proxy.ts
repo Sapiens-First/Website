@@ -36,6 +36,8 @@ export const config = {
     "/learn",
     "/learn/:path*",
     "/join",
+    "/validate-email",
+    "/reset-password",
     "/auth/header",
     "/auth/discord/:path*",
     "/onboarding/:path*",

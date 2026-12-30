@@ -7,7 +7,7 @@ The backend is Convex. The database, its schema, every read and write, Google si
 | File            | What it does                                                                                              |
 | --------------- | --------------------------------------------------------------------------------------------------------- |
 | `schema.ts`     | Every table, field and index                                                                              |
-| `auth.ts`       | Convex Auth with Google: sign-in, session refresh and sign-out                                            |
+| `auth.ts`       | Convex Auth with Google and optional email plus password: sign-in, session refresh and sign-out            |
 | `users.ts`      | Creates the member's user and empty profile on first sign-in, and links an existing member by Google account or verified email |
 | `profiles.ts`   | The signed-in member's profile (`current`, `save`, `acceptAgreement`) and the header badge               |
 | `discord.ts`    | Discord status, linking and unlinking (actions that call the Discord API with the bot token)              |
@@ -37,10 +37,22 @@ Actions return a plain state object (`{ message, saved }` or similar) for `useAc
 
 ## Auth and membership
 
-Sign-in is Google OAuth through Convex Auth. Google returns to the Convex deployment at `https://<deployment>.convex.site/oauth/google/callback`, which must be listed in the Google client's authorized redirect URIs.
+Sign-in is Google OAuth through Convex Auth, and email plus password when Resend is configured. Google returns to the Convex deployment at `https://<deployment>.convex.site/oauth/google/callback`, which must be listed in the Google client's authorized redirect URIs.
 
-1. `/join` renders `GoogleSignIn`, which starts sign-in from the browser and asks to come back to `/onboarding`. Convex only returns to the origin in its `SITE_URL` variable.
-2. `/onboarding` finishes sign-in: `FinishSignIn` exchanges the one-time code and the session lands in httpOnly cookies through `/auth/signin`. On first sign-in `users.ts` creates the user and an empty profile, or links an existing member by Google account, then by verified email.
+Email and password use Convex Auth's `emailPassword` method. Passwords are hashed by the password component. A new email account must open the confirmation link before the first session. Password reset uses a 10-minute link. Convex Auth currently sends those messages only through Resend.
+
+Turn email sending on by setting these on the Convex deployment (`npx convex env set`, add `--prod` for production):
+
+- `AUTH_EMAIL_SENDER` = `resend`
+- `RESEND_API_KEY` = the Resend API key
+- `AUTH_EMAIL_FROM` = a from-address on a domain verified in Resend, such as `Sapiens First <no-reply@sapiensfirst.org>`
+
+Until all three are set, `/join` shows only Google. Google sign-in does not depend on Resend. The `sapiensfirst.org` domain must be verified in Resend before `AUTH_EMAIL_FROM` can use it.
+
+If a Google member and an email account share a verified email, they resolve to the same `users` row: Google sign-in looks up `googleSubject`, then a unique verified email; email sign-up refuses an address already stored on a member; after email confirmation, `users.email` is filled from the verified address so a later Google sign-in can link.
+
+1. `/join` renders `GoogleSignIn`, which starts sign-in from the browser and asks to come back to `/onboarding`. Convex only returns to the origin in its `SITE_URL` variable. When email password is enabled, the same page also offers email sign-in, sign-up, and forgot password.
+2. `/onboarding` finishes Google sign-in: `FinishSignIn` exchanges the one-time code and the session lands in httpOnly cookies through `/auth/signin`. Email confirmation lands on `/validate-email` and password reset on `/reset-password`. On first sign-in `users.ts` creates the user and an empty profile, or links an existing member by Google account, then by verified email.
 3. `proxy.ts` refreshes the session on account routes through `/auth/refresh`, and on the Server Action requests of `/action/take-action`. Server code reads the member's token with `signedIn()`.
 4. `getMembershipAccess()` (`lib/members/access.ts`) guards member pages: signed in → profile complete → current agreement accepted. It redirects to the missing step. If Convex cannot be reached it reports an outage instead of signing the member out.
 5. Return paths go through `memberReturnPath`, which only allows a fixed list, so redirects cannot leave the site. `/atlas/me` is on that list only while `atlasPublic` is `true`.
@@ -57,7 +69,7 @@ Members link Discord from the dashboard. `connectDiscord` stores a random state 
 - **Content-Security-Policy:** scripts, styles and fonts are same-origin. Connections are limited to the site and the Convex deployment. Frames are limited to Google Calendar and Google Forms. Forms may only post to the site, Google and Discord. Adding a new embed or third-party script means updating that function.
 - **Bot protection:** every public form action calls `passesBotCheck()`. `next.config.ts` must stay wrapped in `withBotId`.
 - **Access:** tables are never exposed directly. Each public function checks its arguments and the caller, and returns only the fields the page needs. Public Atlas rows never include who holds a role.
-- **Secrets:** Google and Discord secrets live on the Convex deployment (`npx convex env set`), never in code, logs, URLs or the website's environment. The one exception on Vercel is `CONVEX_DEPLOY_KEY`, a build-time deploy credential set for Production only; the site does not read it at runtime.
+- **Secrets:** Google, Discord and Resend secrets live on the Convex deployment (`npx convex env set`), never in code, logs, URLs or the website's environment. The one exception on Vercel is `CONVEX_DEPLOY_KEY`, a build-time deploy credential set for Production only; the site does not read it at runtime.
 
 ## Data access patterns
 

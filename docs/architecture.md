@@ -1,6 +1,6 @@
 # Architecture
 
-The site is a Next.js 16 App Router application in TypeScript, styled with Tailwind CSS v4 and deployed on Vercel. Convex is the backend for all data and for sign-in: the database, the functions that read and write it, Google sign-in through Convex Auth, and the Discord integration. There is no separate API server: pages read data on the server through Convex queries, and forms write through Server Actions that call Convex mutations.
+The site is a Next.js 16 App Router application in TypeScript, styled with Tailwind CSS v4 and deployed on Vercel. Convex is the backend for all data and for sign-in: the database, the functions that read and write it, Google sign-in and optional email plus password through Convex Auth, and the Discord integration. There is no separate API server: pages read data on the server through Convex queries, and forms write through Server Actions that call Convex mutations.
 
 ## Folders
 
@@ -33,7 +33,7 @@ Keep feature work in the matching files. Put a feature's tests in `scripts/<feat
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
 | Campaigns and signatures                   | `lib/campaigns.ts`, `app/(site)/campaigns`, `components/pages/campaign.tsx`                           |
 | Membership, Fellowship and Circle interest | `app/(site)/interest-actions.ts`, `components/members/interest-form.tsx`                              |
-| Sign-in, onboarding, agreement, dashboard  | `app/auth`, `app/(site)/{join,onboarding,agreement,dashboard}`, `lib/members`, `components/members`, `convex/auth.ts`, `convex/users.ts`, `convex/profiles.ts` |
+| Sign-in, onboarding, agreement, dashboard  | `app/auth`, `app/(site)/{join,validate-email,reset-password,onboarding,agreement,dashboard}`, `lib/members`, `components/members`, `convex/auth.ts`, `convex/users.ts`, `convex/profiles.ts` |
 | Discord linking                            | `app/(site)/dashboard/discord-actions.ts`, `app/auth/discord`, `lib/members/discord.ts`, `convex/discord.ts` |
 | Atlas                                      | `app/(site)/atlas`, `components/atlas`, `lib/atlas`, `convex/atlas.ts`                                |
 | California special session                 | `app/(site)/action`, `lib/action`, `components/pages/action*.tsx`, `convex/forms.ts`, `convex/admin.ts` |
@@ -70,6 +70,7 @@ Secrets live on the Convex deployment, never in the website. The one exception i
 | ----------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `AUTH_GOOGLE_CLIENT_ID`, `AUTH_GOOGLE_CLIENT_SECRET`  | Google sign-in                                                                             |
 | `SITE_URL`                                            | The only origin sign-in may return to, such as `https://sapiensfirst.org`. Defaults to `http://localhost:3000` |
+| `AUTH_EMAIL_SENDER`, `AUTH_EMAIL_FROM`, `RESEND_API_KEY` | Email and password sign-in. Set `AUTH_EMAIL_SENDER=resend` only after Resend can send from `AUTH_EMAIL_FROM`. Leave them unset to keep Google as the only option |
 | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID`, `DISCORD_MEMBER_ROLE_ID` | Discord linking. Without all five, Discord shows as unavailable |
 
 Copy `.env.example` to `.env.local`. Without `NEXT_PUBLIC_CONVEX_URL` the site still builds and runs locally, and sign-in and forms show that they are unavailable; a Vercel build without it fails. Atlas routes return the site 404 while `atlasPublic` in `lib/flags.ts` is `false`. `NEXT_PUBLIC_CONVEX_URL` is the only variable the browser sees: the join and onboarding pages connect to Convex to start and finish Google sign-in, so `contentSecurityPolicy()` allows that origin in `connect-src`.

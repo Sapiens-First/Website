@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useMutation } from "convex/react";
 import {
   useSignInWithEmailPassword,
   useSignUpWithEmailPassword,
@@ -57,11 +58,13 @@ export function EmailPasswordForm({ next }: { next: string }) {
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const beginSignIn = useMutation(api.auth.prepareEmailPasswordSignIn);
   const { signIn, pending: signingIn } = useSignInWithEmailPassword(api.auth);
+  const [preparingSignIn, setPreparingSignIn] = useState(false);
   const { signUp, pending: signingUp } = useSignUpWithEmailPassword(api.auth);
   const { startPasswordRecovery, pending: recovering } =
     useStartPasswordRecovery(api.auth);
-  const pending = signingIn || signingUp || recovering;
+  const pending = signingIn || signingUp || recovering || preparingSignIn;
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -111,13 +114,27 @@ export function EmailPasswordForm({ next }: { next: string }) {
       setError("Enter your password.");
       return;
     }
-    const result = await signIn({ email: parsedEmail, password });
-    if (result.status === "error") {
-      setError(errorMessage(result.userError.error));
-      return;
+    setPreparingSignIn(true);
+    try {
+      const started = await beginSignIn({ email: parsedEmail });
+      if (!started.success) {
+        setError(errorMessage(started.userError.error));
+        return;
+      }
+      const result = await signIn({
+        email: parsedEmail,
+        password,
+        ticket: started.ticket,
+      } as { email: string; password: string });
+      if (result.status === "error") {
+        setError(errorMessage(result.userError.error));
+        return;
+      }
+      router.push(`/onboarding?next=${encodeURIComponent(next)}`);
+      router.refresh();
+    } finally {
+      setPreparingSignIn(false);
     }
-    router.push(`/onboarding?next=${encodeURIComponent(next)}`);
-    router.refresh();
   }
 
   return (

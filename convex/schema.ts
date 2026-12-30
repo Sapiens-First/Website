@@ -204,4 +204,14 @@ export default defineSchema({
     .index("by_emailable", ["emailable"])
     .index("by_unsubscribeToken", ["unsubscribeToken"])
     .index("by_userId", ["userId"]),
+  emailSignInTickets: defineTable({
+    token: v.string(),
+    email: v.string(),
+    expiresAt: v.number(),
+  }).index("by_token", ["token"]),
+  emailSignInLimits: defineTable({
+    key: v.string(),
+    count: v.number(),
+    resetAt: v.number(),
+  }).index("by_key", ["key"]),
 });

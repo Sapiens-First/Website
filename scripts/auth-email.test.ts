@@ -262,6 +262,105 @@ describe("account linking", () => {
     ).toBeUndefined();
   });
 
+  it("refuses email sign-in that skips the visitor lookup ticket", async () => {
+    enableEmailAuth();
+    const t = authBackend().withRequestMetadata({
+      ip: "203.0.113.21",
+      userAgent: "vitest",
+    });
+    await expect(
+      t.mutation(api.auth.signInWithEmailPassword, {
+        email: "ada@example.org",
+        password: "CorrectHorse1",
+        ticket: "missing",
+      }),
+    ).resolves.toEqual({
+      status: "error",
+      userError: { error: "USER_NOT_FOUND" },
+    });
+  });
+
+  it("spends a visitor lookup ticket on the first sign-in attempt", async () => {
+    enableEmailAuth();
+    const t = authBackend().withRequestMetadata({
+      ip: "203.0.113.22",
+      userAgent: "vitest",
+    });
+    const ticket = await t.mutation(api.auth.prepareEmailPasswordSignIn, {
+      email: "ada@example.org",
+    });
+    expect(ticket.success).toBe(true);
+    if (!ticket.success) return;
+    expect(
+      await t.mutation(api.auth.signInWithEmailPassword, {
+        email: "ada@example.org",
+        password: "CorrectHorse1",
+        ticket: ticket.ticket,
+      }),
+    ).toEqual({
+      status: "error",
+      userError: { error: "USER_NOT_FOUND" },
+    });
+    expect(
+      await t.run((ctx) => ctx.db.query("emailSignInTickets").collect()),
+    ).toEqual([]);
+    expect(
+      await t.mutation(api.auth.signInWithEmailPassword, {
+        email: "ada@example.org",
+        password: "CorrectHorse1",
+        ticket: ticket.ticket,
+      }),
+    ).toEqual({
+      status: "error",
+      userError: { error: "USER_NOT_FOUND" },
+    });
+  });
+
+  it("rate-limits visitor sign-in lookups by the caller address", async () => {
+    enableEmailAuth();
+    const t = authBackend().withRequestMetadata({
+      ip: "203.0.113.23",
+      userAgent: "vitest",
+    });
+    for (let attempt = 0; attempt < 60; attempt += 1) {
+      expect(
+        await t.mutation(api.auth.prepareEmailPasswordSignIn, {
+          email: `nobody-${attempt}@example.org`,
+        }),
+      ).toMatchObject({ success: true });
+    }
+    const limited = await t.mutation(api.auth.prepareEmailPasswordSignIn, {
+      email: "nobody-last@example.org",
+    });
+    expect(limited.success).toBe(false);
+    if (limited.success) return;
+    expect(limited.userError.error).toBe("RATE_LIMITED");
+  });
+
+  it("does not treat a Google-only address as a password account", async () => {
+    enableEmailAuth();
+    const t = authBackend().withRequestMetadata({
+      ip: "203.0.113.24",
+      userAgent: "vitest",
+    });
+    await t.mutation(internal.users.createGoogleUser, google("g-signin"));
+    const ticket = await t.mutation(api.auth.prepareEmailPasswordSignIn, {
+      email: "ada@example.org",
+    });
+    expect(ticket.success).toBe(true);
+    if (!ticket.success) return;
+    expect(
+      await t.mutation(api.auth.signInWithEmailPassword, {
+        email: "ada@example.org",
+        password: "CorrectHorse1",
+        ticket: ticket.ticket,
+      }),
+    ).toEqual({
+      status: "error",
+      userError: { error: "USER_NOT_FOUND" },
+    });
+  });
+
   it("links a later Google sign-in to the email member with the same address", async () => {
     const t = authBackend();
     const emailUser = await t.mutation(

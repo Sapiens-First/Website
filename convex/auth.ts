@@ -226,8 +226,81 @@ export const signUpWithEmailPassword = mutation({
   },
 });
 
+const signInLookupLimit = 60;
+const signInLookupWindowMs = 60 * 60 * 1000;
+const signInTicketTtlMs = 5 * 60 * 1000;
+
+async function takeSignInLookup(
+  ctx: MutationCtx,
+  ip: string,
+): Promise<{ ok: true } | { ok: false; retryAfterMs: number }> {
+  const now = Date.now();
+  const key = `ip:${ip}`;
+  const row = await ctx.db
+    .query("emailSignInLimits")
+    .withIndex("by_key", (q) => q.eq("key", key))
+    .unique();
+  if (row === null || row.resetAt <= now) {
+    if (row === null)
+      await ctx.db.insert("emailSignInLimits", {
+        key,
+        count: 1,
+        resetAt: now + signInLookupWindowMs,
+      });
+    else
+      await ctx.db.patch(row._id, {
+        count: 1,
+        resetAt: now + signInLookupWindowMs,
+      });
+    return { ok: true };
+  }
+  if (row.count >= signInLookupLimit)
+    return { ok: false, retryAfterMs: row.resetAt - now };
+  await ctx.db.patch(row._id, { count: row.count + 1 });
+  return { ok: true };
+}
+
+export const prepareEmailPasswordSignIn = mutation({
+  args: { email: v.string() },
+  returns: v.union(
+    v.object({ success: v.literal(true), ticket: v.string() }),
+    v.object({
+      success: v.literal(false),
+      userError: v.object({
+        error: v.literal("RATE_LIMITED"),
+        retryAfterMs: v.number(),
+      }),
+    }),
+  ),
+  handler: async (ctx, args) => {
+    requireEmailPassword();
+    const { ip } = await ctx.meta.getRequestMetadata();
+    if (ip === null)
+      return {
+        success: false as const,
+        userError: { error: "RATE_LIMITED" as const, retryAfterMs: 60_000 },
+      };
+    const limit = await takeSignInLookup(ctx, ip);
+    if (!limit.ok)
+      return {
+        success: false as const,
+        userError: {
+          error: "RATE_LIMITED" as const,
+          retryAfterMs: limit.retryAfterMs,
+        },
+      };
+    const ticket = crypto.randomUUID();
+    await ctx.db.insert("emailSignInTickets", {
+      token: ticket,
+      email: args.email.trim().toLowerCase(),
+      expiresAt: Date.now() + signInTicketTtlMs,
+    });
+    return { success: true as const, ticket };
+  },
+});
+
 export const signInWithEmailPassword = mutation({
-  args: { email: v.string(), password: v.string() },
+  args: { email: v.string(), password: v.string(), ticket: v.string() },
   returns: v.union(
     signInComplete,
     v.object({
@@ -253,25 +326,47 @@ export const signInWithEmailPassword = mutation({
   ),
   handler: async (ctx, args) => {
     requireEmailPassword();
-    const lookup = await ctx.runMutation(
-      components.authEmail.verifiedEmails.lookupEmail,
-      { email: args.email },
-    );
-    if (!lookup.success) {
-      if (lookup.userError.error === "RATE_LIMITED")
-        return { status: "error" as const, userError: lookup.userError };
+    const email = args.email.trim().toLowerCase();
+    const ticket = await ctx.db
+      .query("emailSignInTickets")
+      .withIndex("by_token", (q) => q.eq("token", args.ticket))
+      .unique();
+    if (
+      ticket === null ||
+      ticket.email !== email ||
+      ticket.expiresAt <= Date.now()
+    )
       return {
         status: "error" as const,
         userError: { error: "USER_NOT_FOUND" as const },
       };
-    }
+    await ctx.db.delete(ticket._id);
+    const holders = await ctx.db
+      .query("users")
+      .withIndex("by_email", (q) => q.eq("email", email))
+      .take(2);
+    const user = holders.length === 1 ? holders[0] : undefined;
+    const verified =
+      user === undefined
+        ? null
+        : await ctx.runQuery(
+            components.authEmail.verifiedEmails.getPrimaryEmail,
+            {
+              userId: user._id,
+            },
+          );
+    if (user === undefined || verified?.trim().toLowerCase() !== email)
+      return {
+        status: "error" as const,
+        userError: { error: "USER_NOT_FOUND" as const },
+      };
     const verifyResult = await ctx.runMutation(
       components.authPassword.public.verifyPassword,
-      { userId: lookup.userId, password: args.password },
+      { userId: user._id, password: args.password },
     );
     if (!verifyResult.success)
       return { status: "error" as const, userError: verifyResult.userError };
-    const tokens = await completeSignIn(ctx, lookup.userId, "authPassword");
+    const tokens = await completeSignIn(ctx, user._id, "authPassword");
     return { status: "complete" as const, tokens };
   },
 });

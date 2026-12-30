@@ -381,7 +381,11 @@ export const signInWithEmailPassword = mutation({
               userId: user._id,
             },
           );
-    if (user === undefined || verified?.trim().toLowerCase() !== email)
+    if (
+      user === undefined ||
+      user.email !== email ||
+      verified?.trim().toLowerCase() !== email
+    )
       return {
         status: "error" as const,
         userError: { error: "USER_NOT_FOUND" as const },
@@ -420,11 +424,15 @@ export const completeSignUpWithEmailPassword = mutation({
       .query("users")
       .withIndex("by_email", (q) => q.eq("email", email))
       .take(2);
-    if (userId === null || holders.some((holder) => holder._id !== userId))
+    if (userId === null || holders.some((holder) => holder._id !== userId)) {
+      await ctx.runMutation(components.authEmail.verifiedEmails.deleteUser, {
+        userId: complete.userId,
+      });
       return {
         status: "error" as const,
         userError: { error: "EMAIL_TAKEN" as const },
       };
+    }
     const tokens = await completeSignIn(ctx, complete.userId, "authEmail");
     return { status: "complete" as const, tokens };
   },
@@ -458,6 +466,14 @@ export const startPasswordRecovery = mutation({
     );
     if (!lookup.success)
       return { success: false as const, userError: lookup.userError };
+    const ownerId = ctx.db.normalizeId("users", lookup.userId);
+    const owner = ownerId === null ? null : await ctx.db.get(ownerId);
+    const email = lookup.storedEmail.trim().toLowerCase();
+    if (owner === null || owner.email !== email)
+      return {
+        success: false as const,
+        userError: { error: "EMAIL_NOT_FOUND" as const },
+      };
     const start = await ctx.runMutation(
       components.authEmail.challenge.custom.start,
       {
@@ -573,6 +589,10 @@ export const completePasswordRecovery = mutation({
         status: "error" as const,
         userError: { error: "INVALID_CHALLENGE" as const },
       };
+    const ownerId = ctx.db.normalizeId("users", userId);
+    const owner = ownerId === null ? null : await ctx.db.get(ownerId);
+    if (owner === null || owner.email !== complete.email.trim().toLowerCase())
+      throw new Error("Refusing recovery for an address another member holds");
     const setResult = await ctx.runMutation(
       components.authPassword.public._internal_dangerous_setPassword,
       { userId, password: args.newPassword, minimumLength: 10 },

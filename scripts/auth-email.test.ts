@@ -238,6 +238,19 @@ describe("account linking", () => {
     expect(
       await t.query(components.auth.public.listSessions, { userId: emailUser }),
     ).toEqual([]);
+    expect(
+      await t.query(components.authEmail.verifiedEmails.getPrimaryEmail, {
+        userId: emailUser,
+      }),
+    ).toBeNull();
+    expect(
+      await t.mutation(api.auth.startPasswordRecovery, {
+        email: "ada@example.org",
+      }),
+    ).toEqual({
+      success: false,
+      userError: { error: "EMAIL_NOT_FOUND" },
+    });
   });
 
   it("does not link Google sign-in to an unconfirmed email sign-up", async () => {

@@ -10,4 +10,11 @@ crons.interval(
   {},
 );
 
+crons.interval(
+  "rebuild special session progress counts",
+  { hours: 1 },
+  internal.progress.rebuildCounts,
+  {},
+);
+
 export default crons;

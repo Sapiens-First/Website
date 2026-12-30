@@ -18,7 +18,7 @@ The site is a Next.js 16 App Router application in TypeScript, styled with Tailw
 | `lib`                       | Server and shared logic: the Convex connection (`lib/convex.ts`), validation, site metadata, flags, routes, navigation, CSP, campaign content, Atlas model |
 | `convex`                    | The Convex backend: schema, queries, mutations, actions, auth and crons (see [backend](backend.md)). `convex/_generated` is written by the Convex CLI |
 | `scripts`                   | Vitest tests, one file per feature, shared mocks in `fakes.ts`, repo-walking helpers in `test-utils.ts`, and `pr-merge-matches-review.sh` for the staff auto-merge check |
-| `proxy.ts`                  | Request proxy (Next 16's middleware) that returns 404 for `/learn`, unpublished Atlas routes and unpublished campaign routes, and refreshes the Convex Auth session on account routes and on the Server Actions of `/action/take-action` |
+| `proxy.ts`                  | Request proxy (Next 16's middleware) that returns 404 for `/learn`, unpublished Atlas routes and unpublished campaign routes, rewrites signed-out `/action/progress` to the site 404 while it is unpublished, and refreshes the Convex Auth session on account routes, `/action/progress`, and the Server Actions of `/action/take-action` |
 | `instrumentation-client.ts` | Vercel BotID setup for pages whose forms post                                                      |
 
 ## Rendering
@@ -38,6 +38,7 @@ Keep feature work in the matching files. Put a feature's tests in `scripts/<feat
 | Atlas                                      | `app/(site)/atlas`, `components/atlas`, `lib/atlas`, `convex/atlas.ts`                                |
 | California special session                 | `app/(site)/action`, `lib/action`, `components/pages/action*.tsx`, `convex/forms.ts`, `convex/admin.ts` |
 | Supporter list                                 | `convex/supporters.ts`, kept in sync from intake, sign-ups, imports, profiles and sign-in |
+| Special session progress                   | `app/(site)/action/progress`, `lib/action/progress.ts`, `components/pages/progress-*.tsx`, `convex/progress.ts` (see [progress](special-session-progress.md)) |
 | Journey model                              | `app/(site)/journey`, `lib/journey-model.ts`, `components/pages/growth-journey.tsx`                   |
 | SEO and sharing                            | `pageMetadata()` in `lib/site.ts`, `lib/routes.ts`, `app/sitemap.ts`, `app/robots.ts` |
 | Brand preview                              | `app/(site)/brand`, `app/(site)/brand/reference`, `components/pages/brand.tsx`, `components/pages/brand-reference.tsx`. Internal only: no menu, footer or sitemap entry, and both pages set `robots` noindex |
@@ -51,6 +52,7 @@ Keep feature work in the matching files. Put a feature's tests in `scripts/<feat
 4. **Account routes** pass through `proxy.ts`, which refreshes the Convex Auth session cookies and marks the response private. The page then verifies the user on the server with `getMembershipAccess()` and redirects to join, onboarding or the agreement if a step is missing.
 5. **Atlas** is unpublished. `proxy.ts` rewrites `/atlas` and `/atlas/me` to the site 404. The circles, roles and holder-name code stay in `app/(site)/atlas`, `components/atlas` and `lib/atlas`. When `atlasPublic` is `true`, public rows load through a 60-second cache and holder names load per request for signed-in members (see [database](database.md)).
 6. **Campaigns** are unpublished. `proxy.ts` rewrites `/campaigns` and every campaign URL to the site 404. The campaign pages and signature action stay in `app/(site)/campaigns`. When `campaignsPublic` is `true`, those routes are served as normal public pages.
+7. **Special session progress** is admin-only while `progressPublic` in `lib/flags.ts` is `false`. Signed-out visitors are rewritten to the site 404 with private, no-store caching, because the same URL is the admin dashboard when a session is present. `proxy.ts` refreshes the session on `/action/progress`. The page returns the site 404 unless the visitor is an admin. See [progress](special-session-progress.md).
 
 ## Environment variables
 

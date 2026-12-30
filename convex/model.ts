@@ -82,21 +82,17 @@ export async function requireMember(ctx: Reader) {
 
 export const websiteAdministratorRoleId = "G-900";
 
-export async function assignmentsByProfile(
+export async function assignmentsByProfileGovernance(
   ctx: Reader,
   profileLegacyId: string,
+  governanceId: string,
 ) {
-  const rows: Doc<"assignments">[] = [];
-  let cursor: string | null = null;
-  for (;;) {
-    const page = await ctx.db
-      .query("assignments")
-      .withIndex("by_profile", (q) => q.eq("profileLegacyId", profileLegacyId))
-      .paginate({ cursor, numItems: 100 });
-    rows.push(...page.page);
-    if (page.isDone) return rows;
-    cursor = page.continueCursor;
-  }
+  return await ctx.db
+    .query("assignments")
+    .withIndex("by_profile_governance", (q) =>
+      q.eq("profileLegacyId", profileLegacyId).eq("governanceId", governanceId),
+    )
+    .collect();
 }
 
 export async function assignmentsByGovernance(
@@ -126,12 +122,12 @@ export async function isAdmin(ctx: Reader) {
     .withIndex("by_key", (q) => q.eq("key", "today"))
     .unique();
   if (!clock) return false;
-  const assignments = await assignmentsByProfile(ctx, member.profile.legacyId);
-  return assignments.some(
-    (assignment) =>
-      assignment.governanceId === websiteAdministratorRoleId &&
-      isCurrent(assignment, clock.today),
+  const assignments = await assignmentsByProfileGovernance(
+    ctx,
+    member.profile.legacyId,
+    websiteAdministratorRoleId,
   );
+  return assignments.some((assignment) => isCurrent(assignment, clock.today));
 }
 
 export async function requireAdmin(ctx: Reader) {

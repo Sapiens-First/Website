@@ -110,6 +110,7 @@ export default defineSchema({
     governanceId: v.string(),
     profileLegacyId: v.optional(v.string()),
     userId: v.optional(v.id("users")),
+    userIdBackfilled: v.optional(v.boolean()),
     assignmentType,
     engagementLevel: v.optional(engagementLevel),
     startedAt: v.string(),

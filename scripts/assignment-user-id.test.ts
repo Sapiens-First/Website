@@ -69,6 +69,95 @@ describe("assignment user id backfill", () => {
     });
   });
 
+  it("fills a missing user id on an existing administrator assignment", async () => {
+    const userId = await seedMember(t, "admin-2");
+    await t.run(async (ctx) => {
+      await ctx.db.insert("clock", { key: "today", today: "2026-12-19" });
+      await ctx.db.insert("governance", {
+        publicId: "G-900",
+        name: "Website administrator",
+        type: "Role",
+        status: "Active",
+        hasTarget: false,
+      });
+      await ctx.db.insert("assignments", {
+        legacyId: "admin-assignment",
+        governanceId: "G-900",
+        profileLegacyId: "admin-2",
+        assignmentType: "Energizer",
+        startedAt: "2026-01-01",
+        createdAt: 0,
+        open: true,
+      });
+    });
+    await t.mutation(internal.admin.setWebsiteAdministrator, {
+      userId,
+      grant: true,
+    });
+    const row = await t.run((ctx) => ctx.db.query("assignments").unique());
+    expect(row?.userId).toBe(userId);
+    expect(row?.userIdBackfilled).toBeUndefined();
+  });
+
+  it("writes the user id on import and keeps it when the profile is missing", async () => {
+    const userId = await seedMember(t, "holder-1");
+    const assignment = {
+      id: "A-4",
+      governance_id: "G-1",
+      profile_id: "holder-1",
+      assignment_type: "Energizer" as const,
+      started_at: "2026-01-01",
+      created_at: "2026-01-01T00:00:00.000Z",
+    };
+    const empty = {
+      accounts: [],
+      profiles: [],
+      governance: [],
+      discord: [],
+      interests: [],
+      signatures: [],
+    };
+    await t.mutation(internal.importRecords.load, {
+      ...empty,
+      assignments: [assignment],
+    });
+    expect(
+      (await t.run((ctx) => ctx.db.query("assignments").unique()))?.userId,
+    ).toBe(userId);
+    await t.run(async (ctx) => {
+      const profile = await ctx.db
+        .query("profiles")
+        .withIndex("by_legacyId", (q) => q.eq("legacyId", "holder-1"))
+        .unique();
+      if (profile) await ctx.db.delete(profile._id);
+    });
+    await t.mutation(internal.importRecords.load, {
+      ...empty,
+      assignments: [{ ...assignment, started_at: "2026-02-01" }],
+    });
+    expect(
+      (await t.run((ctx) => ctx.db.query("assignments").unique()))?.userId,
+    ).toBe(userId);
+  });
+
+  it("does not undo a user id written by the administrator grant", async () => {
+    const userId = await seedMember(t, "admin-2");
+    await t.run((ctx) =>
+      ctx.db.insert("clock", { key: "today", today: "2026-12-19" }),
+    );
+    await t.mutation(internal.admin.setWebsiteAdministrator, {
+      userId,
+      grant: true,
+    });
+    await t.mutation(internal.assignmentUsers.undoBackfill, {
+      dryRun: false,
+      cursor: null,
+    });
+    expect(
+      (await t.run((ctx) => ctx.db.query("assignments").unique()))?.userId,
+    ).toBe(userId);
+  });
+
   it("reconciles the backfill and undoes only matching user ids", async () => {
     const userId = await seedMember(t, "holder-1");
     await t.run((ctx) =>

@@ -302,7 +302,11 @@ export const load = internalMutation({
           legacyId: row.id,
           governanceId: row.governance_id,
           profileLegacyId,
-          ...(holder ? { userId: holder.userId } : {}),
+          ...(holder
+            ? { userId: holder.userId }
+            : existing?.userId
+              ? { userId: existing.userId }
+              : {}),
           assignmentType: row.assignment_type,
           engagementLevel: row.engagement_level ?? undefined,
           startedAt: row.started_at,

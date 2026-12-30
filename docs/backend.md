@@ -18,6 +18,7 @@ The backend is Convex. The database, its schema, every read and write, Google si
 | `progress.ts`   | Admin-only special session progress: aggregate call counts, moving goal, and publication of those aggregates |
 | `clock.ts`, `crons.ts` | Hourly jobs that record today's date, keep each assignment's `open` flag current, and rebuild special session progress counts |
 | `importRecords.ts` | Internal upsert used to import the records from the previous database                                  |
+| `assignmentUsers.ts` | Backfill, undo and reconciliation for the optional `assignments.userId`                              |
 | `supporters.ts` | Derived supporter list for email blasts: backfill, consent and the public unsubscribe mutation. Other modules keep it in sync when they write an email |
 | `model.ts`      | Shared helpers: `currentMember`, `requireMember` and Atlas lookups                                        |
 

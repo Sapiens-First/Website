@@ -34,11 +34,15 @@ export const backfill = internalMutation({
         skipped += 1;
         continue;
       }
-      if (row.userId === profile.userId) {
+      if (row.userId !== undefined) {
         unchanged += 1;
         continue;
       }
-      if (!dryRun) await ctx.db.patch(row._id, { userId: profile.userId });
+      if (!dryRun)
+        await ctx.db.patch(row._id, {
+          userId: profile.userId,
+          userIdBackfilled: true,
+        });
       updated += 1;
     }
     return {
@@ -64,22 +68,17 @@ export const undoBackfill = internalMutation({
       .paginate({ cursor, numItems: 100 });
     let updated = 0;
     let unchanged = 0;
-    let skipped = 0;
+    const skipped = 0;
     for (const row of page.page) {
-      if (row.userId === undefined) {
+      if (row.userIdBackfilled !== true) {
         unchanged += 1;
         continue;
       }
-      if (!row.profileLegacyId) {
-        skipped += 1;
-        continue;
-      }
-      const profile = await profileByLegacy(ctx, row.profileLegacyId);
-      if (!profile || row.userId !== profile.userId) {
-        skipped += 1;
-        continue;
-      }
-      if (!dryRun) await ctx.db.patch(row._id, { userId: undefined });
+      if (!dryRun)
+        await ctx.db.patch(row._id, {
+          userId: undefined,
+          userIdBackfilled: undefined,
+        });
       updated += 1;
     }
     return {

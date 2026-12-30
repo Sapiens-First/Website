@@ -84,7 +84,11 @@ export const setWebsiteAdministrator = internalMutation({
         });
       else
         for (const row of mine)
-          if (row.userId !== userId) await ctx.db.patch(row._id, { userId });
+          if (row.userId !== userId || row.userIdBackfilled)
+            await ctx.db.patch(row._id, {
+              userId,
+              userIdBackfilled: undefined,
+            });
       return { ok: true as const, grant };
     }
     if (mine.length === 0)

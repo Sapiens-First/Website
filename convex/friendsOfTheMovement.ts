@@ -6,7 +6,9 @@ import type { Doc } from "./_generated/dataModel";
 import { friendSource, friendStatus } from "./schema";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const forbiddenEmail = /[,;<>"']/;
 const BATCH = 50;
+const LIMIT = 1000;
 const SOURCE_ORDER = ["legacy-list", "manual", "zeffy"] as const;
 
 type Reader = QueryCtx | MutationCtx;
@@ -14,6 +16,10 @@ type Friend = WithoutSystemFields<Doc<"friendsOfTheMovement">>;
 type Source = Friend["sources"][number];
 type Status = Friend["status"];
 type Outcome = "inserted" | "updated" | "unchanged" | "skipped";
+type Pending = {
+  byEmail: Map<string, Friend>;
+  byLegacyId: Map<string, Friend>;
+};
 
 const looseValue = v.union(
   v.string(),
@@ -48,7 +54,8 @@ const changeStatus = v.union(
 );
 
 type Parsed = {
-  email: string;
+  email?: string;
+  legacyId?: string;
   name?: string;
   sources: Source[];
   anonymous: boolean;
@@ -57,8 +64,19 @@ type Parsed = {
 
 function emailOf(value: string) {
   const email = value.trim().toLowerCase();
-  if (email.length > 254 || !emailPattern.test(email)) return null;
+  if (
+    email.length > 254 ||
+    !emailPattern.test(email) ||
+    forbiddenEmail.test(email)
+  )
+    return null;
   return email;
+}
+
+function legacyIdOf(value: string) {
+  const legacyId = value.trim();
+  if (!legacyId || legacyId.length > 120) return null;
+  return legacyId;
 }
 
 function textOf(value: string | undefined, max: number) {
@@ -82,7 +100,8 @@ function sortedSources(values: Iterable<string>) {
 
 function stored(fields: Friend): Friend {
   return {
-    email: fields.email,
+    ...(fields.email ? { email: fields.email } : {}),
+    ...(fields.legacyId ? { legacyId: fields.legacyId } : {}),
     ...(fields.name ? { name: fields.name } : {}),
     sources: fields.sources,
     anonymous: fields.anonymous,
@@ -98,6 +117,7 @@ function stored(fields: Friend): Friend {
 function sameFields(existing: Friend, next: Friend) {
   const keys: (keyof Friend)[] = [
     "email",
+    "legacyId",
     "name",
     "sources",
     "anonymous",
@@ -122,10 +142,28 @@ function sameFields(existing: Friend, next: Friend) {
   return true;
 }
 
+function sameRow(left: Friend, right: Friend) {
+  if (left.email && right.email) return left.email === right.email;
+  if (left.legacyId && right.legacyId) return left.legacyId === right.legacyId;
+  return false;
+}
+
+function remember(pending: Pending, row: Friend) {
+  if (row.email) pending.byEmail.set(row.email, row);
+  if (row.legacyId) pending.byLegacyId.set(row.legacyId, row);
+}
+
 async function friendByEmail(ctx: Reader, email: string) {
   return await ctx.db
     .query("friendsOfTheMovement")
     .withIndex("by_email", (q) => q.eq("email", email))
+    .unique();
+}
+
+async function friendByLegacyId(ctx: Reader, legacyId: string) {
+  return await ctx.db
+    .query("friendsOfTheMovement")
+    .withIndex("by_legacyId", (q) => q.eq("legacyId", legacyId))
     .unique();
 }
 
@@ -146,7 +184,8 @@ function supporterBlocks(row: Doc<"supporters"> | null) {
   );
 }
 
-async function blockedBySupporters(ctx: Reader, email: string) {
+async function blockedBySupporters(ctx: Reader, email: string | undefined) {
+  if (!email) return false;
   return supporterBlocks(await supporterByEmail(ctx, email));
 }
 
@@ -160,6 +199,18 @@ function asRecord(value: unknown) {
   if (value === null || typeof value !== "object" || Array.isArray(value))
     return null;
   return value as Record<string, unknown>;
+}
+
+function parseEmailField(row: Record<string, unknown>) {
+  if (row.email === undefined || row.email === null) return undefined;
+  if (typeof row.email !== "string") return null;
+  return emailOf(row.email);
+}
+
+function parseLegacyIdField(row: Record<string, unknown>) {
+  if (row.legacyId === undefined || row.legacyId === null) return undefined;
+  if (typeof row.legacyId !== "string") return null;
+  return legacyIdOf(row.legacyId);
 }
 
 function parseSources(row: Record<string, unknown>, fallback: Source) {
@@ -181,9 +232,12 @@ function parseSources(row: Record<string, unknown>, fallback: Source) {
 
 function parseRow(value: unknown, fallback: Source): Parsed | null {
   const row = asRecord(value);
-  if (!row || typeof row.email !== "string") return null;
-  const email = emailOf(row.email);
-  if (!email) return null;
+  if (!row) return null;
+  const email = parseEmailField(row);
+  if (email === null) return null;
+  const legacyId = parseLegacyIdField(row);
+  if (legacyId === null) return null;
+  if (!email && !legacyId) return null;
   if (
     row.name !== undefined &&
     row.name !== null &&
@@ -213,11 +267,29 @@ function parseRow(value: unknown, fallback: Source): Parsed | null {
   const sources = parseSources(row, fallback);
   if (!sources) return null;
   return {
-    email,
+    ...(email ? { email } : {}),
+    ...(legacyId ? { legacyId } : {}),
     ...(name ? { name } : {}),
     sources,
     anonymous: row.anonymous === true,
     status: row.status === "unsubscribed" ? "unsubscribed" : "active",
+  };
+}
+
+function salvageUnsubscribe(value: unknown, fallback: Source): Parsed | null {
+  const row = asRecord(value);
+  if (!row || row.status !== "unsubscribed") return null;
+  const email = parseEmailField(row);
+  if (email === null) return null;
+  const legacyId = parseLegacyIdField(row);
+  if (legacyId === null) return null;
+  if (!email && !legacyId) return null;
+  return {
+    ...(email ? { email } : {}),
+    ...(legacyId ? { legacyId } : {}),
+    sources: [fallback],
+    anonymous: false,
+    status: "unsubscribed",
   };
 }
 
@@ -242,8 +314,11 @@ function nextFriend(
   const unsubscribedAt = stayUnsubscribed
     ? (existing?.unsubscribedAt ?? now)
     : undefined;
+  const email = existing?.email || incoming.email;
+  const legacyId = existing?.legacyId || incoming.legacyId;
   return stored({
-    email: incoming.email,
+    ...(email ? { email } : {}),
+    ...(legacyId ? { legacyId } : {}),
     ...(name ? { name } : {}),
     sources,
     anonymous,
@@ -254,16 +329,62 @@ function nextFriend(
   });
 }
 
+async function lookup(
+  ctx: Reader,
+  pending: Pending,
+  incoming: Parsed,
+): Promise<Friend | null | "conflict"> {
+  const emailHit = incoming.email
+    ? (pending.byEmail.get(incoming.email) ??
+      (await friendByEmail(ctx, incoming.email)))
+    : null;
+  const legacyHit = incoming.legacyId
+    ? (pending.byLegacyId.get(incoming.legacyId) ??
+      (await friendByLegacyId(ctx, incoming.legacyId)))
+    : null;
+  if (emailHit && legacyHit && !sameRow(emailHit, legacyHit)) return "conflict";
+  const existing = emailHit ?? legacyHit;
+  if (!existing) return null;
+  if (existing.email && incoming.email && existing.email !== incoming.email)
+    return "conflict";
+  if (
+    existing.legacyId &&
+    incoming.legacyId &&
+    existing.legacyId !== incoming.legacyId
+  )
+    return "conflict";
+  return existing;
+}
+
+async function persist(
+  ctx: MutationCtx,
+  incoming: Parsed,
+  existing: Friend | null,
+  next: Friend,
+) {
+  const current =
+    (existing?.email ? await friendByEmail(ctx, existing.email) : null) ??
+    (existing?.legacyId
+      ? await friendByLegacyId(ctx, existing.legacyId)
+      : null) ??
+    (incoming.email ? await friendByEmail(ctx, incoming.email) : null) ??
+    (incoming.legacyId ? await friendByLegacyId(ctx, incoming.legacyId) : null);
+  if (current) await ctx.db.replace("friendsOfTheMovement", current._id, next);
+  else await ctx.db.insert("friendsOfTheMovement", next);
+}
+
 async function upsertFriend(
   ctx: MutationCtx,
   incoming: Parsed,
   write: boolean,
   importBatchId: string | undefined,
-  pending: Map<string, Friend>,
+  pending: Pending,
 ): Promise<Outcome> {
-  const fromDb = await friendByEmail(ctx, incoming.email);
-  const existing = pending.get(incoming.email) ?? fromDb;
-  const blocked = await blockedBySupporters(ctx, incoming.email);
+  const found = await lookup(ctx, pending, incoming);
+  if (found === "conflict") return "skipped";
+  const existing = found;
+  const email = existing?.email || incoming.email;
+  const blocked = await blockedBySupporters(ctx, email);
   const next = nextFriend(
     existing,
     incoming,
@@ -272,22 +393,49 @@ async function upsertFriend(
     existing ? undefined : importBatchId,
   );
   if (!existing) {
-    pending.set(incoming.email, next);
+    remember(pending, next);
     if (write) await ctx.db.insert("friendsOfTheMovement", next);
     return "inserted";
   }
   if (sameFields(existing, next)) {
-    pending.set(incoming.email, stored(existing));
+    remember(pending, stored(existing));
     return "unchanged";
   }
-  pending.set(incoming.email, next);
-  if (write) {
-    const current = fromDb ?? (await friendByEmail(ctx, incoming.email));
-    if (current)
-      await ctx.db.replace("friendsOfTheMovement", current._id, next);
-    else await ctx.db.insert("friendsOfTheMovement", next);
-  }
+  remember(pending, next);
+  if (write) await persist(ctx, incoming, existing, next);
   return "updated";
+}
+
+function emptyPending(): Pending {
+  return { byEmail: new Map(), byLegacyId: new Map() };
+}
+
+async function findForChange(
+  ctx: Reader,
+  emailValue: string | undefined,
+  legacyValue: string | undefined,
+) {
+  const email =
+    emailValue === undefined || emailValue === ""
+      ? undefined
+      : emailOf(emailValue);
+  if (emailValue !== undefined && emailValue !== "" && !email) return "invalid";
+  const legacyId =
+    legacyValue === undefined || legacyValue === ""
+      ? undefined
+      : legacyIdOf(legacyValue);
+  if (legacyValue !== undefined && legacyValue !== "" && !legacyId)
+    return "invalid";
+  if (!email && !legacyId) return "invalid";
+  const found = await lookup(ctx, emptyPending(), {
+    ...(email ? { email } : {}),
+    ...(legacyId ? { legacyId } : {}),
+    sources: ["manual"],
+    anonymous: false,
+    status: "active",
+  });
+  if (found === "conflict") return "invalid";
+  return found;
 }
 
 export const importBatch = internalMutation({
@@ -313,13 +461,14 @@ export const importBatch = internalMutation({
     if (offset > args.rows.length)
       throw new ConvexError({ code: "INVALID_CURSOR" });
     const slice = args.rows.slice(offset, offset + BATCH);
-    const pending = new Map<string, Friend>();
+    const pending = emptyPending();
     let inserted = 0;
     let updated = 0;
     let unchanged = 0;
     let skipped = 0;
     for (const row of slice) {
-      const parsed = parseRow(row, "legacy-list");
+      const parsed =
+        parseRow(row, "legacy-list") ?? salvageUnsubscribe(row, "legacy-list");
       if (!parsed) {
         skipped += 1;
         continue;
@@ -333,7 +482,8 @@ export const importBatch = internalMutation({
       );
       if (outcome === "inserted") inserted += 1;
       else if (outcome === "updated") updated += 1;
-      else unchanged += 1;
+      else if (outcome === "unchanged") unchanged += 1;
+      else skipped += 1;
     }
     const nextOffset = offset + slice.length;
     return {
@@ -359,31 +509,28 @@ export const undoImport = internalMutation({
       throw new ConvexError({ code: "INVALID_BATCH" });
     let deleted = 0;
     let kept = 0;
-    let cursor: string | null = null;
-    for (let page = 0; page < 1000; page += 1) {
-      const result = await ctx.db
-        .query("friendsOfTheMovement")
-        .withIndex("by_importBatchId", (q) => q.eq("importBatchId", batchId))
-        .paginate({ cursor, numItems: BATCH });
-      for (const row of result.page) {
-        const blocked = await blockedBySupporters(ctx, row.email);
-        if (row.status === "unsubscribed" || blocked) {
-          kept += 1;
-          continue;
-        }
-        deleted += 1;
-        if (!args.dryRun) await ctx.db.delete("friendsOfTheMovement", row._id);
+    const rows = await ctx.db
+      .query("friendsOfTheMovement")
+      .withIndex("by_importBatchId", (q) => q.eq("importBatchId", batchId))
+      .take(LIMIT + 1);
+    if (rows.length > LIMIT) throw new ConvexError({ code: "UNDO_TOO_LARGE" });
+    for (const row of rows) {
+      const blocked = await blockedBySupporters(ctx, row.email);
+      if (row.status === "unsubscribed" || blocked) {
+        kept += 1;
+        continue;
       }
-      if (result.isDone) return { deleted, kept };
-      cursor = result.continueCursor;
+      deleted += 1;
+      if (!args.dryRun) await ctx.db.delete("friendsOfTheMovement", row._id);
     }
-    throw new ConvexError({ code: "UNDO_TOO_LARGE" });
+    return { deleted, kept };
   },
 });
 
 export const add = internalMutation({
   args: {
-    email: v.string(),
+    email: v.optional(v.string()),
+    legacyId: v.optional(v.string()),
     name: v.optional(v.string()),
     source: v.optional(friendSource),
     sources: v.optional(v.array(friendSource)),
@@ -392,35 +539,48 @@ export const add = internalMutation({
   },
   returns: addStatus,
   handler: async (ctx, args) => {
-    const parsed = parseRow(
-      {
-        email: args.email,
-        ...(args.name !== undefined ? { name: args.name } : {}),
-        ...(args.source !== undefined ? { source: args.source } : {}),
-        ...(args.sources !== undefined ? { sources: args.sources } : {}),
-        ...(args.anonymous !== undefined ? { anonymous: args.anonymous } : {}),
-        ...(args.status !== undefined ? { status: args.status } : {}),
-      },
-      "zeffy",
-    );
+    const input = {
+      ...(args.email !== undefined ? { email: args.email } : {}),
+      ...(args.legacyId !== undefined ? { legacyId: args.legacyId } : {}),
+      ...(args.name !== undefined ? { name: args.name } : {}),
+      ...(args.source !== undefined ? { source: args.source } : {}),
+      ...(args.sources !== undefined ? { sources: args.sources } : {}),
+      ...(args.anonymous !== undefined ? { anonymous: args.anonymous } : {}),
+      ...(args.status !== undefined ? { status: args.status } : {}),
+    };
+    const parsed =
+      parseRow(input, "zeffy") ?? salvageUnsubscribe(input, "zeffy");
     if (!parsed) return "invalid";
-    const pending = new Map<string, Friend>();
-    const outcome = await upsertFriend(ctx, parsed, true, undefined, pending);
+    const outcome = await upsertFriend(
+      ctx,
+      parsed,
+      true,
+      undefined,
+      emptyPending(),
+    );
     if (outcome === "skipped") return "invalid";
     return outcome;
   },
 });
 
 export const unsubscribe = internalMutation({
-  args: { email: v.string() },
+  args: {
+    email: v.optional(v.string()),
+    legacyId: v.optional(v.string()),
+  },
   returns: changeStatus,
   handler: async (ctx, args) => {
-    const email = emailOf(args.email);
-    if (!email) return "invalid";
-    const existing = await friendByEmail(ctx, email);
+    const existing = await findForChange(ctx, args.email, args.legacyId);
+    if (existing === "invalid") return "invalid";
     if (!existing) return "missing";
     if (existing.status === "unsubscribed") return "unchanged";
-    await ctx.db.patch("friendsOfTheMovement", existing._id, {
+    const current =
+      (existing.email ? await friendByEmail(ctx, existing.email) : null) ??
+      (existing.legacyId
+        ? await friendByLegacyId(ctx, existing.legacyId)
+        : null);
+    if (!current) return "missing";
+    await ctx.db.patch("friendsOfTheMovement", current._id, {
       status: "unsubscribed",
       unsubscribedAt: Date.now(),
     });
@@ -429,17 +589,26 @@ export const unsubscribe = internalMutation({
 });
 
 export const resubscribe = internalMutation({
-  args: { email: v.string() },
+  args: {
+    email: v.optional(v.string()),
+    legacyId: v.optional(v.string()),
+  },
   returns: changeStatus,
   handler: async (ctx, args) => {
-    const email = emailOf(args.email);
-    if (!email) return "invalid";
-    const existing = await friendByEmail(ctx, email);
+    const existing = await findForChange(ctx, args.email, args.legacyId);
+    if (existing === "invalid") return "invalid";
     if (!existing) return "missing";
-    if (await blockedBySupporters(ctx, email)) return "blocked";
+    if (await blockedBySupporters(ctx, existing.email)) return "blocked";
     if (existing.status === "active") return "unchanged";
+    const current =
+      (existing.email ? await friendByEmail(ctx, existing.email) : null) ??
+      (existing.legacyId
+        ? await friendByLegacyId(ctx, existing.legacyId)
+        : null);
+    if (!current) return "missing";
     const next = stored({
-      email: existing.email,
+      ...(existing.email ? { email: existing.email } : {}),
+      ...(existing.legacyId ? { legacyId: existing.legacyId } : {}),
       ...(existing.name ? { name: existing.name } : {}),
       sources: existing.sources,
       anonymous: existing.anonymous,
@@ -447,7 +616,7 @@ export const resubscribe = internalMutation({
       addedAt: existing.addedAt,
       importBatchId: existing.importBatchId,
     });
-    await ctx.db.replace("friendsOfTheMovement", existing._id, next);
+    await ctx.db.replace("friendsOfTheMovement", current._id, next);
     return "updated";
   },
 });
@@ -459,41 +628,45 @@ export const recipients = internalQuery({
     count: v.number(),
   }),
   handler: async (ctx) => {
+    const rows = await ctx.db
+      .query("friendsOfTheMovement")
+      .withIndex("by_status", (q) => q.eq("status", "active"))
+      .take(LIMIT + 1);
+    if (rows.length > LIMIT) throw new ConvexError({ code: "LIST_TOO_LARGE" });
     const emails: string[] = [];
-    let cursor: string | null = null;
-    for (let page = 0; page < 1000; page += 1) {
-      const result = await ctx.db
-        .query("friendsOfTheMovement")
-        .withIndex("by_status", (q) => q.eq("status", "active"))
-        .paginate({ cursor, numItems: BATCH });
-      for (const row of result.page) {
-        if (await blockedBySupporters(ctx, row.email)) continue;
-        emails.push(row.email);
-      }
-      if (result.isDone) {
-        emails.sort();
-        return { bcc: emails.join(","), count: emails.length };
-      }
-      cursor = result.continueCursor;
+    for (const row of rows) {
+      if (!row.email) continue;
+      if (await blockedBySupporters(ctx, row.email)) continue;
+      emails.push(row.email);
     }
-    throw new ConvexError({ code: "LIST_TOO_LARGE" });
+    emails.sort();
+    return { bcc: emails.join(","), count: emails.length };
   },
 });
 
 export const reconcile = internalQuery({
-  args: { emails: v.array(v.string()) },
+  args: {
+    emails: v.array(v.string()),
+    legacyIds: v.optional(v.array(v.string())),
+  },
   returns: v.object({
     total: v.number(),
     present: v.number(),
     missing: v.number(),
   }),
   handler: async (ctx, args) => {
-    const total = args.emails.length;
+    const legacyIds = args.legacyIds ?? [];
+    const total = args.emails.length + legacyIds.length;
     let present = 0;
     for (const value of args.emails) {
       const email = emailOf(value);
       if (!email) continue;
       if (await friendByEmail(ctx, email)) present += 1;
+    }
+    for (const value of legacyIds) {
+      const legacyId = legacyIdOf(value);
+      if (!legacyId) continue;
+      if (await friendByLegacyId(ctx, legacyId)) present += 1;
     }
     return { total, present, missing: total - present };
   },

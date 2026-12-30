@@ -216,7 +216,8 @@ export default defineSchema({
     .index("by_unsubscribeToken", ["unsubscribeToken"])
     .index("by_userId", ["userId"]),
   friendsOfTheMovement: defineTable({
-    email: v.string(),
+    email: v.optional(v.string()),
+    legacyId: v.optional(v.string()),
     name: v.optional(v.string()),
     sources: v.array(friendSource),
     anonymous: v.boolean(),
@@ -226,6 +227,7 @@ export default defineSchema({
     importBatchId: v.optional(v.string()),
   })
     .index("by_email", ["email"])
+    .index("by_legacyId", ["legacyId"])
     .index("by_status", ["status"])
     .index("by_importBatchId", ["importBatchId"]),
 });

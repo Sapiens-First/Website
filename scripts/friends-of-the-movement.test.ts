@@ -76,6 +76,7 @@ describe("friendsOfTheMovement", () => {
   it("reads through indexes and stays off the public api", () => {
     const source = readFileSync("convex/friendsOfTheMovement.ts", "utf8");
     expect(source).toContain('withIndex("by_email"');
+    expect(source).toContain('withIndex("by_legacyId"');
     expect(source).toContain('withIndex("by_status"');
     expect(source).toContain('withIndex("by_importBatchId"');
     expect(source).not.toContain("console.");
@@ -282,7 +283,7 @@ describe("friendsOfTheMovement", () => {
         status: row.status,
         importBatchId: row.importBatchId,
       }))
-      .sort((a, b) => (a.email < b.email ? -1 : 1));
+      .sort((a, b) => ((a.email ?? "") < (b.email ?? "") ? -1 : 1));
     expect(remaining).toEqual([
       {
         email: "hal@example.org",
@@ -308,6 +309,145 @@ describe("friendsOfTheMovement", () => {
         ],
       }),
     ).toEqual({ total: 4, present: 3, missing: 1 });
+  });
+
+  it("reads more than 50 rows in recipients and undoImport", async () => {
+    const rows: ImportRows = Array.from({ length: 51 }, (_, index) => ({
+      email: `friend${index}@example.org`,
+      source: "legacy-list",
+    }));
+    expect(await importAll(rows, "batch-many", false)).toEqual({
+      inserted: 51,
+      updated: 0,
+      unchanged: 0,
+      skipped: 0,
+    });
+    const list = await t.query(internal.friendsOfTheMovement.recipients, {});
+    expect(list.count).toBe(51);
+    expect(list.bcc.split(",")).toHaveLength(51);
+    expect(
+      await t.mutation(internal.friendsOfTheMovement.undoImport, {
+        batchId: "batch-many",
+        dryRun: false,
+      }),
+    ).toEqual({ deleted: 51, kept: 0 });
+    expect(await friends()).toHaveLength(0);
+  });
+
+  it("records an unsubscribe even when another field is malformed", async () => {
+    const rows: ImportRows = [
+      {
+        email: "mia@example.org",
+        status: "unsubscribed",
+        name: 12,
+      },
+    ];
+    expect(await importAll(rows, "batch-opt", false)).toEqual({
+      inserted: 1,
+      updated: 0,
+      unchanged: 0,
+      skipped: 0,
+    });
+    expect(await friend("mia@example.org")).toMatchObject({
+      status: "unsubscribed",
+    });
+    expect(
+      (await t.query(internal.friendsOfTheMovement.recipients, {})).count,
+    ).toBe(0);
+  });
+
+  it("rejects emails that would break a comma-separated BCC list", async () => {
+    expect(
+      await t.mutation(internal.friendsOfTheMovement.add, {
+        email: "bad,comma@example.org",
+        source: "manual",
+      }),
+    ).toBe("invalid");
+    expect(
+      await t.mutation(internal.friendsOfTheMovement.add, {
+        email: 'quoted"name@example.org',
+        source: "manual",
+      }),
+    ).toBe("invalid");
+    expect(await friends()).toHaveLength(0);
+  });
+
+  it("imports rows without email, fills a later email, and skips conflicts", async () => {
+    const rows: ImportRows = [
+      { legacyId: "crm-1", name: "Ned Example", source: "legacy-list" },
+      { legacyId: "crm-2", source: "legacy-list" },
+    ];
+    expect(await importAll(rows, "batch-legacy", false)).toEqual({
+      inserted: 2,
+      updated: 0,
+      unchanged: 0,
+      skipped: 0,
+    });
+    expect(await friends()).toHaveLength(2);
+    expect(await importAll(rows, "batch-legacy", false)).toEqual({
+      inserted: 0,
+      updated: 0,
+      unchanged: 2,
+      skipped: 0,
+    });
+    expect(await t.query(internal.friendsOfTheMovement.recipients, {})).toEqual(
+      {
+        bcc: "",
+        count: 0,
+      },
+    );
+    expect(
+      await t.mutation(internal.friendsOfTheMovement.add, {
+        legacyId: "crm-1",
+        email: "ned@example.org",
+        source: "zeffy",
+      }),
+    ).toBe("updated");
+    expect(
+      (await friends()).find((row) => row.legacyId === "crm-1"),
+    ).toMatchObject({
+      email: "ned@example.org",
+      legacyId: "crm-1",
+    });
+    expect(await t.query(internal.friendsOfTheMovement.recipients, {})).toEqual(
+      {
+        bcc: "ned@example.org",
+        count: 1,
+      },
+    );
+    await t.mutation(internal.friendsOfTheMovement.add, {
+      email: "other@example.org",
+      source: "manual",
+    });
+    expect(
+      await importAll(
+        [
+          {
+            email: "other@example.org",
+            legacyId: "crm-1",
+            source: "legacy-list",
+          },
+        ],
+        "batch-conflict",
+        false,
+      ),
+    ).toEqual({
+      inserted: 0,
+      updated: 0,
+      unchanged: 0,
+      skipped: 1,
+    });
+    expect(
+      await t.query(internal.friendsOfTheMovement.reconcile, {
+        emails: ["ned@example.org"],
+        legacyIds: ["crm-1", "crm-2", "crm-missing"],
+      }),
+    ).toEqual({ total: 4, present: 3, missing: 1 });
+    expect(
+      await t.mutation(internal.friendsOfTheMovement.unsubscribe, {
+        legacyId: "crm-2",
+      }),
+    ).toBe("updated");
   });
 
   it("leaves supporters untouched and schedules no email", async () => {

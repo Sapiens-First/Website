@@ -28,13 +28,18 @@ export function ValidateEmail({
 }) {
   const router = useRouter();
   const state = useCompleteSignUpWithEmailPassword(api.auth, { emailCode });
+  const storedNext =
+    typeof sessionStorage === "undefined"
+      ? null
+      : sessionStorage.getItem("sf-join-next");
+  const destination = next === "/dashboard" ? (storedNext ?? next) : next;
 
   useEffect(() => {
     if (state.status === "complete") {
-      router.replace(`/onboarding?next=${encodeURIComponent(next)}`);
+      router.replace(`/onboarding?next=${encodeURIComponent(destination)}`);
       router.refresh();
     }
-  }, [next, router, state.status]);
+  }, [destination, router, state.status]);
 
   if (state.status === "loading" || state.status === "complete")
     return (

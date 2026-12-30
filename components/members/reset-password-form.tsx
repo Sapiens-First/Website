@@ -34,16 +34,21 @@ export function ResetPasswordForm({
   const passwordId = useId();
   const confirmId = useId();
   const state = useCompletePasswordRecovery(api.auth, { emailCode });
+  const storedNext =
+    typeof sessionStorage === "undefined"
+      ? null
+      : sessionStorage.getItem("sf-join-next");
+  const destination = next === "/dashboard" ? (storedNext ?? next) : next;
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (state.status === "complete") {
-      router.replace(`/onboarding?next=${encodeURIComponent(next)}`);
+      router.replace(`/onboarding?next=${encodeURIComponent(destination)}`);
       router.refresh();
     }
-  }, [next, router, state.status]);
+  }, [destination, router, state.status]);
 
   if (state.status === "loading")
     return (

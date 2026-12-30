@@ -23,18 +23,23 @@ export function readText(value: unknown, max: number): string | null {
 export const minPasswordLength = 10;
 export const maxPasswordLength = 100;
 
+function passwordLength(password: string) {
+  return [...password].length;
+}
+
 export function readPassword(value: unknown): string | null {
   if (isStructuredField(value) || typeof value !== "string") return null;
   if (value !== value.trim()) return null;
-  if (value.length < minPasswordLength || value.length > maxPasswordLength)
-    return null;
+  const length = passwordLength(value);
+  if (length < minPasswordLength || length > maxPasswordLength) return null;
   return value;
 }
 
 export function passwordHint(password: string) {
-  if (password.length < minPasswordLength)
+  const length = passwordLength(password);
+  if (length < minPasswordLength)
     return `Use at least ${minPasswordLength} characters.`;
-  if (password.length > maxPasswordLength)
+  if (length > maxPasswordLength)
     return `Use at most ${maxPasswordLength} characters.`;
   if (password !== password.trim())
     return "Remove spaces from the start or end.";

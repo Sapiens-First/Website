@@ -47,6 +47,7 @@ describe("readText", () => {
 describe("readPassword", () => {
   it("accepts a password of at least 10 characters", () => {
     expect(readPassword("abcdefghij")).toBe("abcdefghij");
+    expect(readPassword("😀😀😀😀😀😀😀😀😀")).toBeNull();
   });
 
   it.each(["short", "  padded1", "padded1  ", "", null, 12])(

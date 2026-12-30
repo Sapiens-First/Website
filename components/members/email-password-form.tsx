@@ -72,6 +72,7 @@ export function EmailPasswordForm({ next }: { next: string }) {
       setError("Enter a valid email address.");
       return;
     }
+    sessionStorage.setItem("sf-join-next", next);
     if (mode === "forgot") {
       const result = await startPasswordRecovery({ email: parsedEmail });
       if (!result.success) {
@@ -125,6 +126,7 @@ export function EmailPasswordForm({ next }: { next: string }) {
         <Button
           type="button"
           variant={mode === "signin" ? "secondary" : "outline"}
+          aria-pressed={mode === "signin"}
           className="min-h-12 flex-1 normal-case"
           onClick={() => {
             setMode("signin");
@@ -137,6 +139,7 @@ export function EmailPasswordForm({ next }: { next: string }) {
         <Button
           type="button"
           variant={mode === "signup" ? "secondary" : "outline"}
+          aria-pressed={mode === "signup"}
           className="min-h-12 flex-1 normal-case"
           onClick={() => {
             setMode("signup");

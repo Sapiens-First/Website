@@ -74,9 +74,10 @@ function requireEmailPassword() {
 }
 
 function passwordProblem(password: string) {
-  if (password.length < 10)
+  const length = [...password].length;
+  if (length < 10)
     return { error: "PASSWORD_TOO_SHORT" as const, minimumLength: 10 };
-  if (password.length > 100)
+  if (length > 100)
     return { error: "PASSWORD_TOO_LONG" as const, maximumLength: 100 };
   if (password !== password.trim())
     return { error: "PASSWORD_HAS_SURROUNDING_WHITESPACE" as const };
@@ -448,7 +449,10 @@ export const completePasswordRecovery = mutation({
       { userId, password: args.newPassword, minimumLength: 10 },
     );
     if (!setResult.success)
-      return { status: "error" as const, userError: setResult.userError };
+      throw new Error(
+        "Unexpected error when setting the password: " +
+          setResult.userError.error,
+      );
     await revokeAllSessions(ctx, userId);
     const tokens = await completeSignIn(ctx, userId, "authEmail");
     const to =

@@ -478,4 +478,38 @@ describe("friendsOfTheMovement", () => {
       "kay@example.org",
     ]);
   });
+
+  it("accepts optional tags on import and add, and merges them", async () => {
+    expect(
+      await importAll(
+        [
+          {
+            email: "nia@example.org",
+            source: "legacy-list",
+            tags: ["community_choice"],
+          },
+        ],
+        "batch-tags",
+        false,
+      ),
+    ).toEqual({
+      inserted: 1,
+      updated: 0,
+      unchanged: 0,
+      skipped: 0,
+    });
+    expect(await friend("nia@example.org")).toMatchObject({
+      tags: ["community_choice"],
+    });
+    expect(
+      await t.mutation(internal.friendsOfTheMovement.add, {
+        email: "nia@example.org",
+        source: "manual",
+        tags: ["manifund"],
+      }),
+    ).toBe("updated");
+    expect(await friend("nia@example.org")).toMatchObject({
+      tags: ["community_choice", "manifund"],
+    });
+  });
 });

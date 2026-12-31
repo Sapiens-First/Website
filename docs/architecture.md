@@ -39,6 +39,7 @@ Keep feature work in the matching files. Put a feature's tests in `scripts/<feat
 | California special session                 | `app/(site)/action`, `lib/action`, `components/pages/action*.tsx`, `convex/forms.ts`, `convex/admin.ts` |
 | Supporter list                                 | `convex/supporters.ts`, kept in sync from intake, sign-ups, imports, profiles and sign-in |
 | Friends of the Movement list                   | `convex/friendsOfTheMovement.ts`, a private Convex table separate from `supporters` |
+| Donations ledger                               | `convex/gifts.ts`, private gift rows and aggregate totals. The sheet endpoint stays off until `GIFT_TOTALS_SECRET` is set |
 | Journey model                              | `app/(site)/journey`, `lib/journey-model.ts`, `components/pages/growth-journey.tsx`                   |
 | SEO and sharing                            | `pageMetadata()` in `lib/site.ts`, `lib/routes.ts`, `app/sitemap.ts`, `app/robots.ts` |
 | Brand preview                              | `app/(site)/brand`, `app/(site)/brand/reference`, `components/pages/brand.tsx`, `components/pages/brand-reference.tsx`. Internal only: no menu, footer or sitemap entry, and both pages set `robots` noindex |
@@ -72,5 +73,6 @@ Secrets live on the Convex deployment, never in the website. The one exception i
 | `AUTH_GOOGLE_CLIENT_ID`, `AUTH_GOOGLE_CLIENT_SECRET`  | Google sign-in                                                                             |
 | `SITE_URL`                                            | The only origin sign-in may return to, such as `https://sapiensfirst.org`. Defaults to `http://localhost:3000` |
 | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID`, `DISCORD_MEMBER_ROLE_ID` | Discord linking. Without all five, Discord shows as unavailable |
+| `GIFT_TOTALS_SECRET`                                  | Optional. Enables the read-only `/gift-totals` route. Leave unset to keep the route disabled |
 
 Copy `.env.example` to `.env.local`. Without `NEXT_PUBLIC_CONVEX_URL` the site still builds and runs locally, and sign-in and forms show that they are unavailable; a Vercel build without it fails. Atlas routes return the site 404 while `atlasPublic` in `lib/flags.ts` is `false`. `NEXT_PUBLIC_CONVEX_URL` is the only variable the browser sees: the join and onboarding pages connect to Convex to start and finish Google sign-in, so `contentSecurityPolicy()` allows that origin in `connect-src`.

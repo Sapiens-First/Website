@@ -16,6 +16,7 @@ import type * as crons from "../crons.js";
 import type * as discord from "../discord.js";
 import type * as forms from "../forms.js";
 import type * as friendsOfTheMovement from "../friendsOfTheMovement.js";
+import type * as gifts from "../gifts.js";
 import type * as importRecords from "../importRecords.js";
 import type * as intake from "../intake.js";
 import type * as model from "../model.js";
@@ -38,6 +39,7 @@ declare const fullApi: ApiFromModules<{
   discord: typeof discord;
   forms: typeof forms;
   friendsOfTheMovement: typeof friendsOfTheMovement;
+  gifts: typeof gifts;
   importRecords: typeof importRecords;
   intake: typeof intake;
   model: typeof model;

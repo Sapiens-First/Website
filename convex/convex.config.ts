@@ -13,6 +13,7 @@ const app = defineApp({
     DISCORD_BOT_TOKEN: v.optional(v.string()),
     DISCORD_GUILD_ID: v.optional(v.string()),
     DISCORD_MEMBER_ROLE_ID: v.optional(v.string()),
+    GIFT_TOTALS_SECRET: v.optional(v.string()),
   },
 });
 

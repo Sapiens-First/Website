@@ -44,7 +44,7 @@ function giftRow(
   },
 ) {
   return {
-    stage: fields.mercuryMatched ? "received" : "committed",
+    stage: fields.mercuryMatched ? "banked" : "committed",
     type: fields.channel === "grant" ? "grant" : "individual_donation",
     ...fields,
   };
@@ -164,7 +164,7 @@ describe("gifts ledger", () => {
       fund: "sapiens_first_general",
       source: "zeffy",
       externalId: "pay_fake_100",
-      stage: "committed",
+      stage: "received",
       type: "individual_donation",
     });
     expect(
@@ -448,8 +448,8 @@ describe("gifts ledger", () => {
       },
     ]);
     expect(result.byStage.map((row) => row.stage)).toEqual([
+      "banked",
       "committed",
-      "received",
     ]);
     expect(result.byType.map((row) => row.type)).toEqual([
       "grant",
@@ -461,13 +461,13 @@ describe("gifts ledger", () => {
     expect(JSON.stringify(result)).not.toContain("fiscal_sponsorship_fee");
   });
 
-  it("moves a Zeffy gift to received only after a Mercury match", async () => {
+  it("logs a Zeffy gift as received and banks it after a Mercury match", async () => {
     await t.mutation(internal.gifts.recordZeffyNotification, {
       notification: zeffyGeneral,
       messageId: "msg-fake-stage",
     });
     expect((await gifts())[0]).toMatchObject({
-      stage: "committed",
+      stage: "received",
       mercuryMatched: false,
     });
     expect(
@@ -478,7 +478,7 @@ describe("gifts ledger", () => {
       }),
     ).toBe("updated");
     expect((await gifts())[0]).toMatchObject({
-      stage: "received",
+      stage: "banked",
       mercuryMatched: true,
       mercuryTransactionId: "merc-fake-1",
     });
@@ -514,6 +514,7 @@ describe("gifts ledger", () => {
             fund: "sapiens_first_general",
             source: "manifund",
             externalId: "mf-fake-1",
+            stage: "received",
             tags: ["community_choice"],
           }),
         ],

@@ -77,6 +77,7 @@ export const giftStage = v.union(
   v.literal("pipeline"),
   v.literal("committed"),
   v.literal("received"),
+  v.literal("banked"),
 );
 
 export const giftType = v.union(

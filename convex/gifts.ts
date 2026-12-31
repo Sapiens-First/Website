@@ -417,8 +417,8 @@ async function parseGiftRow(
   const externalId = textOf(row.externalId, 120);
   if (!source || !sourcePattern.test(source) || !externalId) return null;
   const mercuryMatched = row.mercuryMatched === true;
-  if (row.stage === "received" && !mercuryMatched) return null;
-  if (row.stage !== "received" && mercuryMatched) return null;
+  if (row.stage === "banked" && !mercuryMatched) return null;
+  if (row.stage !== "banked" && mercuryMatched) return null;
   let parentGiftId: Id<"gifts"> | undefined;
   if (row.type === "fiscal_sponsorship_fee") {
     const parentSource = textOf(row.parentSource, 64);
@@ -569,7 +569,7 @@ export async function recordZeffyGift(
       receivedOn: notice.receivedOn,
       channel: "zeffy",
       fund: notice.fund,
-      stage: "committed",
+      stage: "received",
       type: "individual_donation",
       mercuryMatched: false,
       source: "zeffy",
@@ -833,14 +833,14 @@ export const matchMercury = internalMutation({
     if (
       existing.mercuryMatched &&
       existing.mercuryTransactionId === mercuryTransactionId &&
-      existing.stage === "received"
+      existing.stage === "banked"
     )
       return "unchanged";
     await ctx.db.patch("gifts", existing._id, {
       mercuryMatched: true,
       mercuryTransactionId,
       mercuryMatchedAt: Date.now(),
-      stage: "received",
+      stage: "banked",
     });
     return "updated";
   },
@@ -930,7 +930,7 @@ export const totals = internalQuery({
         [...groups.entries()].map(([key, values]) => {
           const [stage, type, fund, month] = key.split("\t");
           return {
-            stage: (stage ?? "committed") as Stage,
+            stage: (stage ?? "received") as Stage,
             type: (type ?? "individual_donation") as GiftKind,
             fund: fund ?? "",
             month: month ?? "",

@@ -82,7 +82,7 @@ From a terminal (add `--prod` for the live data):
 
 ## Financial Plan sheet
 
-`gifts.sheetRows` returns one row per non-fee gift. Names stay off unless `includeNames` is true. Emails are never returned. The Google Apps Script in `scripts/apps-script/gifts-from-convex.gs` writes those rows to the `Gifts (from Convex)` tab. Setup is in `scripts/apps-script/README.md`.
+`gifts.sheetRows` returns one row per non-fee gift. `gift_id` is `source:externalId`. `donor_ref` is a salted hash of the friend's `legacyId` or normalized email, the supporter email, or the gift key when the gift is anonymous. The salt is the Convex variable `GIFT_DONOR_REF_SALT`, and every deployment that feeds the sheet must use the same value. Names stay off unless `includeNames` is true. Emails are never returned. Fund, stage, type and channel labels are fixed strings. The Google Apps Script in `scripts/apps-script/gifts-from-convex.gs` writes those rows to the `Gifts (from Convex)` tab. Setup is in `scripts/apps-script/README.md`.
 
 ## Tests
 

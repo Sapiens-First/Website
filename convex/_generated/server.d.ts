@@ -39,6 +39,7 @@ type Env = {
   readonly DISCORD_MEMBER_ROLE_ID: string | undefined;
   readonly SITE_URL: string | undefined;
   readonly GIFT_TOTALS_SECRET: string | undefined;
+  readonly GIFT_DONOR_REF_SALT: string | undefined;
 };
 
 /**

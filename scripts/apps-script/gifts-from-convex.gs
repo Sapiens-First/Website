@@ -67,31 +67,47 @@ function cellValue_(column, value) {
   return text;
 }
 
+function sheetLabel_() {
+  var custom =
+    PropertiesService.getScriptProperties().getProperty("SHEET_LABEL");
+  if (custom) return custom;
+  return (
+    "Live from Convex. Read-only; do not edit. Refreshed " +
+    new Date().toISOString()
+  );
+}
+
 function refreshGiftsFromConvex() {
   var book = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = book.getSheetByName(TAB_NAME);
   if (!sheet) sheet = book.insertSheet(TAB_NAME);
   var columns = sheetColumns_();
   var gifts = fetchGiftRows_();
-  var values = [columns];
+  var width = 17;
+  var labelRow = [sheetLabel_()];
+  while (labelRow.length < width) labelRow.push("");
+  var header = columns.slice();
+  while (header.length < width) header.push("");
+  var values = [labelRow, header];
   for (var i = 0; i < gifts.length; i += 1) {
     var row = [];
     for (var c = 0; c < columns.length; c += 1) {
       row.push(cellValue_(columns[c], gifts[i][columns[c]]));
     }
+    while (row.length < width) row.push("");
     values.push(row);
   }
-  sheet.clear();
-  var range = sheet.getRange(1, 1, values.length, columns.length);
-  for (var col = 0; col < columns.length; col += 1) {
-    if (
-      columns[col] !== "amount" &&
-      columns[col] !== "fee" &&
-      columns[col] !== "net"
-    )
-      sheet.getRange(1, col + 1, values.length, 1).setNumberFormat("@");
+  var range = sheet.getRange(1, 1, values.length, width);
+  for (var col = 1; col <= width; col += 1) {
+    if (col !== 5 && col !== 9 && col !== 10)
+      sheet.getRange(1, col, values.length, 1).setNumberFormat("@");
   }
   range.setValues(values);
+  var lastRow = sheet.getLastRow();
+  if (lastRow > values.length)
+    sheet
+      .getRange(values.length + 1, 1, lastRow - values.length, width)
+      .clearContent();
   protectTab_(sheet);
 }
 

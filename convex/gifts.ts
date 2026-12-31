@@ -1037,6 +1037,23 @@ const sheetRow = v.object({
   donor_name: v.optional(v.string()),
 });
 
+async function donorRef(ctx: Reader, gift: Doc<"gifts">, giftId: string) {
+  const salt = env.GIFT_DONOR_REF_SALT ?? "";
+  if (gift.friendId) {
+    const friend = await ctx.db.get("friendsOfTheMovement", gift.friendId);
+    if (friend?.legacyId)
+      return await shortRef("d_", `${salt}:friend:legacy:${friend.legacyId}`);
+    if (friend?.email)
+      return await shortRef("d_", `${salt}:friend:email:${friend.email}`);
+  }
+  if (gift.supporterId) {
+    const supporter = await ctx.db.get("supporters", gift.supporterId);
+    if (supporter?.email)
+      return await shortRef("d_", `${salt}:supporter:email:${supporter.email}`);
+  }
+  return await shortRef("d_", `${salt}:gift:${giftId}`);
+}
+
 async function donorName(ctx: Reader, gift: Doc<"gifts">) {
   if (gift.friendId) {
     const friend = await ctx.db.get("friendsOfTheMovement", gift.friendId);
@@ -1073,21 +1090,19 @@ export const sheetRows = internalQuery({
       .sort((left, right) => {
         if (left.receivedOn !== right.receivedOn)
           return left.receivedOn < right.receivedOn ? -1 : 1;
-        return left._id < right._id ? -1 : 1;
+        const leftId = `${left.source}:${left.externalId}`;
+        const rightId = `${right.source}:${right.externalId}`;
+        return leftId < rightId ? -1 : 1;
       });
     const rows = [];
     for (const gift of gifts) {
-      const donorKey = gift.friendId
-        ? `friend:${gift.friendId}`
-        : gift.supporterId
-          ? `supporter:${gift.supporterId}`
-          : `gift:${gift._id}`;
+      const giftId = `${gift.source}:${gift.externalId}`;
       const amount = dollars(gift.amountCents);
       rows.push({
-        gift_id: gift._id,
+        gift_id: giftId,
         date: gift.receivedOn,
         month: gift.receivedOn.slice(0, 7),
-        donor_ref: await shortRef("d_", donorKey),
+        donor_ref: await donorRef(ctx, gift, giftId),
         amount,
         type: TYPE_DISPLAY[gift.type],
         channel: gift.channel,

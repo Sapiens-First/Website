@@ -21,6 +21,7 @@ beforeEach(() => {
 
 afterEach(() => {
   delete process.env.GIFT_TOTALS_SECRET;
+  delete process.env.GIFT_DONOR_REF_SALT;
 });
 
 function gifts() {
@@ -586,6 +587,7 @@ describe("gifts ledger", () => {
       "2026-12-05",
     ]);
     expect(rows[0]).toMatchObject({
+      gift_id: "zeffy:pay_fake_sheet_1",
       amount: 100,
       type: "individual donation",
       channel: "zeffy",
@@ -806,6 +808,107 @@ describe("gifts ledger", () => {
     expect(JSON.stringify(named)).not.toContain("bea@example.org");
   });
 
+  it("pins sheet labels, column order, and stable gift and donor keys", async () => {
+    process.env.GIFT_DONOR_REF_SALT = "test-donor-salt";
+    await t.mutation(internal.friendsOfTheMovement.add, {
+      email: "ada@example.org",
+      name: "Ada Example",
+      legacyId: "crm-ada",
+      source: "zeffy",
+    });
+    const row = giftRow({
+      amountCents: 10000,
+      receivedOn: "2026-12-15",
+      channel: "zeffy",
+      fund: "sapiens_first_general",
+      source: "zeffy",
+      externalId: "pay_fake_stable",
+      friendEmail: "ada@example.org",
+    });
+    await importAll([row], "batch-stable", false);
+    const first = await t.query(internal.gifts.sheetRows, {});
+    expect(first[0]).toMatchObject({
+      gift_id: "zeffy:pay_fake_stable",
+      fund: "Sapiens First",
+      stage: "Committed",
+      type: "individual donation",
+      channel: "zeffy",
+    });
+    expect(first[0]?.gift_id).not.toMatch(/^[0-9a-z]{20,}$/);
+    const donor = first[0]?.donor_ref;
+    await t.mutation(internal.gifts.undoImport, {
+      batchId: "batch-stable",
+      dryRun: false,
+    });
+    await importAll([row], "batch-stable-2", false);
+    const second = await t.query(internal.gifts.sheetRows, {});
+    expect(second[0]?.gift_id).toBe("zeffy:pay_fake_stable");
+    expect(second[0]?.donor_ref).toBe(donor);
+    expect(JSON.stringify(second)).not.toContain("ada@example.org");
+    expect(JSON.stringify(second)).not.toContain("crm-ada");
+
+    await importAll(
+      [
+        giftRow({
+          amountCents: 100000,
+          receivedOn: "2026-12-16",
+          channel: "grant",
+          fund: "the_inside_view",
+          source: "lightcone",
+          externalId: "lc-fake-label",
+          stage: "pipeline",
+        }),
+        giftRow({
+          amountCents: 2000,
+          receivedOn: "2026-12-17",
+          channel: "check",
+          fund: "sapiens_first_general",
+          source: "manual",
+          externalId: "check-fake-label",
+          stage: "received",
+        }),
+        giftRow({
+          amountCents: 3000,
+          receivedOn: "2026-12-18",
+          channel: "daf",
+          fund: "sapiens_first_general",
+          source: "manual",
+          externalId: "daf-fake-label",
+          stage: "banked",
+          mercuryMatched: true,
+        }),
+      ],
+      "batch-labels",
+      false,
+    );
+    const labeled = await t.query(internal.gifts.sheetRows, {});
+    expect(labeled.map((item) => item.fund)).toEqual([
+      "Sapiens First",
+      "The Inside View",
+      "Sapiens First",
+      "Sapiens First",
+    ]);
+    expect(labeled.map((item) => item.stage)).toEqual([
+      "Committed",
+      "Pipeline",
+      "Received",
+      "Banked",
+    ]);
+    expect(labeled.map((item) => item.type)).toEqual([
+      "individual donation",
+      "grant",
+      "individual donation",
+      "individual donation",
+    ]);
+    expect(labeled.map((item) => item.channel)).toEqual([
+      "zeffy",
+      "grant",
+      "check",
+      "daf",
+    ]);
+    delete process.env.GIFT_DONOR_REF_SALT;
+  });
+
   it("keeps the Apps Script column order, names switch, and plain-text writes", () => {
     const source = readFileSync(
       "scripts/apps-script/gifts-from-convex.gs",
@@ -818,7 +921,9 @@ describe("gifts ledger", () => {
     expect(source).toContain('setNumberFormat("@")');
     expect(source).toContain("/^[=+\\-@]/");
     expect(source).toContain('TAB_NAME = "Gifts (from Convex)"');
-    expect(source).toContain("sheet.clear()");
+    expect(source).toContain("SHEET_LABEL");
+    expect(source).toContain("clearContent()");
+    expect(source).not.toContain("sheet.clear()");
     expect(source).not.toContain("GIFT_TOTALS_SECRET=");
     expect(source).not.toMatch(/https:\/\/[a-z0-9-]+\.convex\.site/);
   });

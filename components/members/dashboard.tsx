@@ -72,8 +72,8 @@ export async function DiscordCard({ notice }: { notice?: string }) {
   if (config) {
     try {
       discord = await fetchAction(api.discord.status, {}, await signedIn());
-    } catch (error) {
-      console.error("Discord access check failed", error);
+    } catch {
+      console.error("Discord access check failed");
     }
   }
   const failed = discord.state === "unavailable";

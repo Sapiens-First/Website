@@ -27,8 +27,8 @@ export async function saveInterest(
       anonymous,
     );
     return { message: "", saved: true };
-  } catch (error) {
-    console.error("saveInterest failed", error);
+  } catch {
+    console.error("saveInterest failed");
     return failed;
   }
 }

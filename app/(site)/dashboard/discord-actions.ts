@@ -35,8 +35,8 @@ export async function disconnectDiscord() {
   let status = "unavailable";
   try {
     status = await fetchAction(api.discord.disconnect, {}, await signedIn());
-  } catch (error) {
-    console.error("Discord disconnect failed", error);
+  } catch {
+    console.error("Discord disconnect failed");
   }
   redirect(`/dashboard?discord=${status}`);
 }

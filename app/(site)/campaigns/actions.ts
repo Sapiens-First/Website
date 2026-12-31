@@ -47,8 +47,8 @@ export async function saveCampaignSignature(
       anonymous,
     );
     return { message: "", signed: true };
-  } catch (error) {
-    console.error("saveCampaignSignature failed", error);
+  } catch {
+    console.error("saveCampaignSignature failed");
     return failed;
   }
 }

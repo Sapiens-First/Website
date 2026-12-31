@@ -39,8 +39,8 @@ async function record<T extends { ok: true } | { ok: false; error: string }>(
     const result = await run(member.token ? member : anonymous);
     if (!result.ok) console.error(`${path} failed`);
     return result;
-  } catch (error) {
-    console.error(`${path} failed`, error);
+  } catch {
+    console.error(`${path} failed`);
     return { ok: false };
   }
 }

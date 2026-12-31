@@ -16,6 +16,9 @@ const app = defineApp({
     GIFT_TOTALS_SECRET: v.optional(v.string()),
     GIFT_DONOR_REF_SALT: v.optional(v.string()),
     ZEFFY_INGEST_SECRET: v.optional(v.string()),
+    MERCURY_API_KEY: v.optional(v.string()),
+    MERCURY_WEBHOOK_SECRET: v.optional(v.string()),
+    EXPENSES_SYNC_START: v.optional(v.string()),
   },
 });
 

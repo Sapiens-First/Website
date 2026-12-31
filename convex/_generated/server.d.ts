@@ -37,9 +37,12 @@ type Env = {
   readonly DISCORD_CLIENT_SECRET: string | undefined;
   readonly DISCORD_GUILD_ID: string | undefined;
   readonly DISCORD_MEMBER_ROLE_ID: string | undefined;
-  readonly SITE_URL: string | undefined;
-  readonly GIFT_TOTALS_SECRET: string | undefined;
+  readonly EXPENSES_SYNC_START: string | undefined;
   readonly GIFT_DONOR_REF_SALT: string | undefined;
+  readonly GIFT_TOTALS_SECRET: string | undefined;
+  readonly MERCURY_API_KEY: string | undefined;
+  readonly MERCURY_WEBHOOK_SECRET: string | undefined;
+  readonly SITE_URL: string | undefined;
   readonly ZEFFY_INGEST_SECRET: string | undefined;
 };
 

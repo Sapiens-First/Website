@@ -1009,7 +1009,7 @@ function dollars(cents: number) {
   return cents / 100;
 }
 
-async function fundDisplay(ctx: Reader, slug: string) {
+export async function fundDisplay(ctx: Reader, slug: string) {
   const stored = await ctx.db
     .query("giftFunds")
     .withIndex("by_slug", (q) => q.eq("slug", slug))
@@ -1054,7 +1054,7 @@ async function donorRef(ctx: Reader, gift: Doc<"gifts">, giftId: string) {
   return await shortRef("d_", `${salt}:gift:${giftId}`);
 }
 
-async function donorName(ctx: Reader, gift: Doc<"gifts">) {
+export async function donorName(ctx: Reader, gift: Doc<"gifts">) {
   if (gift.friendId) {
     const friend = await ctx.db.get("friendsOfTheMovement", gift.friendId);
     if (friend?.anonymous) return "Anonymous";

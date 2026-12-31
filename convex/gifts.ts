@@ -1202,3 +1202,300 @@ export const giftTotalsHttp = httpAction(async (ctx, request) => {
     headers: { "Cache-Control": "private, no-store" },
   });
 });
+
+const INGEST_LIMIT = 16384;
+const INGEST_FIELDS = new Set([
+  "gmailMessageId",
+  "donationDate",
+  "amountCents",
+  "email",
+  "name",
+  "anonymous",
+  "recurring",
+  "fund",
+  "notes",
+]);
+const FRIEND_SOURCES = ["legacy-list", "manual", "zeffy"] as const;
+
+type FriendOutcome =
+  "inserted" | "updated" | "unchanged" | "skipped" | "anonymous";
+
+type IngestBody = {
+  gmailMessageId: string;
+  donationDate: string;
+  amountCents: number;
+  anonymous: boolean;
+  recurring: boolean;
+  email?: string;
+  name?: string;
+  fund: string;
+  notes?: string;
+};
+
+function ingestError(field: string) {
+  return Response.json(
+    { error: "invalid", field },
+    { status: 400, headers: { "Cache-Control": "private, no-store" } },
+  );
+}
+
+function calendarDate(value: string) {
+  if (!datePattern.test(value)) return false;
+  const year = Number(value.slice(0, 4));
+  const month = Number(value.slice(5, 7));
+  const day = Number(value.slice(8, 10));
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day
+  );
+}
+
+function supporterBlocks(row: Doc<"supporters"> | null) {
+  if (!row) return false;
+  return (
+    row.consent === "unsubscribed" ||
+    row.suppressed ||
+    row.unsubscribedAt !== undefined ||
+    row.suppressionReason !== undefined
+  );
+}
+
+function sortedFriendSources(values: Iterable<string>) {
+  const unique = new Set<string>();
+  for (const value of values)
+    if ((FRIEND_SOURCES as readonly string[]).includes(value))
+      unique.add(value);
+  return FRIEND_SOURCES.filter((source) => unique.has(source));
+}
+
+function parseIngestBody(
+  value: unknown,
+): { ok: true; body: IngestBody } | { ok: false; field: string } {
+  const row = asRecord(value);
+  if (!row) return { ok: false, field: "body" };
+  for (const key of Object.keys(row))
+    if (!INGEST_FIELDS.has(key)) return { ok: false, field: key };
+  const gmailMessageId = textOf(row.gmailMessageId, 120);
+  if (!gmailMessageId) return { ok: false, field: "gmailMessageId" };
+  if (typeof row.donationDate !== "string" || !calendarDate(row.donationDate))
+    return { ok: false, field: "donationDate" };
+  if (
+    typeof row.amountCents !== "number" ||
+    !Number.isInteger(row.amountCents) ||
+    row.amountCents <= 0
+  )
+    return { ok: false, field: "amountCents" };
+  if (typeof row.anonymous !== "boolean")
+    return { ok: false, field: "anonymous" };
+  if (typeof row.recurring !== "boolean")
+    return { ok: false, field: "recurring" };
+  let email: string | undefined;
+  if (row.email !== undefined && row.email !== null) {
+    email = emailOf(row.email) ?? undefined;
+    if (!email) return { ok: false, field: "email" };
+  }
+  let name: string | undefined;
+  if (row.name !== undefined && row.name !== null) {
+    name = textOf(row.name, 120) ?? undefined;
+    if (!name) return { ok: false, field: "name" };
+  }
+  const fund =
+    row.fund === undefined || row.fund === null
+      ? "sapiens_first_general"
+      : typeof row.fund === "string"
+        ? row.fund
+        : null;
+  if (!fund || !fundPattern.test(fund)) return { ok: false, field: "fund" };
+  let notes: string | undefined;
+  if (row.notes !== undefined && row.notes !== null) {
+    notes = textOf(row.notes, 500) ?? undefined;
+    if (!notes) return { ok: false, field: "notes" };
+  }
+  return {
+    ok: true,
+    body: {
+      gmailMessageId,
+      donationDate: row.donationDate,
+      amountCents: row.amountCents,
+      anonymous: row.anonymous,
+      recurring: row.recurring,
+      fund,
+      ...(email && !row.anonymous ? { email } : {}),
+      ...(name && !row.anonymous ? { name } : {}),
+      ...(notes ? { notes } : {}),
+    },
+  };
+}
+
+async function upsertZeffyFriend(
+  ctx: MutationCtx,
+  email: string,
+  name: string | undefined,
+) {
+  const existing = await friendByEmail(ctx, email);
+  const blocked = supporterBlocks(await supporterByEmail(ctx, email));
+  const now = Date.now();
+  if (!existing) {
+    const friendId = await ctx.db.insert("friendsOfTheMovement", {
+      email,
+      ...(name ? { name } : {}),
+      sources: ["zeffy"],
+      anonymous: false,
+      status: blocked ? "unsubscribed" : "active",
+      addedAt: now,
+      ...(blocked ? { unsubscribedAt: now } : {}),
+    });
+    return { outcome: "inserted" as const, friendId };
+  }
+  const sources = sortedFriendSources([...existing.sources, "zeffy"]);
+  const nextName = existing.name || name;
+  const stayUnsubscribed = existing.status === "unsubscribed" || blocked;
+  const next = {
+    ...(existing.email ? { email: existing.email } : { email }),
+    ...(existing.legacyId ? { legacyId: existing.legacyId } : {}),
+    ...(nextName ? { name: nextName } : {}),
+    sources,
+    anonymous: existing.anonymous,
+    status: stayUnsubscribed ? ("unsubscribed" as const) : ("active" as const),
+    addedAt: existing.addedAt,
+    ...(stayUnsubscribed
+      ? { unsubscribedAt: existing.unsubscribedAt ?? now }
+      : {}),
+    ...(existing.importBatchId
+      ? { importBatchId: existing.importBatchId }
+      : {}),
+    ...(existing.tags && existing.tags.length > 0
+      ? { tags: existing.tags }
+      : {}),
+  };
+  const unchanged =
+    existing.email === next.email &&
+    existing.legacyId === next.legacyId &&
+    existing.name === next.name &&
+    existing.sources.length === next.sources.length &&
+    existing.sources.every((source, index) => source === next.sources[index]) &&
+    existing.anonymous === next.anonymous &&
+    existing.status === next.status &&
+    existing.addedAt === next.addedAt &&
+    existing.unsubscribedAt === next.unsubscribedAt &&
+    existing.importBatchId === next.importBatchId &&
+    (existing.tags ?? []).join("\t") === (next.tags ?? []).join("\t");
+  if (unchanged)
+    return { outcome: "unchanged" as const, friendId: existing._id };
+  await ctx.db.replace("friendsOfTheMovement", existing._id, next);
+  return { outcome: "updated" as const, friendId: existing._id };
+}
+
+export const ingestZeffyGift = internalMutation({
+  args: {
+    gmailMessageId: v.string(),
+    donationDate: v.string(),
+    amountCents: v.number(),
+    anonymous: v.boolean(),
+    recurring: v.boolean(),
+    email: v.optional(v.string()),
+    name: v.optional(v.string()),
+    fund: v.optional(v.string()),
+    notes: v.optional(v.string()),
+  },
+  returns: v.object({
+    gift: recordStatus,
+    friend: v.union(
+      v.literal("inserted"),
+      v.literal("updated"),
+      v.literal("unchanged"),
+      v.literal("skipped"),
+      v.literal("anonymous"),
+    ),
+  }),
+  handler: async (ctx, args) => {
+    const parsed = parseIngestBody(args);
+    if (!parsed.ok)
+      return { gift: "skipped" as const, friend: "skipped" as const };
+    const existing = await giftByExternalId(
+      ctx,
+      "zeffy",
+      parsed.body.gmailMessageId,
+    );
+    if (existing)
+      return { gift: "unchanged" as const, friend: "unchanged" as const };
+    if (!(await fundRule(ctx, parsed.body.fund)))
+      return { gift: "skipped" as const, friend: "skipped" as const };
+    let friend: FriendOutcome = parsed.body.anonymous ? "anonymous" : "skipped";
+    let friendId: Id<"friendsOfTheMovement"> | undefined;
+    if (!parsed.body.anonymous && parsed.body.email) {
+      const upserted = await upsertZeffyFriend(
+        ctx,
+        parsed.body.email,
+        parsed.body.name,
+      );
+      friend = upserted.outcome;
+      friendId = upserted.friendId;
+    }
+    const gift = await recordGift(
+      ctx,
+      {
+        ...(friendId ? { friendId } : {}),
+        amountCents: parsed.body.amountCents,
+        currency: "USD",
+        receivedOn: parsed.body.donationDate,
+        channel: "zeffy",
+        fund: parsed.body.fund,
+        stage: "received",
+        type: "individual_donation",
+        mercuryMatched: false,
+        source: "zeffy",
+        externalId: parsed.body.gmailMessageId,
+        recurring: parsed.body.recurring,
+        ...(parsed.body.notes ? { notes: parsed.body.notes } : {}),
+      },
+      true,
+      undefined,
+    );
+    return { gift, friend };
+  },
+});
+
+export const zeffyGiftHttp = httpAction(async (ctx, request) => {
+  const secret = env.ZEFFY_INGEST_SECRET;
+  if (!secret) return new Response(null, { status: 404 });
+  const header = request.headers.get("Authorization");
+  const token = header?.startsWith("Bearer ") ? header.slice(7) : null;
+  if (!(await sameSecret(token, secret)))
+    return new Response(null, { status: 401 });
+  const declared = request.headers.get("Content-Length");
+  if (
+    declared !== null &&
+    (!/^\d+$/.test(declared) || Number(declared) > INGEST_LIMIT)
+  )
+    return ingestError("body");
+  const raw = await request.text();
+  if (new TextEncoder().encode(raw).byteLength > INGEST_LIMIT)
+    return ingestError("body");
+  let parsedJson: unknown;
+  try {
+    parsedJson = JSON.parse(raw) as unknown;
+  } catch {
+    return ingestError("body");
+  }
+  const parsed = parseIngestBody(parsedJson);
+  if (!parsed.ok) return ingestError(parsed.field);
+  const result = await ctx.runMutation(internal.gifts.ingestZeffyGift, {
+    gmailMessageId: parsed.body.gmailMessageId,
+    donationDate: parsed.body.donationDate,
+    amountCents: parsed.body.amountCents,
+    anonymous: parsed.body.anonymous,
+    recurring: parsed.body.recurring,
+    fund: parsed.body.fund,
+    ...(parsed.body.email ? { email: parsed.body.email } : {}),
+    ...(parsed.body.name ? { name: parsed.body.name } : {}),
+    ...(parsed.body.notes ? { notes: parsed.body.notes } : {}),
+  });
+  if (result.gift === "skipped") return ingestError("fund");
+  console.log(result.gift, result.friend);
+  return Response.json(result, {
+    headers: { "Cache-Control": "private, no-store" },
+  });
+});

@@ -22,6 +22,7 @@ beforeEach(() => {
 afterEach(() => {
   delete process.env.GIFT_TOTALS_SECRET;
   delete process.env.GIFT_DONOR_REF_SALT;
+  delete process.env.ZEFFY_INGEST_SECRET;
 });
 
 function gifts() {
@@ -104,7 +105,6 @@ describe("gifts ledger", () => {
     const source = readFileSync("convex/gifts.ts", "utf8");
     expect(source).toContain('withIndex("by_source_externalId"');
     expect(source).toContain('withIndex("by_importBatchId"');
-    expect(source).not.toContain("console.");
     expect(source).not.toContain("scheduler");
     const found = [
       ...source.matchAll(
@@ -113,7 +113,9 @@ describe("gifts ledger", () => {
     ].map((match) => [match[1], match[2]]);
     expect(
       found
-        .filter(([name]) => name !== "giftTotalsHttp")
+        .filter(
+          ([name]) => name !== "giftTotalsHttp" && name !== "zeffyGiftHttp",
+        )
         .every(([, kind]) => kind?.startsWith("internal")),
     ).toBe(true);
     expect(feeFor(10000, { feeBps: 0, minFeeCents: 0 })).toBe(0);
@@ -926,5 +928,225 @@ describe("gifts ledger", () => {
     expect(source).not.toContain("sheet.clear()");
     expect(source).not.toContain("GIFT_TOTALS_SECRET=");
     expect(source).not.toMatch(/https:\/\/[a-z0-9-]+\.convex\.site/);
+  });
+});
+
+const ingestSecret = "test-zeffy-ingest-secret";
+
+function zeffyBody(
+  fields: Record<string, unknown> = {},
+): Record<string, unknown> {
+  return {
+    gmailMessageId: "msg-fake-ingest-1",
+    donationDate: "2026-12-15",
+    amountCents: 10000,
+    email: "ada@example.org",
+    name: "Ada Example",
+    anonymous: false,
+    recurring: false,
+    ...fields,
+  };
+}
+
+async function postZeffy(
+  body: unknown,
+  headers: Record<string, string> = {
+    Authorization: `Bearer ${ingestSecret}`,
+    "Content-Type": "application/json",
+  },
+) {
+  return t.fetch("/zeffy-gift", {
+    method: "POST",
+    headers,
+    body: typeof body === "string" ? body : JSON.stringify(body),
+  });
+}
+
+describe("zeffy gift ingest", () => {
+  it("returns 404 until ZEFFY_INGEST_SECRET is set", async () => {
+    const closed = await postZeffy(zeffyBody());
+    expect(closed.status).toBe(404);
+    expect(await gifts()).toHaveLength(0);
+  });
+
+  it("returns 401 when Authorization is missing or wrong", async () => {
+    process.env.ZEFFY_INGEST_SECRET = ingestSecret;
+    const missing = await postZeffy(zeffyBody(), {
+      "Content-Type": "application/json",
+    });
+    expect(missing.status).toBe(401);
+    const wrong = await postZeffy(zeffyBody(), {
+      Authorization: "Bearer wrong-secret",
+      "Content-Type": "application/json",
+    });
+    expect(wrong.status).toBe(401);
+    expect(await gifts()).toHaveLength(0);
+    expect(await friends()).toHaveLength(0);
+  });
+
+  it("returns 400 with a field name and no PII for a bad body", async () => {
+    process.env.ZEFFY_INGEST_SECRET = ingestSecret;
+    const malformed = await postZeffy("{");
+    expect(malformed.status).toBe(400);
+    expect(await malformed.json()).toEqual({
+      error: "invalid",
+      field: "body",
+    });
+    const badAmount = await postZeffy(
+      zeffyBody({ amountCents: 0, email: "secret-donor@example.org" }),
+    );
+    expect(badAmount.status).toBe(400);
+    const amountError = await badAmount.json();
+    expect(amountError).toEqual({ error: "invalid", field: "amountCents" });
+    expect(JSON.stringify(amountError)).not.toContain(
+      "secret-donor@example.org",
+    );
+    const badDate = await postZeffy(zeffyBody({ donationDate: "12/15/2026" }));
+    expect(badDate.status).toBe(400);
+    expect(await badDate.json()).toEqual({
+      error: "invalid",
+      field: "donationDate",
+    });
+    const oversized = await postZeffy(zeffyBody({ notes: "n".repeat(20000) }));
+    expect(oversized.status).toBe(400);
+    expect(await oversized.json()).toEqual({ error: "invalid", field: "body" });
+    expect(await gifts()).toHaveLength(0);
+  });
+
+  it("inserts a gift and friend on the first call", async () => {
+    process.env.ZEFFY_INGEST_SECRET = ingestSecret;
+    const logs: string[] = [];
+    const spy = vi.spyOn(console, "log").mockImplementation((...args) => {
+      logs.push(args.map(String).join(" "));
+    });
+    const created = await postZeffy(zeffyBody({ fund: "the_inside_view" }));
+    spy.mockRestore();
+    expect(created.status).toBe(200);
+    const payload = await created.json();
+    expect(payload).toEqual({ gift: "inserted", friend: "inserted" });
+    expect(JSON.stringify(payload)).not.toContain("ada@example.org");
+    expect(JSON.stringify(payload)).not.toContain("Ada Example");
+    expect(logs.join("\n")).not.toContain("ada@example.org");
+    expect(logs.join("\n")).not.toContain("Ada Example");
+    expect(await gifts()).toHaveLength(1);
+    expect((await gifts())[0]).toMatchObject({
+      amountCents: 10000,
+      feeCents: 5000,
+      netCents: 5000,
+      channel: "zeffy",
+      fund: "the_inside_view",
+      source: "zeffy",
+      externalId: "msg-fake-ingest-1",
+      stage: "received",
+      type: "individual_donation",
+      recurring: false,
+    });
+    expect((await gifts())[0]?.friendId).toBeDefined();
+    expect(await friends()).toHaveLength(1);
+    expect((await friends())[0]).toMatchObject({
+      email: "ada@example.org",
+      name: "Ada Example",
+      sources: ["zeffy"],
+      status: "active",
+    });
+  });
+
+  it("returns unchanged on a repeat gmailMessageId and writes nothing", async () => {
+    process.env.ZEFFY_INGEST_SECRET = ingestSecret;
+    expect((await postZeffy(zeffyBody())).status).toBe(200);
+    const beforeGift = (await gifts())[0];
+    const beforeFriend = (await friends())[0];
+    const repeat = await postZeffy(
+      zeffyBody({ amountCents: 25000, name: "Changed Name" }),
+    );
+    expect(repeat.status).toBe(200);
+    expect(await repeat.json()).toEqual({
+      gift: "unchanged",
+      friend: "unchanged",
+    });
+    expect(await gifts()).toHaveLength(1);
+    expect(await friends()).toHaveLength(1);
+    expect((await gifts())[0]).toEqual(beforeGift);
+    expect((await friends())[0]).toEqual(beforeFriend);
+  });
+
+  it("replays an imported Zeffy row keyed by Gmail message id as unchanged", async () => {
+    process.env.ZEFFY_INGEST_SECRET = ingestSecret;
+    await importAll(
+      [
+        giftRow({
+          amountCents: 10000,
+          receivedOn: "2026-12-15",
+          channel: "zeffy",
+          fund: "sapiens_first_general",
+          source: "zeffy",
+          externalId: "msg-fake-backfill-1",
+        }),
+      ],
+      "batch-zeffy-backfill",
+      false,
+    );
+    const replay = await postZeffy(
+      zeffyBody({ gmailMessageId: "msg-fake-backfill-1" }),
+    );
+    expect(replay.status).toBe(200);
+    expect(await replay.json()).toEqual({
+      gift: "unchanged",
+      friend: "unchanged",
+    });
+    expect(await gifts()).toHaveLength(1);
+    expect(await friends()).toHaveLength(0);
+  });
+
+  it("stores no identity for an anonymous gift", async () => {
+    process.env.ZEFFY_INGEST_SECRET = ingestSecret;
+    const created = await postZeffy(
+      zeffyBody({
+        gmailMessageId: "msg-fake-anon-ingest",
+        anonymous: true,
+        email: "hidden@example.org",
+        name: "Hidden Example",
+      }),
+    );
+    expect(created.status).toBe(200);
+    expect(await created.json()).toEqual({
+      gift: "inserted",
+      friend: "anonymous",
+    });
+    const row = (await gifts())[0];
+    expect(row?.friendId).toBeUndefined();
+    expect(row?.supporterId).toBeUndefined();
+    expect(JSON.stringify(row)).not.toContain("hidden@example.org");
+    expect(JSON.stringify(row)).not.toContain("Hidden Example");
+    expect(await friends()).toHaveLength(0);
+  });
+
+  it("keeps an unsubscribed friend unsubscribed", async () => {
+    process.env.ZEFFY_INGEST_SECRET = ingestSecret;
+    await t.mutation(internal.friendsOfTheMovement.add, {
+      email: "dee@example.org",
+      name: "Dee Example",
+      source: "manual",
+    });
+    expect(
+      await t.mutation(internal.friendsOfTheMovement.unsubscribe, {
+        email: "dee@example.org",
+      }),
+    ).toBe("updated");
+    const created = await postZeffy(
+      zeffyBody({
+        gmailMessageId: "msg-fake-unsub",
+        email: "dee@example.org",
+        name: "Dee Example",
+      }),
+    );
+    expect(created.status).toBe(200);
+    expect(await created.json()).toMatchObject({ gift: "inserted" });
+    expect(
+      (await friends()).find((row) => row.email === "dee@example.org"),
+    ).toMatchObject({
+      status: "unsubscribed",
+      sources: ["manual", "zeffy"],
+    });
   });
 });

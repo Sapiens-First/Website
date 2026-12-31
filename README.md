@@ -31,7 +31,7 @@ Every pull request runs these in CI.
 - [Contributing](CONTRIBUTING.md): how to propose a change
 - [Architecture](docs/architecture.md): folders, routes, rendering and data flow
 - [Design system](docs/design-system.md): tokens, components and frontend rules
-- [Backend](docs/backend.md): Convex functions, Server Actions, auth and security
+- [Backend](docs/backend.md): Convex functions, Server Actions, auth, security, and the Zeffy gift ingest endpoint
 - [Content](docs/content.md): campaigns, copy and images
 - [Database](docs/database.md): Atlas data and editing
 

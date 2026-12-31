@@ -15,6 +15,7 @@ const app = defineApp({
     DISCORD_MEMBER_ROLE_ID: v.optional(v.string()),
     GIFT_TOTALS_SECRET: v.optional(v.string()),
     GIFT_DONOR_REF_SALT: v.optional(v.string()),
+    ZEFFY_INGEST_SECRET: v.optional(v.string()),
   },
 });
 

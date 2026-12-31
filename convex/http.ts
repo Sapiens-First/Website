@@ -1,6 +1,10 @@
 import { httpRouter } from "convex/server";
 import { giftTotalsHttp, zeffyGiftHttp } from "./gifts";
-import { expenseTotalsHttp, mercuryWebhookHttp, mercuryWebhookProbeHttp } from "./expenses";
+import {
+  expenseTotalsHttp,
+  mercuryWebhookHttp,
+  mercuryWebhookProbeHttp,
+} from "./expenses";
 import { notifsFeedHttp } from "./notifs";
 
 const http = httpRouter();

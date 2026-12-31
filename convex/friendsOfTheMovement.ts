@@ -207,7 +207,10 @@ function supporterBlocks(row: Doc<"supporters"> | null) {
   );
 }
 
-async function blockedBySupporters(ctx: Reader, email: string | undefined) {
+export async function blockedBySupporters(
+  ctx: Reader,
+  email: string | undefined,
+) {
   if (!email) return false;
   return supporterBlocks(await supporterByEmail(ctx, email));
 }

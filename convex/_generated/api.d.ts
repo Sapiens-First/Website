@@ -10,6 +10,7 @@
 
 import type * as admin from "../admin.js";
 import type * as atlas from "../atlas.js";
+import type * as audiences from "../audiences.js";
 import type * as auth from "../auth.js";
 import type * as clock from "../clock.js";
 import type * as crons from "../crons.js";
@@ -36,6 +37,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   admin: typeof admin;
   atlas: typeof atlas;
+  audiences: typeof audiences;
   auth: typeof auth;
   clock: typeof clock;
   crons: typeof crons;

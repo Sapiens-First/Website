@@ -151,6 +151,7 @@ export const addReport = mutation({
     senate: text,
     ...botArgs,
   },
+  returns: v.union(v.object({ ok: v.literal(true) }), failure),
   handler: async (ctx, a): Promise<Result> => {
     if (isBot(a)) return { ok: true };
     const zip = clean(a.zip, 5);
@@ -177,8 +178,17 @@ export const addReport = mutation({
   },
 });
 
+const approvedReport = v.object({
+  date: v.string(),
+  assembly: v.union(v.number(), v.null()),
+  senate: v.union(v.number(), v.null()),
+  type: v.string(),
+  description: v.string(),
+});
+
 export const approvedReports = query({
   args: {},
+  returns: v.array(approvedReport),
   handler: async (ctx) => {
     const rows = await ctx.db
       .query("reports")

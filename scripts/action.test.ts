@@ -591,6 +591,48 @@ describe("special session backend checks", () => {
     expect(calls.lines[0]).toMatch(/,call,Senate,28,Senator,,$/);
   });
 
+  it("checks a report and keeps unapproved rows off the public list", async () => {
+    const t = backend();
+    const report = {
+      zip: "90001",
+      type: "Other",
+      description: "Met the district office.",
+      assembly: "57",
+      senate: "33",
+      elapsed: 9000,
+    };
+    expect(
+      await t.mutation(api.forms.addReport, { ...report, zip: "9000" }),
+    ).toEqual({ ok: false, error: "Please enter a 5-digit ZIP code." });
+    expect(
+      await t.mutation(api.forms.addReport, { ...report, type: "Nope" }),
+    ).toEqual({ ok: false, error: "Please choose a type of action." });
+    expect(
+      await t.mutation(api.forms.addReport, {
+        ...report,
+        description: "short",
+      }),
+    ).toEqual({
+      ok: false,
+      error: "Please add a sentence or two about how it went.",
+    });
+    expect(await t.mutation(api.forms.addReport, report)).toEqual({ ok: true });
+    expect(await t.query(api.forms.approvedReports, {})).toEqual([]);
+    const id = await t.run(async (ctx) => {
+      const rows = await ctx.db.query("reports").collect();
+      return rows[0]!._id;
+    });
+    await t.mutation(internal.admin.setApproved, { id });
+    expect(await t.query(api.forms.approvedReports, {})).toMatchObject([
+      {
+        assembly: 57,
+        senate: 33,
+        type: "Other",
+        description: "Met the district office.",
+      },
+    ]);
+  });
+
   it("lists reports waiting for review and approves one", async () => {
     const t = backend();
     const id = await t.run((ctx) =>

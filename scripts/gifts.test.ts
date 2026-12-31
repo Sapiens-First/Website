@@ -501,6 +501,117 @@ describe("gifts ledger", () => {
       byMonth: [],
       groups: [],
     });
+    const rows = await t.fetch(
+      "/gift-totals?view=rows&excludeSources=lightcone",
+      {
+        headers: { Authorization: "Bearer test-gift-totals-secret" },
+      },
+    );
+    expect(rows.status).toBe(200);
+    expect(await rows.json()).toEqual([]);
+  });
+
+  it("returns anonymous sheet rows and can exclude sources", async () => {
+    await t.mutation(internal.friendsOfTheMovement.add, {
+      email: "ada@example.org",
+      name: "Ada Example",
+      source: "zeffy",
+    });
+    await importAll(
+      [
+        giftRow({
+          amountCents: 10000,
+          receivedOn: "2026-12-02",
+          channel: "zeffy",
+          fund: "sapiens_first_general",
+          source: "zeffy",
+          externalId: "pay_fake_sheet_1",
+          friendEmail: "ada@example.org",
+          recurring: true,
+          project: "Year-end drive",
+          notes: "December gift",
+        }),
+        giftRow({
+          amountCents: 5000,
+          receivedOn: "2026-12-03",
+          channel: "zeffy",
+          fund: "sapiens_first_general",
+          source: "zeffy",
+          externalId: "pay_fake_sheet_2",
+          friendEmail: "ada@example.org",
+        }),
+        giftRow({
+          amountCents: 2500,
+          receivedOn: "2026-12-04",
+          channel: "check",
+          fund: "the_inside_view",
+          source: "manual",
+          externalId: "check-fake-anon",
+          anonymous: true,
+        }),
+        giftRow({
+          amountCents: 100000,
+          receivedOn: "2026-12-05",
+          channel: "grant",
+          fund: "the_inside_view",
+          source: "lightcone",
+          externalId: "lc-fake-sheet",
+        }),
+        giftRow({
+          amountCents: 5000,
+          receivedOn: "2026-12-05",
+          channel: "grant",
+          fund: "sapiens_first_general",
+          source: "lightcone",
+          externalId: "lc-fake-sheet-fee",
+          type: "fiscal_sponsorship_fee",
+          parentSource: "lightcone",
+          parentExternalId: "lc-fake-sheet",
+        }),
+      ],
+      "batch-sheet",
+      false,
+    );
+    const rows = await t.query(internal.gifts.sheetRows, {});
+    expect(rows).toHaveLength(4);
+    expect(rows.map((row) => row.date)).toEqual([
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+    ]);
+    expect(rows[0]).toMatchObject({
+      amount: 100,
+      type: "individual donation",
+      channel: "zeffy",
+      fund: "Sapiens First general",
+      fee: 0,
+      net: 100,
+      recurring: "Yes",
+      stage: "Committed",
+      mercury_match: "No",
+      project: "Year-end drive",
+      notes: "December gift",
+      month: "2026-12",
+    });
+    expect(rows[0]?.donor_ref).toBe(rows[1]?.donor_ref);
+    expect(rows[2]?.donor_ref).not.toBe(rows[0]?.donor_ref);
+    expect(rows[3]).toMatchObject({
+      type: "grant",
+      fund: "The Inside View",
+      fee: 50,
+      net: 950,
+    });
+    const dumped = JSON.stringify(rows);
+    expect(dumped).not.toContain("ada@example.org");
+    expect(dumped).not.toContain("Ada Example");
+    expect(dumped).not.toContain("friendId");
+    expect(dumped).not.toContain("@");
+    const withoutLightcone = await t.query(internal.gifts.sheetRows, {
+      excludeSources: ["lightcone"],
+    });
+    expect(withoutLightcone).toHaveLength(3);
+    expect(withoutLightcone.every((row) => row.type !== "grant")).toBe(true);
   });
 
   it("records a Manifund Community Choice gift with tags", async () => {

@@ -258,6 +258,7 @@ export default defineSchema({
     slug: v.string(),
     feeBps: v.number(),
     minFeeCents: v.number(),
+    displayName: v.optional(v.string()),
   }).index("by_slug", ["slug"]),
   gifts: defineTable({
     friendId: v.optional(v.id("friendsOfTheMovement")),
@@ -281,6 +282,8 @@ export default defineSchema({
     importBatchId: v.optional(v.string()),
     recordedAt: v.number(),
     tags: v.optional(v.array(v.string())),
+    recurring: v.optional(v.boolean()),
+    project: v.optional(v.string()),
   })
     .index("by_source_externalId", ["source", "externalId"])
     .index("by_importBatchId", ["importBatchId"])

@@ -92,6 +92,8 @@ type ParsedGift = {
   externalId: string;
   notes?: string;
   tags?: string[];
+  recurring?: boolean;
+  project?: string;
 };
 
 export type ZeffyNotice = {
@@ -361,6 +363,8 @@ function stored(fields: Gift): Gift {
     ...(fields.importBatchId ? { importBatchId: fields.importBatchId } : {}),
     recordedAt: fields.recordedAt,
     ...(fields.tags && fields.tags.length > 0 ? { tags: fields.tags } : {}),
+    ...(fields.recurring !== undefined ? { recurring: fields.recurring } : {}),
+    ...(fields.project ? { project: fields.project } : {}),
   };
 }
 
@@ -462,6 +466,20 @@ async function parseGiftRow(
   const notes = textOf(row.notes, 500) ?? undefined;
   const tags = parseTags(row.tags);
   if (tags === null) return null;
+  if (
+    row.recurring !== undefined &&
+    row.recurring !== null &&
+    typeof row.recurring !== "boolean"
+  )
+    return null;
+  const project = textOf(row.project, 120) ?? undefined;
+  if (
+    row.project !== undefined &&
+    row.project !== null &&
+    row.project !== "" &&
+    !project
+  )
+    return null;
   const anonymous = row.anonymous === true;
   const links = await resolveLinks(ctx, row, anonymous);
   return {
@@ -484,6 +502,8 @@ async function parseGiftRow(
     externalId,
     ...(notes ? { notes } : {}),
     ...(tags && tags.length > 0 ? { tags } : {}),
+    ...(typeof row.recurring === "boolean" ? { recurring: row.recurring } : {}),
+    ...(project ? { project } : {}),
   };
 }
 
@@ -529,6 +549,8 @@ export async function recordGift(
     importBatchId,
     recordedAt: Date.now(),
     tags: incoming.tags,
+    recurring: incoming.recurring,
+    project: incoming.project,
   });
   if (write) await ctx.db.insert("gifts", next);
   return "inserted";
@@ -641,6 +663,7 @@ export const setFundRule = internalMutation({
     slug: v.string(),
     feeBps: v.number(),
     minFeeCents: v.number(),
+    displayName: v.optional(v.string()),
   },
   returns: v.union(
     v.literal("inserted"),
@@ -650,6 +673,13 @@ export const setFundRule = internalMutation({
   handler: async (ctx, args) => {
     const slug = args.slug.trim();
     if (!fundPattern.test(slug)) return "invalid";
+    const displayName = textOf(args.displayName, 120) ?? undefined;
+    if (
+      args.displayName !== undefined &&
+      args.displayName !== "" &&
+      !displayName
+    )
+      return "invalid";
     if (
       !Number.isInteger(args.feeBps) ||
       args.feeBps < 0 ||
@@ -667,17 +697,20 @@ export const setFundRule = internalMutation({
         slug,
         feeBps: args.feeBps,
         minFeeCents: args.minFeeCents,
+        ...(displayName ? { displayName } : {}),
       });
       return "inserted";
     }
     if (
       existing.feeBps === args.feeBps &&
-      existing.minFeeCents === args.minFeeCents
+      existing.minFeeCents === args.minFeeCents &&
+      existing.displayName === displayName
     )
       return "updated";
     await ctx.db.patch("giftFunds", existing._id, {
       feeBps: args.feeBps,
       minFeeCents: args.minFeeCents,
+      ...(displayName ? { displayName } : {}),
     });
     return "updated";
   },
@@ -943,6 +976,113 @@ export const totals = internalQuery({
   },
 });
 
+const FUND_DISPLAY: Record<string, string> = {
+  sapiens_first_general: "Sapiens First general",
+  the_inside_view: "The Inside View",
+};
+
+const TYPE_DISPLAY: Record<GiftKind, string> = {
+  grant: "grant",
+  individual_donation: "individual donation",
+  fiscal_sponsorship_fee: "fiscal sponsorship fee",
+};
+
+const STAGE_DISPLAY: Record<Stage, string> = {
+  pipeline: "Pipeline",
+  committed: "Committed",
+  received: "Received",
+  banked: "Banked",
+};
+
+async function shortRef(prefix: string, value: string) {
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(value),
+  );
+  const hex = [...new Uint8Array(digest)]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+  return `${prefix}${hex.slice(0, 12)}`;
+}
+
+function dollars(cents: number) {
+  return cents / 100;
+}
+
+async function fundDisplay(ctx: Reader, slug: string) {
+  const stored = await ctx.db
+    .query("giftFunds")
+    .withIndex("by_slug", (q) => q.eq("slug", slug))
+    .unique();
+  return stored?.displayName || FUND_DISPLAY[slug] || slug;
+}
+
+const sheetRow = v.object({
+  gift_id: v.string(),
+  date: v.string(),
+  month: v.string(),
+  donor_ref: v.string(),
+  amount: v.number(),
+  type: v.string(),
+  channel: giftChannel,
+  fund: v.string(),
+  fee: v.number(),
+  net: v.number(),
+  recurring: v.union(v.literal("Yes"), v.literal("No")),
+  stage: v.string(),
+  mercury_match: v.union(v.literal("Yes"), v.literal("No")),
+  project: v.string(),
+  notes: v.string(),
+});
+
+export const sheetRows = internalQuery({
+  args: { excludeSources: v.optional(v.array(v.string())) },
+  returns: v.array(sheetRow),
+  handler: async (ctx, args) => {
+    const excluded = new Set(
+      (args.excludeSources ?? [])
+        .map((source) => source.trim().toLowerCase())
+        .filter(Boolean),
+    );
+    const gifts = (await loadGifts(ctx))
+      .filter(
+        (gift) =>
+          gift.type !== "fiscal_sponsorship_fee" && !excluded.has(gift.source),
+      )
+      .sort((left, right) => {
+        if (left.receivedOn !== right.receivedOn)
+          return left.receivedOn < right.receivedOn ? -1 : 1;
+        return left._id < right._id ? -1 : 1;
+      });
+    const rows = [];
+    for (const gift of gifts) {
+      const donorKey = gift.friendId
+        ? `friend:${gift.friendId}`
+        : gift.supporterId
+          ? `supporter:${gift.supporterId}`
+          : `gift:${gift._id}`;
+      rows.push({
+        gift_id: gift._id,
+        date: gift.receivedOn,
+        month: gift.receivedOn.slice(0, 7),
+        donor_ref: await shortRef("d_", donorKey),
+        amount: dollars(gift.amountCents),
+        type: TYPE_DISPLAY[gift.type],
+        channel: gift.channel,
+        fund: await fundDisplay(ctx, gift.fund),
+        fee: dollars(gift.feeCents),
+        net: dollars(gift.netCents),
+        recurring: gift.recurring === true ? ("Yes" as const) : ("No" as const),
+        stage: STAGE_DISPLAY[gift.stage],
+        mercury_match: gift.mercuryMatched ? ("Yes" as const) : ("No" as const),
+        project: gift.project ?? "",
+        notes: gift.notes ?? "",
+      });
+    }
+    return rows;
+  },
+});
+
 export const giftTotalsHttp = httpAction(async (ctx, request) => {
   const secret = env.GIFT_TOTALS_SECRET;
   if (!secret) return new Response(null, { status: 404 });
@@ -950,6 +1090,23 @@ export const giftTotalsHttp = httpAction(async (ctx, request) => {
   const token = header?.startsWith("Bearer ") ? header.slice(7) : null;
   if (!(await sameSecret(token, secret)))
     return new Response(null, { status: 401 });
+  const url = new URL(request.url);
+  if (url.searchParams.get("view") === "rows") {
+    const raw = url.searchParams.get("excludeSources");
+    const excludeSources = raw
+      ? raw
+          .split(",")
+          .map((source) => source.trim())
+          .filter(Boolean)
+      : undefined;
+    const rows = await ctx.runQuery(
+      internal.gifts.sheetRows,
+      excludeSources ? { excludeSources } : {},
+    );
+    return Response.json(rows, {
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  }
   const totalsResult = await ctx.runQuery(internal.gifts.totals, {});
   return Response.json(totalsResult, {
     headers: { "Cache-Control": "private, no-store" },

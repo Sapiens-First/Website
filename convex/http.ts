@@ -1,6 +1,6 @@
 import { httpRouter } from "convex/server";
 import { giftTotalsHttp, zeffyGiftHttp } from "./gifts";
-import { expenseTotalsHttp, mercuryWebhookHttp } from "./expenses";
+import { expenseTotalsHttp, mercuryWebhookHttp, mercuryWebhookProbeHttp } from "./expenses";
 import { notifsFeedHttp } from "./notifs";
 
 const http = httpRouter();
@@ -33,6 +33,12 @@ http.route({
   path: "/mercury-webhook",
   method: "POST",
   handler: mercuryWebhookHttp,
+});
+
+http.route({
+  path: "/mercury-webhook",
+  method: "GET",
+  handler: mercuryWebhookProbeHttp,
 });
 
 export default http;

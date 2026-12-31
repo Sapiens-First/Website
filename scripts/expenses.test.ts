@@ -345,7 +345,11 @@ describe("Mercury webhook", () => {
         operationType: "create",
       });
       const off = await t.fetch("/mercury-webhook", { method: "POST", body });
-      expect(off.status).toBe(404);
+      // No secret yet: 200 for Mercury's endpoint check, payload ignored.
+      expect(off.status).toBe(200);
+      expect(await off.json()).toEqual({ ok: true, configured: false });
+      const probe = await t.fetch("/mercury-webhook", { method: "GET" });
+      expect(probe.status).toBe(200);
       process.env.MERCURY_WEBHOOK_SECRET = secret;
       const unsigned = await t.fetch("/mercury-webhook", {
         method: "POST",

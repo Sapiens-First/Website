@@ -557,7 +557,9 @@ export async function verifyMercurySignature(
 
 export const mercuryWebhookHttp = httpAction(async (ctx, request) => {
   const secret = env.MERCURY_WEBHOOK_SECRET;
-  if (!secret) return new Response(null, { status: 404 });
+  // Before registration there is no secret yet: answer Mercury's endpoint
+  // check with 200 but never read or act on the payload.
+  if (!secret) return Response.json({ ok: true, configured: false });
   const body = await request.text();
   if (body.length > WEBHOOK_BODY_LIMIT)
     return new Response(null, { status: 413 });
@@ -584,6 +586,11 @@ export const mercuryWebhookHttp = httpAction(async (ctx, request) => {
   });
   return Response.json({ queued: true });
 });
+
+// Mercury's "Verify endpoint" may probe with GET; nothing is read or written.
+export const mercuryWebhookProbeHttp = httpAction(async () =>
+  Response.json({ ok: true }),
+);
 
 async function loadExpenses(ctx: Reader) {
   const rows = await ctx.db

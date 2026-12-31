@@ -277,6 +277,35 @@ describe("expenses from Mercury", () => {
   });
 });
 
+describe("human categories", () => {
+  it("sets human categories, keeps them on sync, and leaves pass-through out of burn", async () => {
+    await t.action(internal.expenses.syncFromMercury, {});
+    const result = await t.mutation(internal.expenses.setCategories, {
+      items: [
+        {
+          mercuryTransactionId: "t-xai",
+          category: "P4 Fiscal sponsorship – TIV",
+        },
+        { mercuryTransactionId: "t-none", category: "P0 General operations" },
+      ],
+    });
+    expect(result).toEqual({ updated: 1, missing: ["t-none"] });
+    await expect(
+      t.mutation(internal.expenses.setCategories, {
+        items: [{ mercuryTransactionId: "t-xai", category: "Made up" }],
+      }),
+    ).rejects.toThrow();
+    const rerun = await t.action(internal.expenses.syncFromMercury, {});
+    expect(rerun).toMatchObject({ inserted: 0, updated: 0 });
+    expect(await byId("t-xai")).toMatchObject({
+      category: "P4 Fiscal sponsorship – TIV",
+      categorySource: "human",
+    });
+    const totals = await t.query(internal.expenses.totals, {});
+    expect(totals.burn).toBeCloseTo(45.5 - 12);
+  });
+});
+
 describe("Mercury webhook", () => {
   const secret = "whsec-fake";
 

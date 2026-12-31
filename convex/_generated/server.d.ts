@@ -40,6 +40,7 @@ type Env = {
   readonly SITE_URL: string | undefined;
   readonly GIFT_TOTALS_SECRET: string | undefined;
   readonly GIFT_DONOR_REF_SALT: string | undefined;
+  readonly ZEFFY_INGEST_SECRET: string | undefined;
 };
 
 /**

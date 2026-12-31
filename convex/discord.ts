@@ -204,6 +204,8 @@ export const finishLink = action({
     if (!config) return "unavailable";
     const profile: Mine = await ctx.runQuery(internal.discord.mine, {});
     if (!profile) return "unavailable";
+    const redirectUri = `${env.SITE_URL ?? "http://localhost:3000"}/auth/discord/callback`;
+    if (args.redirectUri !== redirectUri) return "unavailable";
     try {
       const token = await discord<{ access_token: string }>("/oauth2/token", {
         method: "POST",
@@ -212,7 +214,7 @@ export const finishLink = action({
           client_secret: config.clientSecret,
           grant_type: "authorization_code",
           code: args.code,
-          redirect_uri: args.redirectUri,
+          redirect_uri: redirectUri,
           code_verifier: args.verifier,
         }),
       });

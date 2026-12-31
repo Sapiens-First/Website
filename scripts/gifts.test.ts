@@ -587,10 +587,9 @@ describe("gifts ledger", () => {
     ]);
     expect(rows[0]).toMatchObject({
       amount: 100,
-      gross: 100,
       type: "individual donation",
       channel: "zeffy",
-      fund: "Sapiens First general",
+      fund: "Sapiens First",
       fee: 0,
       net: 100,
       recurring: "Yes",
@@ -609,8 +608,47 @@ describe("gifts ledger", () => {
       fund: "The Inside View",
       fee: 50,
       net: 950,
-      gross: 1000,
     });
+    expect(Object.keys(rows[0] ?? {}).sort()).toEqual(
+      [
+        "gift_id",
+        "date",
+        "month",
+        "donor_ref",
+        "amount",
+        "type",
+        "channel",
+        "fund",
+        "fee",
+        "net",
+        "recurring",
+        "stage",
+        "mercury_match",
+        "project",
+        "notes",
+        "tags",
+      ].sort(),
+    );
+    expect(
+      readFileSync("scripts/apps-script/gifts-from-convex.gs", "utf8"),
+    ).toContain(
+      `"gift_id",
+  "date",
+  "month",
+  "donor_ref",
+  "amount",
+  "type",
+  "channel",
+  "fund",
+  "fee",
+  "net",
+  "recurring",
+  "stage",
+  "mercury_match",
+  "project",
+  "notes",
+  "tags",`,
+    );
     const dumped = JSON.stringify(rows);
     expect(dumped).not.toContain("ada@example.org");
     expect(dumped).not.toContain("Ada Example");
@@ -629,6 +667,27 @@ describe("gifts ledger", () => {
     expect(named[1]?.donor_name).toBe("Ada Example");
     expect(named[2]?.donor_name).toBe("Anonymous");
     expect(named[3]?.donor_name).toBe("Anonymous");
+    expect(Object.keys(named[0] ?? {}).sort()).toEqual(
+      [
+        "gift_id",
+        "date",
+        "month",
+        "donor_ref",
+        "amount",
+        "type",
+        "channel",
+        "fund",
+        "fee",
+        "net",
+        "recurring",
+        "stage",
+        "mercury_match",
+        "project",
+        "notes",
+        "tags",
+        "donor_name",
+      ].sort(),
+    );
     const namedDump = JSON.stringify(named);
     expect(namedDump).not.toContain("ada@example.org");
     expect(namedDump).not.toContain("@");
@@ -643,6 +702,43 @@ describe("gifts ledger", () => {
     const shownRows = (await shown.json()) as Array<{ donor_name?: string }>;
     expect(hiddenRows.every((row) => row.donor_name === undefined)).toBe(true);
     expect(shownRows[0]?.donor_name).toBe("Ada Example");
+    expect(Object.keys(hiddenRows[0] ?? {})).toEqual([
+      "gift_id",
+      "date",
+      "month",
+      "donor_ref",
+      "amount",
+      "type",
+      "channel",
+      "fund",
+      "fee",
+      "net",
+      "recurring",
+      "stage",
+      "mercury_match",
+      "project",
+      "notes",
+      "tags",
+    ]);
+    expect(Object.keys(shownRows[0] ?? {})).toEqual([
+      "gift_id",
+      "date",
+      "month",
+      "donor_ref",
+      "amount",
+      "type",
+      "channel",
+      "fund",
+      "fee",
+      "net",
+      "recurring",
+      "stage",
+      "mercury_match",
+      "project",
+      "notes",
+      "tags",
+      "donor_name",
+    ]);
     expect(JSON.stringify(hiddenRows)).not.toContain("@");
     expect(JSON.stringify(shownRows)).not.toContain("@");
   });
@@ -675,7 +771,6 @@ describe("gifts ledger", () => {
     const rows = await t.query(internal.gifts.sheetRows, {});
     expect(rows[0]).toMatchObject({
       tags: "community_choice;year_end",
-      gross: 75,
       amount: 75,
     });
     expect(rows[0]?.donor_name).toBeUndefined();

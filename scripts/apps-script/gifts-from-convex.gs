@@ -5,7 +5,6 @@ var BASE_COLUMNS = [
   "month",
   "donor_ref",
   "amount",
-  "gross",
   "type",
   "channel",
   "fund",

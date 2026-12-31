@@ -977,7 +977,7 @@ export const totals = internalQuery({
 });
 
 const FUND_DISPLAY: Record<string, string> = {
-  sapiens_first_general: "Sapiens First general",
+  sapiens_first_general: "Sapiens First",
   the_inside_view: "The Inside View",
 };
 
@@ -1023,7 +1023,6 @@ const sheetRow = v.object({
   month: v.string(),
   donor_ref: v.string(),
   amount: v.number(),
-  gross: v.number(),
   type: v.string(),
   channel: giftChannel,
   fund: v.string(),
@@ -1089,7 +1088,6 @@ export const sheetRows = internalQuery({
         month: gift.receivedOn.slice(0, 7),
         donor_ref: await shortRef("d_", donorKey),
         amount,
-        gross: amount,
         type: TYPE_DISPLAY[gift.type],
         channel: gift.channel,
         fund: await fundDisplay(ctx, gift.fund),
@@ -1107,6 +1105,53 @@ export const sheetRows = internalQuery({
     return rows;
   },
 });
+
+const SHEET_COLUMNS = [
+  "gift_id",
+  "date",
+  "month",
+  "donor_ref",
+  "amount",
+  "type",
+  "channel",
+  "fund",
+  "fee",
+  "net",
+  "recurring",
+  "stage",
+  "mercury_match",
+  "project",
+  "notes",
+  "tags",
+] as const;
+
+function orderedSheetRow(
+  row: {
+    gift_id: string;
+    date: string;
+    month: string;
+    donor_ref: string;
+    amount: number;
+    type: string;
+    channel: Channel;
+    fund: string;
+    fee: number;
+    net: number;
+    recurring: "Yes" | "No";
+    stage: string;
+    mercury_match: "Yes" | "No";
+    project: string;
+    notes: string;
+    tags: string;
+    donor_name?: string;
+  },
+  includeNames: boolean,
+) {
+  const ordered: Record<string, string | number> = {};
+  for (const column of SHEET_COLUMNS) ordered[column] = row[column];
+  if (includeNames) ordered.donor_name = row.donor_name ?? "Anonymous";
+  return ordered;
+}
 
 export const giftTotalsHttp = httpAction(async (ctx, request) => {
   const secret = env.GIFT_TOTALS_SECRET;
@@ -1129,9 +1174,12 @@ export const giftTotalsHttp = httpAction(async (ctx, request) => {
       ...(excludeSources ? { excludeSources } : {}),
       ...(includeNames ? { includeNames: true } : {}),
     });
-    return Response.json(rows, {
-      headers: { "Cache-Control": "private, no-store" },
-    });
+    return Response.json(
+      rows.map((row) => orderedSheetRow(row, includeNames)),
+      {
+        headers: { "Cache-Control": "private, no-store" },
+      },
+    );
   }
   const totalsResult = await ctx.runQuery(internal.gifts.totals, {});
   return Response.json(totalsResult, {

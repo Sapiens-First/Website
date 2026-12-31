@@ -285,6 +285,48 @@ export const upsertExpenses = internalMutation({
   },
 });
 
+// Human category overrides (e.g. copied from the Finance Tracker Transactions
+// tab). The sync never overwrites categorySource "human".
+export const setCategories = internalMutation({
+  args: {
+    items: v.array(
+      v.object({ mercuryTransactionId: v.string(), category: v.string() }),
+    ),
+  },
+  returns: v.object({ updated: v.number(), missing: v.array(v.string()) }),
+  handler: async (ctx, args) => {
+    const allowed = new Set<string>(EXPENSE_CATEGORIES);
+    const missing: string[] = [];
+    let updated = 0;
+    for (const item of args.items) {
+      if (!allowed.has(item.category))
+        throw new ConvexError({
+          code: "UNKNOWN_CATEGORY",
+          category: item.category,
+        });
+      const row = await ctx.db
+        .query("expenses")
+        .withIndex("by_mercuryTransactionId", (q) =>
+          q.eq("mercuryTransactionId", item.mercuryTransactionId),
+        )
+        .unique();
+      if (!row) {
+        missing.push(item.mercuryTransactionId);
+        continue;
+      }
+      if (row.category === item.category && row.categorySource === "human")
+        continue;
+      await ctx.db.patch(row._id, {
+        category: item.category,
+        categorySource: "human",
+        updatedAt: Date.now(),
+      });
+      updated += 1;
+    }
+    return { updated, missing };
+  },
+});
+
 export const syncCursor = internalQuery({
   args: {},
   returns: v.union(v.string(), v.null()),
@@ -552,9 +594,17 @@ async function loadExpenses(ctx: Reader) {
   return rows;
 }
 
-// Spend counts toward burn; refunds reduce it; internal transfers and reversed items never count.
+// Money passed on to The Inside View is not burn (Finance Tracker "Burn & runway" rule).
+export const PASS_THROUGH_CATEGORY: Category = "P4 Fiscal sponsorship – TIV";
+
+// Spend counts toward burn; refunds reduce it; internal transfers, pass-through
+// and reversed items never count.
 export function burnCents(expense: Doc<"expenses">) {
-  if (expense.status === "reversed" || expense.kind === "internal_transfer")
+  if (
+    expense.status === "reversed" ||
+    expense.kind === "internal_transfer" ||
+    expense.category === PASS_THROUGH_CATEGORY
+  )
     return 0;
   return expense.kind === "refund" ? -expense.amountCents : expense.amountCents;
 }

@@ -1,0 +1,26 @@
+# Gifts from Convex
+
+This Apps Script copies anonymous gift rows from Convex into the Financial Plan sheet.
+
+## Script Properties
+
+Set these on the Apps Script project. Do not put the secret or the deployment URL in the sheet or in this file.
+
+| Property             | Required | What it is                                                                                                        |
+| -------------------- | -------- | ----------------------------------------------------------------------------------------------------------------- |
+| `CONVEX_SITE_URL`    | Yes      | The Convex HTTP origin, such as `https://<deployment>.convex.site`                                                |
+| `GIFT_TOTALS_SECRET` | Yes      | The same secret stored on the Convex deployment as `GIFT_TOTALS_SECRET`                                           |
+| `INCLUDE_NAMES`      | No       | Set to `1` to request `includeNames=1` and write the `donor_name` column. Leave unset to keep names off the sheet |
+
+The Convex route stays disabled until `GIFT_TOTALS_SECRET` is set on that deployment.
+
+## Setup
+
+1. Open the Financial Plan spreadsheet.
+2. Extensions → Apps Script.
+3. Paste `gifts-from-convex.gs` into the project.
+4. Project Settings → Script Properties, then add `CONVEX_SITE_URL` and `GIFT_TOTALS_SECRET`. Add `INCLUDE_NAMES` only if the sheet should show donor names.
+5. Run `refreshGiftsFromConvex` once and approve the UrlFetch permission.
+6. Run `installHourlyGiftsRefresh` once to refresh the tab every hour.
+
+The script clears and rewrites the tab `Gifts (from Convex)` with a header row and one row per gift, then protects that tab as warning-only.

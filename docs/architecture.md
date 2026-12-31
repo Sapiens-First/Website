@@ -4,22 +4,22 @@ The site is a Next.js 16 App Router application in TypeScript, styled with Tailw
 
 ## Folders
 
-| Path                        | What lives there                                                                                   |
-| --------------------------- | -------------------------------------------------------------------------------------------------- |
-| `app/(site)`                | Pages that share the Sapiens First header and footer (`layout.tsx`), plus their `actions.ts` files |
-| `app/auth`                  | Route handlers for the Convex Auth session (`signin`, `refresh`, `signout`), the Discord callback and the header account lookup |
-| `app/layout.tsx`            | Root HTML, fonts, analytics                                                                        |
-| `app/globals.css`           | Design tokens and base styles (see [design system](design-system.md))                              |
-| `components/ui`             | shadcn primitives                                                                                  |
-| `components/shared`         | Components reused across pages                                                                     |
-| `components/pages`          | Components used by a single page                                                                   |
-| `components/atlas`          | The Atlas circles view, its details panel and search                                               |
-| `components/members`        | Join, onboarding, agreement and dashboard                                                          |
-| `lib`                       | Server and shared logic: the Convex connection (`lib/convex.ts`), validation, site metadata, flags, routes, navigation, CSP, campaign content, Atlas model |
-| `convex`                    | The Convex backend: schema, queries, mutations, actions, auth and crons (see [backend](backend.md)). `convex/_generated` is written by the Convex CLI |
-| `scripts`                   | Vitest tests, one file per feature, shared mocks in `fakes.ts`, repo-walking helpers in `test-utils.ts`, and `pr-merge-matches-review.sh` for the staff auto-merge check |
+| Path                        | What lives there                                                                                                                                                                                                                         |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app/(site)`                | Pages that share the Sapiens First header and footer (`layout.tsx`), plus their `actions.ts` files                                                                                                                                       |
+| `app/auth`                  | Route handlers for the Convex Auth session (`signin`, `refresh`, `signout`), the Discord callback and the header account lookup                                                                                                          |
+| `app/layout.tsx`            | Root HTML, fonts, analytics                                                                                                                                                                                                              |
+| `app/globals.css`           | Design tokens and base styles (see [design system](design-system.md))                                                                                                                                                                    |
+| `components/ui`             | shadcn primitives                                                                                                                                                                                                                        |
+| `components/shared`         | Components reused across pages                                                                                                                                                                                                           |
+| `components/pages`          | Components used by a single page                                                                                                                                                                                                         |
+| `components/atlas`          | The Atlas circles view, its details panel and search                                                                                                                                                                                     |
+| `components/members`        | Join, onboarding, agreement and dashboard                                                                                                                                                                                                |
+| `lib`                       | Server and shared logic: the Convex connection (`lib/convex.ts`), validation, site metadata, flags, routes, navigation, CSP, campaign content, Atlas model                                                                               |
+| `convex`                    | The Convex backend: schema, queries, mutations, actions, auth and crons (see [backend](backend.md)). `convex/_generated` is written by the Convex CLI                                                                                    |
+| `scripts`                   | Vitest tests, one file per feature, shared mocks in `fakes.ts`, repo-walking helpers in `test-utils.ts`, and `pr-merge-matches-review.sh` for the staff auto-merge check                                                                 |
 | `proxy.ts`                  | Request proxy (Next 16's middleware) that returns 404 for `/learn`, unpublished Atlas routes and unpublished campaign routes, and refreshes the Convex Auth session on account routes and on the Server Actions of `/action/take-action` |
-| `instrumentation-client.ts` | Vercel BotID setup for pages whose forms post                                                      |
+| `instrumentation-client.ts` | Vercel BotID setup for pages whose forms post                                                                                                                                                                                            |
 
 ## Rendering
 
@@ -29,21 +29,21 @@ Keep feature work in the matching files. Put a feature's tests in `scripts/<feat
 
 ## Features
 
-| Feature                                    | Where                                                                                                 |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Campaigns and signatures                   | `lib/campaigns.ts`, `app/(site)/campaigns`, `components/pages/campaign.tsx`                           |
-| Membership, Fellowship and Circle interest | `app/(site)/interest-actions.ts`, `components/members/interest-form.tsx`                              |
-| Sign-in, onboarding, agreement, dashboard  | `app/auth`, `app/(site)/{join,onboarding,agreement,dashboard}`, `lib/members`, `components/members`, `convex/auth.ts`, `convex/users.ts`, `convex/profiles.ts` |
-| Discord linking                            | `app/(site)/dashboard/discord-actions.ts`, `app/auth/discord`, `lib/members/discord.ts`, `convex/discord.ts` |
-| Atlas                                      | `app/(site)/atlas`, `components/atlas`, `lib/atlas`, `convex/atlas.ts`                                |
-| California special session                 | `app/(site)/action`, `lib/action`, `components/pages/action*.tsx`, `convex/forms.ts`, `convex/admin.ts` |
-| Supporter list                                 | `convex/supporters.ts`, kept in sync from intake, sign-ups, imports, profiles and sign-in |
-| Friends of the Movement list                   | `convex/friendsOfTheMovement.ts`, a private Convex table separate from `supporters` |
-| Donations ledger                               | `convex/gifts.ts`, private gift rows and aggregate totals. The sheet endpoint stays off until `GIFT_TOTALS_SECRET` is set |
-| Journey model                              | `app/(site)/journey`, `lib/journey-model.ts`, `components/pages/growth-journey.tsx`                   |
-| SEO and sharing                            | `pageMetadata()` in `lib/site.ts`, `lib/routes.ts`, `app/sitemap.ts`, `app/robots.ts` |
+| Feature                                    | Where                                                                                                                                                                                                        |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Campaigns and signatures                   | `lib/campaigns.ts`, `app/(site)/campaigns`, `components/pages/campaign.tsx`                                                                                                                                  |
+| Membership, Fellowship and Circle interest | `app/(site)/interest-actions.ts`, `components/members/interest-form.tsx`                                                                                                                                     |
+| Sign-in, onboarding, agreement, dashboard  | `app/auth`, `app/(site)/{join,onboarding,agreement,dashboard}`, `lib/members`, `components/members`, `convex/auth.ts`, `convex/users.ts`, `convex/profiles.ts`                                               |
+| Discord linking                            | `app/(site)/dashboard/discord-actions.ts`, `app/auth/discord`, `lib/members/discord.ts`, `convex/discord.ts`                                                                                                 |
+| Atlas                                      | `app/(site)/atlas`, `components/atlas`, `lib/atlas`, `convex/atlas.ts`                                                                                                                                       |
+| California special session                 | `app/(site)/action`, `lib/action`, `components/pages/action*.tsx`, `convex/forms.ts`, `convex/admin.ts`                                                                                                      |
+| Supporter list                             | `convex/supporters.ts`, kept in sync from intake, sign-ups, imports, profiles and sign-in                                                                                                                    |
+| Friends of the Movement list               | `convex/friendsOfTheMovement.ts`, a private Convex table separate from `supporters`                                                                                                                          |
+| Donations ledger                           | `convex/gifts.ts`, private gift rows and aggregate totals. The sheet endpoint stays off until `GIFT_TOTALS_SECRET` is set. Apps Script setup is in `scripts/apps-script/README.md`                           |
+| Journey model                              | `app/(site)/journey`, `lib/journey-model.ts`, `components/pages/growth-journey.tsx`                                                                                                                          |
+| SEO and sharing                            | `pageMetadata()` in `lib/site.ts`, `lib/routes.ts`, `app/sitemap.ts`, `app/robots.ts`                                                                                                                        |
 | Brand preview                              | `app/(site)/brand`, `app/(site)/brand/reference`, `components/pages/brand.tsx`, `components/pages/brand-reference.tsx`. Internal only: no menu, footer or sitemap entry, and both pages set `robots` noindex |
-| Errors and loading                         | `error.tsx`, `loading.tsx` and `not-found.tsx` in `app`                                               |
+| Errors and loading                         | `error.tsx`, `loading.tsx` and `not-found.tsx` in `app`                                                                                                                                                      |
 
 ## Request flow
 
@@ -58,21 +58,21 @@ Keep feature work in the matching files. Put a feature's tests in `scripts/<feat
 
 The website reads these from Vercel or `.env.local`:
 
-| Variable                                                    | Needed for                                                                                   |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_CONVEX_URL`                                    | The Convex deployment, such as `https://<name>.convex.cloud`. Required on every Vercel environment |
-| `CONVEX_DEPLOYMENT`                                         | Local only: the deployment `npx convex dev` pushes to. Written by the Convex CLI              |
-| `CONVEX_DEPLOY_KEY`                                         | Vercel Production only: the production deploy key the build uses to run `npx convex deploy` |
-| `APP_URL`                                                   | Sign-in redirects; the site origin, such as `http://localhost:3000`                          |
-| `DISCORD_CLIENT_ID`, `DISCORD_GUILD_ID`, `DISCORD_WELCOME_CHANNEL_ID` | The Discord authorize link and the community link. None of them is secret           |
+| Variable                                                              | Needed for                                                                                         |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_CONVEX_URL`                                              | The Convex deployment, such as `https://<name>.convex.cloud`. Required on every Vercel environment |
+| `CONVEX_DEPLOYMENT`                                                   | Local only: the deployment `npx convex dev` pushes to. Written by the Convex CLI                   |
+| `CONVEX_DEPLOY_KEY`                                                   | Vercel Production only: the production deploy key the build uses to run `npx convex deploy`        |
+| `APP_URL`                                                             | Sign-in redirects; the site origin, such as `http://localhost:3000`                                |
+| `DISCORD_CLIENT_ID`, `DISCORD_GUILD_ID`, `DISCORD_WELCOME_CHANNEL_ID` | The Discord authorize link and the community link. None of them is secret                          |
 
 Secrets live on the Convex deployment, never in the website. The one exception is `CONVEX_DEPLOY_KEY`, which only the Vercel production build uses, to deploy Convex. Set the Convex secrets with `npx convex env set` (add `--prod` for production):
 
-| Convex variable                                       | Needed for                                                                                |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `AUTH_GOOGLE_CLIENT_ID`, `AUTH_GOOGLE_CLIENT_SECRET`  | Google sign-in                                                                             |
-| `SITE_URL`                                            | The only origin sign-in may return to, such as `https://sapiensfirst.org`. Defaults to `http://localhost:3000` |
-| `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID`, `DISCORD_MEMBER_ROLE_ID` | Discord linking. Without all five, Discord shows as unavailable |
-| `GIFT_TOTALS_SECRET`                                  | Optional. Enables the read-only `/gift-totals` route. Leave unset to keep the route disabled |
+| Convex variable                                                                                                 | Needed for                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `AUTH_GOOGLE_CLIENT_ID`, `AUTH_GOOGLE_CLIENT_SECRET`                                                            | Google sign-in                                                                                                 |
+| `SITE_URL`                                                                                                      | The only origin sign-in may return to, such as `https://sapiensfirst.org`. Defaults to `http://localhost:3000` |
+| `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID`, `DISCORD_MEMBER_ROLE_ID` | Discord linking. Without all five, Discord shows as unavailable                                                |
+| `GIFT_TOTALS_SECRET`                                                                                            | Optional. Enables the read-only `/gift-totals` route. Leave unset to keep the route disabled                   |
 
 Copy `.env.example` to `.env.local`. Without `NEXT_PUBLIC_CONVEX_URL` the site still builds and runs locally, and sign-in and forms show that they are unavailable; a Vercel build without it fails. Atlas routes return the site 404 while `atlasPublic` in `lib/flags.ts` is `false`. `NEXT_PUBLIC_CONVEX_URL` is the only variable the browser sees: the join and onboarding pages connect to Convex to start and finish Google sign-in, so `contentSecurityPolicy()` allows that origin in `connect-src`.

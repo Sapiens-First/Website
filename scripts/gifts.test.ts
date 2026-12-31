@@ -509,6 +509,11 @@ describe("gifts ledger", () => {
     );
     expect(rows.status).toBe(200);
     expect(await rows.json()).toEqual([]);
+    const named = await t.fetch("/gift-totals?view=rows&includeNames=1", {
+      headers: { Authorization: "Bearer test-gift-totals-secret" },
+    });
+    expect(named.status).toBe(200);
+    expect(await named.json()).toEqual([]);
   });
 
   it("returns anonymous sheet rows and can exclude sources", async () => {
@@ -582,6 +587,7 @@ describe("gifts ledger", () => {
     ]);
     expect(rows[0]).toMatchObject({
       amount: 100,
+      gross: 100,
       type: "individual donation",
       channel: "zeffy",
       fund: "Sapiens First general",
@@ -593,7 +599,9 @@ describe("gifts ledger", () => {
       project: "Year-end drive",
       notes: "December gift",
       month: "2026-12",
+      tags: "",
     });
+    expect(rows[0]?.donor_name).toBeUndefined();
     expect(rows[0]?.donor_ref).toBe(rows[1]?.donor_ref);
     expect(rows[2]?.donor_ref).not.toBe(rows[0]?.donor_ref);
     expect(rows[3]).toMatchObject({
@@ -601,17 +609,42 @@ describe("gifts ledger", () => {
       fund: "The Inside View",
       fee: 50,
       net: 950,
+      gross: 1000,
     });
     const dumped = JSON.stringify(rows);
     expect(dumped).not.toContain("ada@example.org");
     expect(dumped).not.toContain("Ada Example");
     expect(dumped).not.toContain("friendId");
     expect(dumped).not.toContain("@");
+    expect(dumped).not.toContain("donor_name");
     const withoutLightcone = await t.query(internal.gifts.sheetRows, {
       excludeSources: ["lightcone"],
     });
     expect(withoutLightcone).toHaveLength(3);
     expect(withoutLightcone.every((row) => row.type !== "grant")).toBe(true);
+    const named = await t.query(internal.gifts.sheetRows, {
+      includeNames: true,
+    });
+    expect(named[0]?.donor_name).toBe("Ada Example");
+    expect(named[1]?.donor_name).toBe("Ada Example");
+    expect(named[2]?.donor_name).toBe("Anonymous");
+    expect(named[3]?.donor_name).toBe("Anonymous");
+    const namedDump = JSON.stringify(named);
+    expect(namedDump).not.toContain("ada@example.org");
+    expect(namedDump).not.toContain("@");
+    process.env.GIFT_TOTALS_SECRET = "test-gift-totals-secret";
+    const hidden = await t.fetch("/gift-totals?view=rows", {
+      headers: { Authorization: "Bearer test-gift-totals-secret" },
+    });
+    const shown = await t.fetch("/gift-totals?view=rows&includeNames=1", {
+      headers: { Authorization: "Bearer test-gift-totals-secret" },
+    });
+    const hiddenRows = (await hidden.json()) as Array<{ donor_name?: string }>;
+    const shownRows = (await shown.json()) as Array<{ donor_name?: string }>;
+    expect(hiddenRows.every((row) => row.donor_name === undefined)).toBe(true);
+    expect(shownRows[0]?.donor_name).toBe("Ada Example");
+    expect(JSON.stringify(hiddenRows)).not.toContain("@");
+    expect(JSON.stringify(shownRows)).not.toContain("@");
   });
 
   it("records a Manifund Community Choice gift with tags", async () => {
@@ -626,7 +659,7 @@ describe("gifts ledger", () => {
             source: "manifund",
             externalId: "mf-fake-1",
             stage: "received",
-            tags: ["community_choice"],
+            tags: ["community_choice", "year_end"],
           }),
         ],
         "batch-manifund",
@@ -635,9 +668,16 @@ describe("gifts ledger", () => {
     ).toEqual({ inserted: 1, unchanged: 0, skipped: 0 });
     expect((await gifts())[0]).toMatchObject({
       channel: "manifund",
-      tags: ["community_choice"],
+      tags: ["community_choice", "year_end"],
       fund: "sapiens_first_general",
       feeCents: 0,
     });
+    const rows = await t.query(internal.gifts.sheetRows, {});
+    expect(rows[0]).toMatchObject({
+      tags: "community_choice;year_end",
+      gross: 75,
+      amount: 75,
+    });
+    expect(rows[0]?.donor_name).toBeUndefined();
   });
 });

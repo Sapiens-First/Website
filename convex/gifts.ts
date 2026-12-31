@@ -1023,6 +1023,7 @@ const sheetRow = v.object({
   month: v.string(),
   donor_ref: v.string(),
   amount: v.number(),
+  gross: v.number(),
   type: v.string(),
   channel: giftChannel,
   fund: v.string(),
@@ -1033,12 +1034,32 @@ const sheetRow = v.object({
   mercury_match: v.union(v.literal("Yes"), v.literal("No")),
   project: v.string(),
   notes: v.string(),
+  tags: v.string(),
+  donor_name: v.optional(v.string()),
 });
 
+async function donorName(ctx: Reader, gift: Doc<"gifts">) {
+  if (gift.friendId) {
+    const friend = await ctx.db.get("friendsOfTheMovement", gift.friendId);
+    const name = friend?.name?.trim();
+    if (name) return name;
+  }
+  if (gift.supporterId) {
+    const supporter = await ctx.db.get("supporters", gift.supporterId);
+    const name = supporter?.name?.trim();
+    if (name) return name;
+  }
+  return "Anonymous";
+}
+
 export const sheetRows = internalQuery({
-  args: { excludeSources: v.optional(v.array(v.string())) },
+  args: {
+    excludeSources: v.optional(v.array(v.string())),
+    includeNames: v.optional(v.boolean()),
+  },
   returns: v.array(sheetRow),
   handler: async (ctx, args) => {
+    const includeNames = args.includeNames === true;
     const excluded = new Set(
       (args.excludeSources ?? [])
         .map((source) => source.trim().toLowerCase())
@@ -1061,12 +1082,14 @@ export const sheetRows = internalQuery({
         : gift.supporterId
           ? `supporter:${gift.supporterId}`
           : `gift:${gift._id}`;
+      const amount = dollars(gift.amountCents);
       rows.push({
         gift_id: gift._id,
         date: gift.receivedOn,
         month: gift.receivedOn.slice(0, 7),
         donor_ref: await shortRef("d_", donorKey),
-        amount: dollars(gift.amountCents),
+        amount,
+        gross: amount,
         type: TYPE_DISPLAY[gift.type],
         channel: gift.channel,
         fund: await fundDisplay(ctx, gift.fund),
@@ -1077,6 +1100,8 @@ export const sheetRows = internalQuery({
         mercury_match: gift.mercuryMatched ? ("Yes" as const) : ("No" as const),
         project: gift.project ?? "",
         notes: gift.notes ?? "",
+        tags: (gift.tags ?? []).join(";"),
+        ...(includeNames ? { donor_name: await donorName(ctx, gift) } : {}),
       });
     }
     return rows;
@@ -1099,10 +1124,11 @@ export const giftTotalsHttp = httpAction(async (ctx, request) => {
           .map((source) => source.trim())
           .filter(Boolean)
       : undefined;
-    const rows = await ctx.runQuery(
-      internal.gifts.sheetRows,
-      excludeSources ? { excludeSources } : {},
-    );
+    const includeNames = url.searchParams.get("includeNames") === "1";
+    const rows = await ctx.runQuery(internal.gifts.sheetRows, {
+      ...(excludeSources ? { excludeSources } : {}),
+      ...(includeNames ? { includeNames: true } : {}),
+    });
     return Response.json(rows, {
       headers: { "Cache-Control": "private, no-store" },
     });

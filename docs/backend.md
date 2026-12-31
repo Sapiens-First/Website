@@ -20,7 +20,7 @@ The backend is Convex. The database, its schema, every read and write, Google si
 | `supporters.ts`           | Derived supporter list for email blasts: backfill, consent and the public unsubscribe mutation. Other modules keep it in sync when they write an email                                                                                                                                                                                                                                                        |
 | `friendsOfTheMovement.ts` | Private Friends of the Movement list: internal import, add, unsubscribe and recipient queries. Rows key by email or `legacyId`. Does not write `supporters` and sends no email. `add` can also record a Zeffy gift when a notification is passed                                                                                                                                                              |
 | `gifts.ts`                | Private donations ledger: fee rule, Zeffy recording, `importGifts` with dry run and undo, Mercury match, aggregate totals, and anonymous `sheetRows` for the Financial Plan. Stages are `pipeline`, `committed`, `received` and `banked`. Zeffy auto-log starts at `received` and moves to `banked` when Mercury-matched. Fee rows link to a parent gift and are excluded from gross. Internal functions only |
-| `http.ts`                 | Read-only `/gift-totals` HTTP route. Returns 404 unless `GIFT_TOTALS_SECRET` is set. `?view=rows` returns anonymous sheet rows                                                                                                                                                                                                                                                                                |
+| `http.ts`                 | Read-only `/gift-totals` HTTP route. Returns 404 unless `GIFT_TOTALS_SECRET` is set. `?view=rows` returns sheet rows. `includeNames=1` adds `donor_name` and still never returns emails                                                                                                                                                                                                                       |
 | `model.ts`                | Shared helpers: `currentMember`, `requireMember` and Atlas lookups                                                                                                                                                                                                                                                                                                                                            |
 
 Every public function declares `args` and `returns` validators. Functions that act for a member find them with `currentMember(ctx)` from the session; they never take a user ID from the caller. Anything only other functions call is `internal`.
@@ -79,6 +79,10 @@ From a terminal (add `--prod` for the live data):
 
 - `npx convex run admin:pendingReports` lists reports waiting for review, and `npx convex run admin:setApproved '{"id":"<id>"}'` publishes one.
 - `npx convex run admin:csv '{"table":"signups","cursor":null}'` returns a page of CSV lines; or export a table from the Convex dashboard.
+
+## Financial Plan sheet
+
+`gifts.sheetRows` returns one row per non-fee gift. Names stay off unless `includeNames` is true. Emails are never returned. The Google Apps Script in `scripts/apps-script/gifts-from-convex.gs` writes those rows to the `Gifts (from Convex)` tab. Setup is in `scripts/apps-script/README.md`.
 
 ## Tests
 

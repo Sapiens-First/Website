@@ -38,6 +38,7 @@ Keep feature work in the matching files. Put a feature's tests in `scripts/<feat
 | Atlas                                      | `app/(site)/atlas`, `components/atlas`, `lib/atlas`, `convex/atlas.ts`                                |
 | California special session                 | `app/(site)/action`, `lib/action`, `components/pages/action*.tsx`, `convex/forms.ts`, `convex/admin.ts` |
 | Supporter list                                 | `convex/supporters.ts`, kept in sync from intake, sign-ups, imports, profiles and sign-in |
+| Friends of the Movement list                   | `convex/friendsOfTheMovement.ts`, a private Convex table separate from `supporters` |
 | Journey model                              | `app/(site)/journey`, `lib/journey-model.ts`, `components/pages/growth-journey.tsx`                   |
 | SEO and sharing                            | `pageMetadata()` in `lib/site.ts`, `lib/routes.ts`, `app/sitemap.ts`, `app/robots.ts` |
 | Brand preview                              | `app/(site)/brand`, `app/(site)/brand/reference`, `components/pages/brand.tsx`, `components/pages/brand-reference.tsx`. Internal only: no menu, footer or sitemap entry, and both pages set `robots` noindex |

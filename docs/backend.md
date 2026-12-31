@@ -18,6 +18,7 @@ The backend is Convex. The database, its schema, every read and write, Google si
 | `clock.ts`, `crons.ts` | An hourly job that records today's date and keeps each assignment's `open` flag current          |
 | `importRecords.ts` | Internal upsert used to import the records from the previous database                                  |
 | `supporters.ts` | Derived supporter list for email blasts: backfill, consent and the public unsubscribe mutation. Other modules keep it in sync when they write an email |
+| `friendsOfTheMovement.ts` | Private Friends of the Movement list: internal import, add, unsubscribe and recipient queries. Rows key by email or `legacyId`. Does not write `supporters` and sends no email |
 | `model.ts`      | Shared helpers: `currentMember`, `requireMember` and Atlas lookups                                        |
 
 Every public function declares `args` and `returns` validators. Functions that act for a member find them with `currentMember(ctx)` from the session; they never take a user ID from the caller. Anything only other functions call is `internal`.

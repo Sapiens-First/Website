@@ -52,6 +52,17 @@ export const suppressionReason = v.union(
   v.literal("manual"),
 );
 
+export const friendSource = v.union(
+  v.literal("legacy-list"),
+  v.literal("zeffy"),
+  v.literal("manual"),
+);
+
+export const friendStatus = v.union(
+  v.literal("active"),
+  v.literal("unsubscribed"),
+);
+
 const district = v.union(v.number(), v.null());
 
 export default defineSchema({
@@ -204,4 +215,19 @@ export default defineSchema({
     .index("by_emailable", ["emailable"])
     .index("by_unsubscribeToken", ["unsubscribeToken"])
     .index("by_userId", ["userId"]),
+  friendsOfTheMovement: defineTable({
+    email: v.optional(v.string()),
+    legacyId: v.optional(v.string()),
+    name: v.optional(v.string()),
+    sources: v.array(friendSource),
+    anonymous: v.boolean(),
+    status: friendStatus,
+    addedAt: v.number(),
+    unsubscribedAt: v.optional(v.number()),
+    importBatchId: v.optional(v.string()),
+  })
+    .index("by_email", ["email"])
+    .index("by_legacyId", ["legacyId"])
+    .index("by_status", ["status"])
+    .index("by_importBatchId", ["importBatchId"]),
 });

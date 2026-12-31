@@ -17,4 +17,13 @@ crons.interval(
   {},
 );
 
+// Daily reconcile against Mercury (the webhook handles new transactions).
+// Does nothing while EXPENSES_SYNC_START is unset.
+crons.daily(
+  "reconcile expenses from Mercury",
+  { hourUTC: 13, minuteUTC: 15 },
+  internal.expenses.syncFromMercury,
+  {},
+);
+
 export default crons;

@@ -63,6 +63,28 @@ export const friendStatus = v.union(
   v.literal("unsubscribed"),
 );
 
+export const giftChannel = v.union(
+  v.literal("zeffy"),
+  v.literal("check"),
+  v.literal("daf"),
+  v.literal("wire_ach"),
+  v.literal("grant"),
+  v.literal("manifund"),
+  v.literal("other"),
+);
+
+export const giftStage = v.union(
+  v.literal("pipeline"),
+  v.literal("committed"),
+  v.literal("received"),
+);
+
+export const giftType = v.union(
+  v.literal("grant"),
+  v.literal("individual_donation"),
+  v.literal("fiscal_sponsorship_fee"),
+);
+
 const district = v.union(v.number(), v.null());
 
 export default defineSchema({
@@ -225,9 +247,47 @@ export default defineSchema({
     addedAt: v.number(),
     unsubscribedAt: v.optional(v.number()),
     importBatchId: v.optional(v.string()),
+    tags: v.optional(v.array(v.string())),
   })
     .index("by_email", ["email"])
     .index("by_legacyId", ["legacyId"])
     .index("by_status", ["status"])
     .index("by_importBatchId", ["importBatchId"]),
+  giftFunds: defineTable({
+    slug: v.string(),
+    feeBps: v.number(),
+    minFeeCents: v.number(),
+  }).index("by_slug", ["slug"]),
+  gifts: defineTable({
+    friendId: v.optional(v.id("friendsOfTheMovement")),
+    supporterId: v.optional(v.id("supporters")),
+    parentGiftId: v.optional(v.id("gifts")),
+    amountCents: v.number(),
+    currency: v.string(),
+    receivedOn: v.string(),
+    channel: giftChannel,
+    fund: v.string(),
+    stage: giftStage,
+    type: giftType,
+    feeCents: v.number(),
+    netCents: v.number(),
+    mercuryMatched: v.boolean(),
+    mercuryTransactionId: v.optional(v.string()),
+    mercuryMatchedAt: v.optional(v.number()),
+    source: v.string(),
+    externalId: v.string(),
+    notes: v.optional(v.string()),
+    importBatchId: v.optional(v.string()),
+    recordedAt: v.number(),
+    tags: v.optional(v.array(v.string())),
+  })
+    .index("by_source_externalId", ["source", "externalId"])
+    .index("by_importBatchId", ["importBatchId"])
+    .index("by_fund", ["fund"])
+    .index("by_stage", ["stage"])
+    .index("by_type", ["type"])
+    .index("by_receivedOn", ["receivedOn"])
+    .index("by_friendId", ["friendId"])
+    .index("by_supporterId", ["supporterId"])
+    .index("by_parentGiftId", ["parentGiftId"]),
 });

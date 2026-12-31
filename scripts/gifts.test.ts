@@ -1,0 +1,531 @@
+import { readFileSync } from "node:fs";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { FunctionArgs } from "convex/server";
+import { internal } from "@/convex/_generated/api";
+import { feeFor, parseZeffyNotification } from "@/convex/gifts";
+import { backend } from "./fakes";
+
+type ImportRows = FunctionArgs<typeof internal.gifts.importGifts>["rows"];
+
+vi.mock("@convex-dev/auth/server", async (importOriginal) =>
+  (await import("./fakes")).convexAuthServer(importOriginal),
+);
+
+type Backend = ReturnType<typeof backend>;
+
+let t: Backend;
+
+beforeEach(() => {
+  t = backend();
+});
+
+afterEach(() => {
+  delete process.env.GIFT_TOTALS_SECRET;
+});
+
+function gifts() {
+  return t.run((ctx) => ctx.db.query("gifts").collect());
+}
+
+function friends() {
+  return t.run((ctx) => ctx.db.query("friendsOfTheMovement").collect());
+}
+
+async function scheduled() {
+  return t.run((ctx) => ctx.db.system.query("_scheduled_functions").collect());
+}
+
+function giftRow(
+  fields: Record<string, unknown> & {
+    channel: string;
+    mercuryMatched?: boolean;
+    stage?: string;
+    type?: string;
+  },
+) {
+  return {
+    stage: fields.mercuryMatched ? "received" : "committed",
+    type: fields.channel === "grant" ? "grant" : "individual_donation",
+    ...fields,
+  };
+}
+
+async function importAll(rows: ImportRows, batchId: string, dryRun: boolean) {
+  const totals = { inserted: 0, unchanged: 0, skipped: 0 };
+  let cursor: string | null = null;
+  for (let page = 0; page < 20; page += 1) {
+    const result: {
+      inserted: number;
+      unchanged: number;
+      skipped: number;
+      continueCursor: string;
+      isDone: boolean;
+    } = await t.mutation(internal.gifts.importGifts, {
+      rows,
+      batchId,
+      dryRun,
+      cursor,
+    });
+    totals.inserted += result.inserted;
+    totals.unchanged += result.unchanged;
+    totals.skipped += result.skipped;
+    cursor = result.continueCursor;
+    if (result.isDone) return totals;
+  }
+  throw new Error("import did not finish");
+}
+
+const zeffyGeneral = `You received a new donation
+Donor: Ada Example
+Email: ada@example.org
+Amount: $100.00 USD
+Campaign: Support Sapiens First
+Payment ID: pay_fake_100
+Date: 2026-12-15`;
+
+const zeffyInsideView = `You received a new donation
+Donor: Bea Example
+Email: bea@example.org
+Amount: $100.00
+Campaign: The Inside View
+Payment ID: pay_fake_tiv
+Date: 2026-12-16`;
+
+const zeffyAnonymous = `You received a new donation
+Donor: Anonymous
+Amount: $25.00
+Campaign: Support Sapiens First
+Payment ID: pay_fake_anon
+Date: 2026-12-17`;
+
+describe("gifts ledger", () => {
+  it("keeps functions internal and computes the fee rule", () => {
+    const source = readFileSync("convex/gifts.ts", "utf8");
+    expect(source).toContain('withIndex("by_source_externalId"');
+    expect(source).toContain('withIndex("by_importBatchId"');
+    expect(source).not.toContain("console.");
+    expect(source).not.toContain("scheduler");
+    const found = [
+      ...source.matchAll(
+        /export const (\w+) = (internalQuery|internalMutation|query|mutation|httpAction)\(/g,
+      ),
+    ].map((match) => [match[1], match[2]]);
+    expect(
+      found
+        .filter(([name]) => name !== "giftTotalsHttp")
+        .every(([, kind]) => kind?.startsWith("internal")),
+    ).toBe(true);
+    expect(feeFor(10000, { feeBps: 0, minFeeCents: 0 })).toBe(0);
+    expect(feeFor(10000, { feeBps: 500, minFeeCents: 5000 })).toBe(5000);
+    expect(feeFor(200000, { feeBps: 500, minFeeCents: 5000 })).toBe(10000);
+    expect(feeFor(3000, { feeBps: 500, minFeeCents: 5000 })).toBe(3000);
+    expect(feeFor(100000, { feeBps: 500, minFeeCents: 5000 })).toBe(5000);
+  });
+
+  it("parses fake Zeffy notices and records gifts once", async () => {
+    expect(parseZeffyNotification(zeffyGeneral, "msg-fake-1")).toMatchObject({
+      email: "ada@example.org",
+      amountCents: 10000,
+      fund: "sapiens_first_general",
+      paymentId: "pay_fake_100",
+    });
+    expect(
+      parseZeffyNotification(
+        JSON.stringify({
+          email: "cam@example.org",
+          amount: "50.00",
+          paymentId: "pay_fake_json",
+          date: "2026-12-18",
+          campaign: "The Inside View",
+        }),
+      ),
+    ).toMatchObject({
+      amountCents: 5000,
+      fund: "the_inside_view",
+    });
+    expect(
+      await t.mutation(internal.gifts.recordZeffyNotification, {
+        notification: zeffyGeneral,
+        messageId: "msg-fake-1",
+      }),
+    ).toEqual({ friend: "inserted", gift: "inserted" });
+    expect(
+      await t.mutation(internal.friendsOfTheMovement.add, {
+        notification: zeffyGeneral,
+        messageId: "msg-fake-1",
+      }),
+    ).toBe("unchanged");
+    expect(await gifts()).toHaveLength(1);
+    expect((await gifts())[0]).toMatchObject({
+      amountCents: 10000,
+      feeCents: 0,
+      netCents: 10000,
+      channel: "zeffy",
+      fund: "sapiens_first_general",
+      source: "zeffy",
+      externalId: "pay_fake_100",
+      stage: "committed",
+      type: "individual_donation",
+    });
+    expect(
+      await t.mutation(internal.gifts.recordZeffyNotification, {
+        notification: zeffyInsideView,
+        messageId: "msg-fake-2",
+      }),
+    ).toEqual({ friend: "inserted", gift: "inserted" });
+    expect(
+      (await gifts()).find((row) => row.externalId === "pay_fake_tiv"),
+    ).toMatchObject({
+      feeCents: 5000,
+      netCents: 5000,
+      fund: "the_inside_view",
+    });
+    expect(await friends()).toHaveLength(2);
+    expect(await scheduled()).toHaveLength(0);
+  });
+
+  it("records anonymous gifts with no identity stored", async () => {
+    expect(
+      await t.mutation(internal.gifts.recordZeffyNotification, {
+        notification: zeffyAnonymous,
+        messageId: "msg-fake-anon",
+      }),
+    ).toEqual({ friend: "anonymous", gift: "inserted" });
+    const row = (await gifts())[0];
+    expect(row).toMatchObject({
+      amountCents: 2500,
+      feeCents: 0,
+      externalId: "pay_fake_anon",
+    });
+    expect(row?.friendId).toBeUndefined();
+    expect(row?.supporterId).toBeUndefined();
+    expect(await friends()).toHaveLength(0);
+    expect(
+      await importAll(
+        [
+          giftRow({
+            amountCents: 4000,
+            receivedOn: "2026-12-19",
+            channel: "check",
+            fund: "sapiens_first_general",
+            source: "manual",
+            externalId: "check-fake-1",
+            anonymous: true,
+            friendEmail: "dee@example.org",
+          }),
+        ],
+        "batch-anon",
+        false,
+      ),
+    ).toEqual({ inserted: 1, unchanged: 0, skipped: 0 });
+    const imported = (await gifts()).find(
+      (item) => item.externalId === "check-fake-1",
+    );
+    expect(imported?.friendId).toBeUndefined();
+    expect(imported?.supporterId).toBeUndefined();
+  });
+
+  it("imports Lightcone grants to The Inside View and honors a fee override", async () => {
+    const rows: ImportRows = [
+      giftRow({
+        amountCents: 100000,
+        currency: "USD",
+        receivedOn: "2026-11-02",
+        channel: "grant",
+        fund: "the_inside_view",
+        source: "lightcone",
+        externalId: "lc-fake-1",
+        notes: "Lightcone grant passed through to The Inside View",
+      }),
+      giftRow({
+        amountCents: 100000,
+        receivedOn: "2026-11-03",
+        channel: "grant",
+        fund: "the_inside_view",
+        source: "lightcone",
+        externalId: "lc-fake-2",
+        feeCents: 2500,
+      }),
+      giftRow({
+        amountCents: 5000,
+        receivedOn: "2026-11-04",
+        channel: "zeffy",
+        fund: "sapiens_first_general",
+        source: "zeffy",
+        externalId: "pay_fake_general",
+      }),
+    ];
+    expect(await importAll(rows, "batch-dry", true)).toEqual({
+      inserted: 3,
+      unchanged: 0,
+      skipped: 0,
+    });
+    expect(await gifts()).toHaveLength(0);
+    expect(await importAll(rows, "batch-grants", false)).toEqual({
+      inserted: 3,
+      unchanged: 0,
+      skipped: 0,
+    });
+    expect(await importAll(rows, "batch-grants", false)).toEqual({
+      inserted: 0,
+      unchanged: 3,
+      skipped: 0,
+    });
+    expect(
+      (await gifts()).find((row) => row.externalId === "lc-fake-1"),
+    ).toMatchObject({
+      channel: "grant",
+      fund: "the_inside_view",
+      feeCents: 5000,
+      netCents: 95000,
+      importBatchId: "batch-grants",
+    });
+    expect(
+      (await gifts()).find((row) => row.externalId === "lc-fake-2"),
+    ).toMatchObject({
+      feeCents: 2500,
+      netCents: 97500,
+    });
+    expect(
+      (await gifts()).find((row) => row.externalId === "pay_fake_general"),
+    ).toMatchObject({
+      feeCents: 0,
+      netCents: 5000,
+      fund: "sapiens_first_general",
+    });
+  });
+
+  it("undoes only gifts from that batch", async () => {
+    await importAll(
+      [
+        giftRow({
+          amountCents: 2000,
+          receivedOn: "2026-10-01",
+          channel: "other",
+          fund: "sapiens_first_general",
+          source: "manual",
+          externalId: "keep-fake-1",
+        }),
+      ],
+      "batch-keep",
+      false,
+    );
+    await importAll(
+      [
+        giftRow({
+          amountCents: 3000,
+          receivedOn: "2026-10-02",
+          channel: "wire_ach",
+          fund: "sapiens_first_general",
+          source: "manual",
+          externalId: "undo-fake-1",
+        }),
+      ],
+      "batch-undo",
+      false,
+    );
+    expect(
+      await t.mutation(internal.gifts.undoImport, {
+        batchId: "batch-undo",
+        dryRun: true,
+      }),
+    ).toEqual({ deleted: 1 });
+    expect(await gifts()).toHaveLength(2);
+    expect(
+      await t.mutation(internal.gifts.undoImport, {
+        batchId: "batch-undo",
+        dryRun: false,
+      }),
+    ).toEqual({ deleted: 1 });
+    expect((await gifts()).map((row) => row.externalId)).toEqual([
+      "keep-fake-1",
+    ]);
+  });
+
+  it("returns totals by fund and month with no donor identities", async () => {
+    await t.mutation(internal.friendsOfTheMovement.add, {
+      email: "ada@example.org",
+      source: "zeffy",
+    });
+    await importAll(
+      [
+        giftRow({
+          amountCents: 10000,
+          receivedOn: "2026-12-15",
+          channel: "zeffy",
+          fund: "sapiens_first_general",
+          source: "zeffy",
+          externalId: "pay_fake_tot_1",
+          friendEmail: "ada@example.org",
+          mercuryMatched: true,
+        }),
+        giftRow({
+          amountCents: 100000,
+          receivedOn: "2026-12-20",
+          channel: "grant",
+          fund: "the_inside_view",
+          source: "lightcone",
+          externalId: "lc-fake-tot",
+        }),
+        giftRow({
+          amountCents: 5000,
+          receivedOn: "2026-12-20",
+          channel: "grant",
+          fund: "sapiens_first_general",
+          source: "lightcone",
+          externalId: "lc-fake-tot-fee",
+          type: "fiscal_sponsorship_fee",
+          parentSource: "lightcone",
+          parentExternalId: "lc-fake-tot",
+        }),
+        giftRow({
+          amountCents: 4000,
+          receivedOn: "2026-11-01",
+          channel: "daf",
+          fund: "sapiens_first_general",
+          source: "manual",
+          externalId: "daf-fake-1",
+        }),
+      ],
+      "batch-tot",
+      false,
+    );
+    const fee = (await gifts()).find(
+      (row) => row.externalId === "lc-fake-tot-fee",
+    );
+    const parent = (await gifts()).find(
+      (row) => row.externalId === "lc-fake-tot",
+    );
+    expect(fee?.parentGiftId).toBe(parent?._id);
+    expect(parent).toMatchObject({ feeCents: 5000, netCents: 95000 });
+    const result = await t.query(internal.gifts.totals, {});
+    expect(result.byFund).toEqual([
+      {
+        fund: "sapiens_first_general",
+        grossCents: 14000,
+        feeCents: 0,
+        netCents: 14000,
+        count: 2,
+        matchedCount: 1,
+        unmatchedCount: 1,
+        matchedGrossCents: 10000,
+        unmatchedGrossCents: 4000,
+      },
+      {
+        fund: "the_inside_view",
+        grossCents: 100000,
+        feeCents: 5000,
+        netCents: 95000,
+        count: 1,
+        matchedCount: 0,
+        unmatchedCount: 1,
+        matchedGrossCents: 0,
+        unmatchedGrossCents: 100000,
+      },
+    ]);
+    expect(result.byMonth).toEqual([
+      {
+        month: "2026-11",
+        grossCents: 4000,
+        feeCents: 0,
+        netCents: 4000,
+        count: 1,
+        matchedCount: 0,
+        unmatchedCount: 1,
+        matchedGrossCents: 0,
+        unmatchedGrossCents: 4000,
+      },
+      {
+        month: "2026-12",
+        grossCents: 110000,
+        feeCents: 5000,
+        netCents: 105000,
+        count: 2,
+        matchedCount: 1,
+        unmatchedCount: 1,
+        matchedGrossCents: 10000,
+        unmatchedGrossCents: 100000,
+      },
+    ]);
+    expect(result.byStage.map((row) => row.stage)).toEqual([
+      "committed",
+      "received",
+    ]);
+    expect(result.byType.map((row) => row.type)).toEqual([
+      "grant",
+      "individual_donation",
+    ]);
+    expect(result.groups).toHaveLength(3);
+    expect(JSON.stringify(result)).not.toContain("ada@example.org");
+    expect(JSON.stringify(result)).not.toContain("friendId");
+    expect(JSON.stringify(result)).not.toContain("fiscal_sponsorship_fee");
+  });
+
+  it("moves a Zeffy gift to received only after a Mercury match", async () => {
+    await t.mutation(internal.gifts.recordZeffyNotification, {
+      notification: zeffyGeneral,
+      messageId: "msg-fake-stage",
+    });
+    expect((await gifts())[0]).toMatchObject({
+      stage: "committed",
+      mercuryMatched: false,
+    });
+    expect(
+      await t.mutation(internal.gifts.matchMercury, {
+        source: "zeffy",
+        externalId: "pay_fake_100",
+        mercuryTransactionId: "merc-fake-1",
+      }),
+    ).toBe("updated");
+    expect((await gifts())[0]).toMatchObject({
+      stage: "received",
+      mercuryMatched: true,
+      mercuryTransactionId: "merc-fake-1",
+    });
+  });
+
+  it("keeps the sheet totals endpoint off until the secret is set", async () => {
+    const closed = await t.fetch("/gift-totals");
+    expect(closed.status).toBe(404);
+    process.env.GIFT_TOTALS_SECRET = "test-gift-totals-secret";
+    const denied = await t.fetch("/gift-totals");
+    expect(denied.status).toBe(401);
+    const allowed = await t.fetch("/gift-totals", {
+      headers: { Authorization: "Bearer test-gift-totals-secret" },
+    });
+    expect(allowed.status).toBe(200);
+    expect(await allowed.json()).toEqual({
+      byStage: [],
+      byType: [],
+      byFund: [],
+      byMonth: [],
+      groups: [],
+    });
+  });
+
+  it("records a Manifund Community Choice gift with tags", async () => {
+    expect(
+      await importAll(
+        [
+          giftRow({
+            amountCents: 7500,
+            receivedOn: "2026-12-21",
+            channel: "manifund",
+            fund: "sapiens_first_general",
+            source: "manifund",
+            externalId: "mf-fake-1",
+            tags: ["community_choice"],
+          }),
+        ],
+        "batch-manifund",
+        false,
+      ),
+    ).toEqual({ inserted: 1, unchanged: 0, skipped: 0 });
+    expect((await gifts())[0]).toMatchObject({
+      channel: "manifund",
+      tags: ["community_choice"],
+      fund: "sapiens_first_general",
+      feeCents: 0,
+    });
+  });
+});

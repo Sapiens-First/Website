@@ -2,8 +2,9 @@ import { ConvexError, v } from "convex/values";
 import type { WithoutSystemFields } from "convex/server";
 import { internalMutation, internalQuery } from "./_generated/server";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
-import type { Doc } from "./_generated/dataModel";
+import type { Doc, Id } from "./_generated/dataModel";
 import { friendSource, friendStatus } from "./schema";
+import { parseZeffyNotification, recordZeffyGift } from "./gifts";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const forbiddenEmail = /[,;<>"']/;
@@ -60,7 +61,27 @@ type Parsed = {
   sources: Source[];
   anonymous: boolean;
   status: Status;
+  tags: string[];
 };
+
+const tagPattern = /^[a-z][a-z0-9_]{0,62}$/;
+
+function parseTags(value: unknown) {
+  if (value === undefined || value === null) return [];
+  if (!Array.isArray(value)) return null;
+  const tags: string[] = [];
+  for (const item of value) {
+    if (typeof item !== "string") return null;
+    const tag = item.trim();
+    if (!tagPattern.test(tag)) return null;
+    if (!tags.includes(tag)) tags.push(tag);
+  }
+  return tags.sort();
+}
+
+function mergedTags(existing: string[] | undefined, incoming: string[]) {
+  return [...new Set([...(existing ?? []), ...incoming])].sort();
+}
 
 function emailOf(value: string) {
   const email = value.trim().toLowerCase();
@@ -111,6 +132,7 @@ function stored(fields: Friend): Friend {
       ? { unsubscribedAt: fields.unsubscribedAt }
       : {}),
     ...(fields.importBatchId ? { importBatchId: fields.importBatchId } : {}),
+    ...(fields.tags && fields.tags.length > 0 ? { tags: fields.tags } : {}),
   };
 }
 
@@ -125,6 +147,7 @@ function sameFields(existing: Friend, next: Friend) {
     "addedAt",
     "unsubscribedAt",
     "importBatchId",
+    "tags",
   ];
   for (const key of keys) {
     const before = existing[key];
@@ -266,6 +289,8 @@ function parseRow(value: unknown, fallback: Source): Parsed | null {
     return null;
   const sources = parseSources(row, fallback);
   if (!sources) return null;
+  const tags = parseTags(row.tags);
+  if (!tags) return null;
   return {
     ...(email ? { email } : {}),
     ...(legacyId ? { legacyId } : {}),
@@ -273,6 +298,7 @@ function parseRow(value: unknown, fallback: Source): Parsed | null {
     sources,
     anonymous: row.anonymous === true,
     status: row.status === "unsubscribed" ? "unsubscribed" : "active",
+    tags,
   };
 }
 
@@ -290,6 +316,7 @@ function salvageUnsubscribe(value: unknown, fallback: Source): Parsed | null {
     sources: [fallback],
     anonymous: false,
     status: "unsubscribed",
+    tags: [],
   };
 }
 
@@ -316,6 +343,7 @@ function nextFriend(
     : undefined;
   const email = existing?.email || incoming.email;
   const legacyId = existing?.legacyId || incoming.legacyId;
+  const tags = mergedTags(existing?.tags, incoming.tags);
   return stored({
     ...(email ? { email } : {}),
     ...(legacyId ? { legacyId } : {}),
@@ -326,6 +354,7 @@ function nextFriend(
     addedAt: existing?.addedAt ?? now,
     unsubscribedAt,
     importBatchId: existing ? existing.importBatchId : importBatchId,
+    tags,
   });
 }
 
@@ -433,6 +462,7 @@ async function findForChange(
     sources: ["manual"],
     anonymous: false,
     status: "active",
+    tags: [],
   });
   if (found === "conflict") return "invalid";
   return found;
@@ -536,21 +566,53 @@ export const add = internalMutation({
     sources: v.optional(v.array(friendSource)),
     anonymous: v.optional(v.boolean()),
     status: v.optional(friendStatus),
+    notification: v.optional(v.string()),
+    messageId: v.optional(v.string()),
+    fund: v.optional(v.string()),
+    tags: v.optional(v.array(v.string())),
   },
   returns: addStatus,
   handler: async (ctx, args) => {
+    const notice = args.notification
+      ? parseZeffyNotification(args.notification, args.messageId)
+      : null;
+    if (args.notification && !notice) return "invalid";
     const input = {
-      ...(args.email !== undefined ? { email: args.email } : {}),
+      ...(args.email !== undefined
+        ? { email: args.email }
+        : notice?.email
+          ? { email: notice.email }
+          : {}),
       ...(args.legacyId !== undefined ? { legacyId: args.legacyId } : {}),
-      ...(args.name !== undefined ? { name: args.name } : {}),
-      ...(args.source !== undefined ? { source: args.source } : {}),
+      ...(args.name !== undefined
+        ? { name: args.name }
+        : notice?.name
+          ? { name: notice.name }
+          : {}),
+      ...(args.source !== undefined
+        ? { source: args.source }
+        : notice
+          ? { source: "zeffy" }
+          : {}),
       ...(args.sources !== undefined ? { sources: args.sources } : {}),
-      ...(args.anonymous !== undefined ? { anonymous: args.anonymous } : {}),
+      ...(args.anonymous !== undefined
+        ? { anonymous: args.anonymous }
+        : notice?.anonymous
+          ? { anonymous: true }
+          : {}),
       ...(args.status !== undefined ? { status: args.status } : {}),
+      ...(args.tags !== undefined ? { tags: args.tags } : {}),
     };
     const parsed =
       parseRow(input, "zeffy") ?? salvageUnsubscribe(input, "zeffy");
-    if (!parsed) return "invalid";
+    if (!parsed) {
+      if (notice?.anonymous) {
+        if (args.fund) notice.fund = args.fund;
+        await recordZeffyGift(ctx, notice, args.messageId, undefined);
+        return "unchanged";
+      }
+      return "invalid";
+    }
     const outcome = await upsertFriend(
       ctx,
       parsed,
@@ -559,6 +621,28 @@ export const add = internalMutation({
       emptyPending(),
     );
     if (outcome === "skipped") return "invalid";
+    if (notice) {
+      if (args.fund) notice.fund = args.fund;
+      let friendId: Id<"friendsOfTheMovement"> | undefined;
+      if (!parsed.anonymous && parsed.email) {
+        friendId = (
+          await ctx.db
+            .query("friendsOfTheMovement")
+            .withIndex("by_email", (q) => q.eq("email", parsed.email ?? ""))
+            .unique()
+        )?._id;
+      } else if (!parsed.anonymous && parsed.legacyId) {
+        friendId = (
+          await ctx.db
+            .query("friendsOfTheMovement")
+            .withIndex("by_legacyId", (q) =>
+              q.eq("legacyId", parsed.legacyId ?? ""),
+            )
+            .unique()
+        )?._id;
+      }
+      await recordZeffyGift(ctx, notice, args.messageId, friendId);
+    }
     return outcome;
   },
 });
@@ -615,6 +699,7 @@ export const resubscribe = internalMutation({
       status: "active",
       addedAt: existing.addedAt,
       importBatchId: existing.importBatchId,
+      tags: existing.tags,
     });
     await ctx.db.replace("friendsOfTheMovement", current._id, next);
     return "updated";

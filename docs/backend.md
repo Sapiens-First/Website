@@ -4,22 +4,24 @@ The backend is Convex. The database, its schema, every read and write, Google si
 
 ## Convex functions (`convex/`)
 
-| File            | What it does                                                                                              |
-| --------------- | --------------------------------------------------------------------------------------------------------- |
-| `schema.ts`     | Every table, field and index                                                                              |
-| `auth.ts`       | Convex Auth with Google: sign-in, session refresh and sign-out                                            |
-| `users.ts`      | Creates the member's user and empty profile on first sign-in, and links an existing member by Google account or verified email |
-| `profiles.ts`   | The signed-in member's profile (`current`, `save`, `acceptAgreement`) and the header badge               |
-| `discord.ts`    | Discord status, linking and unlinking (actions that call the Discord API with the bot token)              |
-| `atlas.ts`      | Public Atlas rows, the member's own roles and role holder names                                           |
-| `intake.ts`     | Public writes: campaign signatures and interest sign-ups                                                  |
-| `forms.ts`      | Public writes for the `/action` special session: sign-ups and call logs                                   |
-| `admin.ts`      | Internal tools for the `/action` data, run from the CLI or dashboard                                      |
-| `clock.ts`, `crons.ts` | An hourly job that records today's date and keeps each assignment's `open` flag current          |
-| `importRecords.ts` | Internal upsert used to import the records from the previous database                                  |
-| `supporters.ts` | Derived supporter list for email blasts: backfill, consent and the public unsubscribe mutation. Other modules keep it in sync when they write an email |
-| `friendsOfTheMovement.ts` | Private Friends of the Movement list: internal import, add, unsubscribe and recipient queries. Rows key by email or `legacyId`. Does not write `supporters` and sends no email |
-| `model.ts`      | Shared helpers: `currentMember`, `requireMember` and Atlas lookups                                        |
+| File                      | What it does                                                                                                                                                                                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `schema.ts`               | Every table, field and index                                                                                                                                                                                                                      |
+| `auth.ts`                 | Convex Auth with Google: sign-in, session refresh and sign-out                                                                                                                                                                                    |
+| `users.ts`                | Creates the member's user and empty profile on first sign-in, and links an existing member by Google account or verified email                                                                                                                    |
+| `profiles.ts`             | The signed-in member's profile (`current`, `save`, `acceptAgreement`) and the header badge                                                                                                                                                        |
+| `discord.ts`              | Discord status, linking and unlinking (actions that call the Discord API with the bot token)                                                                                                                                                      |
+| `atlas.ts`                | Public Atlas rows, the member's own roles and role holder names                                                                                                                                                                                   |
+| `intake.ts`               | Public writes: campaign signatures and interest sign-ups                                                                                                                                                                                          |
+| `forms.ts`                | Public writes for the `/action` special session: sign-ups and call logs                                                                                                                                                                           |
+| `admin.ts`                | Internal tools for the `/action` data, run from the CLI or dashboard                                                                                                                                                                              |
+| `clock.ts`, `crons.ts`    | An hourly job that records today's date and keeps each assignment's `open` flag current                                                                                                                                                           |
+| `importRecords.ts`        | Internal upsert used to import the records from the previous database                                                                                                                                                                             |
+| `supporters.ts`           | Derived supporter list for email blasts: backfill, consent and the public unsubscribe mutation. Other modules keep it in sync when they write an email                                                                                            |
+| `friendsOfTheMovement.ts` | Private Friends of the Movement list: internal import, add, unsubscribe and recipient queries. Rows key by email or `legacyId`. Does not write `supporters` and sends no email. `add` can also record a Zeffy gift when a notification is passed  |
+| `gifts.ts`                | Private donations ledger: fee rule, Zeffy recording, `importGifts` with dry run and undo, Mercury match, and aggregate totals by stage, type, fund and month. Fee rows link to a parent gift and are excluded from gross. Internal functions only |
+| `http.ts`                 | Read-only `/gift-totals` HTTP route. Returns 404 unless `GIFT_TOTALS_SECRET` is set on the Convex deployment                                                                                                                                      |
+| `model.ts`                | Shared helpers: `currentMember`, `requireMember` and Atlas lookups                                                                                                                                                                                |
 
 Every public function declares `args` and `returns` validators. Functions that act for a member find them with `currentMember(ctx)` from the session; they never take a user ID from the caller. Anything only other functions call is `internal`.
 

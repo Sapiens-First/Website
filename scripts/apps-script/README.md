@@ -1,6 +1,6 @@
 # Gifts from Convex
 
-This Apps Script copies anonymous gift rows from Convex into the Financial Plan sheet.
+This Apps Script copies gift rows from Convex into the Financial Plan sheet. Names stay off unless `INCLUDE_NAMES` is `1`.
 
 ## Script Properties
 

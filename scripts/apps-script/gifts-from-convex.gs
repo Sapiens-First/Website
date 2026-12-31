@@ -59,6 +59,14 @@ function protectTab_(sheet) {
   protection.setWarningOnly(true);
 }
 
+function cellValue_(column, value) {
+  if (value === undefined || value === null) return "";
+  if (column === "amount" || column === "fee" || column === "net") return value;
+  var text = String(value);
+  if (/^[=+\-@]/.test(text)) return "'" + text;
+  return text;
+}
+
 function refreshGiftsFromConvex() {
   var book = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = book.getSheetByName(TAB_NAME);
@@ -69,13 +77,21 @@ function refreshGiftsFromConvex() {
   for (var i = 0; i < gifts.length; i += 1) {
     var row = [];
     for (var c = 0; c < columns.length; c += 1) {
-      var value = gifts[i][columns[c]];
-      row.push(value === undefined || value === null ? "" : value);
+      row.push(cellValue_(columns[c], gifts[i][columns[c]]));
     }
     values.push(row);
   }
   sheet.clear();
-  sheet.getRange(1, 1, values.length, columns.length).setValues(values);
+  var range = sheet.getRange(1, 1, values.length, columns.length);
+  for (var col = 0; col < columns.length; col += 1) {
+    if (
+      columns[col] !== "amount" &&
+      columns[col] !== "fee" &&
+      columns[col] !== "net"
+    )
+      sheet.getRange(1, col + 1, values.length, 1).setNumberFormat("@");
+  }
+  range.setValues(values);
   protectTab_(sheet);
 }
 

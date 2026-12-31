@@ -775,4 +775,51 @@ describe("gifts ledger", () => {
     });
     expect(rows[0]?.donor_name).toBeUndefined();
   });
+
+  it("hides an anonymous friend's name even when includeNames is on", async () => {
+    await t.mutation(internal.friendsOfTheMovement.add, {
+      email: "bea@example.org",
+      name: "Bea Example",
+      source: "zeffy",
+      anonymous: true,
+    });
+    await importAll(
+      [
+        giftRow({
+          amountCents: 3000,
+          receivedOn: "2026-12-22",
+          channel: "zeffy",
+          fund: "sapiens_first_general",
+          source: "zeffy",
+          externalId: "pay_fake_anon_friend",
+          friendEmail: "bea@example.org",
+        }),
+      ],
+      "batch-anon-friend",
+      false,
+    );
+    const named = await t.query(internal.gifts.sheetRows, {
+      includeNames: true,
+    });
+    expect(named[0]?.donor_name).toBe("Anonymous");
+    expect(JSON.stringify(named)).not.toContain("Bea Example");
+    expect(JSON.stringify(named)).not.toContain("bea@example.org");
+  });
+
+  it("keeps the Apps Script column order, names switch, and plain-text writes", () => {
+    const source = readFileSync(
+      "scripts/apps-script/gifts-from-convex.gs",
+      "utf8",
+    );
+    expect(source).toContain("PropertiesService.getScriptProperties()");
+    expect(source).toContain('getProperty("INCLUDE_NAMES") === "1"');
+    expect(source).toContain('url += "&includeNames=1"');
+    expect(source).toContain("cellValue_");
+    expect(source).toContain('setNumberFormat("@")');
+    expect(source).toContain("/^[=+\\-@]/");
+    expect(source).toContain('TAB_NAME = "Gifts (from Convex)"');
+    expect(source).toContain("sheet.clear()");
+    expect(source).not.toContain("GIFT_TOTALS_SECRET=");
+    expect(source).not.toMatch(/https:\/\/[a-z0-9-]+\.convex\.site/);
+  });
 });

@@ -1040,6 +1040,7 @@ const sheetRow = v.object({
 async function donorName(ctx: Reader, gift: Doc<"gifts">) {
   if (gift.friendId) {
     const friend = await ctx.db.get("friendsOfTheMovement", gift.friendId);
+    if (friend?.anonymous) return "Anonymous";
     const name = friend?.name?.trim();
     if (name) return name;
   }

@@ -88,6 +88,25 @@ export const giftType = v.union(
 
 const district = v.union(v.number(), v.null());
 
+export const expenseCategorySource = v.union(
+  v.literal("rule"),
+  v.literal("human"),
+  v.literal("mercury"),
+  v.literal("unset"),
+);
+
+export const expenseStatus = v.union(
+  v.literal("pending"),
+  v.literal("posted"),
+  v.literal("reversed"),
+);
+
+export const expenseKind = v.union(
+  v.literal("spend"),
+  v.literal("internal_transfer"),
+  v.literal("refund"),
+);
+
 export default defineSchema({
   users: defineTable({
     legacyId: v.string(),
@@ -294,4 +313,32 @@ export default defineSchema({
     .index("by_friendId", ["friendId"])
     .index("by_supporterId", ["supporterId"])
     .index("by_parentGiftId", ["parentGiftId"]),
+  expenses: defineTable({
+    mercuryTransactionId: v.string(),
+    mercuryAccountId: v.string(),
+    postedOn: v.string(),
+    amountCents: v.number(),
+    currency: v.string(),
+    counterparty: v.string(),
+    mercuryCategory: v.optional(v.string()),
+    category: v.string(),
+    categorySource: expenseCategorySource,
+    memo: v.optional(v.string()),
+    status: expenseStatus,
+    kind: expenseKind,
+    recurring: v.optional(v.boolean()),
+    project: v.optional(v.string()),
+    recordedAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_mercuryTransactionId", ["mercuryTransactionId"])
+    .index("by_postedOn", ["postedOn"])
+    .index("by_category", ["category"])
+    .index("by_updatedAt", ["updatedAt"]),
+  syncState: defineTable({
+    key: v.string(),
+    cursor: v.optional(v.string()),
+    lastRunAt: v.optional(v.number()),
+    lastResult: v.optional(v.string()),
+  }).index("by_key", ["key"]),
 });

@@ -18,6 +18,11 @@ const nextConfig: NextConfig = {
         destination: "/action",
         permanent: false,
       },
+      {
+        source: "/brand/reference",
+        destination: "/brand/agents",
+        permanent: false,
+      },
       { source: "/action/index.html", destination: "/action", permanent: true },
       {
         source: "/action/:page(take-action|more-info|call-newsom).html",

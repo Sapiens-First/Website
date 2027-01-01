@@ -1,0 +1,529 @@
+.page {
+  --u: calc(100cqw / 612);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 612 / 792;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: calc(10.5 * var(--u));
+  line-height: calc(15 * var(--u));
+}
+.sheet {
+  container-type: inline-size;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.pad {
+  padding-inline: calc(45 * var(--u));
+}
+.title {
+  font-size: calc(var(--size) * var(--u) * var(--face-scale, 1));
+  line-height: 0.88;
+}
+.lede {
+  font-size: calc(15 * var(--u));
+  line-height: calc(21 * var(--u));
+  font-weight: 500;
+}
+.small {
+  font-size: calc(10 * var(--u));
+  line-height: calc(13.5 * var(--u));
+}
+.gap {
+  padding: 0 0.2em;
+  border-bottom: 1px dashed;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.run,
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+}
+.run {
+  padding-top: calc(24 * var(--u));
+}
+.foot {
+  margin-top: auto;
+  padding-bottom: calc(24 * var(--u));
+}
+.pinned {
+  margin-top: 0;
+}
+
+.cover {
+  background: var(--lead);
+  color: var(--on-lead);
+}
+.coverTitle {
+  --size: 136;
+  margin: calc(34 * var(--u)) 0 0 calc(-3.5 * var(--u));
+  line-height: 0.84;
+}
+.cover .lede {
+  margin: calc(18 * var(--u)) 0 calc(24 * var(--u));
+  max-width: calc(360 * var(--u));
+}
+.fill {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.fill > :first-child {
+  position: absolute;
+  inset: 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: calc(9 * var(--u));
+  padding-block: calc(14 * var(--u));
+  font-size: calc(18 * var(--u));
+  font-weight: 800;
+}
+.brand > span {
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+}
+
+.hero {
+  background: var(--highlight);
+  color: var(--on-highlight);
+  padding-bottom: calc(36 * var(--u));
+}
+.heroNumber {
+  --size: 144;
+  margin: calc(34 * var(--u)) 0 calc(16 * var(--u)) calc(-5 * var(--u));
+  white-space: nowrap;
+  letter-spacing: -0.03em;
+}
+.hero .lede {
+  max-width: calc(430 * var(--u));
+  font-size: calc(20 * var(--u));
+  line-height: calc(26 * var(--u));
+  font-weight: 700;
+}
+.hero .small {
+  margin-top: calc(9 * var(--u));
+}
+.hero .run {
+  margin-top: 0;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(33 * var(--u));
+  padding-top: calc(32 * var(--u));
+  font-size: calc(13 * var(--u));
+  line-height: calc(18.5 * var(--u));
+}
+.two .title {
+  --size: 124;
+  margin: 0 0 calc(12 * var(--u)) calc(-3 * var(--u));
+}
+.two .small {
+  margin-top: calc(8 * var(--u));
+}
+.moved {
+  margin-top: auto;
+  font-size: calc(13 * var(--u));
+  line-height: calc(18.5 * var(--u));
+}
+.moved b {
+  display: block;
+}
+.grant {
+  margin-top: calc(24 * var(--u));
+  padding-bottom: calc(21 * var(--u));
+}
+.grant dl {
+  display: grid;
+  grid-template-columns: 2fr 1.3fr 1fr 1fr 1fr;
+  gap: calc(12 * var(--u));
+  border-top: calc(2 * var(--u)) solid currentColor;
+  padding-top: calc(9 * var(--u));
+}
+.grant dt {
+  font-weight: 700;
+}
+
+.lessonPhoto {
+  height: calc(330 * var(--u));
+}
+.learn {
+  display: grid;
+  grid-template-columns: calc(210 * var(--u)) 1fr;
+  gap: calc(24 * var(--u));
+  padding-top: calc(30 * var(--u));
+}
+.learn p + p {
+  margin-top: calc(9 * var(--u));
+}
+.learn,
+.wrong {
+  font-size: calc(11.5 * var(--u));
+  line-height: calc(16.5 * var(--u));
+}
+.section {
+  --size: 42;
+  line-height: 0.95;
+}
+.wrong {
+  margin-top: auto;
+  padding-top: calc(30 * var(--u));
+  background: var(--dark);
+  color: var(--paper);
+}
+.wrong .section {
+  color: var(--highlight);
+}
+.wrong .foot {
+  margin-top: calc(30 * var(--u));
+}
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(21 * var(--u));
+  margin-top: calc(15 * var(--u));
+}
+.three b {
+  display: block;
+  margin-bottom: calc(3 * var(--u));
+}
+
+.nextTitle {
+  --size: 90;
+  margin: calc(36 * var(--u)) 0 calc(15 * var(--u)) calc(-3 * var(--u));
+}
+.next .lede {
+  max-width: calc(420 * var(--u));
+  margin: 0;
+}
+.bars {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: calc(15 * var(--u));
+  margin-inline: calc(45 * var(--u));
+  border-bottom: calc(2 * var(--u)) solid currentColor;
+}
+.bars .title {
+  --size: 38;
+}
+.bars p:not(.title) {
+  padding-block: calc(3 * var(--u)) calc(9 * var(--u));
+  font-weight: 500;
+}
+.bars span {
+  display: block;
+  height: calc(var(--v) * 21 * var(--u));
+  background: currentColor;
+}
+.bars div:last-child span {
+  background: var(--highlight);
+}
+.close {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(33 * var(--u));
+  padding-block: calc(18 * var(--u));
+}
+
+.memo {
+  background: var(--card);
+}
+.memo .pad {
+  padding-inline: calc(54 * var(--u));
+}
+.memoTitle {
+  --size: 50;
+  margin: calc(40 * var(--u)) 0 calc(20 * var(--u));
+  line-height: 0.94;
+}
+.ask {
+  display: grid;
+  grid-template-columns: 1fr calc(150 * var(--u));
+  gap: calc(24 * var(--u));
+  padding: calc(15 * var(--u)) calc(54 * var(--u));
+  background: var(--lead);
+  color: var(--on-lead);
+}
+.ask .lede {
+  font-size: calc(13 * var(--u));
+  line-height: calc(18.5 * var(--u));
+}
+.ask ul {
+  list-style: none;
+  font-weight: 700;
+}
+.ask li {
+  display: flex;
+  align-items: center;
+  gap: calc(7 * var(--u));
+  padding-block: calc(2 * var(--u));
+}
+.box {
+  flex: none;
+  width: calc(11 * var(--u));
+  height: calc(11 * var(--u));
+  border: calc(1.5 * var(--u)) solid var(--ink);
+  background: var(--card);
+}
+.sec {
+  display: grid;
+  grid-template-columns: calc(108 * var(--u)) 1fr;
+  gap: calc(18 * var(--u));
+  padding-top: calc(21 * var(--u));
+}
+.sec .title {
+  --size: 19;
+  line-height: 1;
+}
+.sec ul {
+  list-style: none;
+}
+.sec li + li {
+  margin-top: calc(7.5 * var(--u));
+}
+.memo table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: calc(10 * var(--u));
+  line-height: calc(13.5 * var(--u));
+}
+.memo th,
+.memo td {
+  padding: calc(5 * var(--u)) calc(9 * var(--u)) calc(5 * var(--u)) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  text-align: left;
+  vertical-align: top;
+}
+.memo th {
+  font-weight: 700;
+}
+.memo thead th {
+  padding-top: 0;
+  border-bottom: calc(1.5 * var(--u)) solid var(--ink);
+  font-size: calc(10 * var(--u));
+}
+.pick > * {
+  font-weight: 700;
+}
+.pick mark {
+  background: var(--lead);
+  color: var(--on-lead);
+  box-shadow: 0 0 0 calc(3 * var(--u)) var(--lead);
+}
+.state {
+  white-space: nowrap;
+}
+.state svg {
+  display: inline;
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+  margin-right: calc(6 * var(--u));
+  vertical-align: -0.08em;
+}
+
+.email {
+  --u: calc(100cqw / 600);
+  background: var(--card);
+  color: var(--ink);
+  font-size: max(20px, calc(28 * var(--u)));
+  line-height: 1.4;
+}
+.emailHead {
+  display: flex;
+  flex-direction: column;
+  gap: calc(28 * var(--u));
+  padding: calc(32 * var(--u));
+  background: var(--lead);
+  color: var(--on-lead);
+}
+.emailHead .title {
+  --size: 76;
+  line-height: 0.94;
+}
+.emailLogo {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font-weight: 800;
+}
+.emailLogo > span {
+  width: calc(52 * var(--u));
+  height: calc(52 * var(--u));
+}
+.emailPhoto {
+  height: calc(250 * var(--u));
+}
+.emailBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  padding: calc(32 * var(--u));
+}
+.emailButton {
+  display: block;
+  padding: 0.5em 0.6em 0.55em;
+  border: 3px solid var(--ink);
+  font-size: 1.1em;
+  line-height: 1.2;
+  background: var(--lead);
+  color: var(--on-lead);
+  font-weight: 800;
+  text-align: center;
+}
+.emailFoot {
+  padding: calc(20 * var(--u)) calc(32 * var(--u));
+  background: var(--pale);
+  font-size: 16px;
+}
+
+@container (max-width: 28rem) {
+  .page {
+    --u: calc(100cqw / 366);
+    aspect-ratio: auto;
+    min-height: calc(100cqw * 792 / 612);
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .pad,
+  .memo .pad {
+    padding-inline: 20px;
+  }
+  .small {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .lede,
+  .ask .lede {
+    font-size: 18px;
+    line-height: 25px;
+  }
+  .coverTitle {
+    --size: 84;
+    margin-top: 20px;
+  }
+  .cover .lede {
+    margin: 14px 0 18px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .coverFill {
+    min-height: 240px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .heroNumber {
+    --size: 92;
+    margin-top: 28px;
+  }
+  .two,
+  .learn,
+  .close {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .two .title {
+    --size: 90;
+  }
+  .grant {
+    margin-top: 32px;
+  }
+  .grant dl {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lessonPhoto {
+    height: 230px;
+  }
+  .wrong {
+    margin-top: 32px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .three {
+    grid-template-columns: 1fr;
+  }
+  .nextTitle {
+    --size: 66;
+  }
+  .bars {
+    margin: 28px 20px 0;
+    gap: 12px;
+  }
+  .bars .title {
+    --size: 30;
+  }
+  .bars p:not(.title) {
+    font-size: 14px;
+    line-height: 18px;
+  }
+  .bars span {
+    height: calc(var(--v) * 15px);
+  }
+  .memoTitle {
+    --size: 46;
+    margin: 24px 0 16px;
+  }
+  .ask {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px 20px;
+  }
+  .ask li {
+    gap: 10px;
+    padding-block: 5px;
+  }
+  .box {
+    width: 18px;
+    height: 18px;
+  }
+  .sec {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-top: 28px;
+  }
+  .sec .title {
+    --size: 28;
+  }
+  .memo table {
+    font-size: 15px;
+    line-height: 21px;
+  }
+  .memo thead {
+    display: none;
+  }
+  .memo tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+  .memo th,
+  .memo td {
+    padding: 0;
+    border: 0;
+  }
+  .state svg {
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+  }
+  .foot {
+    padding-top: 24px;
+  }
+}

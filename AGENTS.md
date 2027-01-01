@@ -19,14 +19,15 @@ Before finishing, run `npm run format:check`, `npm run lint`, `npm test`, `npm r
 
 ## Read before you work on
 
-| Area                                                         | Guide                                          |
-| ------------------------------------------------------------ | ---------------------------------------------- |
-| Folders, feature map, rendering, request flow, env vars      | [docs/architecture.md](docs/architecture.md)   |
-| UI, styling, tokens, components, accessibility               | [docs/design-system.md](docs/design-system.md) |
-| Convex functions, Server Actions, auth, security, schema     | [docs/backend.md](docs/backend.md)             |
-| Campaigns, copy, metadata, images                            | [docs/content.md](docs/content.md)             |
-| Atlas data and edits                                         | [docs/database.md](docs/database.md)           |
-| Pull request process                                         | [CONTRIBUTING.md](CONTRIBUTING.md)             |
+| Area                                                     | Guide                                                          |
+| -------------------------------------------------------- | -------------------------------------------------------------- |
+| Folders, feature map, rendering, request flow, env vars  | [docs/architecture.md](docs/architecture.md)                   |
+| UI, styling, tokens, components, accessibility           | [docs/design-system.md](docs/design-system.md)                 |
+| Convex functions, Server Actions, auth, security, schema | [docs/backend.md](docs/backend.md)                             |
+| Campaigns, copy, metadata, images                        | [docs/content.md](docs/content.md)                             |
+| Brand pieces: posters, posts, slides, emails, `/brand`   | [the brand skill](.claude/skills/sapiens-first-brand/SKILL.md) |
+| Atlas data and edits                                     | [docs/database.md](docs/database.md)                           |
+| Pull request process                                     | [CONTRIBUTING.md](CONTRIBUTING.md)                             |
 
 ## Rules
 

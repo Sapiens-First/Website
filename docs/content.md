@@ -17,6 +17,7 @@ Most copy lives in the page that shows it. Shared or structured content lives in
 | Page copy                                             | The page in `app/` or its component in `components/pages`                                                                     |
 | Images                                                | `public/assets`                                                                                                               |
 | California special session                            | `app/(site)/action`; config, call scripts and links in `lib/action/campaign.ts`; legislators in `lib/action/legislators.json` |
+| Special session progress                              | `app/(site)/action/progress`; maps in `lib/action/district-maps.json`; see [progress](special-session-progress.md)            |
 
 ## Add a campaign
 
@@ -51,6 +52,7 @@ Campaign text is a public demand made in Sapiens First's name, so maintainers re
   - **Headlines** go through `brand-headline.tsx`, which sizes them to fill their box. Put `[brackets]` around the marked phrase and `|` before each word that must start a line. Every headline box needs a height, or a `hug` ratio. The stencil letters are our own edit of Londrina Solid, in `app/fonts` with its license.
   - **Photos** in `public/assets/brand` are openly licensed stand-ins: credit each one in the `photos` list, and do not use them elsewhere. Never crop through a head, at any width.
   - **Unlisted:** `/brand` and `/brand/agents` are in `lib/routes.ts` with no `nav` entry and no sitemap number, and both pages set `robots: { index: false, follow: false }`. The text routes send a `noindex` header, and `/brand/reference` redirects to `/brand/agents`. Do not add any of them to the menu, footer or sitemap.
+- Special session progress stays admin-only while `progressPublic` in `lib/flags.ts` is `false`. The route in `lib/routes.ts` stays out of the menu, sitemap and robots allow rules. See [progress](special-session-progress.md) to publish it.
 
 ## The Policy page
 

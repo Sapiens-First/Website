@@ -79,3 +79,57 @@ export async function requireMember(ctx: Reader) {
   if (!member) throw new ConvexError({ code: "UNAUTHENTICATED" });
   return member;
 }
+
+export const websiteAdministratorRoleId = "G-900";
+
+export async function assignmentsByProfileGovernance(
+  ctx: Reader,
+  profileLegacyId: string,
+  governanceId: string,
+) {
+  return await ctx.db
+    .query("assignments")
+    .withIndex("by_profile_governance", (q) =>
+      q.eq("profileLegacyId", profileLegacyId).eq("governanceId", governanceId),
+    )
+    .collect();
+}
+
+export async function assignmentsByGovernance(
+  ctx: Reader,
+  governanceId: string,
+) {
+  const rows: Doc<"assignments">[] = [];
+  let cursor: string | null = null;
+  for (;;) {
+    const page = await ctx.db
+      .query("assignments")
+      .withIndex("by_governance", (q) => q.eq("governanceId", governanceId))
+      .paginate({ cursor, numItems: 100 });
+    rows.push(...page.page);
+    if (page.isDone) return rows;
+    cursor = page.continueCursor;
+  }
+}
+
+export async function isAdmin(ctx: Reader) {
+  const member = await currentMember(ctx);
+  if (!member) return false;
+  const role = await governanceByPublicId(ctx, websiteAdministratorRoleId);
+  if (!role || role.type !== "Role" || role.status !== "Active") return false;
+  const clock = await ctx.db
+    .query("clock")
+    .withIndex("by_key", (q) => q.eq("key", "today"))
+    .unique();
+  if (!clock) return false;
+  const assignments = await assignmentsByProfileGovernance(
+    ctx,
+    member.profile.legacyId,
+    websiteAdministratorRoleId,
+  );
+  return assignments.some((assignment) => isCurrent(assignment, clock.today));
+}
+
+export async function requireAdmin(ctx: Reader) {
+  if (!(await isAdmin(ctx))) throw new ConvexError({ code: "FORBIDDEN" });
+}

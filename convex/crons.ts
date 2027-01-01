@@ -10,6 +10,13 @@ crons.interval(
   {},
 );
 
+crons.interval(
+  "rebuild special session progress counts",
+  { hours: 1 },
+  internal.progress.rebuildCounts,
+  {},
+);
+
 // Daily reconcile against Mercury (the webhook handles new transactions).
 // Does nothing while EXPENSES_SYNC_START is unset.
 crons.daily(

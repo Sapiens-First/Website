@@ -100,4 +100,6 @@ Add the value to `@theme static` and add a row above. Never add a hex value in a
 
 ## Brand assets
 
+The brand guide at `/brand` shows how these parts look together, and `lib/brand.ts` holds the brand rules that are not code. Its suggested version, `v2027-01-01`, uses colors, a headline font and a pop-up call to action that the website does not have. Do not copy them into pages until the website moves to that version.
+
 The logo and icons are in `public/favicons`; the manifest and theme color match the paper canvas. Photography and skin tones keep their natural colors.

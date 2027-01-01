@@ -1,108 +1,104 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path/posix";
-import { isValidElement, type ReactNode } from "react";
+import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { metadata as agentsMetadata } from "@/app/(site)/brand/agents/page";
 import { metadata } from "@/app/(site)/brand/page";
-import { metadata as referenceMetadata } from "@/app/(site)/brand/reference/page";
-import { BrandGuide } from "@/components/pages/brand";
-import { BrandReference } from "@/components/pages/brand-reference";
-import { SiteFooter } from "@/components/shared/site-footer";
-import { navGroups } from "@/lib/site";
-import { siteRoutes } from "@/lib/routes";
+import { GET } from "@/app/brand/agents.md/route";
+import { GET as getSkill } from "@/app/brand/SKILL.md/route";
 import sitemap from "@/app/sitemap";
+import { BrandGuide } from "@/components/pages/brand";
+import {
+  layoutHeadline,
+  parseHeadline,
+} from "@/components/pages/brand-headline";
+import { photos } from "@/components/pages/brand-photos";
+import { BrandAgents } from "@/components/pages/brand-agents";
+import { SiteFooter } from "@/components/shared/site-footer";
+import {
+  agentSections,
+  brandMarkdown,
+  brandSkill,
+  checks,
+  coreColors,
+  feelings,
+  formats,
+  moods,
+  openDecisions,
+  phrases,
+  prompts,
+  registers,
+  skillName,
+  supportingColors,
+  victories,
+  workingColors,
+} from "@/lib/brand";
+import {
+  colorRoles,
+  contrast,
+  editions,
+  flameOrange,
+  fromHsv,
+  lookSearch,
+  lookVars,
+  palettes,
+  parseLook,
+  surprise,
+  toHsv,
+  version,
+  type Colors,
+} from "@/lib/brand-options";
+import { siteRoutes } from "@/lib/routes";
+import { navGroups } from "@/lib/site";
+import nextConfig from "@/next.config";
+import { sourceFiles } from "./test-utils";
 
-vi.mock("next/font/google", () => ({
-  Merriweather: () => ({
-    variable: "font-merriweather",
-    className: "font-merriweather",
-  }),
+const { font } = vi.hoisted(() => ({
+  font: (variable: string) => () => ({ variable, className: variable }),
 }));
 
-function text(node: ReactNode, found: string[] = []): string[] {
-  if (typeof node === "string" || typeof node === "number") {
-    found.push(String(node));
-    return found;
-  }
-  if (Array.isArray(node)) {
-    for (const child of node) text(child, found);
-    return found;
-  }
-  if (!isValidElement(node)) return found;
-  const props = node.props as { children?: ReactNode };
-  if (typeof node.type === "function") {
-    try {
-      text(
-        (node.type as (props: { children?: ReactNode }) => ReactNode)(props),
-        found,
-      );
-      return found;
-    } catch {
-      text(props.children, found);
-      return found;
-    }
-  }
-  text(props.children, found);
-  return found;
-}
+vi.mock("next/font/google", () => ({
+  Londrina_Solid: font("font-londrina-solid"),
+}));
 
-function hrefs(node: ReactNode, found: string[] = []): string[] {
-  if (Array.isArray(node)) {
-    for (const child of node) hrefs(child, found);
-    return found;
-  }
-  if (!isValidElement(node)) return found;
-  const props = node.props as Record<string, unknown>;
-  if (typeof props.href === "string") found.push(props.href);
-  for (const value of Object.values(props)) hrefs(value as ReactNode, found);
-  return found;
-}
+vi.mock("next/font/local", () => ({ default: font("font-sapiens-stencil") }));
 
-function sourceFiles(dir: string): string[] {
-  return readdirSync(dir).flatMap((name) => {
-    const path = join(dir, name);
-    if (statSync(path).isDirectory()) return sourceFiles(path);
-    return /\.(ts|tsx)$/.test(name) ? [path] : [];
-  });
-}
+vi.mock("next/image", () => ({
+  default: ({ alt }: { alt: string }) => createElement("img", { alt }),
+}));
 
-function copyOf(node: ReactNode) {
-  return text(node).join("\n");
-}
+const paths = ["/brand", "/brand/agents"];
+const guide = renderToStaticMarkup(createElement(BrandGuide));
+const agents = renderToStaticMarkup(createElement(BrandAgents));
+const markdown = brandMarkdown();
+
+const escaped = (text: string) =>
+  renderToStaticMarkup(createElement("i", null, text)).slice(3, -4);
 
 describe("brand guide", () => {
-  const guide = copyOf(BrandGuide());
-  const reference = copyOf(BrandReference());
-
-  it("is a noindex page, with a noindex reference", () => {
+  it("keeps both pages out of search, menus and the sitemap", () => {
     expect(metadata).toMatchObject({
       title: "Brand guidelines",
       robots: { index: false, follow: false },
       alternates: { canonical: "/brand" },
     });
-    expect(referenceMetadata).toMatchObject({
-      title: "Brand reference",
+    expect(agentsMetadata).toMatchObject({
       robots: { index: false, follow: false },
-      alternates: { canonical: "/brand/reference" },
+      alternates: { canonical: "/brand/agents" },
     });
-  });
-
-  it("stays out of the menu, footer and sitemap", () => {
-    for (const path of ["/brand", "/brand/reference"]) {
+    const links = navGroups.flatMap((group) =>
+      group.links.map((link) => link.href),
+    );
+    const footer = renderToStaticMarkup(createElement(SiteFooter));
+    for (const path of paths) {
       const route = siteRoutes.find((item) => item.path === path);
       expect(route).toMatchObject({ path, published: true });
       expect(route?.nav).toBeUndefined();
       expect(route?.sitemap).toBeUndefined();
+      expect(links).not.toContain(path);
+      expect(footer).not.toContain(`href="${path}"`);
     }
-    const links = navGroups.flatMap((group) =>
-      group.links.map((link) => link.href),
-    );
-    expect(links).not.toContain("/brand");
-    expect(links).not.toContain("/brand/reference");
-    const footer = hrefs(SiteFooter());
-    expect(footer).not.toContain("/brand");
-    expect(footer).not.toContain("/brand/reference");
-    const urls = sitemap().map((entry) => entry.url);
-    expect(urls.some((url) => url.includes("/brand"))).toBe(false);
+    expect(sitemap().some((entry) => entry.url.includes("/brand"))).toBe(false);
   });
 
   it("is not linked from other pages", () => {
@@ -111,103 +107,334 @@ describe("brand guide", () => {
       .filter((file) => /["'`]\/brand["'`]/.test(readFileSync(file, "utf8")));
     expect(mentions.toSorted()).toEqual([
       "app/(site)/brand/page.tsx",
-      "components/pages/brand-reference.tsx",
+      "components/pages/brand-agents.tsx",
       "lib/routes.ts",
     ]);
-    expect(hrefs(BrandGuide())).toContain("/brand/reference");
   });
 
-  it("stands alone in five sections", () => {
-    const headings = [
-      "Brand in 60 seconds",
-      "Look",
-      "Sound",
-      "Make something",
-      "Downloads and AI prompts",
-    ];
-    let at = -1;
-    for (const heading of headings) {
-      const next = guide.indexOf(heading, at + 1);
-      expect(next).toBeGreaterThan(at);
-      at = next;
+  it("gives every contents link one matching section", () => {
+    const ids = [...guide.matchAll(/ id="([^"]+)"/g)].map((match) => match[1]);
+    expect(new Set(ids).size).toBe(ids.length);
+    const anchors = [...guide.matchAll(/href="#([^"]+)"/g)].map(
+      (match) => match[1],
+    );
+    expect(anchors.length).toBeGreaterThan(20);
+    for (const anchor of anchors) expect(ids).toContain(anchor);
+    expect(guide.match(/<h1/g)).toHaveLength(1);
+  });
+
+  it("shows every color, mood, register, format and check", () => {
+    for (const { name } of palettes) expect(guide).toContain(name);
+    for (const { name, job } of colorRoles) {
+      expect(guide).toContain(name);
+      expect(markdown).toContain(job);
     }
-    expect(guide).toContain("Public-facing");
-    expect(guide).toContain("Pretty simple, with more metrics and impact.");
-    expect(guide).toContain("This guide and internal docs.");
-    expect(guide).toContain("Make an Instagram post");
-    expect(guide).toContain("1080×1080");
-    expect(guide).toContain("Five questions before you publish");
-    expect(guide).not.toContain("VIS-01");
-    expect(guide).not.toContain("VOX-01");
-    expect(guide).not.toContain("ED-01");
-    expect(guide).not.toContain("memo-lint");
-    expect(guide).not.toContain("ffmpeg");
-    expect(guide).not.toContain("#F8F3EB");
-    expect(guide).not.toContain("sapiensfirsthq");
-    expect(guide).not.toContain(
-      "actually it's @sapiensfirsthq that's i believe the source of truth but whatever that's a later decision",
+    for (const mood of moods) {
+      expect(guide).toContain(`id="${mood.id}"`);
+      expect(markdown).toContain(mood.use);
+    }
+    for (const register of registers)
+      expect(guide).toContain(escaped(register.sample));
+    for (const format of formats) {
+      expect(guide).toContain(`id="${format.id}"`);
+      for (const rule of format.rules) {
+        expect(markdown).toContain(rule);
+        expect(guide).not.toContain(escaped(rule));
+      }
+    }
+    for (const check of checks) expect(guide).toContain(escaped(check.title));
+  });
+
+  it("opens with a slideshow of the suggested version", () => {
+    expect(version).toBe("v2027-01-01");
+    expect(guide).toContain(version);
+    const slides = guide.match(/aria-label="\d+ of \d+: /g) ?? [];
+    expect(slides.length).toBeGreaterThan(7);
+    expect(slides.length).toBeLessThan(13);
+    expect(guide.indexOf('id="slideshow"')).toBeLessThan(
+      guide.indexOf('id="glance"'),
+    );
+    expect(guide).toContain("pro-human");
+    expect(guide).toContain("put humans");
+    for (const phrase of phrases)
+      expect(markdown).toContain(phrase.replaceAll("|", ""));
+  });
+
+  it("belongs to whoever picks it up", () => {
+    expect(guide).toContain("https://github.com/Sapiens-First/Website");
+    for (const text of [guide, agents, markdown])
+      expect(text).not.toMatch(/ask Rohan|until Rohan|Rohan says/i);
+  });
+
+  it("names a source for what it says about license plate cameras", () => {
+    expect(guide).toContain("https://www.eff.org/node/112623");
+  });
+
+  it("credits every photo", () => {
+    expect(guide).toContain("not Sapiens First members");
+    for (const photo of Object.values(photos)) {
+      expect(guide).toContain(escaped(photo.credit));
+      expect(guide).toContain(escaped(photo.scene));
+      expect(photo.source).toMatch(
+        /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
+      );
+      expect(photo.alt).not.toBe("");
+    }
+  });
+
+  it("opens every picture on the page full screen", () => {
+    expect(guide).not.toContain(">undefined<");
+    const captions = guide.match(/<figcaption/g)?.length ?? 0;
+    const openers = new Set(
+      [...guide.matchAll(/aria-label="Open ([^"]+) full screen"/g)].map(
+        (match) => match[1],
+      ),
+    );
+    expect(openers.size).toBe(captions);
+    expect(captions).toBeGreaterThan(45);
+  });
+
+  it("links a source for every past win it claims", () => {
+    for (const { year, source, link } of victories) {
+      expect(guide).toContain(`href="${link}"`);
+      expect(guide).toContain(source);
+      expect(markdown).toContain(`| ${year}, `);
+      expect(markdown).toContain(link);
+    }
+    for (const { name, how } of feelings) {
+      expect(markdown).toContain(name);
+      expect(markdown).toContain(how);
+      expect(guide).not.toContain(escaped(how));
+    }
+    expect(guide).not.toContain("$100 million");
+  });
+
+  it("keeps agent detail off the page for people", () => {
+    for (const detail of ["VIS-01", "VOX-01", "ED-01", "memo-lint", "ffmpeg"]) {
+      expect(guide).not.toContain(detail);
+      expect(markdown).toContain(detail);
+    }
+    expect(guide).toContain('href="/brand/agents"');
+  });
+});
+
+describe("brand instructions for agents", () => {
+  it("serves the same sections as a page and as Markdown", async () => {
+    const response = GET();
+    expect(response.headers.get("Content-Type")).toContain("text/markdown");
+    expect(response.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
+    expect(await response.text()).toBe(markdown);
+    for (const section of agentSections) {
+      expect(agents).toContain(`id="${section.id}"`);
+      expect(markdown).toContain(`## ${section.title}`);
+    }
+    for (const prompt of prompts) {
+      expect(agents).toContain(escaped(prompt.body));
+      expect(markdown).toContain(prompt.body);
+    }
+  });
+
+  it("serves the skill and keeps the copy in the repository current", async () => {
+    const response = getSkill();
+    expect(response.headers.get("Content-Disposition")).toContain("SKILL.md");
+    const skill = await response.text();
+    expect(skill).toBe(brandSkill());
+    expect(skill).toMatch(
+      /^---\nname: sapiens-first-brand\ndescription: .+\n---\n/,
+    );
+    expect(agents).toContain('href="/brand/SKILL.md"');
+    await expect(skill).toMatchFileSnapshot(
+      `../.claude/skills/${skillName}/SKILL.md`,
     );
   });
 
-  it("keeps generated images unresolved", () => {
-    expect(guide).not.toContain("Candid documentary photo");
-    expect(guide).not.toContain(
-      "real, diverse, everyday people acting together",
+  it("writes tables with the same number of cells in every row", () => {
+    for (const section of agentSections)
+      for (const block of section.blocks)
+        if (block.kind === "table")
+          for (const row of block.rows)
+            expect(row, section.title).toHaveLength(block.head.length);
+  });
+
+  it("matches the color tokens the site uses", () => {
+    const css = readFileSync("app/globals.css", "utf8").toLowerCase();
+    for (const color of [...coreColors, ...supportingColors, ...workingColors])
+      if (color.name !== "Flame")
+        expect(css).toContain(
+          `--color-${color.token}: ${color.hex.toLowerCase()};`,
+        );
+  });
+
+  it("leaves open decisions open", () => {
+    expect(openDecisions.map((decision) => decision.name)).toEqual([
+      "Generated images",
+      "Animation length",
+      "Serial comma",
+      "AI disclosure line",
+    ]);
+    expect(markdown).toContain("Neither is signed off");
+    expect(markdown).toContain("do not ship a generated image");
+  });
+
+  it("sends the old reference address to the agent page", async () => {
+    expect(await nextConfig.redirects?.()).toContainEqual({
+      source: "/brand/reference",
+      destination: "/brand/agents",
+      permanent: false,
+    });
+  });
+});
+
+const sequence = (start: number) => {
+  let seed = start;
+  return () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+};
+
+describe("brand versions and colors", () => {
+  it("reads the version and the colors from the address", () => {
+    expect(parseLook("")).toEqual({
+      edition: "new",
+      colors: palettes[0].colors,
+    });
+    expect(parseLook("?v=old")).toEqual({
+      edition: "old",
+      colors: editions.old.colors,
+    });
+    for (const search of ["?colors=FF0000", "?colors=red-red-red-red-red-red"])
+      expect(parseLook(search).colors).toEqual(palettes[0].colors);
+    for (const { colors } of palettes)
+      for (const edition of ["new", "old"] as const)
+        expect(parseLook(lookSearch({ edition, colors }))).toEqual({
+          edition,
+          colors,
+        });
+    expect(lookSearch(parseLook(""))).toBe("");
+  });
+
+  it("turns a color into wheel values and back", () => {
+    for (const { colors } of palettes)
+      for (const color of Object.values(colors))
+        expect(fromHsv(toHsv(color))).toBe(color);
+    expect(fromHsv([0, 1, 1])).toBe("#FF0000");
+    expect(fromHsv([120, 1, 1])).toBe("#00FF00");
+    expect(fromHsv([240, 1, 1])).toBe("#0000FF");
+  });
+
+  it("keeps text readable on whatever colors someone picks", () => {
+    const random = sequence(20270101);
+    const looks: readonly Colors[] = [
+      ...palettes.map(({ colors }) => colors),
+      ...Array.from({ length: 200 }, () => surprise(random)),
+    ];
+    for (const colors of looks) {
+      const vars = lookVars({ edition: "new", colors });
+      for (const name of [
+        ...colorRoles.map(({ id }) => id).filter((id) => id !== "logo"),
+        "pale",
+        "slab",
+      ])
+        expect(
+          contrast(`${vars[`--${name}`]}`, `${vars[`--on-${name}`]}`),
+          `${name} ${vars[`--${name}`]}`,
+        ).toBeGreaterThan(4.4);
+      expect(contrast(colors.paper, `${vars["--emphasis"]}`)).toBeGreaterThan(
+        4.4,
+      );
+    }
+  });
+
+  it("colors the logo, and uses the text color where it would disappear", () => {
+    const vars = lookVars(parseLook(""));
+    expect(vars["--flame-on-lead"]).toBe(flameOrange);
+    expect(vars["--flame-on-fight"]).toBe(vars["--on-fight"]);
+    const picked = parseLook(
+      "?colors=FAFF1C-FF6FE1-FF1A0C-2199A3-000000-FFF6EA-000000",
     );
-    expect(guide).toContain("realistic people");
-    expect(guide).toContain("abstract images only");
-    expect(guide).toContain("Neither is signed off");
-    expect(guide).toContain("Do not treat either as the rule");
-    expect(guide).not.toContain("Use abstract images only");
-  });
-
-  it("does not choose a motion ceiling", () => {
-    expect(guide).toContain("caps a move at 250ms");
-    expect(guide).toContain("entrance up to 400ms");
-    expect(guide).toContain("does not choose between 250ms and 400ms");
-    expect(guide).not.toContain("Motion only answers the user, in 150–250ms");
-  });
-
-  it("keeps the doc title ink and the section headings red", () => {
-    expect(guide).toContain("the title is ink");
-    expect(guide).toContain("Section headings are red");
-    expect(guide).toContain("Red is not the title");
-    expect(guide).toContain("never the title");
-    expect(guide).not.toContain("H1 in docs");
-    expect(guide).not.toContain("H1 in Docs");
-  });
-
-  it("marks the serial comma and the disclosure line as open", () => {
-    expect(guide).toContain(
-      "Leaving the serial comma out of new copy is a proposal, not a rule.",
+    expect(picked.colors.logo).toBe("#000000");
+    expect(lookVars(picked)["--flame-on-lead"]).toBe("#000000");
+    expect(lookVars(picked)["--flame-on-dark"]).toBe("#FFFFFF");
+    const blue = lookVars(
+      parseLook("?colors=FAFF1C-FF6FE1-FF1A0C-2199A3-000000-FFF6EA-577DCD"),
     );
-    expect(guide).not.toContain("No serial comma in new copy");
-    expect(guide).toContain("This sentence is not a required line:");
-    expect(guide).toContain(
-      "The words and the face are Rohan's. AI helps us edit.",
-    );
+    expect(blue["--flame-on-highlight"]).toBe("#577DCD");
   });
 
-  it("does not model the doom line it tells people to avoid", () => {
-    expect(guide).toContain("too late");
-    expect(guide).not.toContain("is too late");
-    expect(guide).not.toContain(
-      "Waiting until that loop is out of human hands",
-    );
-    expect(guide).toContain("Fight for our future.");
+  it("still reads links from before the logo had a color", () => {
+    expect(
+      parseLook("?colors=00FF00-FF6FE1-FF1A0C-2199A3-000000-FFF6EA").colors,
+    ).toMatchObject({ lead: "#00FF00", logo: flameOrange });
   });
 
-  it("moves codes, retired colors, memo-lint and ffmpeg to the reference", () => {
-    expect(reference).toContain("VIS-01");
-    expect(reference).toContain("VOX-01");
-    expect(reference).toContain("ED-01");
-    expect(reference).toContain("#F8F3EB");
-    expect(reference).toContain("#E1561F");
-    expect(reference).toContain("memo-lint");
-    expect(reference).toContain("ffmpeg");
-    expect(reference).not.toContain("Candid documentary photo");
-    expect(reference).not.toContain("sapiensfirsthq");
-    expect(reference).toContain("The document title is 22pt bold ink");
-    expect(reference).toContain("Red is not the title");
+  it("tells agents the suggested version and every palette", () => {
+    expect(markdown).toContain(`Use ${version} for new posters`);
+    expect(markdown).toContain("The colors are not final");
+    for (const { font } of Object.values(editions))
+      expect(markdown).toContain(font);
+    for (const { name, colors } of palettes) {
+      expect(markdown).toContain(`| ${name} |`);
+      for (const color of Object.values(colors))
+        expect(markdown).toContain(color);
+    }
+  });
+
+  it("reads marks and forced breaks in a headline", () => {
+    expect(
+      parseHeadline("We |are [not yours]").map((word) => [
+        word.text,
+        word.mark,
+        word.starts,
+      ]),
+    ).toEqual([
+      ["We", false, false],
+      ["are", false, true],
+      ["not", true, false],
+      ["yours", true, false],
+    ]);
+  });
+
+  it("fills the room with a headline and never spills out of it", () => {
+    const room = { space: 0.2, cap: 0.72, width: 800, height: 500 };
+    for (const build of ["even", "wall"] as const)
+      for (const text of ["Freeze", "We are not your [test subjects]"]) {
+        const words = parseHeadline(text);
+        const widths = words.map((word) => word.text.length * 0.5);
+        const { lines, height } = layoutHeadline({
+          ...room,
+          words,
+          widths,
+          build,
+        });
+        expect(lines.flatMap((line) => line.words)).toEqual(words);
+        expect(height).toBeLessThanOrEqual(room.height + 0.01);
+        const wide = lines.map(
+          (line) =>
+            line.size *
+            (line.words.reduce((sum, word) => sum + word.text.length / 2, 0) +
+              room.space * (line.words.length - 1)),
+        );
+        expect(Math.max(...wide)).toBeLessThanOrEqual(room.width + 0.01);
+        expect(
+          Math.max(height / room.height, Math.max(...wide) / room.width),
+        ).toBeGreaterThan(0.85);
+      }
+  });
+
+  it("breaks a headline only where it is told to", () => {
+    const words = parseHeadline("Our town. |Our power. |Our call.");
+    const { lines } = layoutHeadline({
+      words,
+      widths: words.map((word) => word.text.length * 0.5),
+      space: 0.2,
+      cap: 0.72,
+      width: 300,
+      height: 900,
+      build: "even",
+    });
+    expect(
+      lines.map((line) => line.words.map((word) => word.text).join(" ")),
+    ).toEqual(["Our town.", "Our power.", "Our call."]);
   });
 });

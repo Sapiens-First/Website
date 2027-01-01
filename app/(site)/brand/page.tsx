@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Brand guidelines",
     description:
-      "Internal review preview of the Sapiens First visual and editorial house style.",
+      "How Sapiens First looks and sounds, shown in real examples: logo, color, type, diagrams, voice and every format we make.",
     path: "/brand",
   }),
   robots: { index: false, follow: false },

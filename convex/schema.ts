@@ -162,6 +162,8 @@ export default defineSchema({
     legacyId: v.string(),
     governanceId: v.string(),
     profileLegacyId: v.optional(v.string()),
+    userId: v.optional(v.id("users")),
+    userIdBackfilled: v.optional(v.boolean()),
     assignmentType,
     engagementLevel: v.optional(engagementLevel),
     startedAt: v.string(),
@@ -172,6 +174,7 @@ export default defineSchema({
   })
     .index("by_legacyId", ["legacyId"])
     .index("by_profile", ["profileLegacyId"])
+    .index("by_userId", ["userId"])
     .index("by_profile_governance", ["profileLegacyId", "governanceId"])
     .index("by_governance", ["governanceId"])
     .index("by_open", ["open"]),
